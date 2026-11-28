@@ -1,0 +1,208 @@
+% Material removed from main.tex in the round-7 simplification (2026-11-28).
+% Verbatim from commit 96796d0 (line numbers refer to that version); not compiled.
+% Also removed: references Kingman, Coleman, Groemer, Lao-Mayer, Bachmann-Reitzner, Janson-Warnke, Kabluchko-Temesvari-Thaele,
+% Ruben-Miles, Ewald-Larman-Rogers; the scaling remark c_{s Omega} = s^a c_Omega; the explicit Bang bound.
+
+% ---- Intro: comparison sentences and 'Three ingredients' (lines 30-50) ----
+Take $n$ points in a convex body $\Omega\subset\R^d$. How far from all $j$-flats spanned by $j+1$ of them can a point of $\Omega$
+be? For a finite set $P$ and a compact set $A$ let $\rho_A(P)$ be the largest distance from a point of $A$ to the nearest $j$-flat
+through $j+1$ affinely independent points of $P$ ($+\infty$ if there is none), and $\rho^*_n=\inf\{\rho_\Omega(P):P\subset\Omega,\
+|P|=n\}$. The $\rho$-neighbourhood of a $j$-flat meets $\Omega$ in a set of volume $O(\rho^{d-j})$, so covering $\Omega$ by
+$\binom n{j+1}$ of them forces $\rho^*_n\ge c\,n^{-(j+1)/(d-j)}$ (for hyperplanes Bang's plank theorem \cite{Bang} gives the explicit
+bound $\rho^*_n\ge w/(2\binom nd)$, $w$ the minimal width of $\Omega$). Conversely, $\rho^*_n=O(n^{-d})$ for hyperplanes in every convex
+body \cite[Proposition~6.10]{Companion}, and $\rho^*_n=O(n^{-(j+1)/(d-j)})$ for $j$-flats in a ball \cite[Section~6.3]{Companion}.
+
+Here the points are random: $X_1,X_2,\dots$ are independent with a density $f$ that is continuous on $\Omega$ (for instance
+uniform), and $\rho^{(n)}_\Omega=\rho_\Omega(\{X_1,\dots,X_n\})$. Theorem~\ref{thm:main} shows that $n^{j+1}(\rho^{(n)}_\Omega)^{d-j}/\log n$
+converges almost surely to an explicit constant, determined by the minimum of a profile $h_f$: the normalized probability that the
+flat through $j+1$ independent points with density $f$ passes near a given point. So $\rho^{(n)}_\Omega/\rho^*_n=O((\log
+n)^{1/(d-j)})$ almost surely, and by \cite{Companion} this is the true order for hyperplanes in every convex body and for $j$-flats
+in a ball. The result is first order only; the fluctuations are open (Section~\ref{sec:remarks}).
+
+Three ingredients may be of independent use. (i) Harris's and Janson's inequalities, applied to a discretization whose mesh tends
+to $0$ for fixed $n$, give two-sided Poisson bounds for the probability that a point is uncovered and for pairs of points
+(Lemmas~\ref{lem:poisson} and~\ref{lem:fam}). (ii) For $j\le d-2$ a sample point near $z$ lies on many flats near $z$; discarding
+the $(j+1)$-sets with a $j$-subset spanning a flat very close to $z$ removes this dependence at negligible cost (Lemma~\ref{lem:share}).
+(iii) By the affine Blaschke--Petkantschin formula \cite[Theorem~7.2.7]{SW}, $h_f(z)$ is an integral over the sections of $\Omega$ by
+flats through $z$, which makes the constant computable (Corollary~\ref{cor:ball}, Section~\ref{sec:examples}).
+
+% ---- Lemma 3.4 with the a=1 / a>=2 split (lines 223-266) ----
+For a $(j+1)$-tuple $u$ and $z\in\R^d$ let $\sigma_z(u)$ be the smallest distance from $z$ to the affine hull of $j$ of the entries
+of $u$ (for $j=1$, $\sigma_z(u)=\min_i|z-u_i|$).
+
+\begin{lemma}[Sub-tuples]\label{lem:share}
+Let $1\le i\le j$, and let $S = (U_1, \dots, U_i)$, $V = (U_{i+1}, \dots, U_{j+1})$, $V' = (U'_{i+1}, \dots, U'_{j+1})$ be
+independent tuples of independent points with density $f$; $F_{S,V}$ is the flat through the entries of $S$ and $V$. For
+$z,z'\in\R^d$ and $\eps,\tau>0$ let
+\[
+  P=\Pr\bigl(\dist(z,F_{S,V})<\eps,\ \sigma_z(S,V)>\tau,\ \dist(z',F_{S,V'})<\eps,\ \sigma_{z'}(S,V')>\tau\bigr),
+\]
+and let $P^\circ$ be the same probability without the two conditions on $\sigma$.
+(a) If $a=1$ and $0<\eps\le\frac12$, then $P\le P^\circ\le C\eps^2(1+\log(1/\eps))$.
+(b) If $a\ge2$, then $P\le C\eps^{2a}\tau^{1-a}$.
+(c) For $z\in\R^d$ and $\eps,\tau>0$, $\Pr(\dist(z,F)<\eps,\ \sigma_z(U_1,\dots,U_{j+1})\le\tau)\le C\eps^a\tau$.
+\end{lemma}
+
+\begin{proof}
+Let $D$ be the distance from a point $z$ to the affine hull of $j$ independent points with density $f$. Then
+$\Pr(D\le s)\le C_0s^{a+1}$ for $s>0$, with $C_0\ge1$: for $j=1$, $D=|z-U_1|$ and $\Pr(D\le s)\le f_+\kappa_ds^d$; for $j\ge2$ this is
+Lemma~\ref{lem:ig}(a) with $j-1$ in place of $j$. In particular $D>0$ almost surely.
+
+(a), (b) Given $S$ the two events are independent, so $P\le(\E q_z(S)^2)^{1/2}(\E q_{z'}(S)^2)^{1/2}$, where $q_z(S)$ is the conditional
+probability of the first, and it suffices to bound $\E q_z(S)^2$ uniformly in $z$. Write $V=(V_1,U_{j+1})$ ($V_1$ is empty if $i=j$), and let $D=\dist(z,\Caff(S,V_1))$, the
+distance to the flat of a $j$-sub-tuple (so $D$ has the law above). Given $(S,V_1)$, the first event has probability at most
+$\min(1,K_0(\eps/D)^a)$ by Lemma~\ref{lem:flat} (almost surely $\Caff(S,V_1)$ is a $(j-1)$-flat containing $U_1\in\Omega$, and $U_{j+1}$
+is independent of $(S,V_1)$), and it requires $D>\tau$ (we drop the other conditions in $\sigma_z>\tau$). By conditional Jensen,
+$\E q_z^2\le\E[\min(1,K_0(\eps/D)^a)^2\Cone\{D>\tau\}]$; without the condition on $\sigma$, the same holds without $\Cone\{D>\tau\}$.
+If $a=1$, then with $c=C_0K_0^2\eps^2\ge\eps^2$,
+\[
+  \E\min(1,K_0^2\eps^2D^{-2})=\int_0^1\Pr(D<K_0\eps u^{-1/2})\,du\le\int_0^1\min(1,c/u)\,du\le c(1+\log^+(1/c))\le C_0K_0^2\eps^2(1+2\log(1/\eps)).
+\]
+If $a\ge2$, then as $\frac{a+1}{2a}<1$,
+\[
+  \E\bigl[D^{-2a}\Cone\{D>\tau\}\bigr]\le\int_0^{\tau^{-2a}}\Pr\bigl(D<s^{-1/(2a)}\bigr)\,ds\le C_0\int_0^{\tau^{-2a}}s^{-\frac{a+1}{2a}}\,ds=\frac{2a}{a-1}C_0\,\tau^{1-a},
+\]
+so $\E q_z^2\le\frac{2a}{a-1}K_0^2C_0\eps^{2a}\tau^{1-a}$.
+
+(c) By exchangeability it suffices to bound $\Pr(\dist(z,F)<\eps,\ D\le\tau)$ with $D=\dist(z,\Caff(U_1,\dots,U_j))$, and multiply by $j+1$.
+By Lemma~\ref{lem:flat} given $U_1,\dots,U_j$ (as in (a), (b)), this is at most
+\[
+  K_0\eps^a\E\bigl[D^{-a}\Cone\{D\le\tau\}\bigr]\le K_0\eps^a\Bigl(\tau^{-a}\Pr(D\le\tau)+\int_{\tau^{-a}}^\infty\Pr(D<s^{-1/a})\,ds\Bigr)\le(1+a)K_0C_0\eps^a\tau.
+  \qedhere
+\]
+\end{proof}
+
+% ---- Set-up and the two Poisson lemmas (lines 282-379) ----
+\paragraph{Set-up.} In this section constants $C,c$ may also depend on $\Omega$, $f$, the covered set and the parameters fixed in
+the set-up or at the start of a proof, but never on $n$ or on the points $z,z',x,y$. Given $c_0>0$, $\vartheta\in(0,1)$ and a sign,
+let
+\[
+  \eps^a=\frac{c_0\log n}{n^{j+1}},\qquad \tau_n=n^{j/a}\eps\ \ \Bigl(\text{so }\tau_n^a=\frac{c_0\log n}n\Bigr),\qquad\delta_n=n^{-1/a}(\log n)^3,\qquad\lambda=(1\mp\vartheta)n.
+\]
+Let $N \sim \mathrm{Poisson}(\lambda)$ be independent of the $X_i$ (on a product extension of the probability space), and
+$\Pi = \{X_1, \dots, X_N\}$, a Poisson process with intensity measure $\lambda f(x)\,dx$. For Borel $\mathcal E\subseteq(\R^d)^{j+1}$ let
+$\bar P(\mathcal E)=\frac{\lambda^{j+1}}{(j+1)!}\int_{\mathcal E}\prod_if(u_i)\,du$. For $z\in\R^d$ let $E_z$ be the event that no $j+1$ points of $\Pi$
+span a $j$-flat $F'$ with $\dist(z,F')<\eps$ ($z$ is uncovered), and
+\[
+  \mu_z=\bar P\bigl(\{u\in\mathcal G_j:\dist(z,F(u))<\eps\}\bigr)=\frac{\lambda^{j+1}}{(j+1)!}\Pr(\dist(z,F)<\eps).
+\]
+Let $\mathcal T_z$ be the set of $u\in\mathcal G_j$ with $\dist(z,F(u))<\eps$ and, if $a\ge2$, $\sigma_z(u)>\tau_n$. It is open (the distance
+from $z$ to the affine hull of a sub-tuple is continuous where that sub-tuple is affinely independent, as it is on $\mathcal G_j$)
+and invariant under permutations of the coordinates. Adding points adds flats, so on $\{N\le n\}$ every flat spanned by $\Pi$ is
+spanned by $X_1,\dots,X_n$, and on $\{N\ge n\}$ the converse holds; by Chebyshev's inequality,
+$\Pr(N>n)\le(\vartheta^2n)^{-1}$ if $\lambda=(1-\vartheta)n$ and $\Pr(N<n)\le2(\vartheta^2n)^{-1}$ if $\lambda=(1+\vartheta)n$.
+
+\paragraph{Why a restriction is used.} For $j<d/2$ and without the condition on $\sigma_z$, pairs of flats sharing one sample
+point near $z$ contribute at least of order $(\log n)^{d/(d-j)}$ to Janson's pair term, more than the mean $\asymp\log n$: the
+$\asymp n\eps^d$ sample points within $\eps$ of $z$ lie on $\asymp n^{2j}$ such pairs each, giving
+$\asymp n^{j(d-2j-1)/(d-j)}(\log n)^{d/(d-j)}$, and $j(d-2j-1)\ge0$ exactly when $j<d/2$. For $d/2\le j\le d-2$ the restriction is not
+needed heuristically, but the bound of Lemma~\ref{lem:share} without it would involve $\E D^{-2a}$, which is infinite for $a\ge2$ (for
+$j\ge2$, $\Pr(D\le s)$ is of order $s^{a+1}$ by Lemma~\ref{lem:ig}(c) with $j-1$ in place of $j$); the restriction costs nothing.
+
+\begin{lemma}[One and two points]\label{lem:poisson}
+For $z,z'\in\R^d$, (a) $\Pr(E_z)\ge e^{-\mu_z}$, and (b)
+\[
+  \Pr(E_z\cap E_{z'})\le\exp\bigl(-\bar P(\mathcal T_z\cup\mathcal T_{z'})+\mathcal D\bigr),\qquad
+  \mathcal D=\sum_{i=1}^{j}\lambda^{2(j+1)-i}\sum_{(y_1,y_2)\in\{z,z'\}^2}\Pr\bigl((S,V)\in\mathcal T_{y_1},\ (S,V')\in\mathcal T_{y_2}\bigr),
+\]
+with $S,V,V'$ as in Lemma~\ref{lem:share} (for this $i$), and four terms in the inner sum also when $z=z'$.
+\end{lemma}
+
+\begin{proof}
+We discretize $\Omega$ into cells of diameter $\eta$ and let $\eta\to0$ with $n$ fixed. Let $0<\eta\le1$. The \emph{cells} are the
+nonempty sets $Q_k = \Omega \cap ((\eta/\sqrt d)(k+[0,1)^d))$, $k\in\Z^d$; they partition $\Omega$ and have diameter $\le\eta$ and volume
+$\le\eta^d$. The numbers $N_k$ of points of $\Pi$ in $Q_k$ are independent $\mathrm{Poisson}(\lambda w_k)$ with $w_k=\int_{Q_k}f\le f_+\eta^d$, so
+$I_k = \Cone\{N_k \ge 1\}$ has $p_k = \Pr(I_k = 1)=1-e^{-\lambda w_k}\in[\lambda w_k(1 - \lambda f_+\eta^d),\lambda w_k]$, and the event $\mathrm{Two}$
+that some cell holds at least two points of $\Pi$ has $\Pr(\mathrm{Two}) \le\sum_k(\lambda w_k)^2\le \lambda^2f_+\eta^d$. A \emph{cell set}
+is a set $\mathcal C$ of $j+1$ cell indices; it is \emph{occupied} if $I_k=1$ for all $k\in\mathcal C$. Let $w(\mathcal C)=\prod_{k\in\mathcal C}w_k$ and
+let $Q_{\mathcal C}$ be the set of $u\in\Omega^{j+1}$ with exactly one coordinate in each $Q_k$, $k\in\mathcal C$; so $\bar P(Q_{\mathcal C})=\lambda^{j+1}w(\mathcal C)$, and
+the $Q_{\mathcal C}$ are pairwise disjoint. For a family $\CB$ of cell sets let $\mathcal U(\CB)=\bigcup_{\mathcal C\in\CB}Q_{\mathcal C}$, so
+$\bar P(\mathcal U(\CB))=\lambda^{j+1}\sum_{\mathcal C\in\CB}w(\mathcal C)$. If $u\in\Omega^{j+1}\cap\mathcal G_j$, its coordinates are distinct, so for small
+$\eta$ they lie in distinct cells, forming a cell set $\mathcal C$ with $u\in Q_{\mathcal C}$, and every $u'\in Q_{\mathcal C}$ is, after a permutation of
+its coordinates (which changes neither $\mathcal G_j$ nor $F$), within $\eta$ of $u$ in each coordinate.
+
+(a) Let $\CB_+$ be the family of cell sets $\mathcal C$ such that some $u\in Q_{\mathcal C}\cap\mathcal G_j$ has $\dist(z,F(u))<\eps$. Off $\mathrm{Two}$ (and as
+$\Pi\subset\Omega$ almost surely), $j+1$ points of $\Pi$ spanning a flat within $\eps$ of $z$ lie in distinct cells, which form a set in
+$\CB_+$. So $E_z$ contains the event that no set in $\CB_+$ is occupied, minus $\mathrm{Two}$. The events that a given set $\mathcal C$ is not
+occupied are decreasing, with probability $1-q_{\mathcal C}$, $q_{\mathcal C}=\prod_{k\in\mathcal C}p_k\le\lambda^{j+1}w(\mathcal C)\le(\lambda f_+\eta^d)^{j+1}$. For $\eta$
+so small that $(\lambda f_+\eta^d)^{j+1}\le\frac12$, Harris's inequality and $\log(1-q)\ge-q(1+q)$ for $0\le q\le\frac12$ give
+\[
+  \Pr(E_z)\ge\prod_{\mathcal C\in\CB_+}(1-q_{\mathcal C})-\Pr(\mathrm{Two})\ge\exp\Bigl(-\bigl(1+(\lambda f_+\eta^d)^{j+1}\bigr)\bar P(\mathcal U(\CB_+))\Bigr)-\lambda^2f_+\eta^d.
+\]
+Let $u\in\Omega^{j+1}\cap\mathcal G_j$ with $\dist(z,F(u))>\eps$. As $\mathcal G_j$ is open and $\dist(z,F(\cdot))$ is continuous on it, for small $\eta$
+every $u'\in Q_{\mathcal C}$ ($\mathcal C$ as above) lies in $\mathcal G_j$ and has $\dist(z,F(u'))>\eps$, so $\mathcal C\notin\CB_+$ and $u\notin\mathcal U(\CB_+)$. The
+remaining $u\in\Omega^{j+1}$ with $\dist(z,F(u))\ge\eps$ form a null set (the complement of $\mathcal G_j$ is null, and
+Lemma~\ref{lem:ig}(a)). So $\limsup_{\eta\to0}\Cone_{\mathcal U(\CB_+)}\le\Cone\{\dist(z,F(\cdot))<\eps\}$ for $\bar P$-almost every $u$, and by
+the reverse Fatou lemma ($\bar P$ is finite and $0\le\Cone_{\mathcal U(\CB_+)}\le1$) $\limsup_{\eta\to0}\bar P(\mathcal U(\CB_+))\le\mu_z$; letting $\eta\to0$ gives (a).
+
+(b) For $y\in\{z,z'\}$ let $\CB_y=\{\mathcal C:Q_{\mathcal C}\subseteq\mathcal T_y\}$ and $\CB=\CB_z\cup\CB_{z'}$. If a set in $\CB_y$ is occupied, any choice of one
+point of $\Pi$ per cell is a tuple in $\mathcal T_y$, which spans a flat within $\eps$ of $y$; so $E_z\cap E_{z'}$ is contained in the event
+that no set in $\CB$ is occupied. Janson's inequality with $R=\{k:I_k=1\}$ and the events $A_{\mathcal C}=\{\mathcal C\subseteq R\}$, $\mathcal C\in\CB$, bounds
+its probability by $\exp(-\bar\mu+\bar{\mathcal D}_\eta)$, where, for $\lambda f_+\eta^d\le1$, $\bar\mu=\sum_{\mathcal C\in\CB}q_{\mathcal C}\ge(1-\lambda f_+\eta^d)^{j+1}\bar P(\mathcal U(\CB))$,
+and $\bar{\mathcal D}_\eta$ is the pair term. For $u\in(\mathcal T_z\cup\mathcal T_{z'})\cap\Omega^{j+1}$, say $u\in\mathcal T_y$, $Q_{\mathcal C}\subseteq\mathcal T_y$ for small $\eta$, as $\mathcal T_y$ is
+open and permutation invariant; so $\liminf_{\eta\to0}\Cone_{\mathcal U(\CB)}\ge\Cone_{\mathcal T_z\cup\mathcal T_{z'}}$ on $\Omega^{j+1}$, and by Fatou's lemma
+$\liminf_{\eta\to0}\bar P(\mathcal U(\CB))\ge\bar P(\mathcal T_z\cup\mathcal T_{z'})$. An ordered pair $(\mathcal C,\mathcal C')$ counted in $\bar{\mathcal D}_\eta$ has
+$|\mathcal C\cap\mathcal C'|=i\in[1,j]$ and $\Pr(A_{\mathcal C}\cap A_{\mathcal C'})\le\lambda^{2(j+1)-i}\prod_{k\in\mathcal C\cup\mathcal C'}w_k$. Fix $i$, $y_1,y_2\in\{z,z'\}$ and the
+pairs with $\mathcal C\in\CB_{y_1}$, $\mathcal C'\in\CB_{y_2}$ (a pair may be counted for several choices, which only increases the bound). Listing the
+indices of $\mathcal C\cap\mathcal C'$, $\mathcal C\setminus\mathcal C'$ and $\mathcal C'\setminus\mathcal C$, each in increasing lexicographic order, gives products of
+cells in $\Omega^{2(j+1)-i}$; these are disjoint (a point determines its cell), have $f^{\otimes(2(j+1)-i)}$-measure $\prod_{\mathcal C\cup\mathcal C'}w_k$,
+and lie in $\{(s,v,v'):(s,v)\in\mathcal T_{y_1},\ (s,v')\in\mathcal T_{y_2}\}$, as $Q_{\mathcal C}\subseteq\mathcal T_{y_1}$ and $Q_{\mathcal C'}\subseteq\mathcal T_{y_2}$. Summing,
+$\bar{\mathcal D}_\eta\le\mathcal D$ for every $\eta$; let $\eta\to0$.
+\end{proof}
+
+\begin{lemma}[Uncovered points]\label{lem:fam}
+Here $\lambda=(1\mp\vartheta)n$, so $1\le\lambda\le2n$ for large $n$. For large $n$ and all $z,z'\in\R^d$,
+\[
+  e^{-\mu_z}\le\Pr(E_z)\le e^{-\mu_z+C\delta_n},\qquad
+  \Pr(E_z\cap E_{z'})\le\exp\Bigl(-\mu_z-\mu_{z'}+C\delta_n+\frac{\lambda^{j+1}}{(j+1)!}\Pr\bigl(\dist(z,F)<\eps,\ \dist(z',F)<\eps\bigr)\Bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+We show (i) $\mu_y-\bar P(\mathcal T_y)\le C\delta_n$ for all $y$, and (ii) $\mathcal D\le C\delta_n$. Then
+$\bar P(\mathcal T_z\cup\mathcal T_{z'})=\bar P(\mathcal T_z)+\bar P(\mathcal T_{z'})-\bar P(\mathcal T_z\cap\mathcal T_{z'})$ and
+$\bar P(\mathcal T_z\cap\mathcal T_{z'})\le\frac{\lambda^{j+1}}{(j+1)!}\Pr(\dist(z,F)<\eps,\ \dist(z',F)<\eps)$, so Lemma~\ref{lem:poisson} gives the
+claims (the upper bound for $\Pr(E_z)$ with $z'=z$).
+
+(i) For $a=1$ the left side is $0$. For $a\ge2$, a tuple counted in $\mu_y$ but not in $\mathcal T_y$ has $\sigma_y\le\tau_n$, so by
+Lemma~\ref{lem:share}(c) the left side is at most $C\lambda^{j+1}\eps^a\tau_n\le Cn^{j+1}\eps^a\tau_n=C(\log n)^{1+1/a}n^{-1/a}\le C\delta_n$ (as $1+1/a\le3$).
+(ii) As $\lambda\ge1$, $\lambda^{2(j+1)-i}\le(2n)^{2j+1}$. A pair counted in $\mathcal D$ satisfies the events defining $P^\circ$ (if $a=1$) or $P$ (if $a\ge2$) in
+Lemma~\ref{lem:share}, with $(z,z')=(y_1,y_2)$ and $\tau=\tau_n$. For $a=1$, Lemma~\ref{lem:share}(a) (with $\eps\le\frac12$ for large $n$) and $\log(1/\eps)\le C\log n$
+give $\mathcal D\le Cn^{2j+1}\eps^2\log n=C(\log n)^3/n$. For $a\ge2$, Lemma~\ref{lem:share}(b) gives
+$\mathcal D\le Cn^{2j+1}\eps^{2a}\tau_n^{1-a}=Cn^{j+1+j/a}\eps^{a+1}=C(\log n)^{1+1/a}n^{-1/a}\le C\delta_n$.
+\end{proof}
+
+% ---- Appendix A with the Ewald-Larman-Rogers argument (lines 563-595) ----
+\appendix
+\section{Measurability and continuity of section integrals}\label{app:meas}
+
+\paragraph{Frames.} For a $j$-subset $I\subseteq\{1,\dots,d\}$ let $\Sigma_I$ be the set of $L\in G(d,j)$ for which $I$ is the
+lexicographically first $j$-subset maximizing the Gram determinant of $\{P_Le_i:i\in I\}$. The $\Sigma_I$ are Borel and partition
+$G(d,j)$; on $\Sigma_I$ the vectors $P_Le_i$, $i\in I$, form a basis of $L$ (the $P_Le_i$, $1\le i\le d$, span $L$, so the maximum is
+positive), and Gram--Schmidt gives an orthonormal frame $R_L:\R^j\to L$ depending continuously on $L\in\Sigma_I$. On $\Sigma_I$,
+$G_L(p)=\int_{(\R^j)^{j+1}}\prod_if(R_Lw_i+p)\vol_j(\operatorname{conv}\{w_i\})^a\,dw$, which is Borel in $(L,p)$ by Tonelli. The function $\varphi$ in
+the proof of Lemma~\ref{lem:rep} is Borel, as $x\mapsto(P_{L(x)},\pi_{L(x)}x_1)$ is continuous on $\mathcal G_j$.
+
+\paragraph{Proof of Lemma~\ref{lem:rep}(b), second claim.} Fix $L$, $p_0\in L^\perp$, $M=L+p_0$ and $K=\Omega\cap M$. All $\ell$ with
+$f(\ell_i+p)\ne0$ for some $|p-p_0|\le1$ lie in a fixed bounded set, so the integrands are dominated by an integrable function. If
+$\ell+p_0\notin\Omega$, then $f(\ell+p)=0$ for $p$ near $p_0$ ($\Omega$ is closed); if $\ell+p_0\in\operatorname{int}\Omega$, then $f(\ell+p)\to f(\ell+p_0)$ ($f$
+is continuous on $\Omega$). Hence, with $E=\{\ell\in L:\ell+p_0\in K\cap\partial\Omega\}$, the integrand converges as $p\to p_0$ for every $(\ell_1,\dots,\ell_{j+1})$
+with no $\ell_i\in E$ (both sides vanish if some $\ell_i+p_0\notin\Omega$), and $\bigcup_i\{\ell_i\in E\}$ is null in $L^{j+1}$ if $E$ is null in $L$.
+So by dominated convergence $G_L$ is continuous at $p_0$ unless $E$ has positive $j$-dimensional measure. If $M$ meets $\operatorname{int}\Omega$ at some $w_0$, every $x\ne w_0$ in the relative interior of $K$ (its interior in $M$, nonempty as $w_0\in\operatorname{int}\Omega$) lies on the open
+segment from $w_0$ to $x+\eps'(x-w_0)\in K$ ($\eps'>0$ small), hence in $\operatorname{int}\Omega$; so $K\cap\partial\Omega$ lies in the relative boundary of
+the convex set $K$, which is null in $M$. Otherwise $K\subseteq\partial\Omega$. So $G_L$ can fail to be continuous at $p_0$ only if $K\subseteq\partial\Omega$
+has positive $j$-dimensional measure.
+
+Then $K$ contains a $j$-ball of $M$, and hence, for every unit vector $v\in L$, a segment of $\partial\Omega$ with direction $v$. Let
+$\mathcal S\subseteq\Sph^{d-1}$ be the set of unit vectors $\pm v$ for which $\partial\Omega$ contains a segment with direction $v$. For $d\ge3$, by
+\cite[Theorem~1]{ELR}, $\mathcal S$ has $\sigma$-finite $(d-2)$-dimensional Hausdorff measure; for $d=2$, $\mathcal S$ is countable, as the maximal
+segments in $\partial\Omega$ have disjoint relative interiors and positive lengths summing to at most the perimeter. In both cases the
+$(d-1)$-dimensional Hausdorff measure of $\mathcal S$ is $0$, so by Borel regularity $\mathcal S$ is contained in a Borel set $\mathcal S'\subseteq\Sph^{d-1}$
+of surface measure $0$. Let $\varsigma_L$ be the uniform probability measure on the unit sphere of $L$ and $\bar\varsigma$ that on $\Sph^{d-1}$.
+On each $\Sigma_I$, $\varsigma_L$ is the image of the uniform measure on the unit sphere of $\R^j$ under the frame $R_L$, which is
+continuous in $L$, so $L\mapsto\varsigma_L(B)$ is Borel for Borel $B$; the probability measure $\int\varsigma_L\,\nu_j(dL)$ is
+rotation invariant, so it equals $\bar\varsigma$, and $\int\varsigma_L(\mathcal S')\,\nu_j(dL)=\bar\varsigma(\mathcal S')=0$. For an exceptional $L$, the unit
+sphere of $L$ lies in $\mathcal S'$, so $\varsigma_L(\mathcal S')=1$. Thus the exceptional $L$ lie in the Borel $\nu_j$-null set
+$\mathcal N=\{L:\varsigma_L(\mathcal S')=1\}$.
+\qed
+
