@@ -1,0 +1,37 @@
+"""EXACT certificate (Python Fractions) for Paper I, Proposition on q_d (Section 3.5) and the constants L_4, L_5.
+Criterion: if h(m) = s(1/3 + m^2) - c*Lambda_d(m) has h_2 > 0 and negative discriminant, then q_d >= c/s, where
+Lambda_d(m) = A_d + (1+m)^2 (C_d - 1) + 4(1+m)(1 - 2/(d-1)), A_d = (3d-1)/(d-1), and C_d is replaced by an upper bound.
+Rational bounds used: pi < 3.1416, sqrt5 >= 2.236, 1/sqrt6 <= 0.40825, sqrt(pi/2) <= 1.2534 (checked below)."""
+from fractions import Fraction as F
+import sys
+PI_UP = F(31416, 10000)
+ok = True
+def check(name, c):
+    global ok
+    print(('PASS ' if c else 'FAIL ') + name); ok &= bool(c)
+def coeffs(d, Cup, c, s):
+    A = F(3*d - 1, d - 1); e = 1 - F(2, d - 1)
+    a2, a1, a0 = Cup - 1, 2*(Cup - 1) + 4*e, A + (Cup - 1) + 4*e
+    h2, h1, h0 = s - c*a2, -c*a1, s/3 - c*a0
+    return h2, h1, h0, h1*h1 - 4*h2*h0
+rows = [(4, PI_UP/2, F('0.05885'), F(1)), (5, F(2), F('0.04968'), F(1)),
+        (6, 3*PI_UP/4, F('0.08'), F(2)), (7, F(8, 3), F('0.08'), F('2.236'))]
+check('C_4 bound: pi/2 <= 1.5708 and 3pi/4 <= 2.3562 (from pi < 3.1416)', PI_UP/2 == F('1.5708') and 3*PI_UP/4 == F('2.3562'))
+for d, Cup, c, s in rows:
+    h2, h1, h0, D = coeffs(d, Cup, c, s)
+    print(f'  d={d}: h2={float(h2):.6f} h1={float(h1):.6f} h0={float(h0):.6f} disc={float(D):.4g}')
+    check(f'd={d}: h2 > 0 and disc < 0, so q_{d} >= {c}/{s}', h2 > 0 and D < 0)
+check('0.05885 >= 0.08/sqrt2 (2*0.05885^2 >= 0.0064)', 2*F('0.05885')**2 >= F('0.0064'))
+check('0.04968 >= 0.08/sqrt3 (3*0.04968^2 >= 0.0064)', 3*F('0.04968')**2 >= F('0.0064'))
+check('2.236 <= sqrt5', F('2.236')**2 <= 5)
+check('0.40825^2 >= 1/6 and 1.2534^2 > 1.5708 >= pi/2', F('0.40825')**2 >= F(1, 6) and F('1.2534')**2 > F('1.5708'))
+r6, rp, c = F('0.40825'), F('1.2534'), F('0.08')
+h2 = 1 - c*rp; h1 = -c*(2*rp + F(20, 7)*r6); h0 = F(1, 3) - c*(F(23, 7)*r6 + rp + F(20, 7)*r6)
+D = h1*h1 - 4*h2*h0
+print(f'  d>=8: h2={float(h2):.6f} h1={float(h1):.7f} h0={float(h0):.7f} h1^2={float(h1*h1):.7f} 4h2h0={float(4*h2*h0):.7f}')
+check('d>=8: h2 > 0 and disc < 0', h2 > 0 and D < 0)
+check('(c) 294(d-3)^2 <= 25(d-1)^2(d-2) for d>=8: 25f^3+206f^2+385f identity', all(
+    25*(d-1)**2*(d-2) - 294*(d-3)**2 == 25*(d-8)**3 + 206*(d-8)**2 + 385*(d-8) for d in range(8, 40)))
+check('L_4 = 24*(1+0.05885) = 25.4124 >= 25.412 and L_5 = 120*(1+0.04968) = 125.9616 >= 125.96',
+      24*(1 + F('0.05885')) >= F('25.412') and 120*(1 + F('0.04968')) >= F('125.96'))
+sys.exit(0 if ok else 'FAILED')

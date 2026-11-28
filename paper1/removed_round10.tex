@@ -1,0 +1,690 @@
+% Material removed or replaced in round 10 (verbatim from main.tex at commit 8bdf268).
+% Kept for the author; not input by main.tex. Appendix A is still in appendix_cert.tex (no longer input).
+
+% ---- front matter, introduction, results (main.tex lines 1-209) ----
+\documentclass[11pt]{article}
+\input{macros}
+\setlength{\emergencystretch}{1em}
+
+% Local notation for Section 3.
+\newcommand{\Abb}{\bar\beta}
+\newcommand{\AI}{\mathcal{I}}
+\newcommand{\Aone}{\mathbf{1}}
+\newcommand{\Adep}{\#\mathrm{dep}}
+
+\title{Planks through points: covering a ball by slabs\\ around spanned hyperplanes}
+\author{Michael Werman}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For $n$ points in the unit ball $\ball^d$, let $\rho$ be the smallest $\eps$ such that the $\eps$-slabs around the
+hyperplanes spanned by $d$ of the points cover the ball, and let $\lambda_d(n)$ be the infimum of $\rho$. Bang's
+plank theorem gives $\binom nd\lambda_d(n)\ge1$, with equality for freely placed hyperplanes. We show that spanned
+hyperplanes never attain this bound and lose a constant factor in every dimension:
+$\liminf n^d\lambda_d(n)\ge d!\,(1+q_d)$ with an explicit $q_d\ge0.08/\sqrt{d-2}$, and
+$\liminf n^2\lambda_2(n)\ge32/15$ in the plane. Conversely, clusters whose hyperplane directions
+are sums of angles from restricted additive bases of cyclic groups give $\lambda_d(n)=\Theta(n^{-d})$, with
+$\limsup n^2\lambda_2(n)\le9\pi/7$. As a by-product, $n$-element sets whose sums of two distinct elements cover a
+cyclic group of order $(7/18-o(1))n^2$ exist, improving the published constants $5/18$ and $1/3$. We also treat
+small $n$ in the plane and variants for great hyperspheres, points anywhere, flats and convex bodies. All proofs are
+by hand.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+Tarski asked, in 1932, whether planks (slabs between two parallel hyperplanes) covering a convex body must
+have total width at least the minimal width of the body \cite{Tarski}; Bang proved that they must \cite{Bang},
+and Ball proved the analogous statement for symmetric bodies with widths measured relative to the body
+\cite{Ball}. Verreault's survey \cite{Verreault} describes the many variants studied since. For the unit ball
+$\ball^d$, Bang's theorem says that if the slabs of half-width $\eps$ around $k$ hyperplanes cover the ball, then
+$\eps\ge1/k$, with equality for $k$ parallel, equally spaced hyperplanes. When the hyperplanes are required to pass
+through the centre, the answer is $\sin(\pi/(2k))$, attained by $k$ hyperplanes through a common $(d-2)$-flat at successive angles
+$\pi/k$: this is Fejes T\'oth's zone conjecture, proved by Jiang and Polyanskii \cite{JP} (see also
+Zhao \cite{Zhao}).
+
+We ask how well the hyperplanes can cover when they are spanned by a set of points. Let $P$ be a set of $n$
+points in $\ball^d$, let $\rho(P)$ be the covering radius of the hyperplanes spanned by $d$ of them, and let
+$\lambda_d(n)$ be the infimum of $\rho(P)$ (Section~\ref{sec:results}). There are at most $K=\binom nd$ such
+hyperplanes, so Bang's theorem gives $\lambda_d(n)\ge1/K$, and the question is whether spanned hyperplanes can be as
+efficient as free ones. They cannot be parallel, since every point of $P$ lies on many of them, and they cannot all
+pass through a common $(d-2)$-flat at the centre either, unless the points cluster there.
+
+\paragraph{Results.} Theorem~A shows that spanned hyperplanes lose a constant factor in every dimension:
+$\liminf n^d\lambda_d(n)\ge d!\,(1+q_d)$ with $q_2=1/15$, $q_3=1/12$ and $q_d\ge0.08/\sqrt{d-2}$; and
+Corollary~1 shows that Bang's bound is never attained for $n>d$. The proof integrates the quadratic test function
+$(t-m_0)^2$ of the height against a measure under which the height is uniform, built from $2$-dimensional great spheres
+of random $3$-dimensional sections, and plays the mass that steep slabs carry against the tilt that Bang's sign
+argument allows them.
+
+For upper bounds, Theorem~B builds clusters near the centre whose hyperplanes pass close to a common
+$(d-2)$-flat, with directions given by sums of $d$ distinct elements of a subset of a cyclic group $\Z_N$. Hence
+$\lambda_d(n)\le\sin(\pi/(2p_d(n)))$, where $p_d(n)$ is the largest $N$ for which some $n$-subset of $\Z_N$ has every
+residue as such a sum, and a blow-up construction shows that $\sigma_d=\lim p_d(n)/n^d$ exists and equals
+$\sup p_d(n)/n^d$. Hence $\lambda_d(n)=\Theta(n^{-d})$ (Corollary~C), and in the plane
+$\limsup n^2\lambda_2(n)\le9\pi/7$, using a $12$-element set in $\Z_{56}$ from Haanp\"a\"a's tables \cite{Haanpaa}.
+The same blow-up gives Corollary~2: $p_2(n)\ge(7/18-o(1))n^2$. To our knowledge, the best published constants for
+this largest-modulus problem were $5/18$, for sums of two distinct elements (Graham and Sloane \cite{GS}), and
+$1/3$, for sums of at most two elements (Jia and Shen \cite{JS}; see also \cite[Section~B.1]{Bajnok}).
+
+For small $n$ in the plane, Theorem~D shows by hand that the centred square ($n=4$) beats every cluster shrinking
+to the centre. A certified computation (Remark~\ref{rem:hexagon}) indicates the same for the regular hexagon ($n=6$): it
+bounds $\gamma_6$, the smallest possible largest gap between the directions of the lines spanned by six points, by an
+exact branch-and-bound computation (Appendix~\ref{app:cert}). No result of the paper depends on it; we have no hand
+proof.
+
+Section~\ref{sec:ext} treats variants: great hyperspheres through points of the sphere, points placed anywhere in
+$\R^d$, the flats spanned by $j+1$ points, and general convex bodies. In a companion paper \cite{Companion} we treat
+random points: for $n$ independent uniform points in a convex body $\Omega\subset\R^d$, $n^d\rho/\log n$ converges in
+probability and almost surely to an explicit constant.
+
+\paragraph{Related work.} The quantity $\sin(\gamma_n/2)$ appears as $\rho_2(n)$ in Frankl and Maehara's work on
+projecting finite point sets \cite{FM}, of which we have been able to consult only the zbMATH review. The sequence $p_2(n)$ is A004131 in the OEIS \cite{OEIS}, which cites their paper, so they may already have
+used the link between chord directions and sums in cyclic groups that underlies Theorem~B for $d=2$. We therefore
+claim this link as new only for $d\ge3$.
+
+\paragraph{Organisation.} Section~\ref{sec:results} fixes notation and states the results.
+Section~\ref{sec:lower} proves the lower bounds, Section~\ref{sec:upper} the constructions and the bounds
+on $p_d(n)$, Section~\ref{sec:small} the results for clusters and small $n$, and Section~\ref{sec:ext} the
+extensions; Section~\ref{sec:open} lists open problems. Appendix~\ref{app:cert} describes the certified bounds on
+$\gamma_5$ and $\gamma_6$, and Appendix~\ref{sec:B-examples} lists the additive-basis examples behind
+Table~\ref{tab:bounds}.
+
+\section{Notation and results}\label{sec:results}
+
+For $P\subset\ball^d$ with $|P|=n$, let $\mathcal H_P$ be the set of hyperplanes through $d$ affinely
+independent points of $P$, and
+\[
+K=\binom nd,\qquad \rho(P)=\max_{x\in \ball^d}\,\min_{H\in\mathcal H_P}\dist(x,H),\qquad
+\lambda_d(n)=\inf_{|P|=n}\rho(P).
+\]
+Here $\rho(P)=\infty$ if $P$ has no $d$ affinely independent points, and $n\ge d$ throughout. Several
+$d$-subsets may span the same hyperplane, and dependent $d$-subsets span none, so $\mathcal H_P$ has
+$K'\le K$ elements; we write $N_H\ge1$ for the number of independent $d$-subsets lying in
+$H\in\mathcal H_P$.
+For a finite list of hyperplanes $H_j=\{\ip{x}{u_j}=m_j\}$ ($|u_j|=1$), its \emph{covering radius} is
+$\max_{x\in\ball^d}\min_j\dist(x,H_j)$; it depends only on the set of hyperplanes.
+
+
+\begin{thmA}
+For $d\ge2$ and $n\ge d$, every $n$-point set $P\subset\ball^d$, with $\rho=\rho(P)$, satisfies
+\[
+\binom nd\,\rho\ \ge\ \frac{1+q_d}{1+2\rho/A_d},\qquad A_d=\frac{3d-1}{d-1},\qquad
+q_d=\min_{|m|\le1}\frac{1/3+m^2}{\Lambda_d(m)},
+\]
+where $\Lambda_2=A_2$ and, for $d\ge3$,
+$\Lambda_d(m)=A_d+(1+|m|)^2(C_d-1)+4(1+|m|)\tfrac{d-3}{d-1}$
+with $C_d=\sqrt\pi\,\Gamma(\tfrac{d-1}2)/\Gamma(\tfrac{d-2}2)$; since $C_3=1$, $\Lambda_3=A_3$.
+\end{thmA}
+
+So $q_2=1/15$ and $q_3=1/12$, and the bound reads $\binom n2\rho\ge 16/(15+6\rho)$ in the plane and
+$\binom n3\rho\ge 13/(12+6\rho)$ in space. For $d\ge4$ we prove $q_d\ge0.08/\sqrt{d-2}$ by hand (Section~\ref{sec:A-qd}), using the exact
+values of $C_d$ for $4\le d\le7$ and, for $d\ge8$, the bound $C_d\le\sqrt{\pi(d-2)/2}$ and a single quadratic in
+$m$ with negative discriminant. Hence
+$\liminf n^d\lambda_d(n)\ge L_d:=d!\,(1+q_d)$, with $L_2=32/15$, $L_3=13/2$, $L_4\ge25.41$ and
+$L_5\ge125.95$. Complete proofs are in Section~\ref{sec:lower}.
+
+\begin{corOne}
+$\lambda_d(n)>1/\binom nd$ for every $d\ge2$ and $n>d$.
+\end{corOne}
+
+Theorem~A makes this quantitative once $\binom nd>2/(q_dA_d)$: then
+\[
+\lambda_d(n)\ge\frac{A_d}{4}\Bigl(\sqrt{1+8(1+q_d)\big/\bigl(A_d\tbinom nd\bigr)}-1\Bigr)>1\Big/\tbinom nd.
+\]
+
+\begin{thmB}
+For $n\ge d+1$, $\lambda_d(n)\le\sin(\pi/(2p_d(n)))$, where $p_d(n)$ is the largest $N$ such that some
+$n$-subset of $\Z_N$ has every residue as a sum of $d$ distinct elements; $n\le p_d(n)\le\binom nd$.
+More generally, $\lambda_d(n)\le\sin(G/2)$ whenever $G$ is the largest gap mod $\pi$ of the sums of $d$
+distinct elements of some $n$ distinct $\theta$'s in $(0,\pi)$. Moreover,
+$\sigma_d=\lim p_d(n)/n^d$ exists and equals $\sup_{n>d}p_d(n)/n^d\le 1/d!$.
+\end{thmB}
+
+\begin{corC}
+$\lambda_d(n)=\Theta(n^{-d})$, since $\sigma_d=\sup p_d(n)/n^d\ge p_d(d+1)/(d+1)^d\ge(d+1)^{1-d}>0$ by
+Theorem~B ($p_d(n)\ge n$); the examples in Table~\ref{tab:bounds} give stronger constants for $d\le5$. More
+precisely,
+\[
+L_d\;\le\;\liminf_{n\to\infty}n^d\lambda_d(n)\;\le\;\limsup_{n\to\infty}n^d\lambda_d(n)\;\le\;
+\frac{\pi}{2\sigma_d}.
+\]
+\end{corC}
+
+\begin{table}[ht]
+\centering
+\caption{Proved lower and upper bounds for $\liminf n^d\lambda_d(n)$ and $\limsup n^d\lambda_d(n)$, $d\le5$; the upper
+bounds come from the additive bases of Appendix~\ref{sec:B-examples}.}\label{tab:bounds}
+\small
+\begin{tabular}{p{4.3cm}cccc}
+\toprule
+$d$ & 2 & 3 & 4 & 5\\
+\midrule
+proved lower bound for $\liminf n^d\lambda_d(n)$ & $32/15$ & $13/2$ & $25.41$ & $125.95$\\
+upper bound $\pi n^d/(2N)\ge\pi/(2\sigma_d)$ & $9\pi/7\approx4.04$ & $100\pi/19\approx16.5$ &
+$1024\pi/33\approx97.5$ & $5000\pi/21\approx748$\\
+from the example $(n,N)$ & $(12,56)$ & $(10,95)$ & $(8,66)$ & $(10,210)$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{corTwo}
+$\sigma_2\ge7/18$, that is, $p_2(n)\ge(7/18-o(1))n^2$. Since a set whose sums of two distinct elements cover
+$\Z_N$ also covers it with sums of at most two, not necessarily distinct, elements, the same bound holds for that
+problem.
+\end{corTwo}
+Corollary~2 is proved, and compared with the published constants, in Section~\ref{sec:B-sigma2}.
+
+For $n\ge3$ let $\gamma_n$ be the infimum, over $n$-point sets in the plane, of the largest gap mod $\pi$
+between the directions of their spanned lines. A \emph{cluster shrinking to the centre} is a sequence of
+$n$-point sets $P_k\subset\ball^2$ with $\max_{p\in P_k}|p|\to0$; for a fixed shape scaled to the centre, $\rho\to\sin(G/2)$
+with $G$ its largest gap, so the best clusters give $\sin(\gamma_n/2)$.
+
+\begin{thmD}
+In the plane, the centred square gives $\lambda_2(4)\le 1/\sqrt{10+4\sqrt2}\approx0.25272$, and the
+regular hexagon gives $\lambda_2(6)\le1/\sqrt{56+16\sqrt3}\approx0.10930$ (Figure~\ref{fig:square}). The square beats
+every cluster of four points shrinking to the centre: such clusters have $\liminf\rho\ge\sin(\pi/12)$.
+\end{thmD}
+
+A certified computation of $\gamma_6$ (Remark~\ref{rem:hexagon} and Appendix~\ref{app:cert}) shows that the hexagon also beats
+every cluster of six points shrinking to the centre; this is not used elsewhere.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.8\textwidth]{figures/fig1_square_hexagon.png}
+\caption{The centred square ($n=4$) and the regular hexagon ($n=6$) of Theorem~D, with their spanned
+lines and the slabs of half-width $\rho$ around them (darker where slabs overlap). In both, $\rho$ is
+attained at the boundary point $(0,1)$.}\label{fig:square}
+\end{figure}
+
+Every cluster shrinking to the centre has $\liminf\rho\ge\sin(\gamma_n/2)$: if all spanned lines pass within $r$ of
+the centre, each is within $r$ of a parallel line through the centre, so $\rho\ge\sin(G/2)-r$.
+
+\paragraph{Extensions.} Section~\ref{sec:ext} treats four variants: great hyperspheres through $d$
+points of $\Sph^d$ (Section~\ref{sec:D-spheres}), where the infimum of the angular covering radius lies
+between $\pi/(2K)$ and $\pi/(2p_d(n))$; points anywhere in $\R^d$ (Section~\ref{sec:D-anywhere}), where
+the infimum $\mu_d(n)$ of $\rho$ satisfies $\mu_d(d+1)=1/(d+1)$ and
+$d!\le\liminf n^d\mu_d(n)\le\limsup n^d\mu_d(n)\le d^d$; the $j$-flats spanned by $j+1$ of the points
+(Section~\ref{sec:D-flats}), for which the analogue $\lambda_d^{(j)}(n)$ of $\lambda_d(n)$ is
+$\Theta(n^{-(j+1)/(d-j)})$; and general convex bodies (Section~\ref{sec:convex}).
+Theorem~A, Corollary~1 and the small-$n$ results use the ball; Section~\ref{sec:convex} says what extends to
+other convex bodies.
+
+% ---- Section 3.2, compactness proof of Corollary 1 (main.tex lines 232-276) ----
+\subsection{Spanned hyperplanes never attain Bang's bound}
+\label{sec:A-strict}
+
+We prove Corollary~1, $\lambda_d(n) > 1/\binom nd$ for every $d \ge 2$ and $n > d$. The proof uses only
+Lemma~\ref{lem:bang}. (For $n = d$ there is at most one hyperplane, and $\lambda_d(d) = 1 = 1/K$, attained
+by $d$ independent points on a hyperplane through the centre.)
+
+\begin{proof}[Proof of Corollary~1]
+Suppose $\lambda_d(n) = 1/K$, and take labelled $n$-point sets $P_k$ with $\rho(P_k) \to 1/K$.
+Pass to a subsequence along which:
+\begin{enumerate}[label=(\roman*)]
+  \item the family $\AI$ of affinely independent $d$-subsets (by labels) is the same for all $k$;
+  \item each labelled point converges, $p_i^{(k)} \to p_i \in \ball^d$;
+  \item for each $F \in \AI$, the hyperplane of $F$, written
+    $\{\ip{x}{u_F^{(k)}} = m_F^{(k)}\}$ with $|u| = 1$ and $|m| \le 1$, has $u_F^{(k)} \to u_F$
+    and $m_F^{(k)} \to m_F$.
+\end{enumerate}
+This is possible by compactness: (i) has finitely many possibilities, and $|m| \le 1$ because the
+hyperplane meets $\ball^d$. The limit hyperplane $H_F = \{\ip{x}{u_F} = m_F\}$ contains $p_i$ for
+every $i \in F$, by continuity of $\ip{p_i^{(k)}}{u_F^{(k)}} - m_F^{(k)} = 0$.
+
+For $|x| \le 1$ we have $|\dist(x, H) - \dist(x, H')| \le |u - u'| + |m - m'|$. Along the
+subsequence, $\mathcal H_{P_k} = \{H_F^{(k)} : F \in \AI\}$, and a minimum over a finite family followed by a
+maximum over $\ball^d$ is $1$-Lipschitz in the sup norm. So the covering radius of the list
+$(H_F)_{F \in \AI}$ is the limit of $\rho(P_k)$, namely $1/K$. The family $\AI$ is nonempty, since
+otherwise $\rho(P_k) = \infty$. If $|\AI| < K$, Lemma~\ref{lem:bang} would give covering radius
+$\ge 1/|\AI| > 1/K$ for each $P_k$ (a bound independent of $k$), contradicting
+$\rho(P_k) \to 1/K$. So $|\AI| = K$: every $d$-subset is independent.
+
+Apply Lemma~\ref{lem:bang} to the list $(H_F)$ with $\eps = 1/K$. Then
+$\max_v \sum_F |\ip{u_F}{v}| \ge K$. Since each term is at most $1$ and there are $K$ terms, some
+unit $v$ has $|\ip{u_F}{v}| = 1$ for all $F$. So every $H_F$ is $\{\ip{x}{v} = b_F\}$ for some
+$b_F$. Their $1/K$-slabs cover $\ball^d$, in particular the diameter $\{tv : |t| \le 1\}$. So the
+$K$ intervals $[b_F - 1/K,\, b_F + 1/K]$ cover $[-1, 1]$, whose length $2$ equals their total
+length. Hence any two of them meet in at most one point, and the $b_F$ are pairwise distinct.
+
+Since $n \ge d + 1$ and $d \ge 2$, the $d$-subsets $F = \{1, \dots, d\}$ and
+$F' = \{2, \dots, d+1\}$ are distinct and share the point $p_2$. Both $H_F$ and $H_{F'}$ contain
+$p_2$, so $b_F = \ip{p_2}{v} = b_{F'}$. This is a contradiction.
+\end{proof}
+
+\begin{remark}
+The limit points $p_i$ may coincide, and the limit hyperplanes need not be spanned by the limit
+points. The proof uses only that $H_F$ contains $p_i$ for $i \in F$.
+\end{remark}
+
+% ---- old Step 4 ----
+\paragraph{Step 4 (one slab).} (For $d = 2$, $S_H$ here is the pull-back slab in $\R^3$.) On
+$[-1, 1]$,
+$|G_H'(s)| = |2a(sa - m_0) - sb^2| \le 2a(a + 1) + b^2 = (1 + a)^2 \le 4$. Since $|m| \le 1$, the
+segment between $m$ and any $s \in [-1, 1]$ stays in $[-1, 1]$, so the Lipschitz bound applies; and
+$G_H(m) + e \ge 0$ covers the part of the slab outside $[-1, 1]$:
+\begin{equation*}
+  \E \int_{S_H} \Phi \, d\sigma_V
+    \le \frac12 \int_{m-\eps}^{m+\eps} \bigl(G_H(m) + e + 4|s - m|\bigr)\, ds
+    = \eps\bigl[G_H(m) + e(\psi_H)\bigr] + 2\eps^2.
+\end{equation*}
+
+
+
+% ---- old Step 6 and Constants ----
+\paragraph{Step 6 (conclusion).} By \eqref{eq:A-unified-2}, Steps 3--5 and \eqref{eq:tilt-a}, with
+$I = 1/3 + m_0^2$ and $\Lambda = \Lambda_d(m_0)$:
+\begin{equation*}
+  I \le \Lambda(K\eps - 1) + 2K\eps^2
+\end{equation*}
+(the slab errors $2\eps^2$ number $K' \le K$). So $K\eps \ge (1 + I/\Lambda)/(1 + 2\eps/\Lambda) \ge (1 + q_d)/(1 + 2\eps/A_d)$, since
+$I/\Lambda \ge q_d$ and $\Lambda \ge A_d$. For the liminf: $f(x) = x(1 + 2x/A_d)$ is increasing
+and continuous, so $f(\lambda_d(n)) \ge (1 + q_d)/\binom{n}{d}$ even though the infimum need not be
+attained. If $L = \liminf n^d \lambda_d(n) = \infty$ there is nothing to prove. Otherwise, along a
+sequence $n_k$ with $n_k^d \lambda_d(n_k) \to L < \infty$ we get $\lambda_d(n_k) \to 0$, so
+\begin{equation*}
+  L = \lim n_k^d \lambda_d(n_k)
+    \ge \lim \frac{(1 + q_d)\, n_k^d}{\binom{n_k}{d}\bigl(1 + 2\lambda_d(n_k)/A_d\bigr)}
+    = d!\,(1 + q_d). \tag*{\qedsymbol}
+\end{equation*}
+
+\paragraph{Constants.} $q_2 = (1/3)/5$ and $q_3 = (1/3)/4$ (the minimum is at $m = 0$), so
+$(1 + 1/15)/(1 + 2\rho/5) = 16/(15 + 6\rho)$ and $(1 + 1/12)/(1 + \rho/2) = 13/(12 + 6\rho)$.
+
+
+% ---- old proof of Theorem B (first part) ----
+\begin{proof}[Proof of Theorem B]
+Let $S=\{s_j\}\subset\Z_N$ be as in the theorem. Put $\theta_j=\pi s_j/N+\delta$ with
+$0<\delta<\pi/N$, and $\tau_j=-\cot\theta_j$. Identify $\mathbb C$ with $\R^2$, and for $r>0$ put
+$q_j=\bigl(\kappa\cdot(\tau_j,\dots,\tau_j^{d-2}),\,r/(i-\tau_j)\bigr)\in\R^{d-2}\times\R^2$, where
+$\kappa>0$ is so small that the first $d-2$ coordinates of every $q_j$ lie in the open unit ball. We let
+$r\to0$. By
+Lemma~\ref{lem:B-lemma2-flats} (with $w_F\ne0$, shown below), every $d$ of the $q_j$ are affinely independent for every $r>0$.
+\begin{itemize}
+\item For a $d$-subset $F$, the affine dependence of the moment-curve points
+$(\tau_j,\dots,\tau_j^{d-2})$, $j\in F$, is unique up to scale and has coefficients
+$c_j=1/\prod_{k\in F,\,k\ne j}(\tau_j-\tau_k)$.
+\item Partial fractions give
+$w_F=\sum c_j/(i-\tau_j)=1/\prod(i-\tau_j)=\bigl(\prod\sin\theta_j\bigr)e^{-i\sum\theta_j}$.
+\item Consequently $w_F\ne0$, and its direction is $-\sum_{j\in F}\theta_j=-d\delta-(\pi/N)\sum_{j\in F}s_j\bmod\pi$. As
+$F$ varies, $\sum s_j$ runs over all of $\Z_N$, so the directions are $N$ equally spaced ones,
+$G=\pi/N$, and Lemma~\ref{lem:B-lemma2-flats} gives $\rho\to\sin(\pi/(2N))$.
+\end{itemize}
+
+
+% ---- Section 4.4 (Corollary 2, 7/18, remarks) (main.tex lines 789-846) ----
+% ---------------------------------------------------------------------------
+\subsection{\texorpdfstring{Restricted $2$-bases of cyclic groups: $\sigma_2 \ge 7/18$}{Restricted 2-bases of cyclic groups: sigma\_2 >= 7/18}}\label{sec:B-sigma2}
+
+For $d=2$, $p_2(n)$ is Graham and Sloane's $n_\gamma(n)$ \cite{GS}; they proved
+$p_2(n)>(5/18)(n-1)^2$, and Jia and Shen \cite{JS} proved $(1/3-o(1))n^2$ for the unrestricted problem,
+where a summand may repeat.
+
+For a finite set $A$ in an abelian group, $A \dotplus A = \{a + b : a, b \in A,\ a \ne b\}$.
+
+\begin{lemma}[The seed]\label{lem:B-seed}
+$L = \{0, 1, 12, 15, 22, 29, 32, 43, 44, 48, 50, 52\} \subset \Z_{56}$ has $L \dotplus L = \Z_{56}$.
+\end{lemma}
+
+\begin{proof}
+The table lists, for each $r \in \Z_{56}$, two distinct elements of $L$ with sum $\equiv r \pmod{56}$;
+each entry is one addition. This set is the example for $k = 12$ in Haanp\"a\"a's paper \cite{Haanpaa}, where
+$n'_{ss}(12) = 56$.
+\begin{center}\scriptsize
+\begin{tabular}{lllllll}
+$0$: $12+44$ & $1$: $0+1$ & $2$: $15+43$ & $3$: $15+44$ & $4$: $12+48$ & $5$: $29+32$ & $6$: $12+50$\\
+$7$: $15+48$ & $8$: $12+52$ & $9$: $15+50$ & $10$: $22+44$ & $11$: $15+52$ & $12$: $0+12$ & $13$: $1+12$\\
+$14$: $22+48$ & $15$: $0+15$ & $16$: $1+15$ & $17$: $29+44$ & $18$: $22+52$ & $19$: $32+43$ & $20$: $32+44$\\
+$21$: $29+48$ & $22$: $0+22$ & $23$: $1+22$ & $24$: $32+48$ & $25$: $29+52$ & $26$: $32+50$ & $27$: $12+15$\\
+$28$: $32+52$ & $29$: $0+29$ & $30$: $1+29$ & $31$: $43+44$ & $32$: $0+32$ & $33$: $1+32$ & $34$: $12+22$\\
+$35$: $43+48$ & $36$: $44+48$ & $37$: $15+22$ & $38$: $44+50$ & $39$: $43+52$ & $40$: $44+52$ & $41$: $12+29$\\
+$42$: $48+50$ & $43$: $0+43$ & $44$: $0+44$ & $45$: $1+44$ & $46$: $50+52$ & $47$: $15+32$ & $48$: $0+48$\\
+$49$: $1+48$ & $50$: $0+50$ & $51$: $1+50$ & $52$: $0+52$ & $53$: $1+52$ & $54$: $22+32$ & $55$: $12+43$
+\end{tabular}
+\end{center}
+
+\end{proof}
+
+\begin{proof}[Proof of Corollary~2]
+It follows from the blow-up (Proposition~\ref{prop:B-blowup}(c)) and one seed: Lemma~\ref{lem:B-seed} gives a
+$12$-subset $L \subset \Z_{56}$ with $L \dotplus L = \Z_{56}$, so $p_2(12) \ge 56$ by the definition of $p_2$,
+and $\sigma_2 = \sup_{n \ge 3} p_2(n)/n^2 \ge 56/144 = 7/18$.
+\end{proof}
+
+The constant $7/18$ exceeds both $5/18$ and $1/3$. We are not aware of a larger published asymptotic
+constant: there is none in these papers, in Haanp\"a\"a's paper or in Bajnok's problem book \cite{Bajnok},
+whose section on restricted sums with a fixed number of terms lists no results.
+
+\begin{remark}[Why $12$]
+Any seed gives a bound: a $k_0$-subset of $\Z_P$ ($k_0 \ge 3$) whose restricted $2$-sums cover $\Z_P$ gives
+$\sigma_2 \ge P/k_0^2$. Among the exact values in
+Haanp\"a\"a's table \cite{Haanpaa} ($k = 3, \dots, 14$: 3, 6, 9, 13, 17, 24, 30, 36, 42, 56, 61, 72) the largest
+ratio is $56/144 = 7/18$ at $k = 12$; $k = 4$ and $k = 8$ give $3/8 < 7/18$, and $k = 13, 14$ give
+$61/169 \approx 0.361$ and $72/196 \approx 0.367$. Graham and Sloane \cite{GS} give the general bound $(5/18)(k-1)^2$; we are not aware of a statement in
+either paper that combines such a value with a blow-up to obtain an asymptotic constant.
+\end{remark}
+
+\begin{remark}[An effective version]
+For $d = 2$ the blow-up can be made explicit: with $Q = \lcm(1, \dots, 11)$, two arithmetic progressions in
+$\Z_m \times \Z_{m+Q}$ lifted by the seed give $p_2(k) \ge \frac{7}{18}(k - 288Q)^2$ for every $k \ge 360Q$. This is
+not needed for Corollary~2; the proof, with exact checks, is in the accompanying repository
+(\texttt{proofs/\allowbreak sigma2\_\allowbreak seven\_\allowbreak eighteenths.md} and \texttt{certificates/\allowbreak sigma2\_\allowbreak seven\_\allowbreak eighteenths/}).
+\end{remark}
+
+
+% ---- Section 5.1 small n (certified computation, tables, figures) (main.tex lines 871-979) ----
+\subsection{Small \texorpdfstring{$n$}{n} in the plane}\label{sec:smalln}
+
+Figure~\ref{fig:constants} compares the best known values with
+the asymptotic constants.
+
+\paragraph{$n=3$.} The inscribed equilateral triangle gives $\lambda_2(3)\le1/2$
+(Proposition~\ref{prop:B-triangle}); whether $1/2$ is optimal is open. Let $D=\ball^2$ be the closed unit disc.
+
+\begin{proposition}\label{prop:B-triangle}
+Let $a_1, a_2, a_3$ be unit vectors at mutual angles $120^\circ$, so $a_1 + a_2 + a_3 = 0$, and let
+$P = \{a_1, a_2, a_3\}$. Then $\rho(P) = 1/2$. Hence $\lambda_2(3) \le 1/2$.
+\end{proposition}
+
+\begin{proof}
+The side through $a_j$ and $a_k$ ($\{j, k, i\} = \{1, 2, 3\}$) is the line
+$\{x : \ip{x}{a_i} = -1/2\}$. Both endpoints satisfy it, since
+$\ip{a_j}{a_i} = \ip{a_k}{a_i} = \cos 120^\circ = -1/2$, and $a_i$ is a unit normal ($a_j \ne a_k$,
+so this is the line through them). So $\dist(x, \mathrm{side}_i) = \abs{\ip{x}{a_i} + 1/2}$.
+
+For $x \in D$, $\sum_i \ip{x}{a_i} = 0$, so some $i$ has $\ip{x}{a_i} \le 0$. Also
+$\ip{x}{a_i} \ge -\abs{x} \ge -1$. Hence $\ip{x}{a_i} + 1/2 \in [-1/2, 1/2]$, and
+$\min_i \dist(x, \mathrm{side}_i) \le 1/2$. So $\rho(P) \le 1/2$.
+
+At $x = 0$ all three distances equal $1/2$, so $\rho(P) = 1/2$.
+\end{proof}
+
+\paragraph{$n=4$.} The square $(\pm a,\pm a)$ spans $x=\pm a$, $y=\pm a$ and $y=\pm x$. By the
+symmetries of the square take $0\le y\le x$. A point farther than $a$ from all six lines has $x>2a$,
+$y>2a$ and $x-y>\sqrt2\,a$, so $x^2+y^2>(4+(2+\sqrt2)^2)a^2=1$. Hence $\rho\le a$, with equality at
+$(0,1)$. Clusters of four points shrinking to the centre have $\liminf\rho\ge\sin(\pi/12)\approx0.2588$ by
+Proposition~\ref{prop:clusters} ($k=6$), so the square beats them.
+
+\paragraph{$n=6$.} Take the regular hexagon of radius $r=1/\sqrt{14+4\sqrt3}$ centred at $0$. Its 15
+lines are, in directions $0^\circ,60^\circ,120^\circ$, a long diagonal and two sides at offsets
+$\pm r\sqrt3/2$, and in directions $30^\circ,90^\circ,150^\circ$, two short diagonals at offsets
+$\pm r/2$. The dihedral group of order 12 permutes them, so take $0\le\arg z\le30^\circ$ (Figure~\ref{fig:hexsector}). Distance
+$>r/2$ from $y=0$ and from the side $y=r\sqrt3/2$ forces $y>(1+\sqrt3)r/2$; in this sector
+$x/2-(\sqrt3/2)y\ge0$, so distance $>r/2$ from the short diagonal $x/2-(\sqrt3/2)y=r/2$ forces
+$x>2r+\sqrt3y>(7+\sqrt3)r/2$. Then $|z|^2>r^2(14+4\sqrt3)=1$. Hence $\rho\le r/2$, with equality at
+$(0,1)$. Here Proposition~\ref{prop:clusters} gives only $\sin(\pi/30)$ for clusters, which is too weak.
+
+\begin{remark}[A certified computation]\label{rem:hexagon}
+The exact branch-and-bound computation of Appendix~\ref{app:cert} gives $\gamma_6\ge12.6792^\circ$. With the cluster bound of
+Section~\ref{sec:results}, every cluster of six points shrinking to the centre then has
+$\liminf\rho\ge\sin(6.3396^\circ)>0.11042$, more than the hexagon's $\rho\approx0.10930$; a cluster ties the hexagon only if
+$\gamma_6\le12.5495^\circ$. We do not have a proof by hand (the trivial bound is $\gamma_6\ge12^\circ$), and no result of
+the paper depends on this computation.
+\end{remark}
+
+\paragraph{Certified bounds.} Table~\ref{tab:gamma} lists the certified bounds (Appendix~\ref{app:cert}). A box branch-and-bound in exact integer arithmetic
+gives the lower bounds, and explicit configurations evaluated in interval arithmetic give the upper
+bounds. The search prunes using the fact that $\binom n2$ directions with all gaps below $\theta$
+leave only $\binom n2\theta-\pi$ of slack.
+\paragraph{Polygons.} A regular $m$-gon of radius $r$ centred at $0$ spans only $m$ line directions mod
+$\pi$, equally spaced (the chord through vertices $s$ and $t$ has direction $\pi(s+t)/m+\pi/2$, and the
+pairs $(0,c)$ and $(1,m-1)$ give every residue $c$ of $s+t$), and all its lines pass within $r$ of the
+centre; so $\rho\ge\sin(\pi/(2m))-r$, by the argument for clusters in Section~\ref{sec:results}. For $r\le1/m$ this gives
+$m^2\rho\ge m(m\sin(\pi/(2m))-1)\to\infty$: small regular polygons waste most of their $\binom m2$
+lines on repeated directions. We have no bound for larger radii; for $m=4$ (Theorem~D) and, by the
+computation of Remark~\ref{rem:hexagon}, for $m=6$, suitably sized regular polygons beat every shrinking cluster.
+
+\begin{table}[ht]
+\centering
+\caption{Certified bounds on $\gamma_5$ and $\gamma_6$. Each lower-bound computation was rerun with the final code,
+with identical results.}\label{tab:gamma}
+\small
+\begin{tabular}{lp{3.1cm}lp{5.6cm}}
+\toprule
+Quantity & Lower bound & Upper bound & Lower-bound computation\\
+\midrule
+$\gamma_6$ & $12.6792^\circ$ & $12.6800^\circ$ & 45,959,045 boxes, none unresolved\\
+$\gamma_5$ & $19.6265^\circ$ & $19.6270^\circ$ & 1,087,209 boxes, none unresolved\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.62\textwidth]{figures/fig4_hexagon_sector.png}
+\caption{The sector argument for the hexagon in Theorem~D. In the sector $0\le\arg z\le30^\circ$ (slabs of half-width $r/2$ in blue), a point at
+distance more than $r/2$ from the long diagonal $y=0$, the side $y=r\sqrt3/2$ and the short diagonal
+$x/2-(\sqrt3/2)y=r/2$ lies in the orange region, whose corner $\bigl((7+\sqrt3)r/2,(1+\sqrt3)r/2\bigr)$ is on
+the unit circle; so no point of the disc is that far from all $15$ lines.}\label{fig:hexsector}
+\end{figure}
+
+\begin{table}[ht]
+\centering
+\caption{The best cluster value $n^2\sin(\gamma_n/2)$. For $n=5,6$ the digits shown are certified by
+Table~\ref{tab:gamma}; for $n\ge7$ they come from the best configurations found by floating-point searches, which did not
+converge for $n\ge8$.}\label{tab:clusters}
+\small
+\begin{tabular}{lcccccccc}
+\toprule
+$n$ & 5 & 6 & 7 & 8 & 9 & 10 & 11 & 12\\
+\midrule
+$n^2\sin(\gamma_n/2)$ & 4.261 & 3.975 & 4.051 & 4.044 & 4.045 & 4.185 & 4.095 & 4.274\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.8\textwidth]{figures/fig3_constants.png}
+\caption{Best known $n^2\rho$ for $n=3,\dots,12$ (triangle, square and hexagon exact; the other values
+come from the best clusters found by floating-point search) against the asymptotic constants: Bang's $2$, the lower
+constant $32/15$ of Theorem~A, the cluster bound $\pi$ of Proposition~\ref{prop:clusters}, and the upper constant
+$9\pi/7$ of Theorem~B.}\label{fig:constants}
+\end{figure}
+
+
+% ---- Section 6.1 great hyperspheres (proposition and proof) (main.tex lines 982-1032) ----
+\subsection{Great hyperspheres through \texorpdfstring{$d$}{d} points}
+\label{sec:D-spheres}
+
+\begin{definition}\leavevmode
+\begin{itemize}
+  \item $\Sph^d\subset\R^{d+1}$ carries the angular metric. A linearly independent $d$-subset $F$ of a
+    finite $P\subset\Sph^d$ spans the hyperplane $\spn(F)$ through $0$, and gives the great hypersphere
+    $\Sph^d\cap\spn(F)$, at angular distance $\arcsin\abs{\ip{x}{\nu}}$ from $x\in\Sph^d$, $\nu$ a unit normal.
+  \item For unit vectors $\nu_1,\dots,\nu_k$, $\rho(\nu)=\arcsin\max_{x\in\Sph^d}\min_j\abs{\ip{x}{\nu_j}}$ (the max is
+    attained, and the signs of the $\nu_j$ do not matter). $\rho_S(P)$ is $\rho$ of the normals of the great
+    hyperspheres of $P$ ($+\infty$ if there are none), and $\lambda_S^{(d)}(n)=\inf\rho_S(P)$ over $n$-point
+    $P\subset\Sph^d$.
+\end{itemize}
+\end{definition}
+
+\begin{proposition}\label{D:spheres}
+For $d\ge2$ and $n>d$, $\pi/(2K)\le\lambda_S^{(d)}(n)\le\pi/(2p_d(n))$. (The Euclidean distance from $x\in\Sph^d$ to $\spn(F)$ is $\abs{\ip{x}{\nu}}$, the sine of the angular one; as
+$\rho\le\pi/2$ and $\sin$ increases on $[0,\pi/2]$, the Euclidean covering radius of $P$ is $\sin\rho_S(P)$, and its
+infimum lies between $\sin(\pi/(2K))$ and $\sin(\pi/(2p_d(n)))$.)
+\end{proposition}
+
+\begin{proof}
+\textbf{Lower bound.} If $\rho=\rho_S(P)<\infty$, the closed angular $\rho$-neighbourhoods of the at most $K$
+great hyperspheres are spherical segments of (angular) width $2\rho$ covering $\Sph^d$. By Glazyrin--Karasev--Polyanskii
+\cite{GKP} (arXiv:2112.05382, Definition~1.14 and Corollary~1.15: if $\Sph^{m-1}$, $m\ge2$, is covered by spherical
+segments, their angular widths sum to at least $\pi$), applied with $m=d+1$, $2\rho K\ge\pi$.
+
+\textbf{Upper bound.} Let $N=p_d(n)$. The construction of Theorem~B (via Lemma~\ref{lem:B-lemma2-flats}) gives $n$-point
+configurations $Q_s\subset\R^d$ ($s>0$) and a family $\mathcal F$ of $d$-subsets, affinely independent in
+every $Q_s$, such that as $s\to0$ the hyperplane $\{y:\ip{\mu_F}{y}=c_F\}$ ($\abs{\mu_F}=1$) of each
+$F\in\mathcal F$ converges to a hyperplane through $0$ containing a fixed $(d-2)$-subspace $L$: after a choice of
+the sign of $(\mu_F,c_F)$, $\mu_F\to\mu_F^0$ and $c_F\to0$; and the limit normals $\mu_F^0$ lie in the plane $L^\perp$ with directions mod $\pi$
+having largest gap $G\le\pi/N$. Lift $Q_s$ to $\Sph^d$ by $y\mapsto(y,1)/\abs{(y,1)}$; a $d$-subset is linearly
+independent after the lift if and only if it was affinely independent, and the lift of $F$ spans the hyperplane with
+unit normal $(\mu_F,-c_F)/\sqrt{1+c_F^2}\to(\mu_F^0,0)$.
+
+For these limit normals and $x\in\Sph^d$, let $x_2$ be the component of $x$ in $L^\perp\times\{0\}$. Then
+$\min_F\abs{\ip{x}{(\mu_F^0,0)}}=\min_F\abs{\ip{x_2}{\mu_F^0}}$. This is $0$ if $x_2=0$; otherwise it is
+$\abs{x_2}\min_F\abs{\cos\angle(x_2,\mu_F^0)}=\abs{x_2}\min_F\sin\angle(x_2,\ell_F)\le\sin(G/2)$, where $\ell_F\subset L^\perp$ is
+the line orthogonal to $\mu_F^0$: the lines $\ell_F$ also have largest gap $G$ mod $\pi$, so one is within $G/2$
+of $x_2$, and $G/2\le\pi/2$ (gaps mod $\pi$ are at most $\pi$, $\mathcal F\ne\emptyset$); also $\abs{x_2}\le1$. Equality holds
+for the unit $x=x_2$ at the middle of a largest gap. So the limit family has $\rho=G/2\le\pi/(2N)$. Finally,
+$\sin\rho(\nu)$ is $1$-Lipschitz for the distance $\max_j\min_\pm\abs{\nu_j\mp\nu'_j}$ between families indexed alike
+(since $\abs{\abs{\ip{x}{a}}-\abs{\ip{x}{b}}}\le\abs{a-b}$ for unit $x$) and $\arcsin$ is uniformly continuous,
+so $\rho$ of the normals of the lifts of $F\in\mathcal F$ tends to $G/2$; the other great hyperspheres only
+lower $\rho_S$. Hence $\lambda_S^{(d)}(n)\le\pi/(2N)$.
+\end{proof}
+
+The bounds of Proposition~\ref{D:spheres} coincide when $p_d(n)=\binom nd$, for example for
+$n=d+1$ (take $\Z_{d+1}$) and for $(n,d)=(4,2),(6,3)$ (for the latter, the $20$ three-sums of $\{1,4,10,17,18,19\}\subset\Z_{20}$ are distinct); so the infimum is $\pi/(2(d+1))$ for $n=d+1$.
+
+
+% ---- Lemma (The plane), N_2(n)>=floor(n^2/4) (main.tex lines 1119-1132) ----
+\begin{lemma}[The plane]\label{D:N2}
+$N_2(n)\ge\lfloor n^2/4\rfloor$ for $n\ge2$, so $\mu_2(n)\le1/\lfloor n^2/4\rfloor$. Moreover, $\mu_2(3)=1/3$
+and $\mu_2(4)=1/6$.
+\end{lemma}
+
+\begin{proof}
+Let $a=\lfloor n/2\rfloor$, $A=\{1,\dots,a\}$ and $B=\{2a,3a,\dots,(n-a+1)a\}$: $n$ distinct positive
+integers. The sums $i+ja$ ($1\le i\le a$, $2\le j\le n-a+1$) of distinct elements fill the interval
+$[2a+1,(n-a+2)a]$, which contains $a(n-a)=\lfloor n^2/4\rfloor$ integers. With
+Proposition~\ref{D:anywhere}(i) this gives $\mu_2(n)\le1/\lfloor n^2/4\rfloor$. $\mu_2(3)=1/3$ is
+Proposition~\ref{D:anywhere}(ii) with $d=2$. The pair sums of
+$\{1,2,3,5\}$ are $3,\dots,8$, so $1/6=1/\binom42\le\mu_2(4)\le1/N_2(4)\le1/6$.
+\end{proof}
+
+
+% ---- convex bodies, open problems, computations, bibliography, appendix inputs (main.tex lines 1276-1408) ----
+\subsection{Every convex body}\label{sec:D-convex}\label{sec:convex}
+
+Let $\Omega\subset\R^d$ be a convex body (compact, convex, with nonempty interior), with minimal width $w(\Omega)$ and
+diameter $\operatorname{diam}\Omega$ (the minimal width is attained, as the width in a direction is continuous on the
+sphere). For finite $P\subset\R^d$ put $\rho_\Omega(P)=\max_{x\in\Omega}\min_{H\in\mathcal H_P}\dist(x,H)$ ($=\infty$ if
+$\mathcal H_P=\emptyset$); it is invariant under isometries applied to both $P$ and $\Omega$. Let
+$\lambda_d(n;\Omega)$ and $\mu_d(n;\Omega)$ be its infima over $n$-point sets $P\subset\Omega$ and $P\subset\R^d$. We use Bang's
+plank theorem \cite{Bang} (see \cite[Theorem~2.2]{Verreault}): if closed planks cover a convex body, their widths sum
+to at least its minimal width.
+
+\begin{proposition}\label{D:convex}
+Let $\Omega\subset\R^d$ be a convex body, $d\ge2$.
+\begin{enumerate}[label=(\roman*)]
+  \item For $n\ge d$: $\lambda_d(n;\Omega)\ge\mu_d(n;\Omega)\ge w(\Omega)/(2\binom nd)$.
+  \item For $n\ge d+1$: $\lambda_d(n;\Omega)\le\operatorname{diam}\Omega\cdot\sin(\pi/(2p_d(n)))$.
+  \item For $n\ge d$: $\mu_d(n;\Omega)\le w(\Omega)/(2N_d(n))$. Hence $\mu_d(d+1;\Omega)=w(\Omega)/(2(d+1))$ and
+    $d!\,w(\Omega)/2\le\liminf n^d\mu_d(n;\Omega)\le\limsup n^d\mu_d(n;\Omega)\le d^d\,w(\Omega)/2$.
+  \item $d!\,w(\Omega)/2\le\liminf n^d\lambda_d(n;\Omega)\le\limsup n^d\lambda_d(n;\Omega)\le\pi\operatorname{diam}\Omega/(2\sigma_d)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) If $\rho=\rho_\Omega(P)<\infty$, the closed planks of width $2\rho$ around the at most $\binom nd$ hyperplanes of
+$\mathcal H_P$ cover $\Omega$ (the maximum defining $\rho$ is attained), so $2\rho\binom nd\ge w(\Omega)$ by Bang's theorem.
+
+(ii) Let $N=p_d(n)$, and let $q_j(r)$ ($0<r\le1$) be the points of the proof of Theorem~B; for a $d$-subset $F$
+let $H_F(r)$ be their hyperplane and $L_F=L_{w_F}$ its limit subspace (Lemma~\ref{lem:B-lemma2-flats}). The first $d-2$
+coordinates of $q_j(r)$ lie in the unit ball and the last two, $r/(i-\tau_j)$, have modulus at most $r\le1$, so
+$|q_j(r)|<\sqrt2$. Fix $z$ and $\varepsilon>0$ with $B(z,\varepsilon)\subset\Omega$, and put $\zeta=\varepsilon/\sqrt2$ and
+$P_r=\{z+\zeta q_j(r)\}\subset\Omega$. The map $x\mapsto z+\zeta x$ is an affine bijection, so every $d$ points of $P_r$ are
+affinely independent (in particular they are distinct), and $\mathcal H_{P_r}=\{z+\zeta H_F(r)\}$. Now
+$\dist(x,z+\zeta H_F(r))=\zeta\dist((x-z)/\zeta,H_F(r))$. The proof of Lemma~\ref{lem:B-lemma2-flats} gives uniform
+convergence on every bounded set (for $|y|\le\mathcal R$ the error bound there becomes
+$\norm{\Pi_s-\Pi}(\mathcal R+|q_{i_0}|)+|q_{i_0}-(t_{i_0},0)|$); with $\mathcal R=\operatorname{diam}\Omega/\zeta$, and as $L_F$ is linear, the
+distance tends to $\zeta\dist((x-z)/\zeta,L_F)=\dist(x-z,L_F)$ uniformly in $x\in\Omega$. By the proof of Theorem~B,
+$\max_{|y|\le1}\min_F\dist(y,L_F)=\sin(\pi/(2N))$, so by homogeneity $\min_F\dist(y,L_F)\le|y|\sin(\pi/(2N))$ for all
+$y$. As a max over $\Omega$ of a min of finitely many functions moves by at most their largest uniform change,
+$\rho_\Omega(P_r)\to\max_{x\in\Omega}\min_F\dist(x-z,L_F)\le\operatorname{diam}\Omega\cdot\sin(\pi/(2N))$.
+
+(iii) After an isometry, $\Omega\subset\{0\le x_d\le w(\Omega)\}$. Use the construction of Section~\ref{sec:D-anywhere} with
+$\alpha=w(\Omega)/N_d(n)$ and $\beta=-\alpha c-\alpha/2$ (in its notation). Its limit hyperplanes include
+$\{x_d=\alpha(c+j)+\beta\}=\{x_d=(j-\frac12)w(\Omega)/N_d(n)\}$, $j=1,\dots,N_d(n)$, whose closed $w(\Omega)/(2N_d(n))$-slabs
+tile $\{0\le x_d\le w(\Omega)\}\supset\Omega$. For $|x|\le\mathcal R=\max_{y\in\Omega}|y|$ and hyperplanes with unit normals
+$\nu,\nu'$ and offsets $o,o'$, $|\dist(x,H)-\dist(x,H')|\le\mathcal R|\nu-\nu'|+|o-o'|$, so the distance functions
+converge uniformly on $\Omega$ and $\rho_\Omega(P(X))$ tends to at most $w(\Omega)/(2N_d(n))$. The rest follows from (i),
+$N_d(d+1)\ge d+1$, $N_d(dq)\ge q^d$ and monotonicity in $n$, as in Section~\ref{sec:D-anywhere}.
+
+(iv) Combine (i) and (ii) with $n^d/\binom nd\to d!$, $\sin x\le x$ and $p_d(n)/n^d\to\sigma_d$.
+\end{proof}
+
+For thin bodies the bounds in (iv) are far apart, since $\operatorname{diam}\Omega/w(\Omega)$ is unbounded; the pencils of (ii)
+are wasteful there, while points placed anywhere (iii) reach the width scale. For $\Omega=\ball^d$ Theorem~A improves the
+lower constant $d!$ to $d!(1+q_d)$; we do not know whether every convex body admits such a strict gain.
+
+\section{Open problems}\label{sec:open}
+
+\begin{enumerate}
+\item Does $\lim n^2\lambda_2(n)$ exist, and what is it? The liminf and limsup lie in
+$[32/15,\,9\pi/7\approx4.04]$; floating-point searches for $n\le12$ suggest about $4$.
+\item Are shrinking clusters optimal for odd $n$, and asymptotically? For $n=5$, can any finite
+configuration beat $\sin(\gamma_5/2)$?
+\item Prove by hand that $\gamma_6>12.5495^\circ$, which would make Remark~\ref{rem:hexagon} a theorem: the regular hexagon
+beats every cluster of six points. The trivial bound is $12^\circ$, and if two of the $15$ directions coincide then
+$\gamma_6\ge180^\circ/14$.
+\item Determine $\sigma_d$. Known: $7/18\le\sigma_2\le1/2$ and $19/200\le\sigma_3\le1/6$; the upper
+bounds are only the count $p_d(n)\le\binom nd$ (for $d=2$, Haanp\"a\"a's table gives $p_2(n)<\binom n2$ for $5\le n\le14$,
+but no constant below $1/2$ is known).
+\item Is $\lambda_2(3)=1/2$? Is $\lambda_2(4)=1/\sqrt{10+4\sqrt2}$?
+\item Flats: $\lambda_d^{(j)}(n)=\Theta(n^{-(j+1)/(d-j)})$ (\S\ref{sec:D-flats}), but the constants are
+far apart (for lines in $\ball^3$, between $\sqrt2$ and $6\sqrt2$). Is there a strict bound beyond
+$c(d,j)$ for spanned flats, as Theorem~A gives for hyperplanes, and do better direction designs lower
+the upper constants?
+\item Does the gain over Bang survive in high dimension, that is, is $\inf_d(L_d/d!-1)>0$? Theorem~A
+gives only $L_d/d!-1\ge0.08/\sqrt{d-2}$; the loss is built into the method: under the measure of the
+proof, a slab of half-width $\eps$ through the centre with normal perpendicular to $v$ carries
+$\Phi$-mass about $C_d(m_0^2+\frac12)\eps$, where $C_d\approx\sqrt{\pi d/2}$, against
+$(m_0^2+\frac12)\eps$ in the flat case. A different measure or test function would be needed.
+\item For a convex body $\Omega$, how does $n^d\lambda_d(n;\Omega)$ depend on the shape of $\Omega$? The bounds
+$d!\,w(\Omega)/2$ and $\pi\operatorname{diam}\Omega/(2\sigma_d)$ of Proposition~\ref{D:convex}(iv) are far apart
+for thin bodies.
+\end{enumerate}
+
+\section*{Computations}
+
+No result of the paper depends on a computer. The bounds of Table~\ref{tab:gamma} are certified computations,
+reported as such: exact integer branch-and-bound for the lower bounds and interval arithmetic for the upper bounds.
+The comparison of the hexagon with shrinking clusters (Remark~\ref{rem:hexagon}) rests on them
+(Appendix~\ref{app:cert}). The repository
+accompanying this paper, \url{https://github.com/michael-werman/planks}, holds the code, input data,
+commands, runtimes and outputs (folder \texttt{certificates/\allowbreak gamma6\_\allowbreak gamma5}).
+Everything else is proved by hand; the finite examples are given with one representation of every
+residue (Lemma~\ref{lem:B-seed} and Appendix~\ref{sec:B-examples}). The repository also holds
+independent exact re-checks: the hexagon value ($\rho^2$ exact in $\Q(\sqrt3)$), the seeds and two
+blown-up instances of the additive bases, the seed behind $\sigma_2\ge7/18$, and the arithmetic of
+Section~\ref{sec:A-qd}.
+
+\begin{thebibliography}{99}
+\bibitem{Ball} K.~Ball, The plank problem for symmetric bodies, Invent. Math. 104 (1991), 535--543.
+\bibitem{Bajnok} B.~Bajnok, Additive Combinatorics: A Menu of Research Problems, arXiv:1705.07444 (2017).
+\bibitem{Bang} T.~Bang, A solution of the ``plank problem'', Proc. Amer. Math. Soc. 2 (1951), 990--993.
+\bibitem{BL} K.~Bezdek and A.~E. Litvak, Covering convex bodies by cylinders and lattice points by
+flats, J. Geom. Anal. 19 (2009), 233--243.
+\bibitem{FM} P.~Frankl and H.~Maehara, Projecting a finite point-set into a hyperplane, Ryukyu Math. J.
+8 (1995), 27--35.
+\bibitem{Gardner} R.~J. Gardner, Relative width measures and the plank problem, Pacific J. Math. 135
+(1988), 299--312.
+\bibitem{GKP} A.~Glazyrin, R.~Karasev and A.~Polyanskii, Covering by planks and avoiding zeros of
+polynomials, Int. Math. Res. Not. IMRN 2023, no.~13, 11684--11700; arXiv:2112.05382.
+\bibitem{Glover} F.~Glover, Maximum matching in a convex bipartite graph, Naval Res. Logist. Quart. 14 (1967),
+313--316.
+\bibitem{GS} R.~L. Graham and N.~J.~A. Sloane, On additive bases and harmonious graphs, SIAM J.
+Algebraic Discrete Methods 1 (1980), 382--404.
+\bibitem{Haanpaa} H.~Haanpää, Minimum sum and difference covers of abelian groups, J. Integer Seq. 7
+(2004), Art.~04.2.6.
+\bibitem{OEIS} OEIS Foundation, The On-Line Encyclopedia of Integer Sequences, sequence A004131,
+\url{https://oeis.org/A004131}.
+\bibitem{Tarski} A.~Tarski, Uwagi o stopniu r\'ownowa\.zno\'sci wielok\k{a}t\'ow, Parametr 2 (1932), 310--314.
+\bibitem{JS} X.~Jia and J.~Shen, Extremal bases for finite cyclic groups, SIAM J. Discrete Math. 31
+(2017), 796--804.
+\bibitem{JP} Z.~Jiang and A.~Polyanskii, Proof of László Fejes Tóth's zone conjecture, Geom. Funct.
+Anal. 27 (2017), 1367--1377.
+\bibitem{Verreault} W.~Verreault, Plank theorems and their applications: a survey, Bull. Lond. Math. Soc. 58 (2026),
+no.~1, e70230; arXiv:2203.05540.
+\bibitem{Companion} M.~Werman, The covering radius of hyperplanes spanned by random points in a convex body, preprint.
+\bibitem{Zhao} Y.~Zhao, Exploring a planet, revisited, Amer. Math. Monthly 129 (2022), 678--680.
+\end{thebibliography}
+
+\appendix
+\input{appendix_cert}
+\input{appendix_examples}
+
+\end{document}
+
