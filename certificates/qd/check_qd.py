@@ -1,6 +1,7 @@
 """EXACT certificate (Python Fractions) for Paper I, Proposition on q_d (Section 3.5) and the constants L_4, L_5.
-Criterion: if h(m) = s(1/3 + m^2) - c*Lambda_d(m) has h_2 > 0 and negative discriminant, then q_d >= c/s, where
-Lambda_d(m) = A_d + (1+m)^2 (C_d - 1) + 4(1+m)(1 - 2/(d-1)), A_d = (3d-1)/(d-1), and C_d is replaced by an upper bound.
+Criterion: if h(m) = s(1/3 + m^2) - c*Lambda(m) has h_2 > 0 and negative discriminant, then q_d >= c/s, where for the
+hand rows Lambda = Lambda^h_d(m) = A_d + (1+m)^2 (C_d - 1) + 4(1+m)(1 - 2/(d-1)), A_d = (3d-1)/(d-1), and C_d is replaced by an upper bound; the 'chi rows'
+use Lambda_d with the chi bounds of check_chi.py.
 Rational bounds used: pi < 3.1416, sqrt5 >= 2.236, 1/sqrt6 <= 0.40825, sqrt(pi/2) <= 1.2534 (checked below)."""
 from fractions import Fraction as F
 import sys
