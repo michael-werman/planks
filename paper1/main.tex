@@ -167,7 +167,7 @@ $C_d=\sqrt\pi\,\Gamma(\frac{d-1}2)/\Gamma(\frac{d-2}2)$ (so $C_3=1$). For $d\ge4
   \chi_{i,d}=\sup_{0\le a<1}\frac{\E\bigl[(r^{-1}-1)(a/r)^i\bigr]}{1-a},\qquad r=\sqrt{a^2+\beta(1-a^2)},\quad
   \beta\sim\mathrm{Beta}\bigl(1,\tfrac{d-3}2\bigr).
 \]
-In Section~\ref{sec:err} we show $C_d\ge1$ and $(d-3)/(d-1)\le\chi_{i,d}\le C_d-1$. Put $\Lambda_d(m)=A_d$ for $d\le3$,
+Step~1 of Section~\ref{sec:A-unified} shows $C_d\ge1$, and Section~\ref{sec:err} shows $(d-3)/(d-1)\le\chi_{i,d}\le C_d-1$. Put $\Lambda_d(m)=A_d$ for $d\le3$,
 \[
   \Lambda_d(m)=A_d+(C_d-1)(m^2+\tfrac12)+\tfrac12\chi_{2,d}+2|m|\chi_{1,d}+4(1+|m|)\tfrac{d-3}{d-1}\quad(d\ge4),
   \qquad q_d=\min_{|m|\le1}\frac{1/3+m^2}{\Lambda_d(m)}.
@@ -185,9 +185,9 @@ and, if $\rho<1$, also
 \end{proposition}
 
 The variable $m$ in $q_d$ stands for the mean height of the points. For $d\le3$, $q_d=1/(3A_d)$ and the two bounds
-coincide. For $n>d$ the first bound already gives $\binom nd\rho>1$: otherwise $\rho\le1/(d+1)$, so $\rho^2<3A_dq_d$ (which
-is $1$ for $d\le3$ and at least $0.72/\sqrt{d-2}$ for $d\ge4$, by Proposition~\ref{prop:A-qd}), and the right side exceeds
-$1$. For $d=2$, $n=3$ it gives $\rho>0.35$. The second bound gives a gain independent of $n$.
+coincide. For $n>d$ they give $\binom nd\rho>1$: if $\rho\ge1$ this is clear, and if $\rho<1$ the numerator of the second
+bound is positive. For $d=2$, $n=3$ the bound gives $\rho>0.35$, and in general the second bound gives a gain independent
+of $n$.
 
 \subsection{Bang's sign argument and the tilt budget}
 
@@ -197,7 +197,7 @@ $\eps\cdot\max_{|v|=1}\sum_j|\ip{u_j}{v}|\ge1$.
 \end{lemma}
 
 \begin{proof}
-This is Bang's argument \cite{Bang} (see also \cite[Lemma~2.5]{Verreault}). For $\eps'>\eps$ choose signs $\xi_j=\pm1$
+This is Bang's argument \cite{Bang} (see also \cite[Lemma~2.5]{Verreault}). For $\eps'>\eps$ choose, among the finitely many sign vectors, signs $\xi_j=\pm1$
 maximising $|x_\xi|^2-2\eps'\sum_j\xi_jm_j$, where $x_\xi=\eps'\sum_j\xi_ju_j$. Flipping $\xi_i$ changes this quantity by
 $-4\eps'[\xi_i(\ip{x_\xi}{u_i}-m_i)-\eps']$, which is $\le0$ by maximality; so $|\ip{x_\xi}{u_i}-m_i|\ge\eps'>\eps$ for
 every $i$, and $x_\xi$ lies outside every slab, hence outside the ball. With $w=x_\xi/|x_\xi|$,
@@ -231,14 +231,15 @@ since $\sum_{Q\text{ indep}}\kappa_{H(Q)}=\sum_HN_H\kappa_H\le\sum_H\kappa_H+\su
 using $\kappa_H\le1$. The \emph{height} of $x$ is $t(x)=\ip{x}{v}$; for $p\in P$ write $t_p=t(p)$, and let $m_0$ be the
 mean of the $t_p$, so $|m_0|\le1$.
 
-\subsection{Proof of Proposition~\ref{prop:A-quant}}
+\subsection{Proof of Proposition~\ref{prop:A-quant}}\label{sec:A-unified}
 
 \paragraph{Overview.} We integrate $\Phi(x)=(t(x)-m_0)^2$ against a probability measure on a round sphere under which the
 height is uniform on $[-1,1]$, so that $\int\Phi=1/3+m_0^2$. By Archimedes this holds for the uniform measure on a
 $2$-sphere (Figure~\ref{fig:testmeasure}), but not on a circle, where the height piles up at $\pm1$. So for $d=2$ we embed
 $\R^2$ in $\R^3$ and use $\Sph^2$; for $d=3$ we use $\Sph^2$; and for $d\ge4$ we average the uniform measures on the great
 $2$-spheres through $\pm v$, which gives the law of $tv+\sqrt{1-t^2}\,\theta$ with $t$ uniform on $[-1,1]$ and $\theta$
-uniform on the unit sphere of $v^\perp$. Each slab carries mass about $\eps G_H(m_H)$, for a quadratic $G_H$ that grows
+uniform on the unit sphere of $v^\perp$, independent (for fixed $V$, $t$ is uniform by Archimedes, and given $t$ the point is
+uniform on a circle in a uniformly random plane of $v^\perp$). Each slab carries mass about $\eps G_H(m_H)$, for a quadratic $G_H$ that grows
 with the tilt, plus an error that vanishes for $d\le3$ (Steps~1--3). The $d$-subsets on the hyperplanes and the tilt
 budget bound $\sum_HG_H(m_H)$ by $A_d(K-1/\eps)$ (Step~4), and adding up gives the bounds (Step~5). The error for
 $d\ge4$ is bounded in Section~\ref{sec:err}, which readers interested in $d\le3$ may skip.
@@ -313,7 +314,7 @@ $G_H''=2a^2-b^2\le2$, the linear term cancels over the symmetric interval:
   \le\eps\bigl[G_H(m)+\Err_H\bigr]+\frac{\eps^3}3.
 \end{equation*}
 By Lemma~\ref{lem:Err}, $\overline G_H\le G_H+\Err_H$ on $(-1,1)$, and $\overline G_H=0$ elsewhere. As $|m|\le1$ and
-$\eps\le1$, the part $O$ of $[m-\eps,m+\eps]$ outside $(-1,1)$ lies on one side of it and has length at most $\eps$. For
+$\eps\le1$, the part $O$ of $[m-\eps,m+\eps]$ outside $(-1,1)$ has length at most $\eps$. For
 $s\in O$ we have $1\le|s|\le1+\eps$, so, as $\Err_H\ge0$ and $b^2=(1-a)(1+a)\le2\kappa_H$,
 \[
 G_H(s)+\Err_H\ \ge\ (1-s^2)\frac{b^2}2\ \ge\ -\bigl((1+\eps)^2-1\bigr)\kappa_H=-\eps(2+\eps)\kappa_H .
@@ -325,13 +326,23 @@ Hence
 \end{equation*}
 
 \paragraph{Step 4 ($d$-subsets).} For a $d$-subset $Q$ let $X_Q$ be its mean height minus $m_0$, and $\mathcal V_Q$ the
-population variance of its heights (dividing by $d$). With $\delta_p=t_p-m_0$, so that $\sum_p\delta_p=0$, expanding
-$(\sum_{p\in Q}\delta_p)^2$ and counting (each $p$ lies in $\binom{n-1}{d-1}$ subsets $Q$, each pair $p\ne p'$ in
-$\binom{n-2}{d-2}$, and $\sum_{p\ne p'}\delta_p\delta_{p'}=-\sum_p\delta_p^2$) gives
-$\sum_QX_Q^2=\binom{n-2}{d-1}\sum_p\delta_p^2/d^2$; with $\mathcal V_Q=\frac1d\sum_{p\in Q}\delta_p^2-X_Q^2$ this yields
+population variance of its heights (dividing by $d$).
+
+\begin{lemma}[Variance identity]\label{lem:variance}
+With sums over all $d$-subsets $Q$ of $P$,
 \begin{equation}\label{eq:variance}
   \sum_Q X_Q^2 = \frac{n - d}{(d - 1)n} \sum_Q \mathcal V_Q.
 \end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $\delta_p=t_p-m_0$, so that $\sum_p\delta_p=0$. Each $p$ lies in $\binom{n-1}{d-1}$ subsets $Q$ and each pair $p\ne p'$
+in $\binom{n-2}{d-2}$, and $\sum_{p\ne p'}\delta_p\delta_{p'}=-\sum_p\delta_p^2$; so expanding $(\sum_{p\in Q}\delta_p)^2$ gives
+$\sum_QX_Q^2=\binom{n-2}{d-1}\sum_p\delta_p^2/d^2$, while $\sum_Q\frac1d\sum_{p\in Q}\delta_p^2=\binom{n-1}{d-1}\sum_p\delta_p^2/d$.
+Subtract, using $\mathcal V_Q=\frac1d\sum_{p\in Q}\delta_p^2-X_Q^2$ and $\binom{n-1}{d-1}/d-\binom{n-2}{d-1}/d^2
+=\binom{n-2}{d-1}\frac{(d-1)n}{(n-d)d^2}$.
+\end{proof}
+
 For an independent $Q \subset H$, put $c_H = m_H \cos\psi_H$ and $Y_Q = c_H - (\text{mean height of } Q)$. Write a point
 of $H$ as $z = m_H u_H + z'$ with $z' \perp u_H$, and let $e'$ be the unit vector in the direction of
 $v - \cos\psi_H\, u_H$ (any unit vector $\perp u_H$ if $\psi_H = 0$). Then $\ip{z}{v} = c_H + b\ip{z'}{e'}$, with
@@ -462,7 +473,7 @@ For $d\le3$, $\Lambda_d=A_d$ is constant, so $q_d=\min_m(1/3+m^2)/A_d=1/(3A_d)$:
 $d\ge4$, $q_d\ge0.08/\sqrt{d-2}$ and the bound on $\liminf_dq_d\sqrt{d-2}$ are Proposition~\ref{prop:A-qd}.
 
 (a) Let $L=\liminf n^d\lambda_d(n)$; if $L=\infty$ there is nothing to prove. Choose for each $n$ a set $P_n$ with
-$\rho(P_n)\le\lambda_d(n)+n^{-d-1}$, and a sequence $n_k$ with $n_k^d\lambda_d(n_k)\to L$. Then
+$\rho(P_n)\le\lambda_d(n)+n^{-d-1}$, and a sequence $n_k\to\infty$ with $n_k^d\lambda_d(n_k)\to L$. Then
 $n_k^d\rho(P_{n_k})\to L$ too, so $\rho(P_{n_k})\to0$, and the first bound of Proposition~\ref{prop:A-quant} gives
 $\liminf_k\binom{n_k}d\rho(P_{n_k})\ge1+q_d$. As $n^d/\binom nd\to d!$, $L=\lim_kn_k^d\rho(P_{n_k})\ge d!\,(1+q_d)$.
 
@@ -911,7 +922,8 @@ For $0\le a<1$ let $f_a(x)=(1-\abs{x}^2)^{-a}$ on the open ball.
     \begin{equation*}
       k\rho^{d-j}\ge c_a:=\frac{\Gamma(j/2+1-a)\,\Gamma((d-j)/2+1)}{\Gamma(d/2+1-a)},
     \end{equation*}
-    for every $a<1$ with $a\le j/2$. For $j=1$ take $a=\frac12$: $c_{1/2}=1$. For $j\ge2$ let $a\uparrow1$: $c_a\to c(d,j)$.
+    for every $a<1$ with $a\le j/2$. Since $\Gamma(x)/\Gamma(x+(d-j)/2)$ decreases in $x$ (log-convexity), $c_a$ increases with $a$, so we take $a$ as large
+as allowed: for $j=1$, $a=\frac12$ gives $c_{1/2}=1$; for $j\ge2$, $a\uparrow1$ gives $c_a\to c(d,j)$.
     With $a=0$, $c_0=\omega_d/(\omega_j\omega_{d-j})$ is the volume bound, and $c(d,j)/c_0=d/j$ for $j\ge2$.\qedhere
 \end{enumerate}
 \end{proof}
@@ -1075,6 +1087,9 @@ measure or test function would be needed.
 $\liminf n^{(j+1)/(d-j)}\lambda_d^{(j)}(n)>((j+1)!\,c(d,j))^{1/(d-j)}$? For points anywhere, is
 $\liminf n^d\mu_d(n)>d!$? Does every convex body have $\liminf n^d\lambda_d(n;\Omega)>d!\,W(\Omega)/2$, and how does
 $n^d\lambda_d(n;\Omega)$ depend on the shape of $\Omega$?
+\item Stability: do configurations with $\binom nd\rho(P)$ close to the lower bound of Proposition~\ref{prop:A-quant} have a
+special structure, for instance hyperplanes concentrated in direction, or points with approximate algebraic structure? Such a
+result might show where better constructions must be sought.
 \end{enumerate}
 
 \section*{Computations}
@@ -1253,7 +1268,8 @@ with $v \in [0,1)^d$ (reduce $v$ mod $1$). Its $k$-th coordinate $\sum_s (\Gamma
 an interval with integer endpoints and integer length $T_{J,k} = \sum_s \abs{(\Gamma_J)_{ks}}$. Row $k$
 of $\Gamma_J$ is nonzero ($\det \Gamma_J = \pm M \ne 0$), and $v_s < 1$, so at least one endpoint is not
 attained: the left one if row $k$ has a negative entry, the right one if it has a positive entry.
-So the integers that occur lie in a set of $T_{J,k}$ consecutive integers. Put
+So the integers that occur lie in a set of $T_{J,k}$ consecutive integers (not all of which need occur: if row $k$ has
+entries of both signs, both endpoints are excluded and at most $T_{J,k}-1$ values occur). Put
 $T = \max_{J \in \mathcal{J}, k} T_{J,k}$.
 \begin{itemize}
   \item Write $[0, T)^d$ for the integer points $\{0, \dots, T-1\}^d$, and let $b_J \in \Z^d$ have $k$-th coordinate
