@@ -30,3 +30,10 @@ Exact rational arithmetic (Python `fractions.Fraction`); no floating point enter
 this folder with Python 3.13.18 (2026-11-28), with exit status and wall time (0.04 s and 2.0 s). The logs were made on
 top of commit 0ff80d6, with the script revisions (docstrings, table comparison, simplified `powk`, exact a* printed)
 recorded in the commit that adds the logs. The first version of this folder was added in commit 42344a4.
+
+## Theorem A(b): the constants c_2, c_3
+
+- Command: `python3 check_cd.py`; exit status 0 means both checks passed. Log: `check_cd.log.txt`.
+- Method: exact Fractions; c_d is the root of the decreasing function h(c) = g_d((1+c)/(d+1)) - c of the proof of
+  Theorem A(b), so h(c0) > 0 gives c_d > c0. Parameters: c0 = 0.0535 (d = 2), 0.0714 (d = 3).
+- Output: both PASS; c_2 ~ 0.053579, c_3 ~ 0.071497 (floating point, for information). Runtime under 0.1 s.
