@@ -45,7 +45,7 @@ def draw_panel(ax, P, eps, title):
 fig, axs = plt.subplots(1, 2, figsize=(8, 4.2))
 a = 1/sqrt(10 + 4*sqrt(2))
 draw_panel(axs[0], np.array([[a, a], [-a, a], [-a, -a], [a, -a]]), a,
-           f"n = 4: centred square, ρ = a ≈ {a:.4f}")
+           f"n = 4: centred square, ρ = h ≈ {a:.4f}")
 r = 1/sqrt(14 + 4*sqrt(3))
 H = np.array([[r*cos(k*pi/3), r*sin(k*pi/3)] for k in range(6)])
 draw_panel(axs[1], H, r/2, f"n = 6: regular hexagon, ρ = r/2 ≈ {r/2:.4f}")
