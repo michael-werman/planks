@@ -21,6 +21,19 @@ for d, Cup, c, s in rows:
     h2, h1, h0, D = coeffs(d, Cup, c, s)
     print(f'  d={d}: h2={float(h2):.6f} h1={float(h1):.6f} h0={float(h0):.6f} disc={float(D):.4g}')
     check(f'd={d}: h2 > 0 and disc < 0, so q_{d} >= {c}/{s}', h2 > 0 and D < 0)
+# computer-assisted rows: Lambda_d with chi bounds from check_chi.py
+def coeffs_chi(d, Cup, t1, t2, c, s):
+    A = F(3*d - 1, d - 1); e = 1 - F(2, d - 1)
+    a2, a1, a0 = Cup - 1, 2*t1 + 4*e, A + (Cup - 1)/2 + t2/2 + 4*e
+    h2, h1, h0 = s - c*a2, -c*a1, s/3 - c*a0
+    return h2, h1, h0, h1*h1 - 4*h2*h0
+for d, Cup, t1, t2, c in [(4, PI_UP/2, F('0.34'), F('0.34'), F('0.0603')), (5, F(2), F('0.53'), F('0.51'), F('0.0522')),
+                          (6, 3*PI_UP/4, F('0.67'), F('0.61'), F('0.0478')), (7, F(8, 3), F('0.80'), F('0.69'), F('0.045'))]:
+    h2, h1, h0, D = coeffs_chi(d, Cup, t1, t2, c, F(1))
+    print(f'  chi row d={d}: h2={float(h2):.6f} h1={float(h1):.6f} h0={float(h0):.6f} disc={float(D):.4g}')
+    check(f'chi row d={d}: h2 > 0 and disc < 0, so q_{d} >= {c} (given check_chi.py)', h2 > 0 and D < 0)
+check('L_4 >= 24*1.0603 = 25.4472 >= 25.44 and L_5 >= 120*1.0522 = 126.264 >= 126.26 (computer-assisted)',
+      24*(1 + F('0.0603')) >= F('25.44') and 120*(1 + F('0.0522')) >= F('126.26'))
 check('0.05885 >= 0.08/sqrt2 (2*0.05885^2 >= 0.0064)', 2*F('0.05885')**2 >= F('0.0064'))
 check('0.04968 >= 0.08/sqrt3 (3*0.04968^2 >= 0.0064)', 3*F('0.04968')**2 >= F('0.0064'))
 check('2.236 <= sqrt5', F('2.236')**2 <= 5)

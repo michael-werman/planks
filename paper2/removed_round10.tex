@@ -1,0 +1,49 @@
+% Material removed in round 10 (verbatim from main.tex at commit e588e9b): chord-length lemma and the square.
+% Kept for the author; not input by main.tex.
+
+In the plane let $e_\theta=(\cos\theta,\sin\theta)$ and let $\len_z(\theta)$ be the length of the chord $\Omega\cap(z+\R e_\theta)$ (zero if empty).
+
+\begin{lemma}[Lines in the plane]\label{lem:sym}
+Let $d=2$, $j=1$ and $f$ uniform. Then $c_\Omega=8/m_\Omega$ and
+\[
+  h_\Omega(z)=\frac{2}{3|\Omega|^2}\int_0^\pi\len_z(\theta)^3\,d\theta .
+\]
+If $\Omega=-\Omega$,
+then $h_\Omega(sz)\ge h_\Omega(z)$ for $z\in\Omega$ and $s\in[0,1]$; hence $m_\Omega=\min_{\partial\Omega}h_\Omega$.
+\end{lemma}
+
+\begin{proof}
+Here $a=1$, and for $L=\R e_\theta$ and $p\in L^\perp$, $g_L(p)=|\Omega|^{-2}\int\!\!\int_{[0,\ell]^2}|s-s'|\,ds\,ds'=\ell^3/(3|\Omega|^2)$ with $\ell$ the length
+of $\Omega\cap(L+p)$. For the unit disk, $\ell=2(1-|p|^2)_+^{1/2}$ and \eqref{eq:BP} with $\psi\equiv1$ gives
+$1=\frac b{3\pi^2}\int_{-1}^18(1-q^2)^{3/2}\,dq=\frac b\pi$, so $b=\pi$ (as $b$ depends only on $d$ and $j$). As $\kappa_1=2$ and $\nu_1$ is the
+image of $d\theta/\pi$ on $[0,\pi)$ under $\theta\mapsto\R e_\theta$, Lemma~\ref{lem:ig}(c) gives the formula for $h_\Omega$, and $c_\Omega=8/m_\Omega$ is the
+definition of $c_f$ with $d=2$, $j=1$. Now let $\Omega=-\Omega$, fix $\theta$, and for $p\in e_\theta^\perp$ write the chord $\Omega\cap(p+\R e_\theta)$ as
+$\{p+te_\theta:t_-(p)\le t\le t_+(p)\}$. On the convex set of $p$ where it is nonempty, $t_+$ is concave and $t_-$ convex, so its length
+$t_+-t_-$ is concave there, and it is even as $\Omega=-\Omega$. Writing $sp=\frac{1+s}2p+\frac{1-s}2(-p)$ shows that the length at $sp$ is at least
+that at $p$; with $p=\pi_{\R e_\theta}z$ this gives $\len_{sz}(\theta)\ge\len_z(\theta)$, hence $h_\Omega(sz)\ge h_\Omega(z)$. For $x\in\inter\Omega$ also
+$-x\in\inter\Omega$, so $0=\frac12(x+(-x))\in\inter\Omega$ and every point of $\Omega$ is $sz$ with $z\in\partial\Omega$ and $s\in[0,1]$.
+\end{proof}
+
+\begin{proposition}[The square]\label{prop:square}
+For lines and uniform points in $\square=[-\frac12,\frac12]^2$, with $\phi=(1+\sqrt5)/2$, the minimum of $h_\square$ is attained exactly at
+the midpoints of the edges, $m_\square=\frac{\sqrt5}3+\frac{11}{12}\log\phi\approx1.1865$, and $c_\square=8/m_\square=96/(4\sqrt5+11\log\phi)\approx6.743$.
+\end{proposition}
+
+\begin{proof}
+By Lemma~\ref{lem:sym}, $m_\square=\min_{\partial\square}h_\square$, and as $h_\square$ is invariant under the symmetries of $\square$, it suffices to
+consider $z=(x,-\frac12)$, $|x|\le\frac12$. For $\alpha\in(0,\pi/2)$, $\len_z(\alpha)=\min(1/\sin\alpha,(\frac12-x)/\cos\alpha)$ and
+$\len_z(\pi-\alpha)=\min(1/\sin\alpha,(\frac12+x)/\cos\alpha)$, so $h_\square(z)=\frac23(\Psi(\frac12+x)+\Psi(\frac12-x))$ with
+$\Psi(r)=\int_0^{\pi/2}\min(\csc\alpha,r\sec\alpha)^3d\alpha$. For $r>0$ the minimum is $r\sec\alpha$ exactly for $\alpha\le\arctan(1/r)$, and
+integrating $\sec^3$ and $\csc^3$ gives
+\[
+  \Psi(r)=r\sqrt{1+r^2}+\tfrac12\bigl(r^3\operatorname{arsinh}(1/r)+\operatorname{arsinh}r\bigr),\qquad \Psi''(r)=3r\operatorname{arsinh}(1/r)>0,
+\]
+and $\Psi(r)\to0=\Psi(0)$ as $r\downarrow0$. So $\Psi$ is strictly convex on $[0,1]$, $x=0$ is the unique minimizer on the edge, and, as
+$\operatorname{arsinh}2=3\log\phi$ and $\operatorname{arsinh}\frac12=\log\phi$, $m_\square=\frac43\Psi(\frac12)=\frac43\bigl(\frac{\sqrt5}4+\frac{11}{16}\log\phi\bigr)$.
+
+No interior point is a minimizer. An interior point is $sz$ with $z\in\partial\square$ and $0\le s<1$ (for $s=0$ take $z=(0,-\frac12)$). If $z$
+is not an edge midpoint, $h_\square(sz)\ge h_\square(z)>m_\square$ by Lemma~\ref{lem:sym} and the above. Otherwise, by symmetry, $z=(0,-\frac12)$, and
+$\len_{sz}\ge\len_z$ everywhere (proof of Lemma~\ref{lem:sym}). For $0<\alpha<\arctan(1-s)$ the chord through $z$ at angle $\alpha$ has length
+$\frac12\sec\alpha$, while the line through $sz$ at angle $\alpha$ meets $x=\pm\frac12$ at heights $-\frac s2\pm\frac12\tan\alpha\in(-\frac12,\frac12)$, so its
+chord has length $\sec\alpha$. Hence $h_\square(sz)>h_\square(z)=m_\square$.
+\end{proof}
