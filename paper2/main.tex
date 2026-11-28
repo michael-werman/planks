@@ -10,14 +10,14 @@
 \maketitle
 
 \begin{abstract}
-Let $X_1,X_2,\dots$ be i.i.d.\ points in a convex body $\Omega\subset\R^d$ with a density $f$ that is continuous on $\Omega$, and for
-$1\le j\le d-1$ let $\rho^{(n)}$ be the largest distance from a point of $\Omega$ to the nearest $j$-flat spanned by $j+1$ of
-$X_1,\dots,X_n$. We prove that $n^{j+1}(\rho^{(n)})^{d-j}/\log n$ converges almost surely to $(j+1)!\,(j+1)d/((d-j)\min_\Omega h_f)$,
-where $h_f(z)=\lim_{t\to0}t^{-(d-j)}\Pr(\dist(z,F)<t)$ for the flat $F$ through $j+1$ independent points with density $f$, and that
+Let $X_1,\dots,X_n$ be $n$ i.i.d.\ points in a convex body $\Omega\subset\R^d$ with a density $f$ that is continuous on $\Omega$, and
+for $1\le j\le d-1$ let $\rho^{(n)}$ be the largest distance from a point of $\Omega$ to the nearest $j$-flat spanned by $j+1$ of
+them. We prove that $n^{j+1}(\rho^{(n)})^{d-j}/\log n$ converges almost surely to $(j+1)!\,(j+1)d/((d-j)\min_\Omega h_f)$,
+where $h_f(z)=\lim_{t\to0}t^{-(d-j)}\Pr(\dist(z,F)<t)$ for the flat $F$ through $j+1$ independent points with density $f$. Moreover,
 the points of $\Omega$ farthest from the spanned flats approach the set of minimizers of $h_f$ on $\Omega$. This first-order
 threshold is the one a Poisson heuristic predicts for independent flats; the dependence through shared points enters only through
 second moments, where for $j<d/2$ a single sample point near a test point creates a clump of nearby flats. The proof uses
-Poissonization, the inequalities of Harris and Janson, and a restriction of the spanned flats that removes these clumps. For
+Poissonization, the inequalities of Harris and Janson, and a restriction of the spanned flats that removes the clumps. For
 uniform points in a ball the constant is explicit, e.g.\ $54$ for planes and $10$ for lines in the unit $3$-ball.
 \end{abstract}
 
@@ -29,7 +29,7 @@ formula, geometric probability.
 \section{Introduction}
 
 Take $n$ points in a convex body $\Omega\subset\R^d$. How far from all $j$-flats ($j$-dimensional affine subspaces) spanned by
-$j+1$ of them can a point of $\Omega$ be? This is the \emph{covering radius} $\rho_\Omega(P)$ of $\Omega$ by the flats spanned by the
+$j+1$ of them can a point of $\Omega$ be? This is the \emph{covering radius} $\rho_\Omega(P)$ of $\Omega$ by the flats spanned by a finite
 point set $P$ (defined in Section~\ref{sec:results}); let $\rho^*_n=\inf\{\rho_\Omega(P):P\subset\Omega,\ |P|=n\}$. The $t$-neighbourhood of
 any $j$-flat meets $\Omega$ in volume at most $Ct^{d-j}$ for all $t>0$, with $C$ depending on $\Omega$, $d$ and $j$, so covering $\Omega$ by
 $\binom n{j+1}$ such neighbourhoods forces $\rho^*_n\ge c\,n^{-(j+1)/(d-j)}$. In the other direction, $\rho^*_n=\Theta(n^{-d})$ for hyperplanes
@@ -61,9 +61,9 @@ on the covering radius of flats spanned by random points.
 
 \section{Results}\label{sec:results}
 
-\paragraph{Notation.} Throughout, $d\ge2$, $1\le j\le d-1$ and $a=d-j$, the codimension. $\Omega\subset\R^d$ is a convex body (a compact
+\paragraph{Notation.} Throughout, $d\ge2$, $1\le j\le d-1$ and $a=d-j$, the codimension. The set $\Omega\subset\R^d$ is a convex body (a compact
 convex set with nonempty interior), $|\cdot|$ is Lebesgue measure, the Euclidean norm or cardinality, and $\log$ is the natural
-logarithm. $f$ is a probability density that vanishes outside $\Omega$ and is continuous on $\Omega$. We write $\aff$ for affine hull,
+logarithm. The density $f$ vanishes outside $\Omega$ and is continuous on $\Omega$. We write $\aff$ for affine hull,
 $\mathcal G_j\subset(\R^d)^{j+1}$ for the (open, conull, permutation-invariant) set of affinely independent $(j+1)$-tuples, and
 $F(u)=\aff(u_1,\dots,u_{j+1})$ for $u\in\mathcal G_j$. The points $X_1,X_2,\dots$ and $U_1,\dots,U_{j+1}$ are independent with density $f$
 (almost surely any $j+1$ of them are affinely independent), and $F=F(U_1,\dots,U_{j+1})$. For a finite set $P\subset\R^d$ and a nonempty
@@ -85,7 +85,7 @@ Almost surely,
 \end{enumerate}
 \end{theorem}
 
-The proof gives the same with $\Omega$ replaced by any nonempty compact set $\Lambda\subset\R^d$ that is the closure of its interior
+The proof gives the same result with $\Omega$ replaced by any nonempty compact set $\Lambda\subset\R^d$ that is the closure of its interior
 ($\Lambda$ need not lie in $\Omega$); the upper bound in (a) holds for every nonempty compact set (Proposition~\ref{prop:upper}).
 
 \paragraph{Heuristic.} About $\binom n{j+1}h_f(x)\eps^a$ spanned flats lie within $\eps$ of $x$, so $x$ is uncovered with probability
@@ -113,9 +113,9 @@ $c_\square=96/(4\sqrt5+11\log\phi)\approx6.743$, $\phi=(1+\sqrt5)/2$ (Propositio
 \section{Geometric lemmas}\label{sec:geom}
 
 This section collects estimates for the flat $F$ through $j+1$ independent points with density $f$. They hold for every
-$j\in\{1,\dots,d-1\}$, and for $j\ge2$ Lemma~\ref{lem:share} uses Lemma~\ref{lem:ig}(a) with $j-1$ in place of $j$ (with $F$, $g_L$, $b$ changed
+$j\in\{1,\dots,d-1\}$, and for $j\ge2$, Lemma~\ref{lem:share} uses Lemma~\ref{lem:ig}(a) with $j-1$ in place of $j$ (with $F$, $g_L$, $b$ changed
 accordingly). Let $f_+=\max_\Omega f$, $\kappa_k$ the volume of the unit ball of $\R^k$, $\Sph^{d-1}$ the unit sphere, $B(x,r)$ the closed
-ball of radius $r$ about $x$, $x_+=\max(x,0)$ and $\vol_j$ $j$-dimensional volume. In this section, constants $C$ (changing from line
+ball of radius $r$ about $x$, $x_+=\max(x,0)$ and write $\vol_j$ for $j$-dimensional volume. In this section, constants $C$ (changing from line
 to line) depend only on $d$, $j$, $\diam\Omega$ and $f_+$. The complement of $\mathcal G_j$ lies in the zero set of a $j\times j$ minor of the
 matrix $T(u)$ with columns $u_2-u_1,\dots,u_{j+1}-u_1$, a polynomial that is not identically zero, so it is null; on $\mathcal G_j$ the
 orthogonal projection onto the direction space $L(u)$ of $F(u)$ is $P_{L(u)}=T(T^\top T)^{-1}T^\top$, which is continuous, so
@@ -170,8 +170,8 @@ As $\dist(z,F(u))=|p(u)-\pi_{L(u)}z|$, \eqref{eq:BP} applies to events defined b
 
 (a) Take $\psi=\ind\{|p-\pi_Lz|<t\}$, resp.\ $\ind\{|p-\pi_Lz|=t\}$; these sets of $p\in L^\perp$ have measure $\kappa_at^a$ and $0$, and $g_L\le C$.
 
-(b) With $F=L+p$, $p\in L^\perp$, both events force $|p-\pi_Lx|<t$ and $|p-\pi_Ly|<t$, hence $|\pi_L(x-y)|<2t$, and put $p$ in a ball of
-$L^\perp$ of radius $t$, of measure $\kappa_at^a$. The $\mathrm{Beta}(\frac a2,\frac j2)$ density is at most $Cv^{a/2-1}$ on $[0,\frac12]$, so its
+(b) With $F=L+p$, $p\in L^\perp$, both events force $|p-\pi_Lx|<t$ and $|p-\pi_Ly|<t$, hence $|\pi_L(x-y)|<2t$, and put $p$ in a ball in
+$L^\perp$ of radius $t$ and measure $\kappa_at^a$. The $\mathrm{Beta}(\frac a2,\frac j2)$ density is at most $Cv^{a/2-1}$ on $[0,\frac12]$, so its
 distribution function is at most $Cv^{a/2}$ on $[0,\frac12]$, and at most $1\le(2v)^{a/2}$ for $v>\frac12$; hence $\nu_j\{L:|\pi_Le|<s\}\le Cs^a$
 for all $s>0$ and unit vectors $e$. With $e=(x-y)/|x-y|$ and $s=2t/|x-y|$, \eqref{eq:BP} gives the bound.
 
@@ -212,8 +212,8 @@ point and $|P_Wz-x_1|=\delta$. If $P_WU_{j+1}\ne x_1$ (the event $U_{j+1}\in H$ 
 line through $x_1$ and $P_WU_{j+1}$, so $\dist(z,\aff(H,U_{j+1}))=\delta\sin\beta$, with $\beta$ the angle between that line and $P_Wz-x_1$; so
 $\dist\le r$ forces $\beta\le\arcsin(r/\delta)\le\pi r/(2\delta)$ (as $\sin y\ge2y/\pi$ on $[0,\frac\pi2]$). Fix $x_0\in H\cap\Omega$. Then
 $P_W(U_{j+1}-x_0)$ lies in the double cone in $W$ of half-angle $\pi r/(2\delta)<\frac\pi2$ and radius $\diam\Omega$ (as $|U_{j+1}-x_0|\le\diam\Omega$
-almost surely) about the line through $0$ and $P_Wz-x_1$; its volume is $(\diam\Omega)^{a+1}/(a+1)$ times the area of two caps of the unit
-sphere of $W$ of angular radius $\pi r/(2\delta)$, hence at most $C(r/\delta)^a$. The component of $U_{j+1}-x_0$ in the direction space of $H$
+almost surely) about the line through $0$ and $P_Wz-x_1$; its volume is $(\diam\Omega)^{a+1}/(a+1)$ times the area of two caps of angular
+radius $\pi r/(2\delta)$ on the unit sphere of $W$, hence at most $C(r/\delta)^a$. The component of $U_{j+1}-x_0$ in the direction space of $H$
 lies in a $(j-1)$-ball of radius $\diam\Omega$, and the density of $U_{j+1}$ is at most $f_+$, so Fubini gives the claim.
 
 \emph{Step 1.} Let $D$ be the distance from $z$ to the affine hull of $j$ independent points with density $f$. Then $\Pr(D\le s)\le
@@ -256,8 +256,8 @@ $\bar P$ be the measure $\frac{\lambda^{j+1}}{(j+1)!}\prod_if(u_i)\,du$ on $(\R^
   \mathcal N_z=\{u\in\mathcal G_j:\dist(z,F(u))<\eps\},\qquad\mathcal T_z=\{u\in\mathcal N_z:\sigma_z(u)>\tau_n\},
 \]
 both open (the distance from $z$ to the affine hull of a sub-tuple is continuous where that sub-tuple is affinely independent, as it is
-on $\mathcal G_j$) and permutation invariant, let $E_z$ be the event that no tuple of $j+1$ distinct points of $\Pi$ lies in $\mathcal N_z$ ($z$ is
-uncovered), and
+on $\mathcal G_j$) and permutation invariant. Let $E_z$ be the event that no tuple of $j+1$ distinct points of $\Pi$ lies in $\mathcal N_z$ ($z$ is
+uncovered), and let
 \[
   \mu_z=\bar P(\mathcal N_z)=\frac{\lambda^{j+1}}{(j+1)!}\Pr(\dist(z,F)<\eps),\qquad
   \mu_{z,z'}=\frac{\lambda^{j+1}}{(j+1)!}\Pr\bigl(\dist(z,F)<\eps,\ \dist(z',F)<\eps\bigr).
@@ -394,7 +394,7 @@ We prove (a) and (b) for $\Lambda$ as in the remark after the theorem; $\Lambda=
 closure of its interior. For a nonempty compact $A$ let $\hat c_n(A)=n^{j+1}(\rho_A^{(n)})^a/\log n$.
 
 \emph{Claim.} If $\gamma>0$ and for every $\xi\in(0,\gamma)$ there are $C,c'>0$ with $\Pr(\hat c_n(A)>\gamma+\xi)\le Cn^{-c'}$ for $n\ge j+1$, then
-almost surely $\limsup_n\hat c_n(A)\le\gamma$; likewise with $\hat c_n(A)<\gamma-\xi$ and $\liminf_n\hat c_n(A)\ge\gamma$. Indeed, let
+almost surely $\limsup_n\hat c_n(A)\le\gamma$; likewise, if $\Pr(\hat c_n(A)<\gamma-\xi)\le Cn^{-c'}$ for every $\xi\in(0,\gamma)$, then almost surely $\liminf_n\hat c_n(A)\ge\gamma$. Indeed, let
 $n_k=\lfloor e^{\sqrt k}\rfloor$, so that $\sum_kn_k^{-c'}<\infty$ for every $c'>0$ and $n_{k+1}/n_k\to1$, and fix $\xi$. By Borel--Cantelli, almost
 surely $\hat c_{n_k}(A)\le\gamma+\xi$ for all large $k$. For large $n$ let $k(n)=\max\{k:n_k\le n\}$; then $n_{k(n)}\le n<n_{k(n)+1}$, $k(n)\to\infty$,
 and as $\rho_A^{(n)}$ is nonincreasing in $n$, $\hat c_n(A)\le(n_{k(n)+1}/n_{k(n)})^{j+1}\hat c_{n_{k(n)}}(A)$ (and
@@ -500,8 +500,8 @@ on the behaviour of $h_f$ near it, and on whether $M_f(\Omega)$ lies on $\partia
 \[
   \int_{L^k}\Phi(L,\ell)\,d\ell=(2\pi)^{-ak/2}\int_{(\R^d)^k}\Phi(L,P_Lx_1,\dots,P_Lx_k)\,e^{-\sum_i|\pi_Lx_i|^2/2}\,dx,
 \]
-which is Borel in $L$ by Tonelli, as $(L,x)\mapsto P_Lx$ is continuous; likewise for integrals over $(L^\perp)^k$, with $P_L$ and $\pi_L$,
-and $a$ and $j$, exchanged. With a parameter $p$ and $\Phi=\prod_if(\ell_i+p)\vol_j(\conv\{\ell_i\})^a$ (the simplex volume is a continuous
+which is Borel in $L$ by Tonelli, as $(L,x)\mapsto P_Lx$ is continuous; likewise for integrals over $(L^\perp)^k$, exchanging $P_L$ with $\pi_L$
+and $a$ with $j$. With a parameter $p$ and $\Phi=\prod_if(\ell_i+p)\vol_j(\conv\{\ell_i\})^a$ (the simplex volume is a continuous
 function of a Gram determinant), $g_L(p)$ is Borel in $(L,p)$; the other integrals over $L$ and $L^\perp$ in Section~\ref{sec:geom} and in
 Lemma~\ref{lem:cont} are Borel in the same way.
 
@@ -517,8 +517,8 @@ dominated by a constant times the indicator of a bounded subset of $L^{j+1}$. If
 ($\Omega$ is closed); if $\ell+p_0\in\inter\Omega$, then $f(\ell+p)\to f(\ell+p_0)$ ($f$ is continuous on $\Omega$). So the integrand converges as
 $p\to p_0$ for every $(\ell_1,\dots,\ell_{j+1})$ with no $\ell_i\in Z_L$, and by dominated convergence $g_L$ is continuous at $p_0$ whenever
 $\vol_j(Z_L)=0$. It remains to show that $\vol_j(Z_L)=0$ for $\nu_j$-almost every $L$ (the exceptional set is Borel by the measurability
-paragraph). With $\vartheta$, $L_0$ and $\sigma$ as in Section~\ref{sec:geom} and $V$ uniform on $\Sph^{d-1}$, for Borel $\varphi\ge0$ on $\R^d$ Tonelli
-on the rotation group times $L_0$, the uniformity of $\vartheta w$ for unit vectors $w$, and polar coordinates in $L_0$ and in $\R^d$ give
+paragraph). Let $\vartheta$, $L_0$ and $\sigma$ be as in Section~\ref{sec:geom} and $V$ uniform on $\Sph^{d-1}$. For Borel $\varphi\ge0$ on $\R^d$,
+Tonelli's theorem on the rotation group times $L_0$, the uniformity of $\vartheta w$ for unit vectors $w$, and polar coordinates in $L_0$ and in $\R^d$ give
 \[
   \int_{G(d,j)}\int_L\varphi(\ell)|\ell|^a\,d\ell\,\nu_j(dL)=\int_{L_0}\E\varphi(|\ell|V)\,|\ell|^a\,d\ell=j\kappa_j\int_0^\infty\E\varphi(rV)\,r^{d-1}\,dr
   =\frac{j\kappa_j}{d\kappa_d}\int_{\R^d}\varphi .
