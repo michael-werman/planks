@@ -11,8 +11,8 @@
 
 \begin{abstract}
 Let $X_1,\dots,X_n$ be $n$ i.i.d.\ points in a convex body $\Omega\subset\R^d$ with a density $f$ that is continuous on $\Omega$, and
-for $1\le j\le d-1$ let $\rho^{(n)}$ be the largest distance from a point of $\Omega$ to the nearest $j$-flat spanned by $j+1$ of
-them. We prove that $n^{j+1}(\rho^{(n)})^{d-j}/\log n$ converges almost surely to $(j+1)!\,(j+1)d/((d-j)\min_\Omega h_f)$,
+for $1\le j\le d-1$ let $\rho_j^{(n)}$ be the largest distance from a point of $\Omega$ to the nearest $j$-flat spanned by $j+1$ of
+them. We prove that $n^{j+1}(\rho_j^{(n)})^{d-j}/\log n$ converges almost surely to $(j+1)!\,(j+1)d/((d-j)\min_\Omega h_f)$,
 where $h_f(z)=\lim_{t\to0}t^{-(d-j)}\Pr(\dist(z,F)<t)$ for the flat $F$ through $j+1$ independent points with density $f$. Moreover,
 the points of $\Omega$ farthest from the spanned flats approach the set of minimizers of $h_f$ on $\Omega$. This first-order
 threshold is the one a Poisson heuristic predicts for independent flats; the dependence through shared points enters only through
@@ -29,16 +29,16 @@ formula, geometric probability.
 \section{Introduction}
 
 Take $n$ points in a convex body $\Omega\subset\R^d$. How far from all $j$-flats ($j$-dimensional affine subspaces) spanned by
-$j+1$ of them can a point of $\Omega$ be? This is the \emph{covering radius} $\rho_\Omega(P)$ of $\Omega$ by the flats spanned by a finite
-point set $P$ (defined in Section~\ref{sec:results}); let $\rho^*_n=\inf\{\rho_\Omega(P):P\subset\Omega,\ |P|=n\}$. The $t$-neighbourhood of
+$j+1$ of them can a point of $\Omega$ be? This is the \emph{covering radius} $\rho_{\Omega,j}(P)$ of $\Omega$ by the flats spanned by a finite
+point set $P$ (defined in Section~\ref{sec:results}); let $\rho^*_{n,j}=\inf\{\rho_{\Omega,j}(P):P\subset\Omega,\ |P|=n\}$. The $t$-neighbourhood of
 any $j$-flat meets $\Omega$ in volume at most $Ct^{d-j}$ for all $t>0$, with $C$ depending on $\Omega$, $d$ and $j$, so covering $\Omega$ by
-$\binom n{j+1}$ such neighbourhoods forces $\rho^*_n\ge c\,n^{-(j+1)/(d-j)}$. In the other direction, $\rho^*_n=\Theta(n^{-d})$ for hyperplanes
-in every convex body \cite[Proposition~6.10(iv)]{Companion}, and $\rho^*_n=\Theta(n^{-(j+1)/(d-j)})$ for $j$-flats in the unit ball
+$\binom n{j+1}$ such neighbourhoods forces $\rho^*_{n,j}\ge c\,n^{-(j+1)/(d-j)}$. In the other direction, $\rho^*_{n,d-1}=\Theta(n^{-d})$ for hyperplanes
+in every convex body \cite[Proposition~6.10(iv)]{Companion}, and $\rho^*_{n,j}=\Theta(n^{-(j+1)/(d-j)})$ for $j$-flats in the unit ball
 \cite[Corollary~6.9]{Companion}.
 
 Here the points are random: $X_1,X_2,\dots$ are i.i.d.\ with a density $f$ continuous on $\Omega$. Theorem~\ref{thm:main} shows that
-$n^{j+1}(\rho^{(n)}_\Omega)^{d-j}/\log n$, with $\rho^{(n)}_\Omega=\rho_\Omega(\{X_1,\dots,X_n\})$, converges almost surely to an explicit
-functional $c_f(\Omega)$ of $f$. With the volume bound, $\rho^{(n)}_\Omega/\rho^*_n=O((\log n)^{1/(d-j)})$ almost surely, and this is the
+$n^{j+1}(\rho_{\Omega,j}^{(n)})^{d-j}/\log n$, with $\rho_{\Omega,j}^{(n)}=\rho_{\Omega,j}(\{X_1,\dots,X_n\})$, converges almost surely to an explicit
+functional $c_f(\Omega)$ of $f$. With the volume bound, $\rho_{\Omega,j}^{(n)}/\rho^*_{n,j}=O((\log n)^{1/(d-j)})$ almost surely, and this is the
 exact order for hyperplanes in every convex body and for $j$-flats in the unit ball.
 
 \paragraph{Where dependence enters.} The $\binom n{j+1}$ flats are dependent through shared sample points. At first order this does
@@ -69,9 +69,9 @@ $F(u)=\aff(u_1,\dots,u_{j+1})$ for $u\in\mathcal G_j$. The points $X_1,X_2,\dots
 (almost surely any $j+1$ of them are affinely independent), and $F=F(U_1,\dots,U_{j+1})$. For a finite set $P\subset\R^d$ and a nonempty
 compact set $A\subset\R^d$, the covering radius of $A$ by the flats spanned by $P$ is
 \[
-  \rho_A(P)=\max_{x\in A}\min\bigl\{\dist(x,F(u)):u\in\mathcal G_j,\ u_1,\dots,u_{j+1}\in P\bigr\}\qquad(\infty\text{ if there is no such }u),
+  \rho_{A,j}(P)=\max_{x\in A}\min\bigl\{\dist(x,F(u)):u\in\mathcal G_j,\ u_1,\dots,u_{j+1}\in P\bigr\}\qquad(\infty\text{ if there is no such }u),
 \]
-and $\rho_A^{(n)}=\rho_A(\{X_1,\dots,X_n\})$; a point of $A$ attaining the maximum is a \emph{deepest point} of $A$. Thus $\rho_A^{(n)}<\eps$
+and $\rho_{A,j}^{(n)}=\rho_{A,j}(\{X_1,\dots,X_n\})$; a point of $A$ attaining the maximum is a \emph{deepest point} of $A$. Thus $\rho_{A,j}^{(n)}<\eps$
 if and only if the open $\eps$-neighbourhoods of the spanned flats cover $A$. By Lemma~\ref{lem:ig}, the \emph{profile}
 $h_f(z)=\lim_{t\to0}t^{-a}\Pr(\dist(z,F)<t)$ exists for every $z\in\R^d$ and is continuous and positive. For a nonempty compact $A$ let
 $m_f(A)=\min_Ah_f$, $M_f(A)=\{z\in A:h_f(z)=m_f(A)\}$ and $c_f(A)=(j+1)!\,(j+1)d/(a\,m_f(A))$; for the uniform density $1/|\Omega|$ we write
@@ -80,7 +80,7 @@ $h_\Omega$, $m_\Omega=m_f(\Omega)$ and $c_\Omega=c_f(\Omega)$.
 \begin{theorem}\label{thm:main}
 Almost surely,
 \begin{enumerate}
-\item[(a)] $n^{j+1}(\rho_\Omega^{(n)})^a/\log n\to c_f(\Omega)$;
+\item[(a)] $n^{j+1}(\rho_{\Omega,j}^{(n)})^a/\log n\to c_f(\Omega)$;
 \item[(b)] $\max\{\dist(x,M_f(\Omega)):x\text{ a deepest point of }\Omega\}\to0$.
 \end{enumerate}
 \end{theorem}
@@ -264,7 +264,7 @@ uncovered), and let
 \]
 A tuple containing a sample point within $\eps$ of $z$ has $\sigma_z\le\eps<\tau_n$ (for large $n$), so the restriction to $\mathcal T_z$
 removes the clumps described in the introduction, at negligible cost (Lemma~\ref{lem:share}(a)). Adding points only adds flats, so
-$\rho_A^{(n)}$ is nonincreasing in $n$; on $\{N\le n\}$ every flat spanned by $\Pi$ is spanned by $X_1,\dots,X_n$, and on $\{N\ge n\}$ the
+$\rho_{A,j}^{(n)}$ is nonincreasing in $n$; on $\{N\le n\}$ every flat spanned by $\Pi$ is spanned by $X_1,\dots,X_n$, and on $\{N\ge n\}$ the
 converse holds. For large $n$ both $n\mp n^{2/3}$ lie in $[1,2n]$, and by Chebyshev's inequality $\Pr(N>n)\le n^{-1/3}$ if $\lambda=n-n^{2/3}$
 and $\Pr(N<n)\le2n^{-1/3}$ if $\lambda=n+n^{2/3}$. In Propositions~\ref{prop:upper} and~\ref{prop:lower} it suffices to take $n$ large,
 then enlarge $C$.
@@ -331,7 +331,7 @@ $\bar P(\mathcal T_z\cap\mathcal T_{z'})\le\mu_{z,z'}$, Step~1 gives the pair bo
 
 \begin{proposition}[Upper bound]\label{prop:upper}
 Let $A\subset\R^d$ be nonempty and compact. For every $\xi>0$ there are $C,c>0$ with
-$\Pr\bigl(n^{j+1}(\rho_A^{(n)})^a/\log n>c_f(A)+\xi\bigr)\le Cn^{-c}$ for all $n\ge j+1$.
+$\Pr\bigl(n^{j+1}(\rho_{A,j}^{(n)})^a/\log n>c_f(A)+\xi\bigr)\le Cn^{-c}$ for all $n\ge j+1$.
 \end{proposition}
 
 \begin{proof}
@@ -355,7 +355,7 @@ $Cn^{-\zeta}+n^{-1/3}\le Cn^{-\zeta}$.
 
 \begin{proposition}[Lower bound]\label{prop:lower}
 Let $\Lambda\subset\R^d$ be nonempty, compact and the closure of its interior. For every $\xi\in(0,c_f(\Lambda))$ there are $C,c>0$ with
-$\Pr\bigl(n^{j+1}(\rho_\Lambda^{(n)})^a/\log n<c_f(\Lambda)-\xi\bigr)\le Cn^{-c}$ for all $n\ge j+1$.
+$\Pr\bigl(n^{j+1}(\rho_{\Lambda,j}^{(n)})^a/\log n<c_f(\Lambda)-\xi\bigr)\le Cn^{-c}$ for all $n\ge j+1$.
 \end{proposition}
 
 \begin{proof}
@@ -385,29 +385,29 @@ $\E Y\ge cs_n^{-d}n^{-(j+1)d/a+3\zeta}\ge cn^{2\zeta}(\log n)^{-d/a}\ge n^\zeta$
 so by Chebyshev's inequality $\Pr(Y = 0) \le 1/\E Y + Cn^{-c_1}\le n^{-\zeta}+Cn^{-c_1}$.
 
 \emph{Conclusion.} On $\{N\ge n\}\cap\{Y>0\}$ some $z\in\mathcal Z\subseteq\Lambda$ is at distance $\ge\eps$ from every flat spanned by points of
-$\Pi\supseteq\{X_1,\dots,X_n\}$, so $\rho_\Lambda^{(n)}\ge\eps$, i.e.\ $n^{j+1}(\rho_\Lambda^{(n)})^a/\log n\ge c_-$. Hence the probability in the
+$\Pi\supseteq\{X_1,\dots,X_n\}$, so $\rho_{\Lambda,j}^{(n)}\ge\eps$, i.e.\ $n^{j+1}(\rho_{\Lambda,j}^{(n)})^a/\log n\ge c_-$. Hence the probability in the
 statement is at most $\Pr(Y=0)+\Pr(N<n)\le Cn^{-c_1}$, as $c_1\le\frac{a\zeta}{2d}<\zeta$ and $c_1\le\frac13$.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:main}]
 We prove (a) and (b) for $\Lambda$ as in the remark after the theorem; $\Lambda=\Omega$ is a special case, as a convex body is the
-closure of its interior. For a nonempty compact $A$ let $\hat c_n(A)=n^{j+1}(\rho_A^{(n)})^a/\log n$.
+closure of its interior. For a nonempty compact $A$ let $\hat c_n(A)=n^{j+1}(\rho_{A,j}^{(n)})^a/\log n$.
 
 \emph{Claim.} If $\gamma>0$ and for every $\xi\in(0,\gamma)$ there are $C,c'>0$ with $\Pr(\hat c_n(A)>\gamma+\xi)\le Cn^{-c'}$ for $n\ge j+1$, then
 almost surely $\limsup_n\hat c_n(A)\le\gamma$; likewise, if $\Pr(\hat c_n(A)<\gamma-\xi)\le Cn^{-c'}$ for every $\xi\in(0,\gamma)$, then almost surely $\liminf_n\hat c_n(A)\ge\gamma$. Indeed, let
 $n_k=\lfloor e^{\sqrt k}\rfloor$, so that $\sum_kn_k^{-c'}<\infty$ for every $c'>0$ and $n_{k+1}/n_k\to1$, and fix $\xi$. By Borel--Cantelli, almost
 surely $\hat c_{n_k}(A)\le\gamma+\xi$ for all large $k$. For large $n$ let $k(n)=\max\{k:n_k\le n\}$; then $n_{k(n)}\le n<n_{k(n)+1}$, $k(n)\to\infty$,
-and as $\rho_A^{(n)}$ is nonincreasing in $n$, $\hat c_n(A)\le(n_{k(n)+1}/n_{k(n)})^{j+1}\hat c_{n_{k(n)}}(A)$ (and
+and as $\rho_{A,j}^{(n)}$ is nonincreasing in $n$, $\hat c_n(A)\le(n_{k(n)+1}/n_{k(n)})^{j+1}\hat c_{n_{k(n)}}(A)$ (and
 $\hat c_n(A)\ge(n_{k(n)}/n_{k(n)+1})^{j+1}\hat c_{n_{k(n)+1}}(A)$ for the other case). So $\limsup_n\hat c_n(A)\le\gamma+\xi$; let $\xi\to0$ along a
 sequence.
 
 (a) By Propositions~\ref{prop:upper} (with $A=\Lambda$) and~\ref{prop:lower} and the claim, $\hat c_n(\Lambda)\to c_f(\Lambda)$ almost surely.
 
-(b) Almost surely all $(j+1)$-tuples of distinct $X_i$ lie in $\mathcal G_j$, so the function in the definition of $\rho_\Lambda^{(n)}$ is continuous
+(b) Almost surely all $(j+1)$-tuples of distinct $X_i$ lie in $\mathcal G_j$, so the function in the definition of $\rho_{\Lambda,j}^{(n)}$ is continuous
 and the set of deepest points of $\Lambda$ is nonempty and compact. Fix $s>0$ and let $A=\{x\in\Lambda:\dist(x,M_f(\Lambda))\ge s\}$; we may
 assume $A\ne\emptyset$. As $A$ is compact and disjoint from $M_f(\Lambda)$, and $h_f$ is continuous, $m_f(A)>m_f(\Lambda)$, so $c_f(A)<c_f(\Lambda)$.
 By Proposition~\ref{prop:upper} for $A$ and the claim, almost surely $\limsup_n\hat c_n(A)\le c_f(A)<c_f(\Lambda)=\lim_n\hat c_n(\Lambda)$, so
-$\rho_A^{(n)}<\rho_\Lambda^{(n)}$ for all large $n$; then no deepest point of $\Lambda$ lies in $A$, and the maximum in (b) is $<s$. Let $s\to0$
+$\rho_{A,j}^{(n)}<\rho_{\Lambda,j}^{(n)}$ for all large $n$; then no deepest point of $\Lambda$ lies in $A$, and the maximum in (b) is $<s$. Let $s\to0$
 along a sequence.
 \end{proof}
 
@@ -487,7 +487,7 @@ chord has length $\sec\alpha$. Hence $h_\square(sz)>h_\square(z)=m_\square$.
 \item[(i)] For uniform points, is $M_f(\Omega)\subseteq\partial\Omega$ for every convex body $\Omega$ and every $j$? This holds for balls
 (Corollary~\ref{cor:ball}) and the square (Proposition~\ref{prop:square}), and $m_\Omega=\min_{\partial\Omega}h_\Omega$ holds for lines in
 centrally symmetric planar bodies (Lemma~\ref{lem:sym}).
-\item[(ii)] By analogy with \cite{Janson86}, does $m_f(\Omega)n^{j+1}(\rho_\Omega^{(n)})^a/(j+1)!-\frac{(j+1)d}a\log n$, corrected by a suitable
+\item[(ii)] By analogy with \cite{Janson86}, does $m_f(\Omega)n^{j+1}(\rho_{\Omega,j}^{(n)})^a/(j+1)!-\frac{(j+1)d}a\log n$, corrected by a suitable
 multiple of $\log\log n$, converge in distribution, and is the limit law the same as for $\binom n{j+1}$ independent copies of $F$? In
 particular, do the clumps of the introduction change it when $j<d/2$? We expect the correction to depend on the dimension of $M_f(\Omega)$,
 on the behaviour of $h_f$ near it, and on whether $M_f(\Omega)$ lies on $\partial\Omega$, as it does for balls and the square.
