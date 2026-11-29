@@ -50,3 +50,10 @@ Notes (2026-11-25).
 - The header comment of cert.c lists the two reflections of the normalisation in the opposite order; the order in
   the paper's appendix (x -> 1-x first, then y -> -y) is the correct one. The tests in test_domain do not depend on it.
 - A run is valid only if every process exits with status 0 and prints its DFS line with UNRESOLVED=0 (runpar.sh checks this).
+
+2026-11-29: full rerun of C2 with the final code (cert.c sha256 ff456ca0...23e0), all four ranks logged, table regenerated
+(sha256 3ab69904...d98c) and fully re-checked: RERUN_C2_final_code_2026-11-29.txt. Every rank exited 0 with UNRESOLVED=0;
+the totals (nodes 45,959,045; D 5,403,807; P 295,917; J 3,849,831; M 13,429,968) equal those of C2 above. Wall 189 s.
+C2 alone gives gamma_6 >= 12.6792... deg > 12.5495 deg, so C1 is not needed for Paper I, Proposition 4.5. The soundness
+argument is Paper I, Appendix D (the header of cert.c lists the two normalising reflections in the reverse order; the code
+itself, test_domain, is unaffected).

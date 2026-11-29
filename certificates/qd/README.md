@@ -12,10 +12,10 @@ Exact rational arithmetic (Python `fractions.Fraction`); no floating point enter
 - Runtime: 0.04 s (Python 3, this container).
 - Code version: written in round 10 of Paper I, on top of commit e603245; recorded in the commit that adds this folder.
 
-## Computer-assisted bounds on chi_{i,d} (Lemma A.1, "Computer-assisted")
+## Historical, not cited by the current paper: bounds on chi_{i,d} (former Lemma A.1)
 
-- Command: `python3 check_chi.py`; exit status 0 means every bound passed. Then `python3 check_qd.py` checks the four
-  table rows that use these bounds ("chi row d=...").
+- Command: `python3 check_chi.py`; exit status 0 means every bound passed. (The table rows that used these bounds have been
+  removed from the paper and from check_qd.py.)
 - Method: exact rational arithmetic (Python `Fraction` and integer square roots), every square root and operation rounded
   in the safe direction to a multiple of 10^-30; left Riemann sums of decreasing integrands; cell bounds on a grid of step
   min(1/2000, (1-a)/400) up to a* = 0.99 (d=4) or 0.995 (d=5,6,7); the tail a >= a* uses the monotone function of Lemma R; a* is the first grid point >= 0.99 or 0.995 (printed
@@ -26,7 +26,7 @@ Exact rational arithmetic (Python `fractions.Fraction`); no floating point enter
 
 ## Run logs
 
-`check_qd.log.txt` and `check_chi.log.txt` hold the full output of `python3 check_qd.py` and `python3 check_chi.py`, run from
+`check_qd.log.txt` (current) and `check_chi.log.txt` (historical) hold the full output of `python3 check_qd.py` and `python3 check_chi.py`, run from
 this folder with Python 3.13.18 (2026-11-28), with exit status and wall time (0.04 s and 2.0 s). The logs were made on
 top of commit 0ff80d6, with the script revisions (docstrings, table comparison, simplified `powk`, exact a* printed)
 recorded in the commit that adds the logs. The first version of this folder was added in commit 42344a4.
@@ -37,3 +37,8 @@ recorded in the commit that adds the logs. The first version of this folder was 
 - Method: exact Fractions; c_d is the root of the decreasing function h(c) = g_d((1+c)/(d+1)) - c of the proof of
   Theorem A(b), so h(c0) > 0 gives c_d > c0. Parameters: c0 = 0.0535 (d = 2), 0.0714 (d = 3).
 - Output: both PASS; c_2 ~ 0.053579, c_3 ~ 0.071497 (floating point, for information). Runtime under 0.1 s.
+
+## Note (2026-11-29)
+Paper I no longer uses Lemma A.1 or the bounds on chi_{i,d}: Lambda_d is now the hand formula (formerly Lambda^h_d), and
+check_qd.py checks only the four hand rows of the table of Proposition A.2, the d >= 8 quadratic and L_4, L_5.
+check_chi.py and its log are kept for the record but are not cited by the paper.

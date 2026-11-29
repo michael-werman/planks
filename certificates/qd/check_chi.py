@@ -1,4 +1,5 @@
-"""EXACT certificate (Python integers/Fractions, directed rounding) for Paper I, Appendix A, Lemma A.1
+"""HISTORICAL: no longer cited by Paper I (chi and Lemma A.1 were removed on 2026-11-29).
+EXACT certificate (Python integers/Fractions, directed rounding) for Paper I, Appendix A, Lemma A.1
 ("Computer-assisted"), used in Proposition A.2:
 chi_{i,d} = sup_{0<=a<1} E[(1/r-1)(a/r)^i]/(1-a) <= T_{i,d},  i=1,2,  d=4,...,7,
 where r = sqrt(a^2 + beta(1-a^2)), beta ~ Beta(1,k), k=(d-3)/2.

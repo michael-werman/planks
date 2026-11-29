@@ -133,14 +133,13 @@ and Table~\ref{tab:bounds} gives better constants for $d\le5$.
 \centering
 \caption{Bounds for $\liminf n^d\lambda_d(n)$ and $\limsup n^d\lambda_d(n)$, $d\le5$. The upper bounds come from seeds:
 $n_0$-subsets of $\Z_{N_0}$ whose sums of $d$ distinct elements cover $\Z_{N_0}$ (Appendix~\ref{app:examples}); they give
-$p_d(n_0)\ge N_0$, hence $\sigma_d\ge N_0/n_0^d$ by Proposition~\ref{prop:B-blowup}(c). $^\dagger$Computer-assisted
-(Lemma~\ref{lem:chi}); by hand $25.412$ and $125.96$.}\label{tab:bounds}
+$p_d(n_0)\ge N_0$, hence $\sigma_d\ge N_0/n_0^d$ by Proposition~\ref{prop:B-blowup}(c).}\label{tab:bounds}
 \small
 \begin{tabular}{>{\raggedright\arraybackslash}p{4.9cm}cccc}
 \toprule
 $d$ & 2 & 3 & 4 & 5\\
 \midrule
-lower bound for $\liminf$ & $32/15$ & $13/2$ & $25.44^\dagger$ & $126.26^\dagger$\\
+lower bound for $\liminf$ & $32/15$ & $13/2$ & $25.41$ & $125.96$\\
 seed $(n_0,N_0)$ & $(12,56)$ & $(10,95)$ & $(8,66)$ & $(10,210)$\\
 lower bound $N_0/n_0^d$ for $\sigma_d$ & $7/18$ & $19/200$ & $33/2048$ & $21/10000$\\
 upper bound $\frac{\pi n_0^d}{2N_0}$ for $\limsup$ & $9\pi/7\approx4.04$ & $100\pi/19\approx16.5$ &
@@ -200,26 +199,22 @@ Karasev and Polyanskii \cite{GKP,GKP2}; see \cite[Section~4]{Verreault}.
 
 \paragraph{Organisation.} Section~\ref{sec:lower} proves Theorem~A, Section~\ref{sec:upper} Theorem~B and
 Corollary~\ref{cor:main}, Section~\ref{sec:small} treats clusters and small $n$, Section~\ref{sec:ext} the variants, and
-Section~\ref{sec:open} lists open problems. The section on computations describes the two computer-assisted steps
-(Proposition~\ref{prop:gamma6} and Lemma~\ref{lem:chi}) and the certificates. The appendices give the constants $q_d$ for
+Section~\ref{sec:open} lists open problems. The section on computations describes the one computer-assisted step
+(Proposition~\ref{prop:gamma6}) and the certificates. The appendices give the constants $q_d$ for
 $d\ge4$, the blow-up proof, the certified bounds on $\gamma_5$ and $\gamma_6$ and the residue tables, followed by the
 statements and declarations.
 
 \section{The lower bound}\label{sec:lower}
 
-Readers interested only in $d\le3$ may take $\Lambda_d=A_d=(3d-1)/(d-1)$ and $q_d=1/(3A_d)$; the other quantities below enter
-only through an error term for $d\ge4$ (Section~\ref{sec:err}). Theorem~A follows from finite-$n$ bounds. For $d\ge3$ let
-$C_d=\sqrt\pi\,\Gamma(\frac{d-1}2)/\Gamma(\frac{d-2}2)$ (so $C_3=1$). For $d\ge4$ and $i=1,2$ let
+Theorem~A follows from finite-$n$ bounds. For $d\ge3$ let $C_d=\sqrt\pi\,\Gamma(\frac{d-1}2)/\Gamma(\frac{d-2}2)$ (so
+$C_3=1$, and Step~1 of Section~\ref{sec:A-unified} shows $C_d\ge1$ for $d\ge4$); it enters only through an error term for
+$d\ge4$ (Section~\ref{sec:err}). Put
+$\Lambda_2(m)=A_2$ and
 \[
-  \chi_{i,d}=\sup_{0\le a<1}\frac{\E\bigl[(r^{-1}-1)(a/r)^i\bigr]}{1-a},\qquad r=\sqrt{a^2+\beta(1-a^2)},\quad
-  \beta\sim\mathrm{Beta}\bigl(1,\tfrac{d-3}2\bigr).
+  \Lambda_d(m)=A_d+(1+|m|)^2(C_d-1)+4(1+|m|)\tfrac{d-3}{d-1}\quad(d\ge3),
+  \qquad q_d=\min_{|m|\le1}\frac{1/3+m^2}{\Lambda_d(m)};
 \]
-Step~1 of Section~\ref{sec:A-unified} shows $C_d=\E\beta^{-1/2}\ge1$, and Section~\ref{sec:err} shows
-$(d-3)/(d-1)\le\chi_{i,d}\le C_d-1$; in particular $\Lambda_d(m)\ge A_d$ for all $m$. Put $\Lambda_d(m)=A_d$ for $d\le3$,
-\[
-  \Lambda_d(m)=A_d+(C_d-1)(m^2+\tfrac12)+\tfrac12\chi_{2,d}+2|m|\chi_{1,d}+4(1+|m|)\tfrac{d-3}{d-1}\quad(d\ge4),
-  \qquad q_d=\min_{|m|\le1}\frac{1/3+m^2}{\Lambda_d(m)}.
-\]
+so $\Lambda_3=A_3$, and $\Lambda_d(m)\ge A_d$ for all $m$.
 
 \begin{proposition}[Quantitative form of Theorem~A]\label{prop:A-quant}
 Let $d\ge2$ and $n\ge d$. Every $n$-point set $P\subset\ball^d$ with $\rho=\rho(P)<\infty$ satisfies
@@ -452,8 +447,7 @@ term $K\eps^3/3$ uses $K'\le K$. So $K\eps(\Lambda_\eps+\eps^2/3)\ge\Lambda_\eps
 For the first bound use $I_0\ge q_d\Lambda$: the function $\Lambda\mapsto(q_d\Lambda-\eps^2/3)/(\Lambda+\eps+5\eps^2/6)$ is
 nondecreasing (the numerator of its derivative is $q_d(\eps+5\eps^2/6)+\eps^2/3\ge0$), and $\Lambda\ge A_d$; dividing
 numerator and denominator by $A_d$ gives the stated form. For the second bound use $I_0\ge1/3>\eps^2/3$ and
-$\Lambda\le\Lambda_d(1)$, as $\Lambda_d$ is nondecreasing in $|m|$ (constant for $d\le3$; for $d\ge4$ since $C_d\ge1$, $\chi_{1,d}\ge0$ and
-$(d-3)/(d-1)\ge0$). This proves
+$\Lambda\le\Lambda_d(1)$, as $\Lambda_d$ is nondecreasing in $|m|$ ($C_d\ge1$ and $(d-3)/(d-1)\ge0$). This proves
 Proposition~\ref{prop:A-quant}, given Lemma~\ref{lem:Err}.
 
 \subsection{The error term for \texorpdfstring{$d\ge4$}{d >= 4}}\label{sec:err}
@@ -463,8 +457,7 @@ Here $d\ge4$, and $H$, $a$, $b$, $r$, $\widetilde G$ are as in Step~2, with $\ps
 \begin{lemma}[Averaging costs only tilt]\label{lem:avg}
 For $|s|<1$, $\overline G_H(s)\le G_H(s)+\Errt(\psi)$, where
 \begin{equation*}
-  \Errt(\psi) = \E\bigl[(r^{-1}-1)\,\Psi(a/r)\bigr] + 2(1 + |m_0|)\tfrac{d-3}{d-1}\, b^2, \qquad
-  \Psi(\omega) = (\omega + |m_0|)^2 + (1 - \omega^2)/2.
+  \Errt(\psi) = (1+|m_0|)^2\,\E\bigl[r^{-1}-1\bigr] + 2(1 + |m_0|)\tfrac{d-3}{d-1}\, b^2.
 \end{equation*}
 \end{lemma}
 
@@ -472,13 +465,14 @@ For $|s|<1$, $\overline G_H(s)\le G_H(s)+\Errt(\psi)$, where
 On $\{|s| < r\}$ let $\tilde c = sa/r^2$, $U = \widetilde G(s/r)$ and $\omega = a/r \in [0, 1]$, so the integrand is
 $r^{-1}U$.
 \begin{itemize}
-  \item $U \le \Psi(\omega)$: $|\tilde c| = (|s|/r)\omega \le \omega$ and $\beta b^2/r^2 = 1 - \omega^2$, so, using
-    $1-s^2/r^2\le1$, $U \le (\omega + |m_0|)^2 + (1 - \omega^2)/2$.
+  \item $U \le (1+|m_0|)^2$: $|\tilde c| = (|s|/r)\omega \le \omega$ and $\beta b^2/r^2 = 1 - \omega^2$, so, using
+    $1-s^2/r^2\le1$, $U \le (\omega + |m_0|)^2 + (1 - \omega^2)/2$, which is nondecreasing in $\omega\in[0,1]$ and equals
+    $(1+|m_0|)^2$ at $\omega=1$.
   \item $U \le G_H(s) + 2(1 + |m_0|)(1 - r^2)$: $(\tilde c - m_0)^2 - (sa - m_0)^2 = (\tilde c - sa)(\tilde c + sa - 2m_0)$
     with $|\tilde c - sa| = |\tilde c|(1 - r^2) \le 1 - r^2$ and $|\tilde c + sa - 2m_0| \le 2(1 + |m_0|)$; and
     $(1 - s^2/r^2)\beta b^2/(2r^2) \le (1 - s^2)b^2/2$, as $\beta \le r^2 \le 1$.
 \end{itemize}
-So $r^{-1}U = U + (r^{-1} - 1)U \le Z := G_H(s) + 2(1 + |m_0|)(1 - r^2) + (r^{-1} - 1)\Psi(a/r)$. Since $Z \ge 0$ for
+So $r^{-1}U = U + (r^{-1} - 1)U \le Z := G_H(s) + 2(1 + |m_0|)(1 - r^2) + (r^{-1} - 1)(1+|m_0|)^2$. Since $Z \ge 0$ for
 $|s| \le 1$, we get $\overline G_H(s) \le \E Z = G_H(s) + \Errt(\psi)$, using $\E(1 - r^2) = b^2(1-\E\beta)=b^2\frac{d-3}{d-1}$.
 \end{proof}
 
@@ -503,25 +497,10 @@ $\varphi(a) \le \varphi(0) = C_d - 1$.
 \end{proof}
 
 \begin{proof}[Proof of Lemma~\ref{lem:Err} for $d\ge4$]
-By Lemma~\ref{lem:avg} it suffices to show $\Errt(\psi_H)\le(\Lambda_d(m_0)-A_d)\kappa_H$. Now
-$\Psi(\omega)=m_0^2+\frac12+2|m_0|\omega+\frac12\omega^2$, so by Lemma~\ref{lem:R} and the definition of $\chi_{i,d}$
-(note $1-a=\kappa_H$),
-\[
-\E\bigl[(r^{-1}-1)\Psi(a/r)\bigr]\le\Bigl(\bigl(m_0^2+\tfrac12\bigr)(C_d-1)+2|m_0|\chi_{1,d}+\tfrac12\chi_{2,d}\Bigr)\kappa_H;
-\]
-with $b^2 \le 2\kappa_H$ the second term of $\Errt(\psi_H)$ is at most $4(1+|m_0|)\frac{d-3}{d-1}\kappa_H$, and the sum is
-$(\Lambda_d(m_0) - A_d)\kappa_H$.
+By Lemma~\ref{lem:avg} it suffices to show $\Errt(\psi_H)\le(\Lambda_d(m_0)-A_d)\kappa_H$. By Lemma~\ref{lem:R},
+$(1+|m_0|)^2\E[r^{-1}-1]\le(1+|m_0|)^2(C_d-1)\kappa_H$; with $b^2 \le 2\kappa_H$ the second term of $\Errt(\psi_H)$ is at most
+$4(1+|m_0|)\frac{d-3}{d-1}\kappa_H$, and the sum is $(\Lambda_d(m_0) - A_d)\kappa_H$.
 \end{proof}
-
-As $(a/r)^i\le1$, Lemma~\ref{lem:R} also gives $\chi_{i,d}\le C_d-1$, so
-$\Lambda_d(m)\le\Lambda^{\mathrm h}_d(m):=A_d+(1+|m|)^2(C_d-1)+4(1+|m|)\frac{d-3}{d-1}$, which involves only $C_d$; we use
-$\Lambda^{\mathrm h}_d$ for all $d\ge3$, with $\Lambda^{\mathrm h}_3=A_3=\Lambda_3$. For the lower
-bound on $\chi_{i,d}$: as $1-r=(1-\beta)(1-a^2)/(1+r)$, the quotient in its definition is
-$\E\bigl[(1-\beta)(1+a)(a/r)^i/(r(1+r))\bigr]$, whose integrand is at most $1/a$ (as $r\ge a$) and tends to $1-\beta$ as
-$a\to1$; by dominated convergence (the integrand is at most $2$ for $a\ge1/2$) the quotient tends to
-$\E(1-\beta)=(d-3)/(d-1)$, so $\chi_{i,d}\ge(d-3)/(d-1)$. This bound is not used in the proofs; it shows that the error
-term is genuinely of order $\kappa_H$, and that the bound obtained in the proof of Lemma~\ref{lem:chi} is
-nearly sharp for $d=4$ ($1/3\le\chi_{i,4}\le0.33488$).
 
 \subsection{Proof of Theorem~A}
 
@@ -542,9 +521,8 @@ $K\rho(P)\ge1+c_d$ for every $P$. For $d=2,3$, $\Lambda_d(1)=A_d$ and an exact r
 $g_2(1.0535/3)-0.0535\approx8.1\cdot10^{-5}>0$ and $g_3(1.0714/4)-0.0714\approx9.8\cdot10^{-5}>0$, so $c_2>0.0535$ and
 $c_3>0.0714$ (in fact $c_2<0.0536$ and $c_3<0.0715$). In general,
 $c_d\ge6/(24\Lambda_d(1)+17)$: $c_d<g_d(0)\le1/(3A_d)<1/9$, so $(1+c_d)/(d+1)\le1/2$ and
-$c_d\ge g_d(1/2)=\frac{1/4}{\Lambda_d(1)+17/24}$. For $d\ge3$, as
-$\Lambda_d(1)\le\Lambda^{\mathrm h}_d(1)=A_d+4(C_d-1)+8\frac{d-3}{d-1}$, also $c_d\ge6/(24\Lambda^{\mathrm h}_d(1)+17)$, which
-involves only $\Gamma$-values.
+$c_d\ge g_d(1/2)=\frac{1/4}{\Lambda_d(1)+17/24}$. Here
+$\Lambda_d(1)=A_d+4(C_d-1)+8\frac{d-3}{d-1}$ involves only $\Gamma$-values.
 
 For $n=d$ there is at most one hyperplane, $\{\ip xu=m\}$ with $|m|\le1$, and the point $-\operatorname{sign}(m)u$ of the
 ball (either sign if $m=0$) is at distance $1+|m|\ge1$ from it, so $\rho\ge1$; the $d$ affinely independent points
@@ -868,8 +846,10 @@ shrinking to the centre has $\liminf\rho\ge\sin(6.3396^\circ)>0.11042$, more tha
 \end{proposition}
 
 \begin{proof}
-The lower bounds are a branch-and-bound computation in exact integer arithmetic, described with its soundness argument in
-Appendix~\ref{app:cert}; the upper bounds are the largest gaps of explicit configurations, evaluated in interval
+If three of the six points are collinear or two spanned lines are parallel, there are at most $14$ directions, so the
+largest gap is at least $180^\circ/14>12.857^\circ$; similarly for five points ($9$ directions, $20^\circ$). The computer is
+needed only for configurations with $\binom n2$ distinct directions. The lower bounds are a branch-and-bound computation in
+exact integer arithmetic, described with its soundness argument in Appendix~\ref{app:cert}; the upper bounds are the largest gaps of explicit configurations, evaluated in interval
 arithmetic. The consequence follows from Lemma~\ref{lem:cluster}.
 \end{proof}
 
@@ -1219,18 +1199,16 @@ result might show where better constructions must be sought.
 
 \section*{Computations}
 
-Two results depend on a computer: Proposition~\ref{prop:gamma6} on $\gamma_5$ and $\gamma_6$ (Appendix~\ref{app:cert}), which no
-other result uses, and Lemma~\ref{lem:chi}, and through it the values $q_4\ge0.0603$, $q_5\ge0.0522$, $q_6\ge0.0478$,
-$q_7\ge0.045$, $L_4\ge25.44$ and $L_5\ge126.26$ (marked $\dagger$ in Table~\ref{tab:bounds}); it is an exact rational
-computation with directed rounding. Everything else, including $q_4\ge0.05885$ and $q_5\ge0.04968$, is proved by hand; the
-values $c_2>0.0535$ and $c_3>0.0714$ in Theorem~A are two short rational computations. The finite examples come with one
+Only Proposition~\ref{prop:gamma6}, on $\gamma_5$ and $\gamma_6$ (Appendix~\ref{app:cert}), depends on a computer, and no other
+result uses it; for configurations with three collinear points or two parallel spanned lines it is proved by hand.
+Everything else is proved by hand; the values $c_2>0.0535$ and $c_3>0.0714$ in Theorem~A and the table of
+Proposition~\ref{prop:A-qd} are short rational computations. The finite examples come with one
 representation of every residue (Table~\ref{tab:seed} and Appendix~\ref{app:examples}), so each is checked by additions;
 the sets for $d=3,4,5$ were found by computer search.
 
 The repository \url{https://github.com/michael-werman/planks} holds exact re-checks, each with its command, parameters,
 runtime and output:
-\nolinkurl{certificates/qd/} for Lemma~\ref{lem:chi}, Proposition~\ref{prop:A-qd} with Table~\ref{tab:qd}, $L_4$, $L_5$ and
-$c_2$, $c_3$;
+\nolinkurl{certificates/qd/} for Proposition~\ref{prop:A-qd} with Table~\ref{tab:qd}, $L_4$, $L_5$ and $c_2$, $c_3$;
 \nolinkurl{certificates/gamma6_gamma5/} for Proposition~\ref{prop:gamma6} (with independent re-checks);
 \nolinkurl{certificates/hexagon_and_gamma5_exact/} for the hexagon ($\rho^2$ exact in $\Q(\sqrt3)$) and the $\gamma_5$
 configuration;
@@ -1242,123 +1220,80 @@ Proposition~\ref{prop:B-blowup}(b) and are not used in any proof.
 % TODO (author): archive a fixed version (git tag or Zenodo DOI) and cite it here instead of the repository URL.
 The floating-point explorations mentioned in the text (the size scans and polygons in Section~\ref{sec:small}, in
 \nolinkurl{experiments/polygons/}; the thin disc in Section~\ref{sec:convex}, in \nolinkurl{experiments/thin_disc/}; Open
-problems~1--2; and $q^{\mathrm h}_d$ in Appendix~\ref{app:qd}) are not used in any proof.
+problems~1--2; and $q_d$ for large $d$ in Appendix~\ref{app:qd}) are not used in any proof.
 
 \appendix
 
 \section{\texorpdfstring{The constants $q_d$ for $d\ge4$}{The constants q\_d for d >= 4}}\label{app:qd}
 
-Here $d \ge 4$ (for $d=3$, $q_3=1/12>0.08$). Since $\Lambda_d$ and $\Lambda^{\mathrm h}_d$ depend only on $|m|$, the minima
-below may be taken over $m \in [0, 1]$, where $1 + |m| = 1 + m$. Recall (Section~\ref{sec:err}) that
-$(d-3)/(d-1)\le\chi_{i,d}\le C_d-1$.
-
-\begin{lemma}[Computer-assisted]\label{lem:chi}
-For $d=4,5,6,7$, $(\chi_{1,d},\chi_{2,d})$ is at most $(0.34,0.34)$, $(0.53,0.51)$, $(0.67,0.61)$ and $(0.80,0.69)$,
-respectively.
-\end{lemma}
-
-\begin{proof}
-Let $\varkappa=(d-3)/2$. With $y=r$ as in the proof of Lemma~\ref{lem:R},
-$\varphi_i(a):=\E[(r^{-1}-1)(a/r)^i]/(1-a)=2\varkappa a^i\mathcal I_i(a)/D(a)$ for $i=0,1,2$, where
-$\mathcal I_i(a)=\int_a^1f(y)y^{-i}\,dy$, $f(y)=(1-y)^\varkappa(1+y)^{\varkappa-1}$ and $D(a)=(1-a)(1-a^2)^\varkappa$; $\varphi_0$ is the
-function $\varphi$ of Lemma~\ref{lem:R}. Here $(\log f)'(y)=-(1+(2\varkappa-1)y)/(1-y^2)<0$ on $(0,1)$, as $\varkappa\ge1/2$;
-so $f$ and $f(y)y^{-i}$ are decreasing, and so are $\mathcal I_i$ and $D$. Let $a_0=0$ and
-$a_{g+1}=a_g+\min(1/2000,(1-a_g)/400)$, rounded down to a multiple of $10^{-30}$, and let $a_*=a_G$ be the first of these
-$\ge0.99$ (for $d=4$) or $\ge0.995$ (for $d\ge5$); $a_*$ is printed exactly in the log.
-\begin{itemize}
-  \item On a cell $[a_g,a_{g+1}]$ with $g\ge1$, $\varphi_i\le2\varkappa a_{g+1}^i\mathcal I_i(a_g)/D(a_{g+1})$.
-  \item At $a=0$ the quotient defining $\chi_{i,d}$ is $0$ ($i\ge1$). On $(0,a_1]$,
-    $a^i\mathcal I_i(a)\le\int_a^{a_1}f+a_1^i\mathcal I_i(a_1)\le a_1+a_1^i\mathcal I_i(a_1)$ (as $f\le1$ and $(a/y)^i\le1$), and
-    $D(a)\ge D(a_1)$.
-  \item On $[a_*,1)$, $\varphi_i\le\varphi_0(a)\le\varphi_0(a_*)=2\varkappa\mathcal I_0(a_*)/D(a_*)$, as $(a/r)^i\le1$ and $\varphi_0$
-    is nonincreasing (Lemma~\ref{lem:R}).
-\end{itemize}
-The integrals $\mathcal I_i(a_g)$, $i=0,1,2$, are bounded above by left Riemann sums of the decreasing integrands on the same
-grid, continued past $a_*$ by the same rule to a last node $y_L$ with $1-y_L\le10^{-9}$, plus $f(y_L)y_L^{-i}(1-y_L)$ for
-the piece $[y_L,1]$; $D$ is bounded below at the grid points. A computer evaluates these bounds in exact rational
-arithmetic: square roots and the results of the products and sums are rounded to multiples of $10^{-30}$ in the safe direction (the quotients inside the Riemann sums are rounded up, and the final quotients are exact). All bounds are below the stated values (\nolinkurl{certificates/qd/check_chi.py}):
-the computed bounds for $(\chi_{1,d},\chi_{2,d})$ are about $(0.33488,0.33488)$, $(0.52202,0.50273)$, $(0.66736,0.60492)$ and
-$(0.79085,0.68471)$ for $d=4,5,6,7$. For $d=4$ the tail bound decides the result, and $1/3\le\chi_{i,4}\le0.33488$.
-\end{proof}
+Here $d \ge 4$ (for $d=3$, $q_3=1/12>0.08$). Since $\Lambda_d$ depends only on $|m|$, the minimum defining $q_d$ may be
+taken over $m \in [0, 1]$.
 
 \begin{proposition}\label{prop:A-qd}
 For every $d \ge 3$, $q_d \ge 0.08/\sqrt{d-2}$ (for $d=3$ this follows from $q_3=1/12$), and
-$\liminf_{d\to\infty}q_d\sqrt{d-2}\ge1/(2\sqrt{2\pi})$. Moreover, $q_4 \ge 0.05885$ and $q_5 \ge 0.04968$; with
-Lemma~\ref{lem:chi}, $q_4\ge0.0603$, $q_5\ge0.0522$, $q_6\ge0.0478$ and $q_7\ge0.045$.
+$\liminf_{d\to\infty}q_d\sqrt{d-2}\ge1/(2\sqrt{2\pi})$. Moreover, $q_4 \ge 0.05885$ and $q_5 \ge 0.04968$.
 \end{proposition}
 
 \begin{proof}
-\emph{Preliminaries.} $\Lambda_d(m) \ge A_d > 0$, since $C_d\ge1$ and $\chi_{i,d}\ge0$; and
-$\Lambda^{\mathrm h}_d\ge\Lambda_d$, since $\chi_{i,d}\le C_d-1$ (Section~\ref{sec:err}). So for $c^*, s^* > 0$, with $\Lambda=\Lambda_d$ or $\Lambda=\Lambda^{\mathrm h}_d$,
+\emph{The criterion.} $\Lambda_d(m)\ge A_d>0$. So for $c^*, s^* > 0$, if $\Lambda_d$ is replaced by an upper bound (for
+instance by replacing $C_d$ by an upper bound, as $\Lambda_d$ increases with $C_d$),
 \begin{equation}\label{eq:A-qd-crit}
-  s^*(1/3 + m^2) - c^*\Lambda(m) \ge 0 \text{ for all } m \in [0, 1]
+  s^*(1/3 + m^2) - c^*\Lambda_d(m) \ge 0 \text{ for all } m \in [0, 1]
   \quad\Longrightarrow\quad q_d \ge c^*/s^*.
 \end{equation}
-$\Lambda$ increases with $C_d$ and the $\chi_{i,d}$, so in \eqref{eq:A-qd-crit} they may be replaced by upper bounds; with
-$\chi_{i,d}$ replaced by $C_d-1$, $\Lambda_d$ becomes $\Lambda^{\mathrm h}_d$. Write
-$\Lambda(m) = \alpha_2 m^2 + \alpha_1 m + \alpha_0$, where $\alpha_2 = C_d - 1$, and $\alpha_1 = 2\chi_{1,d} + 4\frac{d-3}{d-1}$,
-$\alpha_0 = A_d + (C_d - 1)/2+\chi_{2,d}/2 + 4\frac{d-3}{d-1}$ for $\Lambda_d$ (for $\Lambda^{\mathrm h}_d$, put $\chi_{i,d}=C_d-1$).
-The left side of \eqref{eq:A-qd-crit} is the quadratic $h(m) = h_2m^2 + h_1m + h_0$ with $h_2 = s^* - c^*\alpha_2$,
-$h_1 = -c^*\alpha_1$, $h_0 = s^*/3 - c^*\alpha_0$; it is $\ge 0$ on $\R$ when $h_2 > 0$ and $h_1^2 - 4h_2h_0 < 0$. We use
-$\pi < 3.1416$ and $A_d = 3 + 2/(d-1)$.
+Write $\Lambda_d(m) = \alpha_2 m^2 + \alpha_1 m + \alpha_0$ with $\alpha_2 = C_d - 1$, $\alpha_1 = 2(C_d-1) + 4\frac{d-3}{d-1}$ and
+$\alpha_0 = A_d + (C_d - 1) + 4\frac{d-3}{d-1}$. The left side of \eqref{eq:A-qd-crit} is the quadratic
+$h(m) = h_2m^2 + h_1m + h_0$ with $h_2 = s^* - c^*\alpha_2$, $h_1 = -c^*\alpha_1$, $h_0 = s^*/3 - c^*\alpha_0$; it is $\ge 0$ on
+$\R$ when $h_2 > 0$ and $h_1^2 - 4h_2h_0 < 0$. We use $\pi < 3.1416$ and $A_d = 3 + 2/(d-1)$.
 
 \emph{Small $d$.} From $\Gamma(\frac32) = \sqrt\pi/2$ and $\Gamma(\frac52) = 3\sqrt\pi/4$: $C_4 = \pi/2$, $C_5 = 2$,
-$C_6 = 3\pi/4$, $C_7 = 8/3$. With $C_d$ and $\chi_{i,d}$ replaced by the stated bounds (the first four rows use
-$\Lambda^{\mathrm h}_d$, the last four use $\Lambda_d$ and Lemma~\ref{lem:chi}), Table~\ref{tab:qd} gives the quadratics.
+$C_6 = 3\pi/4$, $C_7 = 8/3$. With $C_d$ replaced by the bounds in Table~\ref{tab:qd}, the quadratics there have $h_2>0$ and
+negative discriminant.
 \begin{table}[ht]
 \centering
-\caption{Quadratics certifying $q_d\ge c^*/s^*$ for $d=4,\dots,7$. In the $\chi$ columns, ``bound${}-1$'' means the bound
-for $C_d$ minus $1$; the columns give upper bounds for $C_d$, $\chi_{1,d}$, $\chi_{2,d}$.}\label{tab:qd}
+\caption{Quadratics certifying $q_d\ge c^*/s^*$ for $d=4,\dots,7$.}\label{tab:qd}
 \footnotesize
-\begin{tabular}{cccccccccc}
+\begin{tabular}{cccccccc}
 \toprule
-$d$ & $C_d\le$ & $\chi_{1,d}\le$ & $\chi_{2,d}\le$ & $c^*$ & $s^*$ & $h_2$ & $h_1$ & $h_0$ & $h_1^2 - 4h_2h_0$\\
+$d$ & $C_d\le$ & $c^*$ & $s^*$ & $h_2$ & $h_1$ & $h_0$ & $h_1^2 - 4h_2h_0$\\
 \midrule
-4 & $1.5708$ & bound${}-1$ & bound${}-1$ & $0.05885$ & $1$ & $0.966408$ & $-0.145650$ & $0.005492$ & $-0.0000152$\\
-5 & $2$ & bound${}-1$ & bound${}-1$ & $0.04968$ & $1$ & $0.950320$ & $-0.198720$ & $0.010413$ & $-0.0000944$\\
-6 & $2.3562$ & bound${}-1$ & bound${}-1$ & $0.08$ & $2$ & $1.891504$ & $-0.408992$ & $0.094171$ & $-0.545$\\
-7 & $8/3$ & bound${}-1$ & bound${}-1$ & $0.08$ & $2.236$ & $2.102667$ & $-0.480000$ & $0.132000$ & $-0.880$\\
-\midrule
-4 & $1.5708$ & $0.34$ & $0.34$ & $0.0603$ & $1$ & $0.965581$ & $-0.121404$ & $0.004373$ & $-0.00215$\\
-5 & $2$ & $0.53$ & $0.51$ & $0.0522$ & $1$ & $0.947800$ & $-0.159732$ & $0.006822$ & $-0.000351$\\
-6 & $2.3562$ & $0.67$ & $0.61$ & $0.0478$ & $1$ & $0.935174$ & $-0.178772$ & $0.009101$ & $-0.00209$\\
-7 & $8/3$ & $0.80$ & $0.69$ & $0.045$ & $1$ & $0.925000$ & $-0.192000$ & $0.010308$ & $-0.00128$\\
+4 & $1.5708$ & $0.05885$ & $1$ & $0.966408$ & $-0.145650$ & $0.005492$ & $-0.0000152$\\
+5 & $2$ & $0.04968$ & $1$ & $0.950320$ & $-0.198720$ & $0.010413$ & $-0.0000944$\\
+6 & $2.3562$ & $0.08$ & $2$ & $1.891504$ & $-0.408992$ & $0.094171$ & $-0.545$\\
+7 & $8/3$ & $0.08$ & $2.236$ & $2.102667$ & $-0.480000$ & $0.132000$ & $-0.880$\\
 \bottomrule
 \end{tabular}
 \end{table}
-The $h_i$ are exact rationals rounded to six decimal places (error at most $5\cdot10^{-7}$) and the discriminants to
-three significant figures; all signs are exact, and \nolinkurl{certificates/qd/check_qd.py} compares every entry with the
-exact value. Since $2.236 \le \sqrt5$, this gives $q_4 \ge 0.05885 \ge 0.08/\sqrt2$, $q_5 \ge 0.04968 \ge 0.08/\sqrt3$ (as
-$2 \cdot 0.05885^2$ and $3 \cdot 0.04968^2$ exceed $0.0064$), $q_6 \ge 0.08/2$ and $q_7 \ge 0.08/\sqrt5$, by hand; the last
-four rows give the computer-assisted bounds.
+The $h_i$ are exact rationals rounded to six decimal places (error at most $5\cdot10^{-7}$) and the discriminants to three
+significant figures; all signs are exact (\nolinkurl{certificates/qd/check_qd.py} re-checks every entry). Since
+$2.236 \le \sqrt5$, this gives $q_4 \ge 0.05885 \ge 0.08/\sqrt2$, $q_5 \ge 0.04968 \ge 0.08/\sqrt3$ (as $2 \cdot 0.05885^2$ and
+$3 \cdot 0.04968^2$ exceed $0.0064$), $q_6 \ge 0.08/2$ and $q_7 \ge 0.08/\sqrt5$.
 
 \emph{All $d \ge 8$ at once.} Put $x = \sqrt{d-2} \ge \sqrt6$.
 \begin{enumerate}[label=(\alph*)]
   \item $C_d - 1 \le C_d \le \sqrt{\pi/2}\, x$: with $y = (d-2)/2$, log-convexity of $\Gamma$ (H\"older) gives
     $\Gamma(y + \frac12) \le \Gamma(y)^{1/2}\Gamma(y+1)^{1/2} = \sqrt y\,\Gamma(y)$, so $C_d \le \sqrt{\pi y}$.
   \item $A_d/x = (3d-1)/((d-1)\sqrt{d-2}) \le 23/(7\sqrt6)$, as $3 + 2/(d-1)$ and $1/\sqrt{d-2}$ decrease.
-  \item $\frac{d-3}{d-1}\cdot\frac1x = (d-3)/((d-1)\sqrt{d-2}) \le 5/(7\sqrt6)$: squared, this is $294(d-3)^2 \le 25(d-1)^2(d-2)$, and
-    with $f = d - 8 \ge 0$ the difference is $25f^3 + 206f^2 + 385f \ge 0$.
+  \item $\frac{d-3}{d-1}\cdot\frac1x = (d-3)/((d-1)\sqrt{d-2}) \le 5/(7\sqrt6)$: squared, this is $294(d-3)^2 \le 25(d-1)^2(d-2)$,
+    and with $f = d - 8 \ge 0$ the difference is $25f^3 + 206f^2 + 385f \ge 0$.
   \item $1/\sqrt6 \le 0.40825$ and $\sqrt{\pi/2} \le 1.2534$ ($0.40825^2 \ge 1/6$, $1.2534^2 > 1.5708$).
 \end{enumerate}
-We use $\Lambda=\Lambda^{\mathrm h}_d$ and, for simplicity, replace $\alpha_2=C_d-1$ by $C_d$; this loses too much for
-$d=6,7$, which is why these are in the table, and (b), (c) are evaluated at $d=8$. So
-$\Lambda^{\mathrm h}_d(m)/x \le \frac{23}{7}(0.40825) + 1.2534(1+m)^2 + \frac{20}{7}(0.40825)(1+m)$, and
-\eqref{eq:A-qd-crit} with $s^* = x$, $c^* = 0.08$ follows from $h(m) \ge 0$ for the quadratic with
-$h_2 = 1 - 0.08 \cdot 1.2534 = 0.899728$, $h_1 = -0.08(2 \cdot 1.2534 + \frac{20}{7} \cdot 0.40825) = -0.2938582\ldots$ and
-$h_0 = \frac13 - 0.08(\frac{23}{7} \cdot 0.40825 + 1.2534 + \frac{20}{7} \cdot 0.40825) = 0.0324356\ldots$, whose
-discriminant is $0.0863526\ldots - 0.1167329\ldots < 0$.
+Replacing $\alpha_2=C_d-1$ by $C_d$ for simplicity (this loses too much for $d=6,7$, which is why these are in the table),
+(a)--(d), with (b), (c) evaluated at $d=8$, give
+$\Lambda_d(m)/x \le \frac{23}{7}(0.40825) + 1.2534(1+m)^2 + \frac{20}{7}(0.40825)(1+m)$, and \eqref{eq:A-qd-crit} with
+$s^* = x$, $c^* = 0.08$ follows from $h(m) \ge 0$ for the quadratic with $h_2 = 1 - 0.08 \cdot 1.2534 = 0.899728$,
+$h_1 = -0.08(2 \cdot 1.2534 + \frac{20}{7} \cdot 0.40825) = -0.2938582\ldots$ and
+$h_0 = \frac13 - 0.08(\frac{23}{7} \cdot 0.40825 + 1.2534 + \frac{20}{7} \cdot 0.40825) = 0.0324356\ldots$, whose discriminant is
+$0.0863526\ldots - 0.1167329\ldots < 0$.
 
-\emph{The limit.} By (a)--(c), uniformly in $m\in[0,1]$,
-$\Lambda^{\mathrm h}_d(m)/x\le(1+m)^2\bigl(\sqrt{\pi/2}+8/x\bigr)$, as $A_d\le4$, $\frac{d-3}{d-1}\le1$ and
-$1\le1+m\le(1+m)^2$. Hence
-$\liminf_dq_d\sqrt{d-2}\ge\liminf_d\min_m x(1/3+m^2)/\Lambda^{\mathrm h}_d(m)\ge\sqrt{2/\pi}\min_m(1/3+m^2)/(1+m)^2$, and the
-last minimum is $1/4$, at $m=1/3$; this gives $1/(2\sqrt{2\pi})\approx0.1995$.
+\emph{The limit.} By (a)--(c), uniformly in $m\in[0,1]$, $\Lambda_d(m)/x\le(1+m)^2\bigl(\sqrt{\pi/2}+8/x\bigr)$, as $A_d\le4$,
+$\frac{d-3}{d-1}\le1$ and $1\le1+m\le(1+m)^2$. Hence
+$\liminf_dq_d\sqrt{d-2}\ge\sqrt{2/\pi}\min_m(1/3+m^2)/(1+m)^2$, and the minimum is $1/4$, at $m=1/3$; this gives
+$1/(2\sqrt{2\pi})\approx0.1995$.
 \end{proof}
 
-In floating point (computing $\chi_{i,d}$ numerically where needed), $q^{\mathrm h}_d\sqrt{d-2}$, with $q^{\mathrm h}_d=\min_m(1/3+m^2)/\Lambda^{\mathrm h}_d(m)$, is about $0.0832$ at
-$d=4$ and increases towards the limit $1/(2\sqrt{2\pi})$ (as $C_d/\sqrt{d-2}\to\sqrt{\pi/2}$) over $4\le d\le2000$ (we do not prove this); the true $q_d$ is larger, by
-about $3\%$ at $d=4$ and $21\%$ at $d=20$.
+In floating point, $q_d\sqrt{d-2}$ is about $0.0832$ at $d=4$ and increases towards the limit $1/(2\sqrt{2\pi})$ (as
+$C_d/\sqrt{d-2}\to\sqrt{\pi/2}$) over $4\le d\le2000$; we do not prove this.
 
 \section{Proof of Proposition~\ref{prop:B-blowup}(b)}\label{app:blowup}
 
