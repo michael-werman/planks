@@ -16,7 +16,7 @@ on $\Omega$, and for $1\le j\le d-1$ let $\rho_{\Omega,j}^{(n)}$ be the largest 
 $j$-flat spanned by $j+1$ of them. We prove that $n^{j+1}(\rho_{\Omega,j}^{(n)})^{d-j}/\log n$ converges almost surely to
 $(j+1)!\,(j+1)d/((d-j)\min_\Omega h_f)$, where $h_f(z)=\lim_{t\to0}t^{-(d-j)}\Pr(\dist(z,F)<t)$ for the flat $F$ through $j+1$
 independent points with density $f$, and that the points of $\Omega$ farthest from the spanned flats approach the set of
-minimizers of $h_f$ on $\Omega$. The threshold is the one predicted for independent flats, although the spanned flats are dependent: a sample point
+minimizers of $h_f$ on $\Omega$; if $f$ is Lipschitz on $\Omega$, the convergence holds at the rate $O(\log\log n/\log n)$. The threshold is the one predicted for independent flats, although the spanned flats are dependent: a sample point
 near a test point lies on many flats near it, and for $j<d/2$ these clumps would dominate the pair term in Janson's
 inequality. The proof removes them by a restriction on sub-tuples, and otherwise uses Poissonization and the inequalities of
 Harris and Janson. For uniform points in a ball the constant is explicit; for example, it is $54$ for planes and $10$ for lines
@@ -35,7 +35,8 @@ $j+1$ of them can a point of $\Omega$ be? This is the \emph{covering radius} $\r
 the point set $P$ (Section~\ref{sec:results}). We study it for random points: $X_1,\dots,X_n$ are i.i.d.\ with a density $f$
 continuous on $\Omega$, and $\rho_{\Omega,j}^{(n)}=\rho_{\Omega,j}(\{X_1,\dots,X_n\})$. Theorem~\ref{thm:main} shows that
 $n^{j+1}(\rho_{\Omega,j}^{(n)})^{d-j}/\log n$ converges almost surely to a constant $c_f(\Omega)$, the reciprocal of the minimum over
-$\Omega$ of an integral-geometric profile of $f$, up to a factor depending only on $d$ and $j$. For comparison, the
+$\Omega$ of an integral-geometric profile of $f$, up to a factor depending only on $d$ and $j$; if $f$ is Lipschitz on $\Omega$, the error is
+$O(\log\log n/\log n)$ (Theorem~\ref{thm:rate}). For comparison, the
 $t$-neighbourhood of a $j$-flat meets $\Omega$ in volume at most $Ct^{d-j}$, so every $n$-point set $P\subset\Omega$ has
 $\rho_{\Omega,j}(P)\ge c\,n^{-(j+1)/(d-j)}$, with $c>0$ depending on $\Omega$, $d$ and $j$: random points lose at most a factor
 $O((\log n)^{1/(d-j)})$ almost surely against the best configurations.
@@ -101,7 +102,22 @@ i.i.d.\ sequence with a density $f$ that vanishes outside $\Omega$ and is contin
 \end{enumerate}
 \end{theorem}
 
-Part (b) says that every deepest point is close to $M_f(\Omega)$, not that the deepest points fill $M_f(\Omega)$.
+Part (b) says that every deepest point is close to $M_f(\Omega)$, not that the deepest points fill $M_f(\Omega)$. Under a mild extra
+assumption, part (a) holds with a rate.
+
+\begin{theorem}[Rate]\label{thm:rate}
+If, in addition to the hypotheses of Theorem~\ref{thm:main}, $f$ is Lipschitz on $\Omega$, then there is $K$ such that almost surely, for all
+large $n$,
+\[
+  \Bigl|\frac{n^{j+1}(\rho_{\Omega,j}^{(n)})^{d-j}}{\log n}-c_f(\Omega)\Bigr|\le K\,\frac{\log\log n}{\log n}.
+\]
+\end{theorem}
+
+The order $\log\log n/\log n$ is the natural one: in comparable coverage problems the next term after a multiple of $\log n$ is
+a multiple of $\log\log n$ (Section~\ref{sec:open}); if that multiple is nonzero here, the bound is sharp up to the constant.
+Lipschitz continuity is used only through Lemma~\ref{lem:quant}; H\"older continuity of any order $\beta\in(0,1]$ suffices, with
+$r_n=(\log n)^{-1/\theta}$, $\theta=\min(\beta,j/d)$, in the proof of Proposition~\ref{prop:lower-rate}. No rate for (b) follows without information
+on how $h_f$ grows away from $M_f(\Omega)$.
 
 \begin{remark}[Hypotheses and extensions]\label{rem:Lambda}
 The density may vanish on open subsets of $\Omega$ and may jump at $\partial\Omega$. Continuity of $f$ on $\Omega$ is used only for its
@@ -118,8 +134,8 @@ about $\exp(-\binom n{j+1}h_f(x)\eps^{d-j})$; by linearity of expectation this m
 at distance $r\gg\eps$, a flat near one of them is near the other with conditional probability $O((\eps/r)^{d-j})$
 (Lemma~\ref{lem:ig}(b)), so about $\eps^{-d}=n^{d(j+1)/(d-j)+o(1)}$ points near a minimizer of $h_f$ behave independently, and
 $n^{d(j+1)/(d-j)}\exp(-\binom n{j+1}m_f(\Omega)\eps^{d-j})=1$ gives, asymptotically, $\eps^{d-j}=c_f(\Omega)\log n/n^{j+1}$. Section~\ref{sec:proof} makes
-this rigorous after Poissonization (Lemma~\ref{lem:fam}, Propositions~\ref{prop:upper} and~\ref{prop:lower}). No rate of
-convergence is obtained; the next-order correction is discussed in Section~\ref{sec:open}.
+this rigorous after Poissonization (Lemma~\ref{lem:fam}, Propositions~\ref{prop:upper} and~\ref{prop:lower}). Theorem~\ref{thm:rate}
+quantifies this; the next-order correction is discussed in Section~\ref{sec:open}.
 
 \begin{corollary}[Balls]\label{cor:ball}
 Let $\Omega=\ball^d$ be the unit ball and $f$ uniform, let $a=d-j$ and $\varpi=\frac{j(d+1)}2$, and let $\mathrm B(\alpha_1,\alpha_2)=\int_0^1t^{\alpha_1-1}(1-t)^{\alpha_2-1}\,dt$ be
@@ -276,6 +292,73 @@ of $L_1$, $\dist(o,L+P_{L^\perp}z)=|P_{L^\perp}(o-z)|<r_0/2$, so $(L+P_{L^\perp}
 $g_L(P_{L^\perp}z)>0$. As rotations act transitively on $G(d,j)$, the rotated copies of $\mathcal V$ form an open cover of the compact space
 $G(d,j)$; finitely many of them cover it, and all have measure $\nu_j(\mathcal V)$ by rotation invariance, so $\nu_j(\mathcal V)>0$ and
 $h_f(z)>0$.
+\end{proof}
+
+\begin{lemma}[Quantitative profile]\label{lem:quant}
+Assume, in addition, that $f$ is Lipschitz on $\Omega$: $|f(x)-f(y)|\le\Lambda_f|x-y|$ for $x,y\in\Omega$. Then there is $C$,
+depending only on $d$, $j$, $\Omega$ (through its diameter and inradius), $f_{\max}$ and $\Lambda_f$, such that for all $z,z'\in\R^d$ and $0<t\le1$,
+\begin{enumerate}
+\item[(a)] $\bigl|t^{-a}\Pr(\dist(z,F)<t)-h_f(z)\bigr|\le Ct^{j/d}$;
+\item[(b)] $|h_f(z)-h_f(z')|\le C|z-z'|^{j/d}$ if $|z-z'|\le1$.
+\end{enumerate}
+\end{lemma}
+
+The exponent $j/d$ is not optimal; any positive exponent suffices for the application, since $t$ will be polynomially
+small in $n$. If $f$ is only $\beta$-H\"older on $\Omega$, $\beta\in(0,1]$, the same proof gives the exponent $\min(\beta,j/d)$.
+
+\begin{proof}
+Let $S_t=\{x\in\R^d:\dist(x,\partial\Omega)\le t\}$, the closed $t$-neighbourhood of $\partial\Omega$, and
+$\Omega^{(s)}=\Omega+s\ball^d=\{x:\dist(x,\Omega)\le s\}$ for $s>0$.
+
+\emph{Step 1 (one section).} Fix $L\in G(d,j)$, $p\in L^\perp$ and $q\in L^\perp$ with $|q|\le t\le1$. We show
+\begin{equation}\label{eq:quant-section}
+  |g_L(p+q)-g_L(p)|\le C\,t+C\vol_j\bigl((p+L)\cap S_t\bigr).
+\end{equation}
+For $x\in\R^d$, $|f(x+q)-f(x)|\le\Lambda_f|q|\,\ind\{x\in\Omega^{(1)}\}+f_{\max}\ind\{x\in S_t\}$: if $x$ and $x+q$ both lie in
+$\Omega$ this is the Lipschitz bound; if exactly one of them does, the segment between them meets $\partial\Omega$, so
+$\dist(x,\partial\Omega)\le|q|\le t$; if neither does, both values are $0$. Writing the difference of the products
+$\prod_if(\ell_i+p+q)$ and $\prod_if(\ell_i+p)$ as a telescoping sum of $j+1$ terms, each a product of $j$ factors bounded
+by $f_{\max}$, each vanishing unless the corresponding $\ell_k+p$ lies in $\Omega^{(1)}$, and one difference
+$f(\ell_i+p+q)-f(\ell_i+p)$, we get
+\[
+  \begin{aligned}
+  \Bigl|\prod_if(\ell_i+p+q)-\prod_if(\ell_i+p)\Bigr|\le{}&f_{\max}^j\sum_{i=1}^{j+1}\Bigl(\Lambda_ft\,\ind\{\ell_i+p\in\Omega^{(1)}\}
+  +f_{\max}\ind\{\ell_i+p\in S_t\}\Bigr)\\&\times\prod_{k\ne i}\ind\{\ell_k+p\in\Omega^{(1)}\},
+  \end{aligned}
+\]
+where a factor $f(\ell_k+p+q)\ne0$ forces $\ell_k+p\in\Omega-q\subseteq\Omega^{(1)}$, and $S_t\subseteq\Omega^{(1)}$ as $t\le1$. The set $K_1=\{\ell\in L:\ell+p\in\Omega^{(1)}\}$ has diameter at
+most $\diam\Omega+2$, so $\vol_jK_1\le C$ and $\vol_j(\conv\{\ell_i\})\le C$ for $\ell_i\in K_1$. Multiplying by
+$\vol_j(\conv\{\ell_i\})^a$ and integrating over $L^{j+1}$ gives \eqref{eq:quant-section}, as $\{\ell\in L:\ell+p\in S_t\}$ is a
+translate of $(p+L)\cap S_t$.
+
+\emph{Step 2 (averaging over $L$).} For $z\in\R^d$ put $\Phi_t(z)=\int_{G(d,j)}\vol_j\bigl((z+L)\cap S_t\bigr)\,\nu_j(dL)$. Applying
+the identity in the proof of Lemma~\ref{lem:cont} to the Borel function $\chi(\ell)=\ind_{S_t}(z+\ell)|\ell|^{-a}$ (with $\chi(0)=0$; the
+identity is a Tonelli and polar-coordinates identity, valid for Borel $\chi\ge0$, and points are null) gives
+\[
+  \Phi_t(z)=\frac{j\kappa_j}{d\kappa_d}\int_{S_t}|x-z|^{-a}\,dx .
+\]
+For $0<t\le1$, $|S_t|\le Ct$. The outer part $S_t\setminus\Omega$ equals $\Omega^{(t)}\setminus\Omega$, whose volume is at most $Ct$ by
+the Steiner formula. For the inner part, fix a ball $\ball(o,r)\subseteq\Omega$, $r>0$. If $t<r$ and $\lambda=1-t/r$, then for
+$x\in\Omega$ the ball $\ball(\lambda x+(1-\lambda)o,t)=\lambda x+(1-\lambda)\ball(o,r)$ lies in $\Omega$ by convexity, so
+$o+\lambda(\Omega-o)\subseteq\{x\in\Omega:\dist(x,\partial\Omega)\ge t\}$ and $|S_t\cap\Omega|\le|\Omega|(1-\lambda^d)\le d|\Omega|t/r$; if $t\ge r$,
+$|S_t\cap\Omega|\le|\Omega|\le|\Omega|t/r$. Splitting the integral at $|x-z|=\rho:=t^{1/d}$,
+\[
+  \int_{S_t}|x-z|^{-a}\,dx\le\int_{|x-z|\le\rho}|x-z|^{-a}\,dx+\rho^{-a}|S_t|\le\frac{d\kappa_d}{j}\rho^{j}+C\,t\rho^{-a}\le Ct^{j/d},
+\]
+as $1-a/d=j/d$. So $\Phi_t(z)\le Ct^{j/d}$ for all $z\in\R^d$ and $0<t\le1$.
+
+\emph{Step 3 (conclusion).} By \eqref{eq:BP} with $\psi=\ind\{|p-P_{L^\perp}z|<t\}$ and Lemma~\ref{lem:ig}(c),
+\[
+  t^{-a}\Pr(\dist(z,F)<t)-h_f(z)=b\int_{G(d,j)}t^{-a}\int_{q\in L^\perp,\,|q|<t}\bigl(g_L(P_{L^\perp}z+q)-g_L(P_{L^\perp}z)\bigr)\,dq\,\nu_j(dL),
+\]
+since the ball $\{q\in L^\perp:|q|<t\}$ has measure $\kappa_at^a$. By \eqref{eq:quant-section} with $p=P_{L^\perp}z$ (so that
+$p+L=z+L$), the absolute value is at most $b\kappa_a\bigl(Ct+C\Phi_t(z)\bigr)\le Ct^{j/d}$, which is (a). For (b), let $t=|z-z'|\le1$
+(if $t=0$ there is nothing to prove). Then $P_{L^\perp}z'=P_{L^\perp}z+q$ with $q=P_{L^\perp}(z'-z)$, $|q|\le t$, so by
+Lemma~\ref{lem:ig}(c) and \eqref{eq:quant-section},
+\[
+  |h_f(z)-h_f(z')|\le b\kappa_a\int_{G(d,j)}\bigl|g_L(P_{L^\perp}z)-g_L(P_{L^\perp}z')\bigr|\,\nu_j(dL)\le b\kappa_a\bigl(Ct+C\Phi_t(z)\bigr)\le Ct^{j/d}.
+\]
+The integrands are Borel by the measurability paragraph of Section~\ref{sec:geom}.
 \end{proof}
 
 \begin{lemma}[Sub-tuples]\label{lem:share}
@@ -514,6 +597,81 @@ assume $A\ne\emptyset$. As $A$ is compact and disjoint from $M_f(\Lambda)$, and 
 By Proposition~\ref{prop:upper} for $A$ and the claim, almost surely $\limsup_n\hat c_n(A)\le c_f(A)<c_f(\Lambda)=\lim_n\hat c_n(\Lambda)$, so
 $\rho_{A,j}^{(n)}<\rho_{\Lambda,j}^{(n)}$ for all large $n$; then no deepest point of $\Lambda$ lies in $A$, and the maximum in (b) is $<s$. Let $s\to0$
 along a sequence.
+\end{proof}
+
+\subsection*{Proof of Theorem~\ref{thm:rate}}
+
+Throughout this part $f$ is Lipschitz on $\Omega$, $m=m_f(\Omega)>0$, $c_*=c_f(\Omega)$, $\ell_n=\log\log n$, and
+$\hat c_n=n^{j+1}(\rho_{\Omega,j}^{(n)})^a/\log n$. We use the set-up of Section~\ref{sec:proof} with $c_0=c_0(n)$ depending on $n$; all
+constants in Lemma~\ref{lem:fam} and Section~\ref{sec:geom} are uniform for $0<c_0\le2c_*$, as the proof of
+Lemma~\ref{lem:fam} uses $c_0$ only through the factors $c_0\log n$ and $c_0^2(\log n)^2$. Below $c_0(n)\to c_*$, so this applies for large $n$.
+
+\begin{proposition}[Upper bound with a shrinking margin]\label{prop:upper-rate}
+For every $K'>0$ there are $K_1,C$ such that for all large $n$,
+$\Pr\bigl(\hat c_n>c_*+K_1\ell_n/\log n\bigr)\le C(\log n)^{-K'}$.
+\end{proposition}
+
+\begin{proof}
+Put $c_0=c_*+\frac{(j+1)!}{m}(d+K'+1)\frac{\ell_n}{\log n}$, so that $\frac{m\,c_0}{(j+1)!}\log n=\frac{(j+1)d}a\log n+(d+K'+1)\ell_n$, and
+use the set-up with this $c_0$ and $\lambda=n-n^{2/3}$. Let $r_n=\eps/(2\log n)$ and let $z$ satisfy $\dist(z,\Omega)\le r_n$, with $z^*\in\Omega$
+a nearest point. By Lemma~\ref{lem:quant}, for large $n$,
+\[
+  \eps^{-a}\Pr(\dist(z,F)<\eps)\ge h_f(z)-C\eps^{j/d}\ge h_f(z^*)-Cr_n^{j/d}-C\eps^{j/d}\ge m-n^{-\gamma}
+\]
+for some $\gamma>0$, as $\eps$ and $r_n$ are polynomially small in $n$. Hence, for large $n$,
+\[
+  \mu_z\ge(1-n^{-1/3})^{j+1}(m-n^{-\gamma})\frac{c_0}{(j+1)!}\log n\ge\frac{(j+1)d}a\log n+(d+K')\ell_n,
+\]
+and by
+Lemma~\ref{lem:fam}, $\Pr(E_z)\le2n^{-(j+1)d/a}(\log n)^{-d-K'}$. The net $\mathcal Z_\Omega$ of the proof of Proposition~\ref{prop:upper} (with
+$A=\Omega$) has at most $Cn^{(j+1)d/a}(\log n)^d$ points, all within $r_n$ of $\Omega$, so the union of the $E_z$, $z\in\mathcal Z_\Omega$, has
+probability at most $C(\log n)^{-K'}$. Off this event and on $\{N\le n\}$, as there,
+$\hat c_n\le(1+1/(2\log n))^ac_0\le c_*+K_1\ell_n/\log n$ for a suitable $K_1$ and large $n$; and $\Pr(N>n)\le n^{-1/3}$.
+\end{proof}
+
+\begin{proposition}[Lower bound with a shrinking margin]\label{prop:lower-rate}
+For every $K'>0$ there are $K_2,C$ such that for all large $n$,
+$\Pr\bigl(\hat c_n<c_*-K_2\ell_n/\log n\bigr)\le C(\log n)^{-K'}$.
+\end{proposition}
+
+\begin{proof}
+Let $\beta=(K'+1)/a$ and $r_n=(\log n)^{-d/j}$; $K_2$ is chosen at the end. Put $c_0=c_*-K_2\ell_n/\log n$, so that
+$\frac{m\,c_0}{(j+1)!}\log n=\frac{(j+1)d}a\log n-\frac{mK_2}{(j+1)!}\ell_n$, and use the set-up with this $c_0$ and $\lambda=n+n^{2/3}$.
+
+\emph{Test points.} Let $z_0\in M_f(\Omega)$, and fix a ball $\ball(o,r_\Omega)\subseteq\Omega$. For $0<r\le\diam\Omega$ the ball
+$\ball(z_1,r_1)$ with $z_1=z_0+\frac{r}{2\diam\Omega}(o-z_0)$ and $r_1=\frac{r\,r_\Omega}{2\diam\Omega}$ is the image of $\ball(o,r_\Omega)$ under the
+homothety with centre $z_0$ and ratio $\frac r{2\diam\Omega}$, so it lies in $\Omega$ by convexity, and in $\ball(z_0,r)$. Take $r=r_n$. For
+$z\in\ball(z_0,r_n)$ and $t=\eps$, Lemma~\ref{lem:quant} gives
+$\eps^{-a}\Pr(\dist(z,F)<\eps)\le m+Cr_n^{j/d}+C\eps^{j/d}\le m+C(\log n)^{-1}$. Let $s_n=\eps(\log n)^\beta$,
+$K_n=\lfloor r_1/(\sqrt d\,s_n)\rfloor$ and $\mathcal Z=z_1+s_n\{0,\dots,K_n-1\}^d\subseteq\ball(z_1,r_1)$; then
+$|\mathcal Z|\ge c(r_n/s_n)^d$ for large $n$. For $z\in\mathcal Z$,
+\[
+  \mu_z\le(1+n^{-1/3})^{j+1}\bigl(m+C(\log n)^{-1}\bigr)\frac{c_0}{(j+1)!}\log n\le\frac{(j+1)d}a\log n-\frac{mK_2}{(j+1)!}\ell_n+C,
+\]
+so $\Pr(E_z)\ge e^{-\mu_z}\ge c\,n^{-(j+1)d/a}(\log n)^{mK_2/(j+1)!}$ by Lemma~\ref{lem:fam}.
+
+\emph{Pairs.} For $z\ne z'$ in $\mathcal Z$, Lemma~\ref{lem:ig}(b) gives $\mu_{z,z'}\le Cn^{j+1}\eps^{2a}s_n^{-a}=Cc_0\log n\,(\log n)^{-a\beta}
+\le C(\log n)^{-K'}$, so by Lemma~\ref{lem:fam}, $\Pr(E_z\cap E_{z'})\le(1+C(\log n)^{-K'})\Pr(E_z)\Pr(E_{z'})$.
+
+\emph{Second moment.} Let $Y=\sum_{z\in\mathcal Z}\ind_{E_z}$. As $\eps^{-d}=(n^{j+1}/(c_0\log n))^{d/a}$,
+\[
+  \E Y\ge c\,r_n^ds_n^{-d}n^{-(j+1)d/a}(\log n)^{mK_2/(j+1)!}\ge c(\log n)^{\frac{mK_2}{(j+1)!}-\frac{d^2}j-\beta d-\frac da}\ge(\log n)^{K'}
+\]
+for large $n$, if $K_2$ is chosen with $\frac{mK_2}{(j+1)!}\ge K'+1+\frac{d^2}j+\beta d+\frac da$. By Chebyshev's inequality as in
+Proposition~\ref{prop:lower}, $\Pr(Y=0)\le1/\E Y+C(\log n)^{-K'}\le C(\log n)^{-K'}$. On $\{N\ge n\}\cap\{Y>0\}$,
+$\hat c_n\ge c_0=c_*-K_2\ell_n/\log n$, and $\Pr(N<n)\le2n^{-1/3}$.
+\end{proof}
+
+
+
+\begin{proof}[Proof of Theorem~\ref{thm:rate}]
+Apply Propositions~\ref{prop:upper-rate} and~\ref{prop:lower-rate} with $K'=3$, and let $n_k=\lfloor e^{\sqrt k}\rfloor$. As
+$\log n_k\ge\sqrt k-1$, $\sum_k(\log n_k)^{-3}<\infty$, so by Borel--Cantelli, almost surely
+$|\hat c_{n_k}-c_*|\le K_3\ell_{n_k}/\log n_{k}$ for all large $k$, with $K_3=\max(K_1,K_2)$. For $n_k\le n<n_{k+1}$, as
+$\rho_{\Omega,j}^{(n)}$ is nonincreasing in $n$, $(n_k/n_{k+1})^{j+1}\hat c_{n_{k+1}}\le\hat c_n\le(n_{k+1}/n_k)^{j+1}\hat c_{n_k}$ (as in the
+proof of Theorem~\ref{thm:main}), and $n_{k+1}/n_k=1+O(k^{-1/2})=1+O(1/\log n)$. Since $\ell_{n_k}/\log n_k$ and $\ell_{n_{k+1}}/\log n_{k+1}$ are
+$(1+o(1))\ell_n/\log n$, and the interpolation factor changes $\hat c$ by $O(1/\log n)=o(\ell_n/\log n)$, the claim follows
+with $K=K_3+1$.
 \end{proof}
 
 \section{Uniform points in a ball}\label{sec:examples}
