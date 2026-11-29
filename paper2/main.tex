@@ -3,23 +3,22 @@
 
 \title{The covering radius of flats spanned by random points in a convex body}
 \author{Michael Werman\\[2pt]
-\small School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel}
-% TODO (author): full postal address and e-mail address, as required by the journal.
+\small School of Computer Science and Engineering, The Hebrew University of Jerusalem,\\
+\small Edmond J. Safra Campus, Givat Ram, Jerusalem 9190401, Israel}
+% TODO (author): add your e-mail address below the postal address (required by the journal).
 \date{}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-Take $n$ independent random points in a convex body in $d$-dimensional space, with a density continuous on the body, and consider the
-$j$-dimensional flats spanned by $j+1$ of them. We study the covering radius: the largest distance from a point of the body to
-the nearest such flat. We prove that the $(d-j)$th power of the covering radius, multiplied by $n^{j+1}/\log n$, converges almost surely to a constant
-determined by the points of the body that are least covered on average, and that the points farthest from the flats approach these
-points. For Lipschitz densities the error is $O(\log\log n/\log n)$. The
-constant is the one predicted for independent flats, although the spanned flats are dependent: flats through a common sample point
-form clumps, which the proof removes by discarding, near each point, the tuples containing $j$ points whose flat passes very
-close to it. For
-uniform points in a ball, and for lines in a square, the constant is explicit.
+Take $n$ independent random points, with a continuous density, in a convex body in $d$-dimensional space, and consider the
+$j$-dimensional flats spanned by $j+1$ of them. The covering radius is the largest distance from a point of the body to the nearest such
+flat. It is shown that, suitably normalized, the covering radius converges almost surely to a constant determined by the points of the
+body that the flats pass least often, that the points farthest from the flats approach these points, and that for Lipschitz densities
+the relative error is of order at most $\log\log n/\log n$. The constant is the one predicted for independent flats; the dependence
+between flats through shared sample points is controlled by discarding, separately for each test point, the tuples containing $j$ points
+whose affine hull already passes very close to it. For uniform points in a ball, and for lines in a square, the constant is explicit.
 \end{abstract}
 
 {\raggedright\noindent\textit{Keywords:} Random flat; covering radius; coverage threshold; Janson's inequality;
@@ -32,7 +31,7 @@ Blaschke--Petkantschin formula; geometric probability\par}
 Draw $n$ random points in a convex region of the plane and join every two of them by a line. How far from all these lines can a
 point of the region be, and where are the worst points? More generally, take $n$ points in a convex body $\Omega\subset\R^d$. How far from
 all $j$-flats ($j$-dimensional affine subspaces) spanned by $j+1$ of them can a point of $\Omega$ be? This is the \emph{covering radius} $\rho_{\Omega,j}(P)$ of $\Omega$ by the flats spanned by
-the point set $P$ (Section~\ref{sec:results}). 
+the point set $P$ (Section~\ref{sec:results}).
 
 We study it for random points: $X_1,\dots,X_n$ are the first $n$ terms of an independent and identically distributed (i.i.d.)\ sequence
 with a density $f$ continuous on $\Omega$, and $\rho_{\Omega,j}^{(n)}=\rho_{\Omega,j}(\{X_1,\dots,X_n\})$. Theorem~\ref{thm:main} shows that
@@ -45,11 +44,13 @@ For comparison, as the $t$-neighbourhood of a $j$-flat meets $\Omega$
 in volume at most $Ct^{d-j}$, every $n$-point set $P\subset\Omega$ has $\rho_{\Omega,j}(P)\ge c\,n^{-(j+1)/(d-j)}$; random points are
 thus almost surely within a factor $O((\log n)^{1/(d-j)})$ of this volume bound.
 
-\paragraph{Where dependence enters.} The $\binom n{j+1}$ flats are dependent through shared sample points. At first order this does not matter. By linearity of expectation, the mean number of spanned flats near a point is the same as
-for $\binom n{j+1}$ independent copies of the flat, and the threshold is the one predicted for independent flats by a Poisson
-heuristic in the spirit of \cite{Aldous}. The dependence enters through second moments. A sample point within $\eps$ of a test point $z$ lies on about $n^j$
-spanned flats, all within $\eps$ of $z$; we call this family of flats a \emph{clump} at $z$ (Figure~\ref{fig:clump}). For $j<d/2$, at points where
-$f$ is bounded away from $0$, the pairs of flats in a clump make the pair term in Janson's inequality \cite{Janson} much larger than the
+\paragraph{Where dependence enters.} The $\binom n{j+1}$ flats are dependent through shared sample points. At first order this does not matter. The events that the individual
+tuples miss a point are positively correlated (Harris--FKG), so a point is uncovered with probability at least $e^{-\mu}$, where $\mu$ is
+the mean number of spanned flats near it, exactly as for independent flats (Lemma~\ref{lem:fam}); only the matching upper bound needs
+the dependence to be controlled, and the threshold is the one predicted for independent flats by a Poisson heuristic in the spirit
+of \cite{Aldous}. The dependence enters through second moments. A sample point within $\eps$ of a test point $z$ lies on $\binom{n-1}j\asymp n^j$
+spanned flats, all within $\eps$ of $z$; we call this family of flats a \emph{clump} at $z$ (Figure~\ref{fig:clump}). For $j<d/2$, at interior points near
+which $f$ is bounded away from $0$, the pairs of flats in a clump make the pair term in Janson's inequality \cite{Janson} much larger than the
 mean (Remark~\ref{rem:clumps}). We therefore discard, separately for each test point $z$, the $(j+1)$-sets having a $j$-subset whose
 affine hull passes within $\tau_n=n^{-1/(d-j)}$ of $z$. This costs nothing at first order and makes the pair term negligible
 (Lemma~\ref{lem:share} and the proof of Lemma~\ref{lem:fam}); we use it for every $j$.
@@ -71,9 +72,15 @@ of cylinders. For a Poisson line process, the covering radius of a window is clo
 the cells, whose extremes are known \cite{Chenavier,CH}. In all these works the covering sets are independent; ours are neighbourhoods of dependent flats crossing the whole
 body. For fixed $z$ the number of spanned flats near $z$ is a $U$-statistic, and Poisson approximation for such counts and their
 extremes is well developed \cite{DST,Otto,ST,STbook}; distances and proximity of the flats of a Poisson $k$-flat process are studied in
-\cite{HTW,ST14}. The covering radius, however, is a maximum over a continuum of test points of a minimum over tuples, and a union over test
-points needs per-point probabilities of order $n^{-(j+1)d/(d-j)+o(1)}$. These general results control distances between
-distributions with additive errors, and the author does not see how to obtain bounds of this precision from them.
+\cite{HTW,ST14}. The law of the flat spanned by $r+1$ independent uniform points of a convex body goes back to Kingman \cite{Kingman},
+moments of the volumes of isotropic random simplices are in Miles \cite{Miles71}, and distances from a fixed point to a Poisson process
+of flats are studied in \cite{HLW}. The covering radius, however, is a maximum over a continuum of test points of a minimum over
+tuples, and a union bound over test points needs per-point probabilities of order $n^{-(j+1)d/(d-j)+o(1)}$ with small relative error,
+which bounds on distances between distributions with additive errors do not give. Poisson and compound Poisson approximation
+\cite{AGG,BC} for the number of uncovered test points near the threshold, the usual route to limit laws in coverage problems, could
+start from the one- and two-point bounds of Lemma~\ref{lem:fam}; this is not pursued here. The results are thus first-order: they
+identify the threshold and where it is attained, but not the second-order term or the limit law, which are open even for independent
+flats (Section~\ref{sec:open}).
 
 \paragraph{The boundary.} For balls around the sample points (the case $j=0$), a point on a smooth part of $\partial\Omega$ is covered
 by about half as many balls as an interior point, and the boundary affects the limit theorems; in higher dimensions boundary
@@ -107,8 +114,10 @@ $h_\Omega$, $m_\Omega=m_f(\Omega)$, $M_\Omega=M_f(\Omega)$ and $c_\Omega=c_f(\Om
 
 Thus $\binom n{j+1}h_f(z)t^{d-j}$ is, to first order in $t$, the expected number of spanned flats within $t$ of $z$, and the threshold
 is set by the least covered points, the minimizers of $h_f$. By Lemma~\ref{lem:ig}(c), $h_f(z)$ is an average over the $j$-flats through $z$ of a
-$(j+1)$-fold integral of $f$ over the flat; it is small where these flats meet little mass. For uniform points in a ball it decreases from the centre to the boundary (Corollary~\ref{cor:ball}), so the last points to
-be covered lie near the boundary; the same holds for lines in a square (Corollary~\ref{cor:square}), and whether $M_\Omega\subseteq\partial\Omega$ for
+$(j+1)$-fold integral over the flat of $f(x_1)\cdots f(x_{j+1})$, weighted by the $(d-j)$th power of the volume of the simplex
+$\conv\{x_1,\dots,x_{j+1}\}$; it is small where these flats meet little mass. For uniform points in a ball it decreases from the centre to the boundary (Corollary~\ref{cor:ball}), so by
+Theorem~\ref{thm:main}(b) the deepest points approach the boundary sphere; for lines in a square they approach the four edge midpoints
+(Corollary~\ref{cor:square}), and whether $M_\Omega\subseteq\partial\Omega$ for
 every convex body is open (Section~\ref{sec:open}(i)).
 
 \paragraph{Heuristic.} The constant comes from a simple count. About $\binom n{j+1}h_f(x)\eps^{d-j}$ spanned flats lie within $\eps$ of $x$, so $x$ is uncovered with probability
@@ -143,17 +152,20 @@ large $n$,
 
 The factor $\log\log n$ comes from the proof: failure probabilities of order $(\log n)^{-3}$ (summable along a sequence $n_k$
 with $\log n_k\asymp\sqrt k$) and polylogarithmic losses in the discretization and in the localization near $M_f(\Omega)$ cost
-margins of order $\log\log n/\log n$. The author does not know whether this order is sharp (Section~\ref{sec:open}(iv)). No rate for (b) follows without information on how $h_f$
+margins of order $\log\log n/\log n$. The author does not know whether this order is sharp (Section~\ref{sec:open}(iv)). For coverage by balls, Penrose and Yang
+\cite{PY} obtain the rate $O(1/\log t)$ in the Hall--Janson theorem after adjusting the radius by a second-order term, the unadjusted
+error being at most of order $\log\log t/\log t$. No rate for (b) follows without information on how $h_f$
 grows away from $M_f(\Omega)$.
 
 \begin{remark}[Hypotheses and extensions]\label{rem:Lambda}
-The density may vanish on open subsets of $\Omega$ and may jump at $\partial\Omega$. The proof of Theorem~\ref{thm:main} uses convexity of
-$\Omega$ only through three consequences ($\Omega$ is compact, it is the closure of its interior, and $|\partial\Omega|=0$), and gives (a)
-and (b) for every nonempty compact set $\Lambda\subset\R^d$ that is the closure of its interior, with $c_f(\Lambda)$, $M_f(\Lambda)$ and the
-deepest points of $\Lambda$; $\Lambda$ need not lie in $\Omega$. For every nonempty compact $A\subset\R^d$, almost surely
-$\limsup_nn^{j+1}(\rho_{A,j}^{(n)})^{d-j}/\log n\le c_f(A)$ (Proposition~\ref{prop:upper} and the Claim in the proof of Theorem~\ref{thm:main}).
-In Theorem~\ref{thm:rate}, Lipschitz continuity is used only through Lemma~\ref{lem:quant}, and $\beta$-H\"older $f$ also works (see the end of
-Section~\ref{sec:proof}).
+The density may vanish on open subsets of $\Omega$ and may jump at $\partial\Omega$. The proof of Theorem~\ref{thm:main} gives (a) and (b) for
+every nonempty compact set $\Lambda\subset\R^d$ that is the closure of its interior, with $c_f(\Lambda)$, $M_f(\Lambda)$ and the deepest points
+of $\Lambda$; $\Lambda$ need not lie in $\Omega$, which remains a convex body. In Theorem~\ref{thm:main}, convexity of $\Omega$ is used only through
+three consequences: $\Omega$ is compact, it is the closure of its interior, and $|\partial\Omega|=0$. Theorem~\ref{thm:rate} uses convexity
+also in Lemma~\ref{lem:quant} and Proposition~\ref{prop:lower-rate}. For every nonempty compact $A\subset\R^d$, almost surely
+$\limsup_nn^{j+1}(\rho_{A,j}^{(n)})^{d-j}/\log n\le c_f(A)$ (Proposition~\ref{prop:upper} and Lemma~\ref{lem:sparse}).
+In Theorem~\ref{thm:rate}, Lipschitz continuity is used only through Lemma~\ref{lem:quant}, and for $\beta$-H\"older $f$, $\beta\in(0,1)$, the same bound holds with
+$K$ depending also on $\beta$ and the H\"older constant (see the end of Section~\ref{sec:proof}).
 \end{remark}
 
 \begin{corollary}[Balls]\label{cor:ball}
@@ -181,7 +193,9 @@ direction $\theta$. The minimizers of $h_\square$ on $\square$ are exactly the f
 the deepest points approach the edge midpoints.
 \end{corollary}
 
-For comparison, $h_\square=\frac23(\sqrt2+\log(1+\sqrt2))\approx1.530$ at a corner and twice that at the centre. The proof is at the end
+For comparison, $h_\square=\frac23(\sqrt2+\log(1+\sqrt2))\approx1.530$ at a corner and twice that at the centre: at the centre
+every chord is a longest chord in its direction, and at a corner this holds for a quarter turn of directions, the other chords being
+points, so both values follow from $\int_0^{\pi/4}\sec^3\theta\,d\theta=\frac12(\sqrt2+\log(1+\sqrt2))$. The proof is at the end
 of Section~\ref{sec:geom}.
 
 \begin{table}[ht]
@@ -201,8 +215,7 @@ $d=5$ & $\frac{21}2$ & $30$ & $168$ & $\frac{27000}{13}\approx2077$\\\hline
 \section{Geometric lemmas}\label{sec:geom}
 
 This section collects estimates for the flat $F$ through $j+1$ independent points with density $f$, and ends with the proofs of
-Corollaries~\ref{cor:ball} and~\ref{cor:square}. They hold for every
-$j\in\{1,\dots,d-1\}$. Write $a=d-j$ for the codimension, let $f_{\max}=\max_\Omega f$, let $\kappa_k$ be the volume of the unit ball of $\R^k$, $\Sph^{d-1}$ the unit sphere and $\ball(x,r)=x+r\ball^d$ the
+Corollaries~\ref{cor:ball} and~\ref{cor:square}. The lemmas hold for every $j\in\{1,\dots,d-1\}$. Write $a=d-j$ for the codimension, let $f_{\max}=\max_\Omega f$, let $\kappa_k$ be the volume of the unit ball of $\R^k$, $\Sph^{d-1}$ the unit sphere and $\ball(x,r)=x+r\ball^d$ the
 closed ball of radius $r$ about $x$; write $x_+=\max(x,0)$ and $\vol_j$ for $j$-dimensional volume. In this section, constants $C$ (changing from line
 to line) depend only on $d$, $j$, $\diam\Omega$ and $f_{\max}$. For $u\in\mathcal I_j$ let $T(u)$ be the matrix with columns
 $u_2-u_1,\dots,u_{j+1}-u_1$ and $L(u)$ its column space, the direction space of $F(u)$. The complement of $\mathcal I_j$, where $T(u)$ has rank $<j$,
@@ -248,15 +261,14 @@ gives $b^{-1}=\int\!\int g_L\,dp\,\nu_j(dL)$.
 
 \begin{proof}
 The map is Borel by the measurability paragraph. The integrand of $g_L(p)$ vanishes unless every $\ell_i$ lies in
-$\mathcal K=\{\ell\in L:\ell+p\in\Omega\}$, a convex set of diameter $\le\diam\Omega$, so $\mathcal K$ lies in a $j$-ball of radius $\diam\Omega$ and
-$\vol_j(\conv\{\ell_1,\dots,\ell_{j+1}\})\le\vol_j\mathcal K\le\kappa_j(\diam\Omega)^j$; integrating over $\mathcal K^{j+1}$ gives $g_L\le f_{\max}^{j+1}(\kappa_j(\diam\Omega)^j)^{d+1}$ ($j+1$ factors from the domain and $a$ from the integrand, and $(j+1)+a=d+1$).
-We use the affine Blaschke--Petkantschin formula \cite[Theorem~7.2.7]{SW} with $q=j$ there. The measure on $j$-flats there is
-$\nu_j(dL)$ times Lebesgue measure on $L^\perp$, and our $b$ includes the factor $(j!)^a$ that comes with the simplex volume. The
-formula states that, for measurable $\chi\ge0$ on $(\R^d)^{j+1}$,
+$\mathcal K=\{\ell\in L:\ell+p\in\Omega\}$, a set of diameter $\le\diam\Omega$, so $\mathcal K$ and every simplex with vertices in $\mathcal K$
+lie in a $j$-ball of radius $\diam\Omega$; thus $\vol_j\mathcal K$ and $\vol_j(\conv\{\ell_1,\dots,\ell_{j+1}\})$ are at most $\kappa_j(\diam\Omega)^j$; integrating over $\mathcal K^{j+1}$ gives $g_L\le f_{\max}^{j+1}(\kappa_j(\diam\Omega)^j)^{d+1}$ ($j+1$ factors from the domain and $a$ from the integrand, and $(j+1)+a=d+1$).
+The affine Blaschke--Petkantschin formula (see \cite[Theorem~7.2.7]{SW}) states that, for some $b>0$ depending only on $d$ and $j$
+and all measurable $\chi\ge0$ on $(\R^d)^{j+1}$,
 \[
   \int_{(\R^d)^{j+1}}\chi\,dx=b\int_{G(d,j)}\int_{L^\perp}\int_{(L+p)^{j+1}}\chi\,\vol_j(\conv\{x_i\})^a\,dx\,dp\,\nu_j(dL),
 \]
-with $b>0$ depending only on $d$ and $j$. Take $\chi(x)=\prod_if(x_i)\,\psi(L(x),p(x))$ for $x\in\mathcal I_j$ and $\chi(x)=0$ otherwise,
+Take $\chi(x)=\prod_if(x_i)\,\psi(L(x),p(x))$ for $x\in\mathcal I_j$ and $\chi(x)=0$ otherwise,
 which is Borel as $x\mapsto(P_{L(x)},p(x))$ is continuous on $\mathcal I_j$; its integral is the left side of \eqref{eq:BP}, as the complement
 of $\mathcal I_j$ is null. On $(L+p)^{j+1}$ every tuple of positive weight spans $L+p$, and $x_i=\ell_i+p$ gives \eqref{eq:BP}.
 \end{proof}
@@ -360,12 +372,12 @@ $\mathcal K_1=\{\ell\in L:\ell+p\in\Omega^{(1)}\}$ has diameter at most $\diam\O
 for $\ell_1,\dots,\ell_{j+1}\in\mathcal K_1$. Multiplying by $\vol_j(\conv\{\ell_1,\dots,\ell_{j+1}\})^a$ and integrating over $L^{j+1}$ gives \eqref{eq:quant-section}, as
 $\{\ell\in L:\ell+p\in S_t\}$ is a translate of $(p+L)\cap S_t$.
 
-\emph{Step 2 (the boundary layer).} Write $D=\diam\Omega$ in this step; then $2r\le D$. We show that for $0<t\le1$, $y\in\R^d$ and $R>0$,
+\emph{Step 2 (the boundary layer).} Write $D_\Omega=\diam\Omega$ in this step; then $2r\le D_\Omega$. We show that for $0<t\le1$, $y\in\R^d$ and $R>0$,
 \begin{equation}\label{eq:layer}
   |S_t\cap\ball(y,R)|\le Ct\,R^{d-1}.
 \end{equation}
-Let $t_1=r^2/(2D)\le r/4$. If $t>t_1$, then $|S_t\cap\ball(y,R)|\le\min(\kappa_dR^d,|\Omega^{(1)}|)\le CR^{d-1}\le(C/t_1)\,tR^{d-1}$, as
-$\min(R^d,1)\le R^{d-1}$. Let $t\le t_1$. For a unit vector $w$ let $\varrho(w)=\max\{s\ge0:o+sw\in\Omega\}\in[r,D]$. If $x=o+sw\in\Omega$,
+Let $t_1=r^2/(2D_\Omega)\le r/4$. If $t>t_1$, then $|S_t\cap\ball(y,R)|\le\min(\kappa_dR^d,|\Omega^{(1)}|)\le CR^{d-1}\le(C/t_1)\,tR^{d-1}$, as
+$\min(R^d,1)\le R^{d-1}$. Let $t\le t_1$. For a unit vector $w$ let $\varrho(w)=\max\{s\ge0:o+sw\in\Omega\}\in[r,D_\Omega]$. If $x=o+sw\in\Omega$,
 then $x=\lambda(o+\varrho(w)w)+(1-\lambda)o$ with $\lambda=s/\varrho(w)$, and by convexity
 $\ball(x,(1-\lambda)r)=\lambda(o+\varrho(w)w)+(1-\lambda)\ball(o,r)\subseteq\Omega$, hence $\dist(x,\partial\Omega)\ge(1-\lambda)r$; so $\dist(x,\partial\Omega)\le t$ forces $\varrho(w)-s\le
 t\varrho(w)/r\le tD/r$. If $x=o+sw\notin\Omega$ and $x\in S_t$, then $\dist(x,\Omega)=\dist(x,\partial\Omega)\le t$ and $s>\varrho(w)$ (as the segment from $o$ to
@@ -374,11 +386,11 @@ $x\in\Omega+t\ball^d\subseteq o+(1+t/r)(\Omega-o)$, so $s\le(1+t/r)\varrho(w)\le
 \[
   S_t\subseteq\{o+sw:\ w\in\Sph^{d-1},\ |s-\varrho(w)|\le tD/r\},
 \]
-and on this set $s\ge r-tD/r\ge r/2$ and $s\le D+r/2\le2D$. In polar coordinates about $o$, $|S_t\cap\ball(y,R)|$ is at most
-$2(tD/r)(2D)^{d-1}$ times the measure of the set $\Sigma$ of $w\in\Sph^{d-1}$ for which the ray $\{o+sw:s\ge r/2\}$ meets $\ball(y,R)$. If $R\ge r/4$,
+and on this set $s\ge r-tD/r\ge r/2$ and $s\le D_\Omega+r/2\le2D_\Omega$. In polar coordinates about $o$, $|S_t\cap\ball(y,R)|$ is at most
+$2(tD/r)(2D_\Omega)^{d-1}$ times the measure of the set $\Sigma$ of $w\in\Sph^{d-1}$ for which the ray $\{o+sw:s\ge r/2\}$ meets $\ball(y,R)$. If $R\ge r/4$,
 bound this measure by that of $\Sph^{d-1}$, and $1\le(4R/r)^{d-1}$. If $R<r/4$ and $\Sigma\ne\emptyset$, then $|y-o|\ge r/2-R>R$, and $\Sigma$ lies in the
 cap of angular radius $\alpha$ about $(y-o)/|y-o|$ with $\sin\alpha=R/|y-o|\le4R/r$; as $\alpha\le\frac\pi2\sin\alpha$, its measure is at most
-$C\alpha^{d-1}\le C(R/r)^{d-1}$. This proves \eqref{eq:layer}. With $y=o$ and $R=D+1$ (so that $S_t\subseteq\Omega^{(1)}\subseteq\ball(o,R)$) it
+$C\alpha^{d-1}\le C(R/r)^{d-1}$. This proves \eqref{eq:layer}. With $y=o$ and $R=D_\Omega+1$ (so that $S_t\subseteq\Omega^{(1)}\subseteq\ball(o,R)$) it
 gives $|S_t|\le Ct$.
 
 \emph{Step 3 (averaging over $L$).} For $z\in\R^d$ put $\Phi_t(z)=\int_{G(d,j)}\vol_j\bigl((z+L)\cap S_t\bigr)\,\nu_j(dL)$. By \eqref{eq:polar}
@@ -480,16 +492,16 @@ depends only on $|z|$. As $\Upsilon>0$ almost surely and $\varpi>0$, $s\mapsto\E
 is strictly decreasing in $|z|\in[0,1]$. As $\E(1-\Upsilon)^\varpi=\mathrm B(\frac a2,\frac j2+\varpi)/\mathrm B(\frac a2,\frac j2)$,
 $m_{\ball^d}=2\mathrm B(\frac a2,\varpi+\frac j2)/(a\,\mathrm B(\frac a2,\varpi+1)\mathrm B(\frac a2,\frac j2))$, and $c_{\ball^d}=(j+1)!\,(j+1)d/(a\,m_{\ball^d})$ is
 the stated formula. For $j=2$, $\varpi+1=\varpi+\frac j2$, so $m_{\ball^d}=2/(a\,\mathrm B(\frac a2,1))=1$ and $c_{\ball^d}=3!\cdot3d/a=18d/(d-2)$. For $d=2$, $j=1$: $\varpi=\frac32$ and
-$c_{\ball^2}=4\,\mathrm B(\frac12,\frac52)\mathrm B(\frac12,\frac12)/\mathrm B(\frac12,2)=4\cdot\frac{3\pi}8\cdot\pi\cdot\frac34=\frac{9\pi^2}8$. For $d=3$, $j=1$: $a=2$,
-$\varpi=2$ and $c_{\ball^3}=6\,\mathrm B(1,3)\mathrm B(1,\frac12)/\mathrm B(1,\frac52)=6\cdot\frac13\cdot2\cdot\frac52=10$.
+$c_{\ball^2}=4\,\mathrm B(\frac12,\frac52)\mathrm B(\frac12,\frac12)/\mathrm B(\frac12,2)=4\cdot\frac{3\pi}8\cdot\pi\big/\frac43=\frac{9\pi^2}8$. For $d=3$, $j=1$: $a=2$,
+$\varpi=2$ and $c_{\ball^3}=6\,\mathrm B(1,3)\mathrm B(1,\frac12)/\mathrm B(1,\frac52)=6\cdot\frac13\cdot2\big/\frac25=10$.
 \end{proof}
 
 \begin{proof}[Proof of Corollary~\ref{cor:square}]
 The formula for $h=h_\square$ follows from Lemma~\ref{lem:ig}(c) with $\kappa_1=2$ and $\nu_1(d\theta)=d\theta/\pi$, as a segment of length $s$ has $\int\!\int|x_1-x_2|\,dx_1\,dx_2=s^3/3$ and
 $b=\pi$ (by \eqref{eq:BP} with $\psi\equiv1$ for the uniform density on the unit disk, where $g_L(p)=8(1-p^2)^{3/2}/(3\pi^2)$ for $|p|\le1$).
 Let $L_\square(\theta)=1/\max(|\cos\theta|,|\sin\theta|)$, the largest chord length in direction $\theta$. The images of the triangle
-$T=\{(x,y):0\le x\le-y\le\frac12\}$ under the eight symmetries of $\square$ cover $\square$, and $h$ is invariant under them, so it suffices to
-show that $h(z)>h(0,-\frac12)$ for $z\in T\setminus\{(0,-\frac12)\}$.
+$T_\square=\{(x,y):0\le x\le-y\le\frac12\}$ under the eight symmetries of $\square$ cover $\square$, and $h$ is invariant under them, so it suffices to
+show that $h(z)>h(0,-\frac12)$ for $z\in T_\square\setminus\{(0,-\frac12)\}$.
 
 \emph{The lower edge.} For $z=(x,-\frac12)$, a direction at angle $\theta\in(0,\frac\pi2)$ from the edge, towards the side at horizontal
 distance $u$, gives a chord of length $u/\cos\theta$ if $\tan\theta\le1/u$ and $1/\sin\theta$ otherwise (with $u=\frac12-x$ to the right and
@@ -514,14 +526,14 @@ two sides at a corner $w$, which it cuts off, and then it lies in the triangle c
 neighbours of $w$. As $(x,t)$ lies weakly below both diagonals ($x+t\le0$ and $t-x\le0$), it can lie on such a chord for an upper corner $w$ only if it
 lies on the diagonal and the chord runs along it (the endpoints of the chord are on the two sides at $w$, and $(x,t)$ is not a corner),
 which is excluded; so $w$ is a lower corner. Exactly one lower corner $v$ is such that lines in direction $\theta$ cut off triangles from the quadrant bounded by its two
-sides (extended); these triangles are similar, with hypotenuse proportional to the distance from $v$ to the line. Let $\lambda(t)$ be the
+sides (extended); these triangles are similar, with hypotenuse proportional to the distance from $v$ to the line. Let $\lambda_\square(t)$ be the
 hypotenuse for the line through $(x,t)$. A line in direction $\theta$ meets the quadrant exactly in this hypotenuse and $\square$ lies in the quadrant, so
-$\mathrm{len}_\theta(x,t)\le\lambda(t)$, with equality if the chord cuts off $v$; and $\mathrm{len}_\theta(x,t)\le L_\square(\theta)$. A chord that cuts off a lower corner meets that corner's quadrant in a bounded segment, so the corner is $v$; hence
-$\mathrm{len}_\theta(x,t)=\min(L_\square(\theta),\lambda(t))$. With $m=|\tan\theta|$, the legs of the triangle at $v$ are $u+(t+\frac12)/m$ and $(t+\frac12)+mu$, where $u=\frac12\mp x$ is the
-distance from $x$ to the vertical side at $v$; both increase strictly with $t$, so $\lambda(y)>\lambda(-\frac12)$ and $\mathrm{len}_\theta(x,y)\ge\mathrm{len}_\theta(x,-\frac12)$. For directions at a small angle
+$\mathrm{len}_\theta(x,t)\le\lambda_\square(t)$, with equality if the chord cuts off $v$; and $\mathrm{len}_\theta(x,t)\le L_\square(\theta)$. A chord that cuts off a lower corner meets that corner's quadrant in a bounded segment, so the corner is $v$; hence
+$\mathrm{len}_\theta(x,t)=\min(L_\square(\theta),\lambda_\square(t))$. With $m=|\tan\theta|$, the legs of the triangle at $v$ are $u+(t+\frac12)/m$ and $(t+\frac12)+mu$, where $u=\frac12\mp x$ is the
+distance from $x$ to the vertical side at $v$; both increase strictly with $t$, so $\lambda_\square(y)>\lambda_\square(-\frac12)$ and $\mathrm{len}_\theta(x,y)\ge\mathrm{len}_\theta(x,-\frac12)$. For directions at a small angle
 $\theta>0$ above the edge and pointing right, the chord through $(x,-\frac12)$ ends on the right side and has length
 $(\frac12-x)/\cos\theta<L_\square(\theta)$, so on this interval of directions, of positive length, the inequality is strict. Hence $h(x,y)>h(x,-\frac12)$, which with the lower edge proves the
-claim (for $x=\frac12$, $T$ contains only the corner).
+claim (for $x=\frac12$, $T_\square$ contains only the corner).
 \end{proof}
 
 \section{Proofs of Theorems~\ref{thm:main} and~\ref{thm:rate}}\label{sec:proof}
@@ -552,13 +564,13 @@ $F$, $U_i$ & flat spanned by $j+1$ independent points $U_i$ & Section~\ref{sec:r
 $h_f$, $m_f$, $M_f$, $c_f$ & profile, its minimum, minimizers, limit constant & Section~\ref{sec:results}\\
 $G(d,j)$, $\nu_j$ & Grassmannian, rotation-invariant law on it & Section~\ref{sec:geom}\\
 $g_L(p)$, $b$ & section integral, constant in \eqref{eq:BP} & Section~\ref{sec:geom}\\
-$\sigma_z(u)$ & least distance from $z$ to the hull of $j$ entries of $u$ & Lemma~\ref{lem:share}\\
+$\sigma_z(u)$ & least distance from $z$ to the affine hull of $j$ entries of $u$ & Lemma~\ref{lem:share}\\
 $c_0$, $\eps$, $\tau_n$ & $\eps=(c_0\log n/n^{j+1})^{1/a}$, the radius tested; $\tau_n=n^{-1/a}$ & Section~\ref{sec:proof}\\
 $\mu$, $\mu_z$, $\mu_{z,z'}$ & intensity of $(j+1)$-sets; its mass on $\mathcal N_z$, on $\mathcal N_z\cap\mathcal N_{z'}$ & Section~\ref{sec:proof}\\
 $\mathcal N_z$, $\mathcal T_z$ & tuples spanning a flat within $\eps$ of $z$; those with $\sigma_z>\tau_n$ & Section~\ref{sec:proof}\\
 $E_z$, $E(\mathcal T)$ & $z$ uncovered; no $(j+1)$-set in $\mathcal T$ & set-up; proof of Lemma~\ref{lem:fam}\\
 $\Delta(\mathcal T)$ & pair term in Janson's inequality & proof of Lemma~\ref{lem:fam}\\
-$\hat c_n(A)$ & normalized covering radius $n^{j+1}(\rho_{A,j}^{(n)})^a/\log n$ & proof of Thm.~\ref{thm:main}\\\hline
+$\hat c_n(A)$ & normalized covering radius $n^{j+1}(\rho_{A,j}^{(n)})^a/\log n$ & Lemma~\ref{lem:sparse}\\\hline
 \end{tabular}
 \end{table}
 
@@ -597,7 +609,7 @@ Without the restriction, the proof of Lemma~\ref{lem:fam} below would use $\math
 flat through a point of the open ball $\{x:|x-z|<\eps\}$ is within $\eps$ of $z$, so two tuples sharing such a point both lie in
 $\mathcal N_z$, and the term $i=1$ of $\Delta(\mathcal N_z)$ is at least $\lambda^{2j+1}\Pr(|U_1-z|<\eps)$. If $z\in\inter\Omega$, $f\ge f_0>0$ near $z$ and $n/2\le\lambda\le2n$, this is, for large $n$, at least of order
 $n^{2j+1}\eps^d=(c_0\log n)^{d/a}n^{j(d-2j-1)/a}$. For $j<d/2$ this is much larger than the mean $\mu_z\le C\log n$: polynomially if
-$j<(d-1)/2$, and by a factor of order $(\log n)^{d/a-1}$ if $j=(d-1)/2$. Then Janson's bound $e^{-\mu_z+\Delta(\mathcal N_z)}$ exceeds $1$
+$j<(d-1)/2$, and by a factor of order $(\log n)^{d/a-1}$ if $j=(d-1)/2$. Then the bound \eqref{eq:HJ}, $e^{-\mu_z+\Delta(\mathcal N_z)}$, exceeds $1$
 and says nothing. So for this argument the restriction is needed at least for $j<d/2$. It removes these pairs, as a tuple
 containing a point within $\eps$ of $z$ has $\sigma_z\le\eps<\tau_n$ for large $n$. This remark is not used in the proofs.
 \end{remark}
@@ -641,16 +653,16 @@ The event $E_t$ is decreasing and $\{N_x\ge1\}$ is increasing in $\eta_t$, so by
 $\int\E N_x\,\Gamma(dx)=t^{k-1}\Gamma^k(\mathcal T)/(k-1)!=kt^{k-1}\mu(\mathcal T)$. So $(\log p)'\ge-kt^{k-1}\mu(\mathcal T)$, and integration over $[0,1]$
 gives the lower bound in \eqref{eq:HJ}.
 
-For the upper bound we use $\ind\{N\ge1\}\ge N-N(N-1)/2$ for integers $N\ge0$. By the Mecke formula,
+For the upper bound we use $\ind\{q\ge1\}\ge q-q(q-1)/2$ for integers $q\ge0$. By the Mecke formula,
 $\E[\ind_{E_t}N_x]=\frac{t^{k-1}}{(k-1)!}\int\ind_{\mathcal T}(x,y)\Pr(E_t^y)\,\Gamma^{k-1}(dy)$, where $E_t^y$ is the event that $\eta_t+\delta_{y_1}+\dots+\delta_{y_{k-1}}$
 has no bad set. For $\Gamma^{k-1}$-almost every $y$ (distinct entries, almost surely not points of $\eta_t$), $E_t^y=E_t\setminus B_y$, where $B_y$, the event that $\eta_t+\sum_i\delta_{y_i}$ has a bad set containing some $y_i$, is
-increasing; by the Harris--FKG inequality, $\Pr(E_t^y)\ge p(t)(1-\Pr(B_y))\ge p(t)(1-M_y)$, where $M_y$ is the expected number of such bad sets.
+increasing; by the Harris--FKG inequality, $\Pr(E_t^y)\ge p(t)(1-\Pr(B_y))\ge p(t)(1-Q_y)$, where $Q_y$ is the expected number of such bad sets.
 As $N_x(N_x-1)$ is increasing in $\eta_t$ (it is a nondecreasing function of the integer $N_x$), the Harris--FKG inequality also gives
 $\E[\ind_{E_t}N_x(N_x-1)]\le p(t)\E[N_x(N_x-1)]$. Hence
 \[
   -(\log p)'(t)\ge kt^{k-1}\mu(\mathcal T)-R_1(t)-\tfrac12R_2(t),
 \]
-with $R_1(t)=\frac{t^{k-1}}{(k-1)!}\iint\ind_{\mathcal T}(x,y)M_y\,\Gamma^{k-1}(dy)\,\Gamma(dx)$ and $R_2(t)=\int\E[N_x(N_x-1)]\,\Gamma(dx)$. Computing $M_y$ and
+with $R_1(t)=\frac{t^{k-1}}{(k-1)!}\iint\ind_{\mathcal T}(x,y)Q_y\,\Gamma^{k-1}(dy)\,\Gamma(dx)$ and $R_2(t)=\int\E[N_x(N_x-1)]\,\Gamma(dx)$. Computing $Q_y$ and
 $\E[N_x(N_x-1)]$ by the Mecke formula, $R_1(t)$ and $R_2(t)$ are sums over $i\in\{1,\dots,j\}$, the number of entries shared by two $k$-tuples
 in $\mathcal T$, of $t^{2k-1-i}\lambda^{2k-i}\Pr((S,V)\in\mathcal T,(S,V')\in\mathcal T)$ times the factors $1/(i!\,(k-1-i)!\,(k-i)!)$ (for $R_1$, where the
 shared entries are $i$ of the $y$'s) and $1/((i-1)!\,((k-i)!)^2)$ (for $R_2$, where they are $x$ and the $i-1\in\{0,\dots,j-1\}$ common points of two sets),
@@ -673,7 +685,8 @@ for a parameter $c_0=c_0(n)$ with fixed positive bounds and a margin $L_n\ge0$; 
 then only compute $\mu_z$.
 
 \begin{lemma}[Covering]\label{lem:cover}
-Let $A\subset\R^d$ be nonempty and compact, use the set-up with $\lambda=n-n^{2/3}$, and let $L_n\ge0$; constants may depend on $A$ and on $c_0$ only through its fixed bounds. If,
+Let $A\subset\R^d$ be nonempty and compact, use the set-up with $\lambda=n-n^{2/3}$, and let $L_n\ge0$; constants may depend on $A$ (only through $|A^{(1)}|$) and on $c_0$
+only through its fixed bounds, and the threshold for large $n$ does not depend on $L_n$. If,
 for all large $n$,
 $\mu_z\ge\frac{(j+1)d}a\log n+d\log\log n+L_n$ whenever $\dist(z,A)\le\eps/(2\log n)$, then for all large $n$
 \[
@@ -684,7 +697,7 @@ $\mu_z\ge\frac{(j+1)d}a\log n+d\log\log n+L_n$ whenever $\dist(z,A)\le\eps/(2\lo
 \begin{proof}
 Let $s=\eps/(\sqrt d\log n)$ and let $\mathcal Z_A$ be the set of points of $s\Z^d$ within $\sqrt d\,s/2=\eps/(2\log n)$ of $A$; as every point
 of $\R^d$ is within $\sqrt d\,s/2$ of $s\Z^d$, every point of $A$ is within $\eps/(2\log n)$ of $\mathcal Z_A$. For large $n$ the disjoint cubes
-$x+[0,s)^d$, $x\in\mathcal Z_A$, lie in $A^{(1)}=\{x:\dist(x,A)\le1\}$, and as $\eps^{-d}\le(n^{j+1}/c_0)^{d/a}$ for $n\ge3$,
+$x+[0,s)^d$, $x\in\mathcal Z_A$, which have diameter $\eps/\log n$, lie in $A^{(1)}=\{x:\dist(x,A)\le1\}$, and as $\eps^{-d}\le(n^{j+1}/c_0)^{d/a}$ for $n\ge3$,
 $|\mathcal Z_A|\le|A^{(1)}|s^{-d}\le Cn^{(j+1)d/a}(\log n)^d$. By Lemma~\ref{lem:fam}, $\Pr(E_z)\le e^{Cn^{-1/(3a)}}e^{-\mu_z}\le
 2n^{-(j+1)d/a}(\log n)^{-d}e^{-L_n}$ for $z\in\mathcal Z_A$, so the union of these $E_z$ has probability at most $Ce^{-L_n}$. Off this event every
 point of $A$ is at distance $<(1+1/(2\log n))\eps$ from a flat spanned by points of $\mathcal X$; on $\{N\le n\}$ these flats are spanned by
@@ -693,7 +706,7 @@ $X_1,\dots,X_n$, so $n^{j+1}(\rho_{A,j}^{(n)})^a/\log n<(1+1/(2\log n))^ac_0$. F
 
 \begin{lemma}[An uncovered point]\label{lem:uncover}
 Let $\Lambda\subset\R^d$ be compact, use the set-up with $\lambda=n+n^{2/3}$, let $L_n\ge0$, and let $\ball(z_1,r_1)\subseteq\Lambda$ and $s_n>0$, with
-$r_1$ and $s_n$ possibly depending on $n$, satisfy $r_1/s_n\to\infty$ and $\omega_n=n^{j+1}\eps^{2a}s_n^{-a}\to0$; constants depend on $c_0$ only through its fixed bounds. If, for
+$z_1$, $r_1$ and $s_n$ possibly depending on $n$ (constants do not depend on them or on $L_n$), satisfy $r_1/s_n\to\infty$ and $\omega_n=n^{j+1}\eps^{2a}s_n^{-a}\to0$; constants depend on $c_0$ only through its fixed bounds. If, for
 all large $n$,
 $\mu_z\le\frac{(j+1)d}a\log n-L_n$ for $z\in\ball(z_1,r_1)$, then for all large $n$
 \[
@@ -727,7 +740,7 @@ $\Pr\bigl(n^{j+1}(\rho_{A,j}^{(n)})^a/\log n>c_f(A)+\xi\bigr)\le Cn^{-c'}$ for a
 \begin{proof}
 Let $m=m_f(A)$ and $c_+=c_f(A)+\xi/2$. Since $mc_+/(j+1)!=(j+1)d/a+m\xi/(2(j+1)!)$, we can fix $\zeta\in(0,\frac13)$ with
 $(m-\zeta)c_+/(j+1)!\ge(j+1)d/a+3\zeta$. By Lemma~\ref{lem:ig}(c) and the uniform continuity of $h_f$ on $A^{(1)}$, there are $t_0,r_A\in(0,1]$
-with $\Pr(\dist(z,F)<t)\ge(m-\zeta)t^a$ whenever $\dist(z,A)\le r_A$ and $t\le t_0$. Use the set-up with $c_0=c_+$. For large $n$,
+with $\Pr(\dist(z,F)<t)\ge(m-\zeta)t^a$ whenever $\dist(z,A)\le r_A$ and $t\le t_0$. Use the set-up with $c_0=c_+$ and $\lambda=n-n^{2/3}$. For large $n$,
 $\eps\le t_0$ and $\eps/(2\log n)\le r_A$, and for $z$ within $\eps/(2\log n)$ of $A$
 \[
   \mu_z\ge(1-n^{-1/3})^{j+1}\frac{(m-\zeta)c_+}{(j+1)!}\log n\ge\Bigl(\frac{(j+1)d}a+2\zeta\Bigr)\log n\ge\frac{(j+1)d}a\log n+d\log\log n+\zeta\log n .
@@ -745,37 +758,46 @@ $\Pr\bigl(n^{j+1}(\rho_{\Lambda,j}^{(n)})^a/\log n<c_f(\Lambda)-\xi\bigr)\le Cn^
 Let $m=m_f(\Lambda)$ and $c_-=c_f(\Lambda)-\xi$. Since $mc_-/(j+1)!=(j+1)d/a-m\xi/(j+1)!$, we can fix $\zeta>0$ with
 $(m+\zeta)c_-/(j+1)!\le(j+1)d/a-4\zeta$. Let $z_0\in\Lambda$ with $h_f(z_0)=m$. By Lemma~\ref{lem:ig}(c) there are $r,t_0>0$ with
 $\Pr(\dist(z,F)<t)\le(m+\zeta)t^a$ for $z\in\ball(z_0,r)$ and $t\le t_0$, and as $\Lambda$ is the closure of its interior there is a ball
-$\ball(z_1,r_1)\subseteq\Lambda\cap\ball(z_0,r)$ with $r_1>0$. Use the set-up with $c_0=c_-$. For large $n$, $\eps\le t_0$ and, for
+$\ball(z_1,r_1)\subseteq\Lambda\cap\ball(z_0,r)$ with $r_1>0$. Use the set-up with $c_0=c_-$ and $\lambda=n+n^{2/3}$. For large $n$, $\eps\le t_0$ and, for
 $z\in\ball(z_1,r_1)$, $\mu_z\le(1+n^{-1/3})^{j+1}(m+\zeta)c_-\log n/(j+1)!\le((j+1)d/a-3\zeta)\log n$. Apply Lemma~\ref{lem:uncover} with
 $L_n=3\zeta\log n$ and $s_n=\eps n^{\zeta/d}$, which tends to $0$ as $4\zeta<(j+1)d/a$; then $\omega_n=c_-\log n\cdot n^{-a\zeta/d}$ and
 $(s_n/r_1)^dn^{(j+1)d/a}e^{-L_n}=r_1^{-d}(c_-\log n)^{d/a}n^{-2\zeta}$, so the probability is at most $Cn^{-c'}$ for large $n$, with
 $c'=\min(\frac{a\zeta}{2d},\frac1{3a})$; enlarge $C$ for the remaining $n$.
 \end{proof}
 
-\begin{proof}[Proof of Theorem~\ref{thm:main}]
-We prove (a) and (b) for $\Lambda$ as in Remark~\ref{rem:Lambda}; $\Lambda=\Omega$ is a special case, as a convex body is the
-closure of its interior. For a nonempty compact $A$ and $n\ge j+1$ let $\hat c_n(A)=n^{j+1}(\rho_{A,j}^{(n)})^a/\log n$.
+For a nonempty compact $A$ and $n\ge j+1$ let $\hat c_n(A)=n^{j+1}(\rho_{A,j}^{(n)})^a/\log n$. The next lemma passes from the
+probability bounds above to almost sure statements, using the nesting of the samples.
 
-\emph{Claim.} Let $A$ be nonempty and compact and $\gamma>0$. If for every $\xi\in(0,\gamma)$ there are $C,c'>0$ with
+\begin{lemma}[Sparse subsequence]\label{lem:sparse}
+Let $A$ be nonempty and compact and $\gamma>0$. If for every $\xi\in(0,\gamma)$ there are $C,c'>0$ with
 $\Pr(\hat c_n(A)>\gamma+\xi)\le Cn^{-c'}$ for $n\ge j+1$, then almost surely $\limsup_n\hat c_n(A)\le\gamma$; likewise with
-$\hat c_n(A)<\gamma-\xi$ and $\liminf_n\hat c_n(A)\ge\gamma$. Indeed, let $n_k=\lfloor e^{\sqrt k}\rfloor$, so that $n_{k+1}/n_k=1+O(k^{-1/2})$
-and $\sum_kn_k^{-c'}<\infty$ for every $c'>0$. As $\rho_{A,j}^{(n)}$ is nonincreasing in $n$, for $n_k\le n<n_{k+1}$
+$\hat c_n(A)<\gamma-\xi$ and $\liminf_n\hat c_n(A)\ge\gamma$.
+\end{lemma}
+
+\begin{proof}
+Let $n_k=\lfloor e^{\sqrt k}\rfloor$, so that $n_{k+1}/n_k=1+O(k^{-1/2})$ and $\sum_kn_k^{-c'}<\infty$ for every $c'>0$. As $\rho_{A,j}^{(n)}$ is
+nonincreasing in $n$, for $n_k\le n<n_{k+1}$
 \begin{equation}\label{eq:interp}
   (n_k/n_{k+1})^{j+1}\hat c_{n_{k+1}}(A)\le\hat c_n(A)\le(n_{k+1}/n_k)^{j+1}\hat c_{n_k}(A).
 \end{equation}
 Apply Borel--Cantelli along $(n_k)$ (over the $k$ with $n_k\ge j+1$), then \eqref{eq:interp} with $n_{k+1}/n_k\to1$, and let $\xi\to0$
 along a sequence.
+\end{proof}
 
-(a) By Propositions~\ref{prop:upper} (with $A=\Lambda$) and~\ref{prop:lower} and the Claim, $\hat c_n(\Lambda)\to c_f(\Lambda)$ almost surely.
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+We prove (a) and (b) for $\Lambda$ as in Remark~\ref{rem:Lambda}; $\Lambda=\Omega$ is a special case, as a convex body is the
+closure of its interior.
+
+(a) By Propositions~\ref{prop:upper} (with $A=\Lambda$) and~\ref{prop:lower} and Lemma~\ref{lem:sparse}, $\hat c_n(\Lambda)\to c_f(\Lambda)$ almost surely.
 
 (b) Fix $s>0$ and let $A=\{x\in\Lambda:\dist(x,M_f(\Lambda))\ge s\}$; we may
 assume $A\ne\emptyset$. As $A$ is compact and disjoint from $M_f(\Lambda)$, and $h_f$ is continuous, $m_f(A)>m_f(\Lambda)$, so $c_f(A)<c_f(\Lambda)$.
-By Proposition~\ref{prop:upper} for $A$ and the Claim, almost surely $\limsup_n\hat c_n(A)\le c_f(A)<c_f(\Lambda)=\lim_n\hat c_n(\Lambda)$, so
-$\rho_{A,j}^{(n)}<\rho_{\Lambda,j}^{(n)}$ for all large $n$; then no deepest point of $\Lambda$ lies in $A$, and the maximum in (b) is $<s$. Let $s\to0$
+By Proposition~\ref{prop:upper} for $A$ and Lemma~\ref{lem:sparse}, almost surely $\limsup_n\hat c_n(A)\le c_f(A)<c_f(\Lambda)=\lim_n\hat c_n(\Lambda)$, so
+$\rho_{A,j}^{(n)}<\rho_{\Lambda,j}^{(n)}$ for all large $n$; then no deepest point $x$ of $\Lambda$ lies in $A$ (otherwise $\rho_{A,j}^{(n)}\ge\rho_{\Lambda,j}^{(n)}$), and the maximum in (b) is $<s$. Let $s\to0$
 along a sequence.
 \end{proof}
 
-\subsection*{Proof of Theorem~\ref{thm:rate}}
+\subsection*{Shrinking margins}
 
 Throughout this part $f$ is Lipschitz on $\Omega$, $m=m_f(\Omega)>0$, $c_*=c_f(\Omega)$ and $\hat c_n=n^{j+1}(\rho_{\Omega,j}^{(n)})^a/\log n$.
 We use the set-up above with $c_0=c_0(n)\to c_*$, so that $c_*/2\le c_0\le2c_*$ for large $n$, and fix a ball $\ball(o,r)\subseteq\Omega$
@@ -835,8 +857,8 @@ So the probability is at most $C(\log n)^{-K'}$ for large $n$.
 
 \begin{proof}[Proof of Theorem~\ref{thm:rate}]
 Let $\varphi(x)=\log\log x/\log x$, which is decreasing for $x\ge e^e$, and $K_3=\max(K_1,K_2)$. Apply Propositions~\ref{prop:upper-rate}
-and~\ref{prop:lower-rate} with $K'=3$ (any $K'>2$ would do) along $n_k=\lfloor e^{\sqrt k}\rfloor$, as in the Claim in the proof of
-Theorem~\ref{thm:main}. As $\log n_k\ge\sqrt k-1$, $\sum_k(\log n_k)^{-3}<\infty$, so by Borel--Cantelli (over the $k$ for which the
+and~\ref{prop:lower-rate} with $K'=3$ (any $K'>2$ would do) along $n_k=\lfloor e^{\sqrt k}\rfloor$, as in the proof of
+Lemma~\ref{lem:sparse}. As $\log n_k\ge\sqrt k-1$, $\sum_k(\log n_k)^{-3}<\infty$, so by Borel--Cantelli (over the $k$ for which the
 propositions apply), almost surely $|\hat c_{n_k}-c_*|\le K_3\varphi(n_k)$ for all large $k$. For $n_k\le n<n_{k+1}$ we have
 $\sqrt k-1\le\log n_k\le\log n<\sqrt{k+1}$, so, as $n_{k+1}/n_k=1+O(k^{-1/2})$, $(n_{k+1}/n_k)^{\pm(j+1)}=1+O(1/\log n)$, and $\varphi(n_{k+1})\le\varphi(n)\le\varphi(n_k)\le
 (\log n/\log n_k)\varphi(n)$, with $\log n/\log n_k\to1$. By \eqref{eq:interp},
@@ -849,7 +871,7 @@ $K_2=\frac{(j+1)!}m(4+2d+\frac{5d}a)$.
 \end{proof}
 
 For $\beta$-H\"older $f$, $\beta\in(0,1)$, Lemma~\ref{lem:quant} gives $Ct^\beta$ and $C\delta^\beta$. The same proof then works
-with three changes: in Proposition~\ref{prop:lower-rate}, $r_n=(\log n)^{-1/\beta}$, the bound $m+C(\log n)^{-1}$ in place of
+with four changes: in Proposition~\ref{prop:lower-rate}, $r_n=(\log n)^{-1/\beta}$, the bound $m+C(\log n)^{-1}$ in place of
 $m+(\log n)^{-1}$, and $2d$ replaced by $d/\beta$ in $K_2$; in Proposition~\ref{prop:upper-rate}, $n^{-\beta/a}$ in place of $n^{-1/a}$. (For Lipschitz $f$, the factor
 $\log(2/\delta)$ in Lemma~\ref{lem:quant} is why $r_n$ must be smaller than $(\log n)^{-1}$; we take $(\log n)^{-2}$.)
 
@@ -860,40 +882,71 @@ We end with some questions that the results leave open.
 \begin{enumerate}
 \item[(i)] For uniform points, is $M_\Omega\subseteq\partial\Omega$ for every convex body $\Omega$ and every $j$? This holds for balls
 (Corollary~\ref{cor:ball}) and for lines in the square (Corollary~\ref{cor:square}).
-\item[(ii)] For $\binom n{j+1}$ independent copies of $F$, what is the second-order correction to the threshold, and what is the limit
-law? Janson's theorem \cite{Janson86} concerns small sets; neighbourhoods of flats crossing the whole body, with a spatially varying
+\item[(ii)] Let $F_1,F_2,\dots$ be independent copies of $F$ and $\rho_n^{\mathrm{ind}}=\max_{x\in\Omega}\min_{i\le\binom n{j+1}}\dist(x,F_i)$.
+One expects $n^{j+1}(\rho_n^{\mathrm{ind}})^{d-j}/\log n\to c_f(\Omega)$, by the arguments of Section~\ref{sec:proof} without the restriction. Are
+there constants $b_n$, presumably of order $\log\log n$ and depending on the geometry of $M_f(\Omega)$, such that
+$\frac{m_f(\Omega)}{(j+1)!}n^{j+1}(\rho_n^{\mathrm{ind}})^{d-j}-\frac{(j+1)d}{d-j}\log n-b_n$ converges in distribution, and to what limit?
+Janson's theorem \cite{Janson86} concerns small sets; neighbourhoods of flats crossing the whole body, with a spatially varying
 intensity $h_f$ whose minimum may lie on the boundary, are not covered by it.
 \item[(iii)] Does the spanned-flat model have the same second-order term and limit law as the independent model of (ii)? In
 particular, do the clumps change them when $j<d/2$?
-\item[(iv)] With $\hat c_n=n^{j+1}(\rho_{\Omega,j}^{(n)})^{d-j}/\log n$, what are the almost sure values of $\limsup_n$ and $\liminf_n$ of
-$(\hat c_n-c_f(\Omega))\log n/\log\log n$, and do they differ?
-\item[(v)] Under growth conditions on $h_f$ near $M_f(\Omega)$, at what rate do the deepest points approach $M_f(\Omega)$?
+\item[(iv)] Let $f$ be Lipschitz and $\hat c_n=n^{j+1}(\rho_{\Omega,j}^{(n)})^{d-j}/\log n$. Let $\ell^+$ and $\ell^-$ be the
+$\limsup_n$ and $\liminf_n$ of $(\hat c_n-c_f(\Omega))\log n/\log\log n$; by the proof of Theorem~\ref{thm:rate}, $-K_2\le\ell^-\le\ell^+\le K_1$
+almost surely, with $K_1,K_2$ as there for $K'=3$. What are they, for instance for the disk or the square, and do they differ?
+\item[(v)] If $f$ is Lipschitz and $h_f\ge m_f(\Omega)+\kappa\,\dist(\cdot,M_f(\Omega))^\gamma$ on $\Omega$, the argument of Theorem~\ref{thm:rate},
+applied to the points at distance at least $s_n$ from $M_f(\Omega)$, suggests that almost surely every deepest point is within
+$O((\log\log n/\log n)^{1/\gamma})$ of $M_f(\Omega)$. Is this so, and is it sharp? How are the deepest points distributed along $M_f(\Omega)$
+when it is not a single point, as for the ball?
 \end{enumerate}
 
+\section*{A note on the use of AI}
+
+This paper was prepared with substantial help from Claude (Anthropic), used through the Claude Code environment. The author set the
+problem and the direction of the work and decided what to keep. The AI wrote and revised much of the text and proposed several of the
+arguments, among them the quantitative estimate of Lemma~\ref{lem:quant}, the proof of Theorem~\ref{thm:rate}, the proof of
+Corollary~\ref{cor:square}, and the proof of Lemma~\ref{lem:fam} directly for the Poisson process, which replaced an earlier
+discretization argument.
+
+The author has checked and verified every proof and takes full responsibility for the content. Every proof was also checked line by
+line by separate AI sessions acting as referees, each given only the statement, the proof and the definitions it needs, and was revised in response to their reports;
+numerical and symbolic checks were run in Python. References were not taken from the model's memory: each was checked against the
+source, except that the content of \cite{RM} was consulted only through \cite{KTZ}, and the theorem numbers of \cite{KTZ} and
+\cite{LP} in the authors' preprint versions.
+
+The referee sessions reliably found gaps, such as missing justifications, a wrong parameter in an early version of the remark on
+H\"older densities, and an overstated claim in a remark, and the AI found shorter proofs when asked to simplify; for the square, an approach
+through the Laplacian of the profile gave way to the elementary monotonicity argument of Corollary~\ref{cor:square}. Unchecked output was
+less reliable: a suggestion that a result followed from earlier work did not survive a check of the source, and AI reviews of the PDF
+reported typographical errors that were artefacts of text extraction. Such output was used only after checking.
+
 \section*{Statements and declarations}
+
+\paragraph{Funding.} The author received no specific funding for this work.
 
 \paragraph{Competing interests.} The author has no competing interests to declare.
 
 \paragraph{Data availability.} No datasets were generated or analysed. The scripts behind the exact values in Table~\ref{tab:ball}, with their output, are in the repository \url{https://github.com/michael-werman/planks}
 (\nolinkurl{experiments/ball_constants/}); they are not used in any proof.
-% TODO (author): archive a fixed version (git tag or Zenodo DOI) before submission and cite it here.
-% TODO (author): funding statement, acknowledgements, and any disclosure of AI assistance required by the journal's policy.
 
 \begin{thebibliography}{99}
 \footnotesize
 \bibitem{Aldous} {\sc Aldous, D.} (1989). {\em Probability Approximations via the Poisson Clumping Heuristic} (Appl. Math. Sci.
 {\bf 77}). Springer, New York.
+\bibitem{AGG} {\sc Arratia, R., Goldstein, L. and Gordon, L.} (1989). Two moments suffice for Poisson approximations: the
+Chen--Stein method. {\em Ann. Prob.} {\bf 17,} 9--25. doi:10.1214/aop/1176991491.
+\bibitem{BC} {\sc Barbour, A.~D. and Chryssaphinou, O.} (2001). Compound Poisson approximation: a user's guide. {\em Ann. Appl. Prob.}
+{\bf 11,} 964--1002. doi:10.1214/aoap/1015345355.
 \bibitem{BM} {\sc Broman, E.~I. and Mussini, F.} (2019). Random cover times using the Poisson cylinder process. {\em ALEA Lat. Am.
 J. Probab. Math. Stat.} {\bf 16,} 1165--1199. doi:10.30757/ALEA.v16-44.
 % Checked 2026-11-29 against the ALEA PDF (Theorems 1.1, 1.2).
 \bibitem{BCL} {\sc B\"urgisser, P., Cucker, F. and Lotz, M.} (2010). Coverage processes on spheres and condition numbers for
-linear programming. {\em Ann. Probab.} {\bf 38,} 570--604. doi:10.1214/09-AOP489.
+linear programming. {\em Ann. Prob.} {\bf 38,} 570--604. doi:10.1214/09-AOP489.
 \bibitem{Chenavier} {\sc Chenavier, N.} (2014). A general study of extremes of stationary tessellations with examples.
 {\em Stochastic Process. Appl.} {\bf 124,} 2917--2953. doi:10.1016/j.spa.2014.04.009.
 \bibitem{CH} {\sc Chenavier, N. and Hemsley, R.} (2016). Extremes for the inradius in the Poisson line tessellation. {\em Adv.
 Appl. Prob.} {\bf 48,} 544--573. doi:10.1017/apr.2016.14.
 \bibitem{DST} {\sc Decreusefond, L., Schulte, M. and Th\"ale, C.} (2016). Functional Poisson approximation in
-Kantorovich--Rubinstein distance with applications to $U$-statistics and stochastic geometry. {\em Ann. Probab.} {\bf 44,}
+Kantorovich--Rubinstein distance with applications to $U$-statistics and stochastic geometry. {\em Ann. Prob.} {\bf 44,}
 2147--2197. doi:10.1214/15-AOP1020.
 \bibitem{DJY} {\sc D\"oring, H., de Jonge, L. and Yang, X.} (2025). Coverage of the unit cube by dynamic Boolean models.
 Preprint, arXiv:2506.22286.
@@ -901,6 +954,8 @@ Preprint, arXiv:2506.22286.
 \bibitem{Hall} {\sc Hall, P.} (1988). {\em Introduction to the Theory of Coverage Processes}. Wiley, New York.
 \bibitem{Harris} {\sc Harris, T.~E.} (1960). A lower bound for the critical probability in a certain percolation process.
 {\em Proc. Cambridge Philos. Soc.} {\bf 56,} 13--20. doi:10.1017/S0305004100034241.
+\bibitem{HLW} {\sc Hug, D., Last, G. and Weil, W.} (2003). Distance measurements on processes of flats. {\em Adv. Appl. Prob.}
+{\bf 35,} 70--95. doi:10.1239/aap/1046366100.
 \bibitem{HTW} {\sc Hug, D., Th\"ale, C. and Weil, W.} (2015). Intersection and proximity of processes of flats. {\em J. Math.
 Anal. Appl.} {\bf 426,} 1--42. doi:10.1016/j.jmaa.2014.12.068.
 \bibitem{Janson86} {\sc Janson, S.} (1986). Random coverings in several dimensions. {\em Acta Math.} {\bf 156,} 83--118.
@@ -910,20 +965,29 @@ doi:10.1007/BF02399201.
 \bibitem{KTZ} {\sc Kabluchko, Z., Th\"ale, C. and Zaporozhets, D.} (2020). Beta polytopes and Poisson polyhedra: $f$-vectors and
 angles. {\em Adv. Math.} {\bf 374,} 107333. doi:10.1016/j.aim.2020.107333.
 % Checked 2026-11-29 against arXiv:1805.01338v3 (Theorem 3.3, Corollary 3.7); journal numbering not seen.
-\bibitem{LP} {\sc Last, G. and Penrose, M.} (2017). {\em Lectures on the Poisson Process}. Cambridge University Press.
+\bibitem{Kingman} {\sc Kingman, J.~F.~C.} (1969). Random secants of a convex body. {\em J. Appl. Prob.} {\bf 6,} 660--672.
+doi:10.2307/3212110.
+\bibitem{LP} {\sc Last, G. and Penrose, M.~D.} (2017). {\em Lectures on the Poisson Process}. Cambridge University Press,
+Cambridge.
 doi:10.1017/9781316104477.
-% Theorem 4.4 (multivariate Mecke equation) checked 2026-11-29 in the authors' version of 21 Aug 2017.
+% Theorem 4.4 (multivariate Mecke equation), Theorem 19.1 (perturbation formula), Theorem 20.4 (Harris--FKG) and Section 4.2
+% (factorial measures) checked 2026-11-29 in the authors' version of 21 Aug 2017; printed numbering and year not checked.
+\bibitem{Miles71} {\sc Miles, R.~E.} (1971). Isotropic random simplices. {\em Adv. Appl. Prob.} {\bf 3,} 353--382.
+doi:10.2307/1426176.
 \bibitem{Otto} {\sc Otto, M.} (2025). Poisson approximation of Poisson-driven point processes and extreme values in stochastic
 geometry. {\em Bernoulli} {\bf 31,} 30--54. doi:10.3150/23-BEJ1688.
-\bibitem{Penrose} {\sc Penrose, M.~D.} (2023). Random Euclidean coverage from within. {\em Probab. Theory Related Fields}
+\bibitem{Penrose} {\sc Penrose, M.~D.} (2023). Random Euclidean coverage from within. {\em Prob. Theory Related Fields}
 {\bf 185,} 747--814. doi:10.1007/s00440-022-01182-5.
 \bibitem{PH} {\sc Penrose, M.~D. and Higgs, F.} (2026). Random coverage from within with variable radii, and Johnson--Mehl
 cover times. {\em Extremes} {\bf 29,} 445--494. doi:10.1007/s10687-026-00529-8.
+\bibitem{PY} {\sc Penrose, M.~D. and Yang, X.} (2026). On the rate of convergence in the Hall--Janson coverage theorem. {\em Indian
+J. Pure Appl. Math.}, published online. doi:10.1007/s13226-026-01082-7.
+% Checked 2026-11-29 against arXiv:2405.16461v4, Theorem 1.2 and the remark before it; published text not seen.
 \bibitem{RM} {\sc Ruben, H. and Miles, R.~E.} (1980). A canonical decomposition of the probability measure of sets of isotropic
 random points in $\R^n$. {\em J. Multivariate Anal.} {\bf 10,} 1--18. doi:10.1016/0047-259X(80)90077-9.
 % Bibliographic data checked 2026-11-29 (Crossref, zbMATH); content only through KTZ, Section 3.3.
 \bibitem{SW} {\sc Schneider, R. and Weil, W.} (2008). {\em Stochastic and Integral Geometry}. Springer, Berlin.
-% Theorem 7.2.7 checked 2026-11-29 only through quotations (arXiv:1801.08008 eq. (3.3), arXiv:1711.06578 eq. (24)); book not opened.
+% Theorem 7.2.7 checked by the author in the book.
 \bibitem{ST} {\sc Schulte, M. and Th\"ale, C.} (2012). The scaling limit of Poisson-driven order statistics with applications
 in geometric probability. {\em Stochastic Process. Appl.} {\bf 122,} 4096--4120. doi:10.1016/j.spa.2012.08.011.
 \bibitem{ST14} {\sc Schulte, M. and Th\"ale, C.} (2014). Distances between Poisson $k$-flats. {\em Methodol. Comput. Appl.
