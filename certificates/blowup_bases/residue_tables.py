@@ -1,9 +1,11 @@
-"""Residue tables for the seeds of Paper I, Table 1 (d = 3, 4, 5), moved out of Appendix C.
+"""Reproduces and checks the residue tables of Paper I, Appendix C (Table C.1 for d = 2 and the tables for d = 3, 4, 5).
 For each seed (d, N0, S), lists one representation of every residue mod N0 as a sum of d distinct elements of S
-(the lexicographically first d-subset), and checks it exactly with Python ints. Output: residue_tables.txt.
-Command: python3 residue_tables.py (from this folder)."""
+(the lexicographically first d-subset), and checks it exactly with Python ints. Output on stdout.
+Command: python3 residue_tables.py > residue_tables.txt (from this folder). The printed d = 3, 4, 5 tables coincide with
+those of Appendix C; for d = 2 Appendix C lists other (equally valid) representations."""
 import itertools, sys, time
-SEEDS = [(3, 95, [7, 10, 26, 40, 64, 65, 75, 83, 85, 90]),
+SEEDS = [(2, 56, [0, 1, 12, 15, 22, 29, 32, 43, 44, 48, 50, 52]),
+         (3, 95, [7, 10, 26, 40, 64, 65, 75, 83, 85, 90]),
          (4, 66, [0, 7, 19, 23, 46, 47, 48, 57]),
          (5, 210, [6, 64, 67, 69, 74, 133, 153, 173, 197, 205])]
 t0 = time.time(); ok = True; lines = []
@@ -17,5 +19,4 @@ for d, N, S in SEEDS:
     for r in range(N):
         lines.append(f'  {r}: ' + '+'.join(map(str, rep[r])) + f' = {sum(rep[r])} = {r} mod {N}')
 lines.append(f'ALL OK: {ok}; runtime {time.time() - t0:.3f} s; Python {sys.version.split()[0]}')
-open('residue_tables.txt', 'w').write('\n'.join(lines) + '\n')
-print(lines[-1]); sys.exit(0 if ok else 'FAILED')
+print('\n'.join(lines)); sys.exit(0 if ok else 'FAILED')

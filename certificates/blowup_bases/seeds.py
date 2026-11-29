@@ -3,7 +3,8 @@
 import itertools, json, time
 from fractions import Fraction
 seeds = [
-  (2, 56,  [3, 4, 8, 10, 12, 16, 17, 28, 31, 38, 45, 48]),
+  (2, 56,  [0, 1, 12, 15, 22, 29, 32, 43, 44, 48, 50, 52]),   # A_56 of Paper I (Haanpaa, Table 4)
+  (2, 56,  [3, 4, 8, 10, 12, 16, 17, 28, 31, 38, 45, 48]),   # A_56 + 16, used for the d=2 blown-up instance
   (2, 6,   [0, 1, 2, 4]),
   (3, 20,  [1, 4, 10, 17, 18, 19]),
   (3, 95,  [7, 10, 26, 40, 64, 65, 75, 83, 85, 90]),
@@ -25,4 +26,4 @@ for d, N, S in seeds:
                     runtime_s=round(time.time() - t0, 4)))
     print(d, N, n, ok, Fraction(N, n ** d), round(N / n ** d, 6))
 json.dump(dict(command='python3 seeds.py', note='exact check: all d-subsets enumerated with Python ints', seeds=out),
-          open('certificates/seeds.json', 'w'), indent=1)
+          open('seeds.json', 'w'), indent=1)

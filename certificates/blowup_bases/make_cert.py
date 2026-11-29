@@ -1,4 +1,4 @@
-# usage: python3 make_cert.py <config> t  -> certificates/<config>_t<t>.json (S, N, d, construction parameters)
+# usage: python3 make_cert.py <config> t  -> <config>_t<t>.json (in this folder) (S, N, d, construction parameters)
 import sys, json, time, subprocess
 import blowup
 name, t = sys.argv[1], int(sys.argv[2])
@@ -10,5 +10,5 @@ rec = dict(config=name, t=t, level_set=L0, P=P, d=d, directions=dirs, offsets=c,
            density=f"{C['N']}/{C['n']}^{d}", needed_subsets=C['subs'], S=sorted(C['S']),
            build_runtime_s=round(time.time() - t0, 2),
            command=f"python3 make_cert.py {name} {t}")
-json.dump(rec, open(f'certificates/{name}_t{t}.json', 'w'))
+json.dump(rec, open(f'{name}_t{t}.json', 'w'))
 print(name, t, 'n', C['n'], 'N', C['N'], 'N/n^d', C['N'] / C['n'] ** d)
