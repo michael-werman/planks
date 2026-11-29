@@ -18,7 +18,7 @@ determined by the points of the body that are least covered on average, and that
 points. For Lipschitz densities the error is $O(\log\log n/\log n)$. The
 constant is the one predicted for independent flats, although the spanned flats are dependent: flats through a common sample point
 form clumps, which the proof removes by discarding, near each point, the tuples containing $j$ points whose flat passes very
-close to it, before a Janson-type argument for the Poisson process. For
+close to it. For
 uniform points in a ball, and for lines in a square, the constant is explicit.
 \end{abstract}
 
@@ -32,13 +32,16 @@ Blaschke--Petkantschin formula; geometric probability\par}
 Draw $n$ random points in a convex region of the plane and join every two of them by a line. How far from all these lines can a
 point of the region be, and where are the worst points? More generally, take $n$ points in a convex body $\Omega\subset\R^d$. How far from
 all $j$-flats ($j$-dimensional affine subspaces) spanned by $j+1$ of them can a point of $\Omega$ be? This is the \emph{covering radius} $\rho_{\Omega,j}(P)$ of $\Omega$ by the flats spanned by
-the point set $P$ (Section~\ref{sec:results}). We study it for random points: $X_1,\dots,X_n$ are the first $n$ terms of an independent and identically distributed (i.i.d.)\ sequence
+the point set $P$ (Section~\ref{sec:results}). 
+
+We study it for random points: $X_1,\dots,X_n$ are the first $n$ terms of an independent and identically distributed (i.i.d.)\ sequence
 with a density $f$ continuous on $\Omega$, and $\rho_{\Omega,j}^{(n)}=\rho_{\Omega,j}(\{X_1,\dots,X_n\})$. Theorem~\ref{thm:main} shows that
 the covering radius is of order $(\log n/n^{j+1})^{1/(d-j)}$: precisely, $n^{j+1}(\rho_{\Omega,j}^{(n)})^{d-j}/\log n$ converges almost surely
 to a constant $c_f(\Omega)$, inversely proportional to the minimum over $\Omega$ of an integral-geometric profile of $f$; if $f$ is Lipschitz on $\Omega$, the error is
 $O(\log\log n/\log n)$ (Theorem~\ref{thm:rate}). For example, for lines spanned by uniform points in the unit disk ($d=2$, $j=1$),
 $n^2\rho_{\ball^2,1}^{(n)}/\log n\to9\pi^2/8\approx11.10$ almost surely, and the points farthest from the lines approach the boundary
-circle (Corollary~\ref{cor:ball}); in the unit square they approach the edge midpoints (Corollary~\ref{cor:square}). As the $t$-neighbourhood of a $j$-flat meets $\Omega$
+circle (Corollary~\ref{cor:ball}); in the unit square they approach the edge midpoints (Corollary~\ref{cor:square}).
+For comparison, as the $t$-neighbourhood of a $j$-flat meets $\Omega$
 in volume at most $Ct^{d-j}$, every $n$-point set $P\subset\Omega$ has $\rho_{\Omega,j}(P)\ge c\,n^{-(j+1)/(d-j)}$; random points are
 thus almost surely within a factor $O((\log n)^{1/(d-j)})$ of this volume bound.
 
@@ -201,11 +204,10 @@ This section collects estimates for the flat $F$ through $j+1$ independent point
 Corollaries~\ref{cor:ball} and~\ref{cor:square}. They hold for every
 $j\in\{1,\dots,d-1\}$. Write $a=d-j$ for the codimension, let $f_{\max}=\max_\Omega f$, let $\kappa_k$ be the volume of the unit ball of $\R^k$, $\Sph^{d-1}$ the unit sphere and $\ball(x,r)=x+r\ball^d$ the
 closed ball of radius $r$ about $x$; write $x_+=\max(x,0)$ and $\vol_j$ for $j$-dimensional volume. In this section, constants $C$ (changing from line
-to line) depend only on $d$, $j$, $\diam\Omega$ and $f_{\max}$. For $u\in\mathcal I_j$ let $L(u)$ be the linear span of
-$u_2-u_1,\dots,u_{j+1}-u_1$, the direction space of $F(u)$. The complement of $\mathcal I_j$ is the set where the matrix $T(u)$ with columns $u_2-u_1,\dots,u_{j+1}-u_1$ has rank $<j$. It lies
-in the zero set of the leading $j\times j$ minor of $T(u)$, a polynomial in $u$ that is not identically zero, so it is null. On
-$\mathcal I_j$ the orthogonal projection onto $L(u)$ is $P_{L(u)}=T(T^\top T)^{-1}T^\top$, which is continuous; so
-$u\mapsto\dist(z,F(u))$ is continuous on $\mathcal I_j$.
+to line) depend only on $d$, $j$, $\diam\Omega$ and $f_{\max}$. For $u\in\mathcal I_j$ let $T(u)$ be the matrix with columns
+$u_2-u_1,\dots,u_{j+1}-u_1$ and $L(u)$ its column space, the direction space of $F(u)$. The complement of $\mathcal I_j$, where $T(u)$ has rank $<j$,
+lies in the zero set of a $j\times j$ minor, a nonzero polynomial, so it is null; and on $\mathcal I_j$ the projection
+$P_{L(u)}=T(T^\top T)^{-1}T^\top$ is continuous, so $u\mapsto\dist(z,F(u))$ is continuous there.
 
 \paragraph{The integral-geometric representation.} Let $G(d,j)$ be the Grassmannian of $j$-dimensional linear subspaces, identified with the orthogonal projections $P_L$ onto
 $L\in G(d,j)$. Let $\vartheta$ be a uniform random rotation of $\R^d$, with the normalized Haar measure of $SO(d)$ as its law, and let
@@ -499,7 +501,7 @@ $u=\frac12+x$ to the left). Hence $h(x,-\frac12)=F_\square(\frac12-x)+F_\square(
 using the standard antiderivatives of $\sec^3$ and $\csc^3$ and $\sec\theta_u=\sqrt{1+u^2}/u$, $\csc\theta_u=\sqrt{1+u^2}$,
 $\cot\theta_u=u$; and $F_\square(0)=0$ (from a corner, the chords towards the adjacent side are points), which is
 also the limit of the closed form. Then $F_\square'(u)=\sqrt{1+u^2}+u^2\operatorname{asinh}(1/u)$ and $F_\square''(u)=2u\operatorname{asinh}(1/u)>0$, so
-$\frac d{dx}h(x,-\frac12)=F_\square'(\frac12+x)-F_\square'(\frac12-x)>0$ for $0<x<\frac12$, and $h(x,-\frac12)>h(0,-\frac12)$ for $0<x\le\frac12$, as $F$ is
+$\frac d{dx}h(x,-\frac12)=F_\square'(\frac12+x)-F_\square'(\frac12-x)>0$ for $0<x<\frac12$, and $h(x,-\frac12)>h(0,-\frac12)$ for $0<x\le\frac12$, as $F_\square$ is
 continuous. As $\operatorname{asinh}\frac12=\log\phi$ and $\operatorname{asinh}2=\log(2+\sqrt5)=3\log\phi$, the value is
 \[
   2F_\square(\tfrac12)=\tfrac23\bigl(\tfrac{\sqrt5}2+\tfrac18\operatorname{asinh}2+\operatorname{asinh}\tfrac12\bigr)=(4\sqrt5+11\log\phi)/12 .
@@ -574,10 +576,8 @@ and only if $n^{j+1}(\rho_{A,j}^{(n)})^a/\log n<c_0$. For $z\in\R^d$ let
 \[
   \mathcal N_z=\{u\in\mathcal I_j:\dist(z,F(u))<\eps\},\qquad\mathcal T_z=\{u\in\mathcal N_z:\sigma_z(u)>\tau_n\},
 \]
-both open (the distance from $z$ to the affine hull of a sub-tuple is continuous where that sub-tuple is affinely independent, as it is
-on $\mathcal I_j$) and permutation invariant. Let $E_z$ be the event that no $(j+1)$-tuple of distinct points of $\mathcal X$ lies in $\mathcal N_z$ ($z$ is
-uncovered); it is an event, as its intersection with $\{N=k\}$ is $\{N=k\}\cap\{(X_{i_1},\dots,X_{i_{j+1}})\notin\mathcal N_z$ for all distinct
-$i_1,\dots,i_{j+1}\le k\}$. Let
+both Borel and permutation invariant, and let $E_z$ be the event that no $(j+1)$-tuple of distinct points of $\mathcal X$ lies in
+$\mathcal N_z$ ($z$ is uncovered). Let
 \[
   \mu_z=\mu(\mathcal N_z)=\frac{\lambda^{j+1}}{(j+1)!}\Pr(\dist(z,F)<\eps),\qquad
   \mu_{z,z'}=\mu(\mathcal N_z\cap\mathcal N_{z'}),
@@ -619,7 +619,7 @@ $\mu_z+\mu_{z'}-\mu_{z,z'}$.
 
 \begin{proof}
 \emph{Step 1 (Harris and Janson for the Poisson process).} For a Borel permutation-invariant $\mathcal T\subseteq\mathcal I_j$ let $E(\mathcal T)$
-be the event that no $(j+1)$-tuple of distinct points of $\mathcal X$ lies in $\mathcal T$ (an event, as for $E_z$), and let
+be the event that no $(j+1)$-tuple of distinct points of $\mathcal X$ lies in $\mathcal T$, and let
 $\Delta(\mathcal T)=\sum_{i=1}^j\lambda^{2(j+1)-i}\Pr((S,V)\in\mathcal T,\ (S,V')\in\mathcal T)$, with $S,V,V'$ as in Lemma~\ref{lem:share}(b) for this $i$;
 thus $\Delta(\mathcal T)$ bounds the expected number of ordered pairs of distinct $(j+1)$-sets of points of $\mathcal X$ in $\mathcal T$ that share
 at least one point. We show that
@@ -629,8 +629,10 @@ at least one point. We show that
 Write $k=j+1$ and $\nu(dx)=\lambda f(x)\,dx$, so that $\mu=\nu^k/k!$, and let $\eta_t$ be a Poisson process with intensity measure $t\nu$, $0\le t\le1$; $\eta_1$
 has the law of $\mathcal X$. Call a $k$-set of points of $\eta_t$ \emph{bad} if, in some (hence every) order, it lies in $\mathcal T$; let $E_t$ be the
 event that $\eta_t$ has no bad set, and $p(t)=\Pr(E_t)\ge\Pr(\eta_t=\emptyset)>0$. For $x\in\R^d$ let $N_x$ be the number of $(k-1)$-sets of points of
-$\eta_t$ that form a bad set together with $x$. Adding $x$ to $\eta_t$ destroys $E_t$ exactly when $N_x\ge1$, so the perturbation formula
-\cite[Theorem~19.1]{LP} gives
+$\eta_t$ that form a bad set together with $x$. These quantities, and those below, are measurable functions of $\eta_t$, being given by its
+factorial measures \cite[Section~4.2]{LP}. As $\nu$ has a density, $x$ is almost surely not a point of $\eta_t$, and adding $x$ to $\eta_t$
+then destroys $E_t$ exactly when $N_x\ge1$; so the perturbation formula \cite[Theorem~19.1]{LP}, applied with initial intensity $0$ (so that
+$p$ is differentiable on $[0,1]$ and $p(0)=1$), gives
 \[
   p'(t)=-\int\Pr\bigl(E_t\cap\{N_x\ge1\}\bigr)\,\nu(dx).
 \]
@@ -641,17 +643,19 @@ gives the lower bound in \eqref{eq:HJ}.
 
 For the upper bound we use $\ind\{N\ge1\}\ge N-N(N-1)/2$ for integers $N\ge0$. By the Mecke formula,
 $\E[\ind_{E_t}N_x]=\frac{t^{k-1}}{(k-1)!}\int\ind_{\mathcal T}(x,y)\Pr(E_t^y)\,\nu^{k-1}(dy)$, where $E_t^y$ is the event that $\eta_t+\delta_{y_1}+\dots+\delta_{y_{k-1}}$
-has no bad set. Now $E_t^y=E_t\setminus B_y$, where $B_y$, the event that $\eta_t+\sum_i\delta_{y_i}$ has a bad set containing some $y_i$, is
+has no bad set. For $\nu^{k-1}$-almost every $y$ (distinct entries, almost surely not points of $\eta_t$), $E_t^y=E_t\setminus B_y$, where $B_y$, the event that $\eta_t+\sum_i\delta_{y_i}$ has a bad set containing some $y_i$, is
 increasing; by the Harris--FKG inequality, $\Pr(E_t^y)\ge p(t)(1-\Pr(B_y))\ge p(t)(1-M_y)$, where $M_y$ is the expected number of such bad sets.
-Similarly, as $E_t$ is decreasing, the Mecke formula gives $\E[\ind_{E_t}N_x(N_x-1)]\le p(t)\E[N_x(N_x-1)]$. Hence
+As $N_x(N_x-1)$ is increasing in $\eta_t$ (it is a nondecreasing function of the integer $N_x$), the Harris--FKG inequality also gives
+$\E[\ind_{E_t}N_x(N_x-1)]\le p(t)\E[N_x(N_x-1)]$. Hence
 \[
   -(\log p)'(t)\ge kt^{k-1}\mu(\mathcal T)-R_1(t)-\tfrac12R_2(t),
 \]
 with $R_1(t)=\frac{t^{k-1}}{(k-1)!}\iint\ind_{\mathcal T}(x,y)M_y\,\nu^{k-1}(dy)\,\nu(dx)$ and $R_2(t)=\int\E[N_x(N_x-1)]\,\nu(dx)$. Computing $M_y$ and
 $\E[N_x(N_x-1)]$ by the Mecke formula, $R_1(t)$ and $R_2(t)$ are sums over $i\in\{1,\dots,j\}$, the number of entries shared by two $k$-tuples
-in $\mathcal T$ (the $y_i$ in a bad set counted by $M_y$, and $x$ with the common points of two sets counted by $N_x(N_x-1)$), of
-$t^{2k-1-i}\lambda^{2k-i}\Pr((S,V)\in\mathcal T,(S,V')\in\mathcal T)$ times combinatorial factors at most $1$. As $\int_0^1t^{2k-1-i}\,dt\le\frac12$,
-integration over $[0,1]$ gives $-\log p(1)\ge\mu(\mathcal T)-\frac34\Delta(\mathcal T)$, hence the upper bound in \eqref{eq:HJ}.
+in $\mathcal T$, of $t^{2k-1-i}\lambda^{2k-i}\Pr((S,V)\in\mathcal T,(S,V')\in\mathcal T)$ times the factors $1/(i!\,(k-1-i)!\,(k-i)!)$ (for $R_1$, where the
+shared entries are $i$ of the $y$'s) and $1/((i-1)!\,((k-i)!)^2)$ (for $R_2$, where they are $x$ and the $i-1$ common points of two sets),
+both at most $1$. As $\int_0^1t^{2k-1-i}\,dt\le\frac12$,
+integration over $[0,1]$ gives $-\log p(1)\ge\mu(\mathcal T)-\frac34\Delta(\mathcal T)$, which implies the upper bound in \eqref{eq:HJ}.
 
 \emph{Step 2 (from $\mathcal T$ to $E_z$).} As $E_z=E(\mathcal N_z)$, \eqref{eq:HJ} gives $\Pr(E_z)\ge e^{-\mu_z}$. For the pair bound let $\mathcal T=\mathcal T_z\cup\mathcal T_{z'}$; then $E_z\cap E_{z'}\subseteq E(\mathcal T)$.
 (i) $\mathcal N_y\setminus\mathcal T_y\subseteq\{\sigma_y\le\tau_n\}$, so by Lemma~\ref{lem:share}(a),
