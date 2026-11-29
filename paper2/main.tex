@@ -134,7 +134,7 @@ samples is used only for the almost sure statements; for an independent sample f
 probability, and Theorem~\ref{thm:rate} with `almost surely, for all large $n$' replaced by `with probability tending to $1$'.
 
 \begin{theorem}[Rate]\label{thm:rate}
-If, in addition to the hypotheses of Theorem~\ref{thm:main}, $f$ is Lipschitz on $\Omega$, then there is $K$ such that almost surely, for all
+If, in addition to the hypotheses of Theorem~\ref{thm:main}, $f$ is Lipschitz on $\Omega$, then there is a constant $K$, depending only on $d$, $j$, $\Omega$ and $f$, such that almost surely, for all
 large $n$,
 \[
   \Bigl|\frac{n^{j+1}(\rho_{\Omega,j}^{(n)})^{d-j}}{\log n}-c_f(\Omega)\Bigr|\le K\,\frac{\log\log n}{\log n}.
@@ -171,6 +171,19 @@ for $d\le5$. At the centre the law of the distance is
 known: $\dist(0,F)^2$ has the $\mathrm{Beta}(\frac a2,\varpi+1)$ law \cite[Corollary~3.7]{KTZ}, a consequence of the canonical decomposition
 of Ruben and Miles \cite{RM} (see \cite[Theorem~3.3]{KTZ}); the corollary needs $h_{\ball^d}$ everywhere, in particular on the boundary.
 
+\begin{corollary}[The square]\label{cor:square}
+For lines ($d=2$, $j=1$) and uniform points in the unit square $\square=[-\frac12,\frac12]^2$,
+$h_{\square}(z)=\frac23\int_0^\pi\mathrm{len}_\theta(z)^3\,d\theta$, where $\mathrm{len}_\theta(z)$ is the length of the chord of $\square$ through $z$ in
+direction $\theta$. The minimizers of $h_\square$ on $\square$ are exactly the four edge midpoints, and, with $\phi=(1+\sqrt5)/2$,
+\[
+  m_\square=\frac{4\sqrt5+11\log\phi}{12}\approx1.1865,\qquad c_\square=\frac{96}{4\sqrt5+11\log\phi}\approx6.743 ;
+\]
+the deepest points approach the edge midpoints.
+\end{corollary}
+
+For comparison, $h_\square=\frac23(\sqrt2+\log(1+\sqrt2))\approx1.530$ at a corner and twice that at the centre. The proof is at the end
+of Section~\ref{sec:geom}.
+
 \begin{table}[ht]
 \centering
 \caption{The constant $c_{\ball^d}$ of Corollary~\ref{cor:ball} for $d\le5$ (decimals to four significant figures).}\label{tab:ball}
@@ -184,19 +197,6 @@ $d=4$ & $\frac{525\pi^2}{512}\approx10.12$ & $36$ & $\frac{2111870475\,\pi^2}{67
 $d=5$ & $\frac{21}2$ & $30$ & $168$ & $\frac{27000}{13}\approx2077$\\\hline
 \end{tabular}
 \end{table}
-
-\begin{corollary}[The square]\label{cor:square}
-For lines ($d=2$, $j=1$) and uniform points in the unit square $\square=[-\frac12,\frac12]^2$,
-$h_{\square}(z)=\frac23\int_0^\pi\mathrm{len}_\theta(z)^3\,d\theta$, where $\mathrm{len}_\theta(z)$ is the length of the chord of $\square$ through $z$ in
-direction $\theta$. The minimizers of $h_\square$ on $\square$ are exactly the four edge midpoints, and, with $\phi=(1+\sqrt5)/2$,
-\[
-  m_\square=\frac{4\sqrt5+11\log\phi}{12}\approx1.1865,\qquad c_\square=\frac{96}{4\sqrt5+11\log\phi}\approx6.743 ;
-\]
-the deepest points approach the edge midpoints.
-\end{corollary}
-
-For comparison, $h_\square=\frac23(\sqrt2+\log(1+\sqrt2))\approx1.530$ at a corner and twice that at the centre. The proof is at the end
-of Section~\ref{sec:geom}.
 
 \section{Geometric lemmas}\label{sec:geom}
 
@@ -229,7 +229,7 @@ instance, for Borel $\Phi\ge0$, Fubini on $\R^d=L\oplus L^\perp$ gives
 \[
   \int_{L^k}\Phi(L,\ell)\,d\ell=(2\pi)^{-ak/2}\int_{(\R^d)^k}\Phi(L,P_Lx_1,\dots,P_Lx_k)\,e^{-\sum_i|P_{L^\perp}x_i|^2/2}\,dx,
 \]
-which is Borel in $L$ by Tonelli as $(L,x)\mapsto P_Lx$ is continuous; and the simplex
+as the Gaussian integral over $(L^\perp)^k$ equals $(2\pi)^{ak/2}$; this is Borel in $L$ by Tonelli as $(L,x)\mapsto P_Lx$ is continuous; and the simplex
 volume is a continuous function of a Gram determinant. We use this without further mention.
 
 The first lemma, the affine Blaschke--Petkantschin formula in our notation, turns probabilities for $F$ into integrals over directions
@@ -249,7 +249,7 @@ gives $b^{-1}=\int\!\int g_L\,dp\,\nu_j(dL)$.
 \begin{proof}
 The map is Borel by the measurability paragraph. The integrand of $g_L(p)$ vanishes unless every $\ell_i$ lies in
 $\mathcal K=\{\ell\in L:\ell+p\in\Omega\}$, a convex set of diameter $\le\diam\Omega$, so $\mathcal K$ lies in a $j$-ball of radius $\diam\Omega$ and
-$\vol_j(\conv\{\ell_i\})\le\vol_j\mathcal K\le\kappa_j(\diam\Omega)^j$; integrating over $\mathcal K^{j+1}$ gives $g_L\le f_{\max}^{j+1}(\kappa_j(\diam\Omega)^j)^{d+1}$ ($j+1$ factors from the domain and $a$ from the integrand, and $(j+1)+a=d+1$).
+$\vol_j(\conv\{\ell_1,\dots,\ell_{j+1}\})\le\vol_j\mathcal K\le\kappa_j(\diam\Omega)^j$; integrating over $\mathcal K^{j+1}$ gives $g_L\le f_{\max}^{j+1}(\kappa_j(\diam\Omega)^j)^{d+1}$ ($j+1$ factors from the domain and $a$ from the integrand, and $(j+1)+a=d+1$).
 We use the affine Blaschke--Petkantschin formula \cite[Theorem~7.2.7]{SW} with $q=j$ there. The measure on $j$-flats there is
 $\nu_j(dL)$ times Lebesgue measure on $L^\perp$, and our $b$ includes the factor $(j!)^a$ that comes with the simplex volume. The
 formula states that, for measurable $\chi\ge0$ on $(\R^d)^{j+1}$,
@@ -356,8 +356,8 @@ $\Omega^{(1)}$, and one difference $f(\ell_i+p+q)-f(\ell_i+p)$. Hence
   \end{aligned}
 \]
 where a factor $f(\ell_k+p+q)\ne0$ forces $\ell_k+p\in\Omega-q\subseteq\Omega^{(1)}$, and $S_t\subseteq\Omega^{(1)}$ as $t\le1$. The set
-$\mathcal K_1=\{\ell\in L:\ell+p\in\Omega^{(1)}\}$ has diameter at most $\diam\Omega+2$, so $\vol_j\mathcal K_1\le C$ and $\vol_j(\conv\{\ell_i\})\le C$
-for $\ell_i\in\mathcal K_1$. Multiplying by $\vol_j(\conv\{\ell_i\})^a$ and integrating over $L^{j+1}$ gives \eqref{eq:quant-section}, as
+$\mathcal K_1=\{\ell\in L:\ell+p\in\Omega^{(1)}\}$ has diameter at most $\diam\Omega+2$, so $\vol_j\mathcal K_1\le C$ and $\vol_j(\conv\{\ell_1,\dots,\ell_{j+1}\})\le C$
+for $\ell_1,\dots,\ell_{j+1}\in\mathcal K_1$. Multiplying by $\vol_j(\conv\{\ell_1,\dots,\ell_{j+1}\})^a$ and integrating over $L^{j+1}$ gives \eqref{eq:quant-section}, as
 $\{\ell\in L:\ell+p\in S_t\}$ is a translate of $(p+L)\cap S_t$.
 
 \emph{Step 2 (the boundary layer).} Write $D=\diam\Omega$ in this step; then $2r\le D$. We show that for $0<t\le1$, $y\in\R^d$ and $R>0$,
@@ -458,7 +458,7 @@ $C\eps^a\E[D^{-a}\ind\{D\le\tau\}]\le C\eps^a\tau^{1/2}\E D^{-a-\frac12}\le C\ep
 $q_z(\mathbf s)=\Pr((\mathbf s,V)\in\mathcal A_z)$, a Borel function of $\mathbf s$ by Fubini (it vanishes unless the entries of $\mathbf s$ are
 affinely independent). As $S$, $V$ and $V'$ are independent and $V'$ has the law of $V$, Fubini gives $J=\E[q_z(S)q_{z'}(S)]$, and by the Cauchy--Schwarz
 inequality $J\le(\E q_z(S)^2)^{1/2}(\E q_{z'}(S)^2)^{1/2}$; so it suffices to bound $\E q_z(S)^2$ uniformly in $z$. Write $V=(V^-,U_{j+1})$ ($V^-$ is empty if $i=j$). The
-first event requires $D>\tau$ for $D=\dist(z,\aff(S,V^-))$, which has the law of Step~1. Almost surely $\aff(S,V^-)$ is a $(j-1)$-flat through
+first event requires $D>\tau$ for $D=\dist(z,\aff(S,V^-))$, which has the law of Step~1. Almost surely $\aff(S,V^-)$ is a $(j-1)$-flat (a point if $j=1$) through
 $U_1\in\Omega$, and $U_{j+1}$ is independent of $(S,V^-)$, so by Step~0 the conditional probability of the first event given $(S,V^-)$ is at
 most $C\eps^aD^{-a}\ind\{D>\tau\}$. Hence $q_z(S)\le C\eps^a\E[D^{-a}\ind\{D>\tau\}\mid S]$ almost surely, and by conditional Jensen and
 $D^{-2a}\le\tau^{\frac12-a}D^{-a-\frac12}$ on $\{D>\tau\}$, $\E q_z(S)^2\le C\eps^{2a}\tau^{\frac12-a}\E D^{-a-\frac12}\le C\eps^{2a}\tau^{\frac12-a}$.
@@ -496,15 +496,15 @@ distance $u$, gives a chord of length $u/\cos\theta$ if $\tan\theta\le1/u$ and $
 $u=\frac12+x$ to the left). Hence $h(x,-\frac12)=F_\square(\frac12-x)+F_\square(\frac12+x)$, where for $0<u\le1$ and $\theta_u=\arctan(1/u)$
 \[
   F_\square(u)=\tfrac23\Bigl(u^3\int_0^{\theta_u}\sec^3\theta\,d\theta+\int_{\theta_u}^{\pi/2}\csc^3\theta\,d\theta\Bigr)
-  =\tfrac13\bigl(2u\sqrt{1+u^2}+u^3\operatorname{asinh}(1/u)+\operatorname{asinh}u\bigr),
+  =\tfrac13\bigl(2u\sqrt{1+u^2}+u^3\operatorname{asinh}(1/u)+\operatorname{asinh}(u)\bigr),
 \]
 using the standard antiderivatives of $\sec^3$ and $\csc^3$ and $\sec\theta_u=\sqrt{1+u^2}/u$, $\csc\theta_u=\sqrt{1+u^2}$,
 $\cot\theta_u=u$; and $F_\square(0)=0$ (from a corner, the chords towards the adjacent side are points), which is
 also the limit of the closed form. Then $F_\square'(u)=\sqrt{1+u^2}+u^2\operatorname{asinh}(1/u)$ and $F_\square''(u)=2u\operatorname{asinh}(1/u)>0$, so
 $\frac d{dx}h(x,-\frac12)=F_\square'(\frac12+x)-F_\square'(\frac12-x)>0$ for $0<x<\frac12$, and $h(x,-\frac12)>h(0,-\frac12)$ for $0<x\le\frac12$, as $F_\square$ is
-continuous. As $\operatorname{asinh}\frac12=\log\phi$ and $\operatorname{asinh}2=\log(2+\sqrt5)=3\log\phi$, the value is
+continuous. As $\operatorname{asinh}(\frac12)=\log\phi$ and $\operatorname{asinh}(2)=\log(2+\sqrt5)=3\log\phi$, the value is
 \[
-  2F_\square(\tfrac12)=\tfrac23\bigl(\tfrac{\sqrt5}2+\tfrac18\operatorname{asinh}2+\operatorname{asinh}\tfrac12\bigr)=(4\sqrt5+11\log\phi)/12 .
+  2F_\square(\tfrac12)=\tfrac23\bigl(\tfrac{\sqrt5}2+\tfrac18\operatorname{asinh}(2)+\operatorname{asinh}(\tfrac12)\bigr)=(4\sqrt5+11\log\phi)/12 .
 \]
 
 \emph{Moving up.} Fix $x\in[0,\frac12)$ and $-\frac12<y\le-x$, and let $\theta$ be a direction that is not parallel to a side or a diagonal of
@@ -626,34 +626,34 @@ at least one point. We show that
 \begin{equation}\label{eq:HJ}
   \exp\bigl(-\mu(\mathcal T)\bigr)\le\Pr(E(\mathcal T))\le\exp\bigl(-\mu(\mathcal T)+\Delta(\mathcal T)\bigr).
 \end{equation}
-Write $k=j+1$ and $\nu(dx)=\lambda f(x)\,dx$, so that $\mu=\nu^k/k!$, and let $\eta_t$ be a Poisson process with intensity measure $t\nu$, $0\le t\le1$; $\eta_1$
+Write $k=j+1$ and $\Gamma(dx)=\lambda f(x)\,dx$, so that $\mu=\Gamma^k/k!$, and let $\eta_t$ be a Poisson process with intensity measure $t\Gamma$, $0\le t\le1$; $\eta_1$
 has the law of $\mathcal X$. Call a $k$-set of points of $\eta_t$ \emph{bad} if, in some (hence every) order, it lies in $\mathcal T$; let $E_t$ be the
 event that $\eta_t$ has no bad set, and $p(t)=\Pr(E_t)\ge\Pr(\eta_t=\emptyset)>0$. For $x\in\R^d$ let $N_x$ be the number of $(k-1)$-sets of points of
 $\eta_t$ that form a bad set together with $x$. These quantities, and those below, are measurable functions of $\eta_t$, being given by its
-factorial measures \cite[Section~4.2]{LP}. As $\nu$ has a density, $x$ is almost surely not a point of $\eta_t$, and adding $x$ to $\eta_t$
+factorial measures \cite[Section~4.2]{LP}. As $\Gamma$ has a density, $x$ is almost surely not a point of $\eta_t$, and adding $x$ to $\eta_t$
 then destroys $E_t$ exactly when $N_x\ge1$; so the perturbation formula \cite[Theorem~19.1]{LP}, applied with initial intensity $0$ (so that
 $p$ is differentiable on $[0,1]$ and $p(0)=1$), gives
 \[
-  p'(t)=-\int\Pr\bigl(E_t\cap\{N_x\ge1\}\bigr)\,\nu(dx).
+  p'(t)=-\int\Pr\bigl(E_t\cap\{N_x\ge1\}\bigr)\,\Gamma(dx).
 \]
 The event $E_t$ is decreasing and $\{N_x\ge1\}$ is increasing in $\eta_t$, so by the Harris--FKG inequality for Poisson processes
 \cite{Harris}, \cite[Theorem~20.4]{LP}, $\Pr(E_t\cap\{N_x\ge1\})\le p(t)\E N_x$; and by the multivariate Mecke formula \cite[Theorem~4.4]{LP},
-$\int\E N_x\,\nu(dx)=t^{k-1}\nu^k(\mathcal T)/(k-1)!=kt^{k-1}\mu(\mathcal T)$. So $(\log p)'\ge-kt^{k-1}\mu(\mathcal T)$, and integration over $[0,1]$
+$\int\E N_x\,\Gamma(dx)=t^{k-1}\Gamma^k(\mathcal T)/(k-1)!=kt^{k-1}\mu(\mathcal T)$. So $(\log p)'\ge-kt^{k-1}\mu(\mathcal T)$, and integration over $[0,1]$
 gives the lower bound in \eqref{eq:HJ}.
 
 For the upper bound we use $\ind\{N\ge1\}\ge N-N(N-1)/2$ for integers $N\ge0$. By the Mecke formula,
-$\E[\ind_{E_t}N_x]=\frac{t^{k-1}}{(k-1)!}\int\ind_{\mathcal T}(x,y)\Pr(E_t^y)\,\nu^{k-1}(dy)$, where $E_t^y$ is the event that $\eta_t+\delta_{y_1}+\dots+\delta_{y_{k-1}}$
-has no bad set. For $\nu^{k-1}$-almost every $y$ (distinct entries, almost surely not points of $\eta_t$), $E_t^y=E_t\setminus B_y$, where $B_y$, the event that $\eta_t+\sum_i\delta_{y_i}$ has a bad set containing some $y_i$, is
+$\E[\ind_{E_t}N_x]=\frac{t^{k-1}}{(k-1)!}\int\ind_{\mathcal T}(x,y)\Pr(E_t^y)\,\Gamma^{k-1}(dy)$, where $E_t^y$ is the event that $\eta_t+\delta_{y_1}+\dots+\delta_{y_{k-1}}$
+has no bad set. For $\Gamma^{k-1}$-almost every $y$ (distinct entries, almost surely not points of $\eta_t$), $E_t^y=E_t\setminus B_y$, where $B_y$, the event that $\eta_t+\sum_i\delta_{y_i}$ has a bad set containing some $y_i$, is
 increasing; by the Harris--FKG inequality, $\Pr(E_t^y)\ge p(t)(1-\Pr(B_y))\ge p(t)(1-M_y)$, where $M_y$ is the expected number of such bad sets.
 As $N_x(N_x-1)$ is increasing in $\eta_t$ (it is a nondecreasing function of the integer $N_x$), the Harris--FKG inequality also gives
 $\E[\ind_{E_t}N_x(N_x-1)]\le p(t)\E[N_x(N_x-1)]$. Hence
 \[
   -(\log p)'(t)\ge kt^{k-1}\mu(\mathcal T)-R_1(t)-\tfrac12R_2(t),
 \]
-with $R_1(t)=\frac{t^{k-1}}{(k-1)!}\iint\ind_{\mathcal T}(x,y)M_y\,\nu^{k-1}(dy)\,\nu(dx)$ and $R_2(t)=\int\E[N_x(N_x-1)]\,\nu(dx)$. Computing $M_y$ and
+with $R_1(t)=\frac{t^{k-1}}{(k-1)!}\iint\ind_{\mathcal T}(x,y)M_y\,\Gamma^{k-1}(dy)\,\Gamma(dx)$ and $R_2(t)=\int\E[N_x(N_x-1)]\,\Gamma(dx)$. Computing $M_y$ and
 $\E[N_x(N_x-1)]$ by the Mecke formula, $R_1(t)$ and $R_2(t)$ are sums over $i\in\{1,\dots,j\}$, the number of entries shared by two $k$-tuples
 in $\mathcal T$, of $t^{2k-1-i}\lambda^{2k-i}\Pr((S,V)\in\mathcal T,(S,V')\in\mathcal T)$ times the factors $1/(i!\,(k-1-i)!\,(k-i)!)$ (for $R_1$, where the
-shared entries are $i$ of the $y$'s) and $1/((i-1)!\,((k-i)!)^2)$ (for $R_2$, where they are $x$ and the $i-1$ common points of two sets),
+shared entries are $i$ of the $y$'s) and $1/((i-1)!\,((k-i)!)^2)$ (for $R_2$, where they are $x$ and the $i-1\in\{0,\dots,j-1\}$ common points of two sets),
 both at most $1$. As $\int_0^1t^{2k-1-i}\,dt\le\frac12$,
 integration over $[0,1]$ gives $-\log p(1)\ge\mu(\mathcal T)-\frac34\Delta(\mathcal T)$, which implies the upper bound in \eqref{eq:HJ}.
 
