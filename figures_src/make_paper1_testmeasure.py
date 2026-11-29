@@ -1,8 +1,9 @@
 """Figure for Paper I, Section 2: the test measure (uniform on S^2, height uniform by Archimedes) with a
-horizontal slab and a tilted slab of the same half-width. Output: paper1/figures/fig_testmeasure.png"""
+horizontal slab and a tilted slab of the same half-width. Output: paper1/figures/fig2_testmeasure.png"""
 import numpy as np, matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
+plt.rcParams.update({'font.size': 10, 'font.family': 'DejaVu Sans', 'mathtext.fontset': 'dejavusans'})
 fig = plt.figure(figsize=(7.2, 3.4))
 def sphere(ax):
     u, w = np.mgrid[0:2*np.pi:80j, 0:np.pi:40j]
@@ -19,7 +20,7 @@ ax1 = fig.add_subplot(1, 2, 1, projection='3d'); sphere(ax1); band(ax1, [0, 0, 1
 ax1.set_title('slab normal to $v$: mass $\\propto$ width', fontsize=10)
 ax2 = fig.add_subplot(1, 2, 2, projection='3d'); sphere(ax2); band(ax2, [np.sin(1.1), 0, np.cos(1.1)], 0.2, 0.08, 'tab:red')
 ax2.set_title('tilted slab: same width, uses tilt budget', fontsize=10)
-plt.tight_layout(); out = 'paper1/figures/fig_testmeasure.png'; plt.savefig(out, dpi=200, bbox_inches='tight')
+plt.tight_layout(); out = 'paper1/figures/fig2_testmeasure.png'; plt.savefig(out, dpi=200, bbox_inches='tight')
 # 3D axes leave empty margins: trim white rows and columns, keeping a small border.
 from PIL import Image
 im = Image.open(out).convert('RGB'); a = np.asarray(im); dark = (a < 245).any(axis=2)

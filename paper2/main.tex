@@ -106,7 +106,7 @@ that vanishes outside $\Omega$ and is continuous on $\Omega$. Then almost surely
 
 The density may vanish on open subsets of $\Omega$ and may jump at $\partial\Omega$. Continuity of $f$ on $\Omega$ is used only for its
 boundedness, for the existence of $h_f$ and the uniform convergence in Lemma~\ref{lem:ig}(c), and for the continuity and positivity of
-$h_f$ (Lemma~\ref{lem:ig}(c) and Appendix~\ref{app:meas}). Convexity of $\Omega$ is used
+$h_f$ (Lemmas~\ref{lem:cont} and~\ref{lem:ig}(c)). Convexity of $\Omega$ is used
 only through three of its consequences: $\Omega$ is compact, it is the closure of its interior, and $|\partial\Omega|=0$.
 
 \begin{remark}\label{rem:Lambda}
@@ -171,8 +171,8 @@ and the deepest points approach the edge midpoints.
 
 This section collects estimates for the flat $F$ through $j+1$ independent points with density $f$. They hold for every
 $j\in\{1,\dots,d-1\}$, and for $j\ge2$, Lemma~\ref{lem:share} uses Lemma~\ref{lem:ig}(a) with $j-1$ in place of $j$ (with $F$, $g_L$, $b$ changed
-accordingly). Let $f_+=\max_\Omega f$, $\kappa_k$ the volume of the unit ball of $\R^k$, $\Sph^{d-1}$ the unit sphere, $B(x,r)$ the closed
-ball of radius $r$ about $x$, $x_+=\max(x,0)$ and write $\vol_j$ for $j$-dimensional volume. In this section, constants $C$ (changing from line
+accordingly). Let $f_+=\max_\Omega f$, let $\kappa_k$ be the volume of the unit ball of $\R^k$, $\Sph^{d-1}$ the unit sphere and $B(x,r)$ the
+closed ball of radius $r$ about $x$; write $x_+=\max(x,0)$ and $\vol_j$ for $j$-dimensional volume. In this section, constants $C$ (changing from line
 to line) depend only on $d$, $j$, $\diam\Omega$ and $f_+$. The complement of $\mathcal G_j$ lies in the zero set of a $j\times j$ minor of the
 matrix $T(u)$ with columns $u_2-u_1,\dots,u_{j+1}-u_1$, a polynomial that is not identically zero, so it is null; on $\mathcal G_j$ the
 orthogonal projection onto the direction space $L(u)$ of $F(u)$ is $P_{L(u)}=T(T^\top T)^{-1}T^\top$, which is continuous, so
@@ -181,7 +181,7 @@ $u\mapsto\dist(z,F(u))$ is continuous on $\mathcal G_j$.
 \paragraph{The integral-geometric representation.} It rests on the affine Blaschke--Petkantschin formula \cite[Theorem~7.2.7]{SW}.
 Let $G(d,j)$ be the Grassmannian of $j$-dimensional linear subspaces,
 identified with the orthogonal projections $P_L$ onto $L\in G(d,j)$; let $\vartheta$ be a uniform (Haar-distributed) random rotation of
-$\R^d$, and $\nu_j$ the law of $\vartheta L_0$ for a fixed $L_0\in G(d,j)$ (it does not depend on $L_0$ and is rotation invariant). For a
+$\R^d$, and let $\nu_j$ be the law of $\vartheta L_0$ for a fixed $L_0\in G(d,j)$ (it does not depend on $L_0$ and is rotation invariant). For a
 unit vector $w$ the law of $\vartheta w$ does not depend on $w$ (Haar measure on the rotation group is invariant under
 multiplication on either side and under inversion), so it is the normalized surface measure $\varsigma$ on $\Sph^{d-1}$:
 for Borel $\mathcal Y\subseteq\Sph^{d-1}$, $\Pr(\vartheta w\in\mathcal Y)=\int\Pr(\vartheta v\in\mathcal Y)\,\varsigma(dv)=\E\,\varsigma(\vartheta^{-1}\mathcal Y)=\varsigma(\mathcal Y)$. For $L\in G(d,j)$ let $\pi_L=\mathrm{id}-P_L$, the
@@ -193,6 +193,14 @@ that $F(u)=L(u)+p(u)$ with $p(u)\in L(u)^\perp$. For $L\in G(d,j)$ and $p\in L^\
 with $d\ell$ Lebesgue measure on $L^{j+1}$. For $\nu_j$-uniform $L$ and a unit vector $e$, $|\pi_Le|^2=|\pi_{L_0}\vartheta^{-1}e|^2$ has the
 law of the sum of $a$ squared coordinates of a uniform unit vector of $\R^d$. Writing that vector as $G/|G|$ with $G$ standard Gaussian,
 this is $Y_a/(Y_a+Y_j)$ with $Y_a$, $Y_j$ independent chi-squared variables with $a$ and $j$ degrees of freedom, i.e.\ the $\mathrm{Beta}(\frac a2,\frac j2)$ law.
+
+\paragraph{Measurability.} For $k\ge1$ and Borel $\Phi\ge0$ on $G(d,j)\times(\R^d)^k$ (or with $(L,p)\in G(d,j)\times\R^d$ in
+place of $L$), Fubini on $\R^d=L\oplus L^\perp$ gives
+$\int_{L^k}\Phi(L,\ell)\,d\ell=(2\pi)^{-ak/2}\int_{(\R^d)^k}\Phi(L,P_Lx_1,\dots,P_Lx_k)\,e^{-\sum_i|\pi_Lx_i|^2/2}\,dx$, which is Borel in
+$L$ by Tonelli, as $(L,x)\mapsto P_Lx$ is continuous; likewise for integrals over $(L^\perp)^k$, exchanging
+$P_L$ with $\pi_L$ and $a$ with $j$. As the simplex volume is a continuous
+function of a Gram determinant, this makes $g_L(p)$ Borel in $(L,p)$, and the other integrals over $L$ and $L^\perp$ in this section
+Borel in $L$.
 
 \begin{lemma}[Representation]\label{lem:rep}
 The map $(L,p)\mapsto g_L(p)$ on $\{(L,p)\in G(d,j)\times\R^d:p\in L^\perp\}$ is Borel, $g_L\le C$, and there is $b>0$ depending only on
@@ -206,7 +214,7 @@ All normalizations are absorbed into $b$, and its value in \cite{SW} is not used
 gives $b^{-1}=\int\!\int g_L\,dp\,\nu_j(dL)$.
 
 \begin{proof}
-The map is Borel by Appendix~\ref{app:meas}. The integrand of $g_L(p)$ vanishes unless every $\ell_i$ lies in
+The map is Borel by the measurability paragraph. The integrand of $g_L(p)$ vanishes unless every $\ell_i$ lies in
 $K=\{\ell\in L:\ell+p\in\Omega\}$, a set of diameter $\le\diam\Omega$, so $\conv K$ lies in a $j$-ball of radius $\diam\Omega$ and
 $\vol_jK,\ \vol_j(\conv\{\ell_i\})\le\vol_j(\conv K)\le\kappa_j(\diam\Omega)^j$; integrating over $K^{j+1}$ gives $g_L\le f_+^{j+1}(\kappa_j(\diam\Omega)^j)^{d+1}$.
 The affine Blaschke--Petkantschin formula \cite[Theorem~7.2.7]{SW} (with $q=j$ there; the measure on $j$-flats there is
@@ -218,6 +226,28 @@ $\chi\ge0$ on $(\R^d)^{j+1}$,
 with $b>0$ depending only on $d$ and $j$. Take $\chi(x)=\prod_if(x_i)\,\psi(L(x),p(x))$ for $x\in\mathcal G_j$ and $\chi(x)=0$ otherwise,
 which is Borel as $x\mapsto(P_{L(x)},p(x))$ is continuous on $\mathcal G_j$; its integral is the left side of \eqref{eq:BP}, as the complement
 of $\mathcal G_j$ is null. On $(L+p)^{j+1}$ every tuple of positive weight spans $L+p$, and $x_i=\ell_i+p$ gives \eqref{eq:BP}.
+\end{proof}
+
+\begin{lemma}[Continuity of section integrals]\label{lem:cont}
+For every $z\in\R^d$ there is a $\nu_j$-null Borel set $\mathcal O_z\subseteq G(d,j)$ such that for $L\notin\mathcal O_z$ the map $p\mapsto g_L(p)$ on
+$L^\perp$ is continuous at $\pi_Lz$.
+\end{lemma}
+
+\begin{proof}
+Fix $z$ and $L$, let $p_0=\pi_Lz$ (so $z+L=L+p_0$) and $Z_L=\{\ell\in L:\ell+p_0\in\partial\Omega\}$, so that $\vol_j(Z_L)=\int_L\ind_{\partial\Omega}(z+\ell)\,d\ell$.
+All $\ell\in L$ with $f(\ell+p)\ne0$ for some $|p-p_0|\le1$ lie in a fixed bounded set, so the integrands of $g_L(p)$, $|p-p_0|\le1$, are
+dominated by a constant times the indicator of a bounded subset of $L^{j+1}$. If $\ell+p_0\notin\Omega$, then $f(\ell+p)=0$ for $p$ near $p_0$
+($\Omega$ is closed); if $\ell+p_0\in\inter\Omega$, then $f(\ell+p)\to f(\ell+p_0)$ ($f$ is continuous on $\Omega$). So the integrand converges as
+$p\to p_0$ for every $(\ell_1,\dots,\ell_{j+1})$ with no $\ell_i\in Z_L$, and by dominated convergence $g_L$ is continuous at $p_0$ whenever
+$\vol_j(Z_L)=0$. It remains to show that $\vol_j(Z_L)=0$ for $\nu_j$-almost every $L$ (the exceptional set is Borel by the measurability
+paragraph above). Let $\Theta$ be uniform on $\Sph^{d-1}$. For Borel $\chi\ge0$ on $\R^d$,
+Tonelli's theorem on the rotation group times $L_0$, the uniformity of $\vartheta w$ for unit vectors $w$, and polar coordinates in $L_0$ and in $\R^d$ give
+\[
+  \int_{G(d,j)}\int_L\chi(\ell)|\ell|^a\,d\ell\,\nu_j(dL)=\int_{L_0}\E\chi(|\ell|\Theta)\,|\ell|^a\,d\ell=j\kappa_j\int_0^\infty\E\chi(r\Theta)\,r^{d-1}\,dr
+  =\frac{j\kappa_j}{d\kappa_d}\int_{\R^d}\chi .
+\]
+With $\chi=\ind_{\partial\Omega}(z+\cdot)$ the right side is a multiple of $|\partial\Omega|=0$, so for $\nu_j$-almost every $L$,
+$\int_L\ind_{\partial\Omega}(z+\ell)|\ell|^a\,d\ell=0$, hence $\vol_j(Z_L)=0$.
 \end{proof}
 
 \begin{lemma}[Spanned flats]\label{lem:ig}
@@ -239,7 +269,7 @@ distribution function is at most $Cv^{a/2}$ on $[0,\frac12]$, and at most $1\le(
 for all $s>0$ and unit vectors $e$. With $e=(x-y)/|x-y|$ and $s=2t/|x-y|$, \eqref{eq:BP} gives the bound.
 
 (c) In this proof $h_f$ stands for $\tilde h_f$; the limit statement shows that this is consistent. ($L\mapsto g_L(\pi_Lz)$ is Borel by Lemma~\ref{lem:rep}, as $L\mapsto(L,\pi_Lz)$ is continuous, and the
-integrals over $L^\perp$ below are Borel functions of $L$ by Appendix~\ref{app:meas}). Let $t_n>0$, $t_n\to0$ and $z_n\to z$. For $L$
+integrals over $L^\perp$ below are Borel functions of $L$ by the measurability paragraph). Let $t_n>0$, $t_n\to0$ and $z_n\to z$. For $L$
 outside a $\nu_j$-null Borel set (Lemma~\ref{lem:cont}), $g_L$ is continuous at $\pi_Lz$, so $t_n^{-a}\int_{|p-\pi_Lz_n|<t_n}g_L(p)\,dp\to\kappa_ag_L(\pi_Lz)$
 and $g_L(\pi_Lz_n)\to g_L(\pi_Lz)$; all these are at most $C$. By \eqref{eq:BP} and dominated convergence,
 $t_n^{-a}\Pr(\dist(z_n,F)<t_n)\to h_f(z)$ and $h_f(z_n)\to h_f(z)$. So $h_f$ is continuous, the limit exists, and the convergence is uniform on
@@ -313,7 +343,7 @@ upper bound is a weak form of Janson's inequality \cite{Janson}: in \cite[Sectio
 is $e^{-\bar\mu+\bar{\mathcal D}/2}$, and it is stated under an assumption of the form $\Pr(\Gamma\subseteq R)\le\frac12$ for all $\Gamma$, which we
 include.
 
-\paragraph{Set-up.} In this section constants $C,c$ may also depend on $\Omega$, $f$, the covered set, $c_0$ below and the parameters
+\paragraph{Set-up.} In this section, constants $C,c$ may also depend on $\Omega$, $f$, the covered set, $c_0$ below and the parameters
 fixed at the start of a proof, but never on $n$, $\lambda$ or the points $z,z',x,y$.
 
 \paragraph{Poissonization.} Given $c_0>0$ and $\lambda\in[1,2n]$, let
@@ -324,7 +354,7 @@ $\bar P$ be the measure $\frac{\lambda^{j+1}}{(j+1)!}\prod_if(u_i)\,du$ on $(\R^
   \mathcal N_z=\{u\in\mathcal G_j:\dist(z,F(u))<\eps\},\qquad\mathcal T_z=\{u\in\mathcal N_z:\sigma_z(u)>\tau_n\},
 \]
 both open (the distance from $z$ to the affine hull of a sub-tuple is continuous where that sub-tuple is affinely independent, as it is
-on $\mathcal G_j$) and permutation invariant. Let $E_z$ be the event that no tuple of $j+1$ distinct points of $\Pi$ lies in $\mathcal N_z$ ($z$ is
+on $\mathcal G_j$) and permutation invariant. Let $E_z$ be the event that no $(j+1)$-tuple of distinct points of $\Pi$ lies in $\mathcal N_z$ ($z$ is
 uncovered), and let
 \[
   \mu_z=\bar P(\mathcal N_z)=\frac{\lambda^{j+1}}{(j+1)!}\Pr(\dist(z,F)<\eps),\qquad
@@ -359,7 +389,7 @@ in particular, with $z'=z$ (where $\mu_{z,z}=\mu_z$), $\Pr(E_z)\le e^{-\mu_z+Cn^
 \end{lemma}
 
 \begin{proof}
-\emph{Step 1.} For an open permutation-invariant $\mathcal T\subseteq\mathcal G_j$ let $E(\mathcal T)$ be the event that no tuple of $j+1$ distinct points of
+\emph{Step 1.} For an open permutation-invariant $\mathcal T\subseteq\mathcal G_j$ let $E(\mathcal T)$ be the event that no $(j+1)$-tuple of distinct points of
 $\Pi$ lies in $\mathcal T$, and $\mathcal D(\mathcal T)=\sum_{i=1}^j\lambda^{2(j+1)-i}\Pr((S,V)\in\mathcal T,\ (S,V')\in\mathcal T)$, with $S,V,V'$ as in
 Lemma~\ref{lem:share}(b) for this $i$. We show
 \[
@@ -524,40 +554,6 @@ multiple of $\log\log n$, converge in distribution, and is the limit law the sam
 particular, do the clumps of the introduction change it when $j<d/2$? We expect the correction to depend on the dimension of $M_f(\Omega)$,
 on the behaviour of $h_f$ near it, and on whether $M_f(\Omega)$ lies on $\partial\Omega$, as it does for balls (and, numerically, for the square).
 \end{enumerate}
-
-\appendix
-\section{Measurability and continuity of section integrals}\label{app:meas}
-
-\paragraph{Measurability.} For $k\ge1$ and Borel $\Phi\ge0$ on $G(d,j)\times(\R^d)^k$, Fubini on $\R^d=L\oplus L^\perp$ gives
-\[
-  \int_{L^k}\Phi(L,\ell)\,d\ell=(2\pi)^{-ak/2}\int_{(\R^d)^k}\Phi(L,P_Lx_1,\dots,P_Lx_k)\,e^{-\sum_i|\pi_Lx_i|^2/2}\,dx,
-\]
-which is Borel in $L$ by Tonelli, as $(L,x)\mapsto P_Lx$ is continuous; likewise for integrals over $(L^\perp)^k$, exchanging $P_L$ with $\pi_L$
-and $a$ with $j$. With a parameter $p$ and $\Phi=\prod_if(\ell_i+p)\vol_j(\conv\{\ell_i\})^a$ (the simplex volume is a continuous
-function of a Gram determinant), $g_L(p)$ is Borel in $(L,p)$; the other integrals over $L$ and $L^\perp$ in Section~\ref{sec:geom} and in
-Lemma~\ref{lem:cont} are Borel in the same way.
-
-\begin{lemma}\label{lem:cont}
-For every $z\in\R^d$ there is a $\nu_j$-null Borel set $\mathcal O_z\subseteq G(d,j)$ such that for $L\notin\mathcal O_z$ the map $p\mapsto g_L(p)$ on
-$L^\perp$ is continuous at $\pi_Lz$.
-\end{lemma}
-
-\begin{proof}
-Fix $z$ and $L$, let $p_0=\pi_Lz$ (so $z+L=L+p_0$) and $Z_L=\{\ell\in L:\ell+p_0\in\partial\Omega\}$, so that $\vol_j(Z_L)=\int_L\ind_{\partial\Omega}(z+\ell)\,d\ell$.
-All $\ell\in L$ with $f(\ell+p)\ne0$ for some $|p-p_0|\le1$ lie in a fixed bounded set, so the integrands of $g_L(p)$, $|p-p_0|\le1$, are
-dominated by a constant times the indicator of a bounded subset of $L^{j+1}$. If $\ell+p_0\notin\Omega$, then $f(\ell+p)=0$ for $p$ near $p_0$
-($\Omega$ is closed); if $\ell+p_0\in\inter\Omega$, then $f(\ell+p)\to f(\ell+p_0)$ ($f$ is continuous on $\Omega$). So the integrand converges as
-$p\to p_0$ for every $(\ell_1,\dots,\ell_{j+1})$ with no $\ell_i\in Z_L$, and by dominated convergence $g_L$ is continuous at $p_0$ whenever
-$\vol_j(Z_L)=0$. It remains to show that $\vol_j(Z_L)=0$ for $\nu_j$-almost every $L$ (the exceptional set is Borel by the measurability
-paragraph). Let $\vartheta$ and $L_0$ be as in Section~\ref{sec:geom} and $\Theta$ uniform on $\Sph^{d-1}$. For Borel $\chi\ge0$ on $\R^d$,
-Tonelli's theorem on the rotation group times $L_0$, the uniformity of $\vartheta w$ for unit vectors $w$, and polar coordinates in $L_0$ and in $\R^d$ give
-\[
-  \int_{G(d,j)}\int_L\chi(\ell)|\ell|^a\,d\ell\,\nu_j(dL)=\int_{L_0}\E\chi(|\ell|\Theta)\,|\ell|^a\,d\ell=j\kappa_j\int_0^\infty\E\chi(r\Theta)\,r^{d-1}\,dr
-  =\frac{j\kappa_j}{d\kappa_d}\int_{\R^d}\chi .
-\]
-With $\chi=\ind_{\partial\Omega}(z+\cdot)$ the right side is a multiple of $|\partial\Omega|=0$, so for $\nu_j$-almost every $L$,
-$\int_L\ind_{\partial\Omega}(z+\ell)|\ell|^a\,d\ell=0$, hence $\vol_j(Z_L)=0$.
-\end{proof}
 
 \section*{Statements and declarations}
 

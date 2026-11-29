@@ -39,7 +39,7 @@ Independent checks (not part of the certificate, consistency evidence):
  * soundness trace (./cert trace ...): 700 n=6 and 700 n=5 configurations with max gap < theta (theta = 12.70,
    12.85 / 19.70, 19.95 deg; perturbed local minima) -- the branch containing each was never pruned (to depth 400).
  * runs at theta above the certified upper bound (n=6, 64930 units = 12.6816 deg) do NOT terminate: they
-   produce unresolved boxes, all around the configuration with G ~ 12.6823 deg (the known optimum basin).
+   produce unresolved boxes, all in the basin of the stored optimiser of configs.json (G = 12.67996 deg).
    Resolution limit: 64920 (n=6) and 100489 (n=5) also stall (within ~1 table unit of the true value).
 
 Notes (2026-11-25).
@@ -48,12 +48,17 @@ Notes (2026-11-25).
 - Node counts: for n = 6, runpar.sh's TOTAL includes the breadth-first (pre-phase) nodes; for n = 5 the single-process
   output lists them separately (1,086,476 + 733 = 1,087,209), the total quoted in the paper.
 - The header comment of cert.c lists the two reflections of the normalisation in the opposite order; the order in
-  the paper's appendix (x -> 1-x first, then y -> -y) is the correct one. The tests in test_domain do not depend on it.
+  soundness.tex (x -> 1-x first, then y -> -y) is the correct one. The tests in test_domain do not depend on it.
 - A run is valid only if every process exits with status 0 and prints its DFS line with UNRESOLVED=0 (runpar.sh checks this).
 
 2026-11-29: full rerun of C2 with the final code (cert.c sha256 ff456ca0...23e0), all four ranks logged, table regenerated
 (sha256 3ab69904...d98c) and fully re-checked: RERUN_C2_final_code_2026-11-29.txt. Every rank exited 0 with UNRESOLVED=0;
 the totals (nodes 45,959,045; D 5,403,807; P 295,917; J 3,849,831; M 13,429,968) equal those of C2 above. Wall 189 s.
-C2 alone gives gamma_6 >= 12.6792... deg > 12.5495 deg, so C1 is not needed for Paper I, Proposition 4.5. The soundness
-argument is Paper I, Appendix D (the header of cert.c lists the two normalising reflections in the reverse order; the code
+C2 alone gives gamma_6 >= 12.6792... deg > 12.5495 deg, so C1 is not needed for the hexagon comparison in Paper I. The soundness
+argument is soundness.tex in this directory (formerly Paper I, Appendix C; the header of cert.c lists the two normalising reflections in the reverse order; the code
 itself, test_domain, is unaffected).
+
+2026-11-29 (later): C3 (n = 5, theta = 100488) rerun from this directory with the final code, logging file hashes, commit
+and exit status: RERUN_C3_final_code_2026-11-29.txt (nodes 1,086,476 + 733 pre-phase; DFS D 79,044 P 9,266 J 315,644 M 139,567,
+pre-phase D 60 M 24; UNRESOLVED 0, exit status 0, wall 4.2 s). Leaves discarded: C1 13,815,781; C2 22,979,523; C3 543,605; in every run
+nodes = 2 x leaves - 1. The upper-bound configurations are in configs.json (enclosed by upper.py, output upper_bounds.txt).

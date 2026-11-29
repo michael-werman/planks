@@ -1,15 +1,18 @@
-# Certificates: seeds and blown-up restricted bases (Paper I, Table 1, Appendix C, Proposition 3.2(b))
+# Certificates: seeds and blown-up restricted bases (Paper I, Table 1, Lemma 3.3, Appendix C, Proposition 3.2(b))
 
-Exact integer arithmetic (Python ints); no floating point enters any decision. Run every command from this folder,
+Exact integer arithmetic (Python ints; `verify_cert.py` uses numpy int64 with an overflow guard, assert 3N < 2^62); no
+floating point enters any decision. Run every command from this folder,
 with Python 3.13.18. The logs below were made on 2026-11-28 on top of commit dfc21d5; the script changes (local output
 paths, A_56 added, residue tables printed to stdout) are recorded in the commit that adds this README.
 
 ## Seeds (Table 1)
-- `python3 seeds.py > seeds.log.txt` checks every seed by enumerating all d-subsets and writes `seeds.json`.
+- `python3 seeds.py > seeds.log.txt` checks every seed by enumerating all d-subsets and writes `seeds.json` (rerunning it rewrites the runtime field of the
+  committed `seeds.json`).
   Seeds: d=2 A_56 = {0,1,12,15,22,29,32,43,44,48,50,52} in Z_56 (the set of Lemma 3.3, from Haanpaa, Table 4) and its
   translate A_56+16; d=3 (10,95); d=4 (8,66); d=5 (10,210); plus some smaller and alternative seeds. Runtime < 0.1 s.
 - `python3 residue_tables.py > residue_tables.txt` prints one representation of every residue for the four seeds of
-  Table 1 (d=2,3,4,5) and checks each exactly; for d=3,4,5 the tables coincide with Appendix C. Runtime < 0.01 s.
+  Table 1 (d=2,3,4,5) and checks each exactly; the table for d=2 is Paper I, Appendix C (Table 3); the
+  tables for d=3,4,5 are given only here, in `residue_tables.txt`. Runtime < 0.01 s.
 
 ## Two large explicit restricted bases (illustration of Proposition 3.2(b); not used in any proof)
 Built by a variant of the blow-up in `blowup.py` (moduli a_k differing by 6, not the moduli nu+(k-1)W of Appendix B):

@@ -1,0 +1,119 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}\usepackage{lmodern}\usepackage{amsmath,amssymb,amsthm}\usepackage[margin=1in]{geometry}
+\newtheorem{lemma}{Lemma}
+\newcommand{\R}{\mathbb R}\newcommand{\Z}{\mathbb Z}
+\begin{document}
+\section*{The certified bounds on $\gamma_5$ and $\gamma_6$: soundness}
+
+This note states what the program \texttt{cert.c} in this directory checks and why its checks are sound. It
+accompanies the remark on the hexagon in Section~4 of the paper \emph{Planks through points} (until 2026-11-29 it was
+that paper's Appendix~C). Here $\gamma_n$ is the infimum, over $n$-point sets in the plane, of the largest gap mod $\pi$
+between the directions of their spanned lines (collinear points give the gaps $0,\dots,0,\pi$). For a finite set $P$ of $n$ distinct points in the plane, the $L=\binom n2$ pairs give $L$
+directions in $\R/\pi\Z$, counted with multiplicity; $d_p$ is the direction of the line through the pair $p$. Fix a
+counterclockwise cyclic order of the $L$ pairs by increasing direction (pairs with equal directions in any order). Consecutive pairs in this order bound $L$ gaps
+$g_1,\dots,g_L\ge0$ with $\sum g_i=\pi$, and $G(P)=\max g_i$; $\gamma_n=\inf_P G(P)$. Zero gaps do not change the maximum. Lower bounds
+$\gamma_n\ge\theta$ are proved by contradiction from the assumption
+\begin{equation}\label{eq:cert-ass}
+  g_i<\theta\quad\text{for all }i,\qquad\text{with}\qquad 0<E:=L\theta-\pi<\theta .
+\end{equation}
+
+\begin{lemma}\label{lem:cert-H}
+Assume \eqref{eq:cert-ass}. For pairs $p\ne q$, let $\ell(p\to q)$ be the sum of the gaps from $p$ to $q$ in the
+cyclic order and $m\in\{1,\dots,L-1\}$ their number, i.e.\ $m-1$ pairs lie strictly between $p$ and $q$. Then
+$m\theta-E<\ell(p\to q)<m\theta$. In particular, $\ell(p\to q)>\theta-E>0$.
+\end{lemma}
+
+\begin{proof}
+$\ell(p\to q)$ is a sum of $m$ gaps, each $<\theta$, and $\pi-\ell(p\to q)$ is a sum of the other $L-m$ gaps,
+so $\pi-\ell(p\to q)<(L-m)\theta$.
+\end{proof}
+
+Taking $m=1$, every gap exceeds $\theta-E>0$: under \eqref{eq:cert-ass} the $L$ directions are pairwise distinct,
+the cyclic order is unique, $\ell(p\to q)$ is the counterclockwise angle from $d_p$ to $d_q$, and $m-1$ is the number
+of pairs $r$ whose direction lies in the open counterclockwise arc from $d_p$ to $d_q$.
+
+\paragraph{Normalisation.} Similarities preserve the multiset of gaps (reflections reverse the cyclic
+order). So we may assume that a longest pair is $p_0=(0,0)$, $p_1=(1,0)$; then all distances are $\le1$ and
+every point lies in $[0,1]\times[-1,1]$. Label the others so that $x_2\le\dots\le x_{n-1}$. The reflection
+$(x,y)\mapsto(1-x,y)$, which swaps $p_0,p_1$ and reverses the labels, replaces $x_2+x_{n-1}$ by
+$2-(x_2+x_{n-1})$, so we may assume $x_2+x_{n-1}\le1$; then the reflection $(x,y)\mapsto(x,-y)$, which keeps the
+$x$-coordinates, gives $y_2\ge0$.
+
+\paragraph{Boxes and direction intervals.} The program covers the normalised configurations,
+written as points $(p_2,\dots,p_{n-1})$ of $\R^{2(n-2)}$, by closed axis-parallel boxes with dyadic corners (unit $2^{-40}$) and splits boxes in
+half until each is discarded by one of the tests below. For a box and a pair $(i,j)$, every difference
+$p_j-p_i$ lies in the Minkowski difference $B_j-B_i$ of the two point boxes. If $B_j-B_i$ does not contain
+$0$, the directions of its points form an arc of length $<\pi$ whose endpoints are directions of corners of
+$B_j-B_i$; the program encloses each corner direction between two consecutive entries of a table of integer
+vectors $v_m\approx2^{62}(\cos\frac{m\pi}N,\sin\frac{m\pi}N)$, $N=921600$, using exact integer cross products, and
+widens the result by one table step on each side. This is sound because the separate script \texttt{checktable.py} verifies in interval arithmetic that every table
+entry has angle within $2^{-60}$ of $m\pi/N$ (the largest upper bound for the error found is $1.52\cdot10^{-19}$), far below one step
+($\pi/N\approx3.4\cdot10^{-6}$); its output and the table's SHA-256 hash are recorded with the runs. Hence all table
+vectors lie in the closed upper half-plane with angles increasing in $[0,\pi]$, and for such vectors the sign of the
+exact cross product orders the angles (except for the pair of angles $0,\pi$, which does not arise in the bracketing), so the final integer test of the bracketing decides correctly. (The program
+also checks the two endpoints and that consecutive entries turn counterclockwise; a floating-point \texttt{atan2} is
+used only as a starting index.) So each pair gets either
+an interval $I_p=[a_p,a_p+w_p]\subset\R/\pi\Z$ containing $d_p$ for every configuration in the box, or the label
+\emph{unknown} (when $0\in B_j-B_i$, which includes boxes where two points may coincide, or when the arc is too
+long). All thresholds are integers in units of $\pi/N$, and $\theta$ is an integer number of units.
+
+\paragraph{The tests.} A box is discarded if one of the following holds; each implies that no configuration
+in the box satisfies the normalisation and \eqref{eq:cert-ass}.
+\begin{itemize}
+  \item[(D)] The box violates the normalisation: $y_2<0$ on the whole box, or $x_k>x_{k+1}$ on it, or
+    $x_2+x_{n-1}>1$ on it, or the boxes of two points are at distance $>1$.
+  \item[] For a pair $p$ with known interval, measure positions counterclockwise from $a_p$: $s_q=a_q-a_p\in[0,N)$
+    (in units). A known $q\ne p$ is \emph{after} $p$ if $w_p<s_q$ and $s_q+w_q<N$: the intervals are disjoint and
+    $I_q$ lies in the open arc from the end of $I_p$ to its start. The program treats every ordered pair $(p,q)$.
+  \item[(P)] For known $p<q$ with $q$ not after $p$, let
+    $h=\min\{\max(w_p,s_q+w_q),\max(w_q,N-s_q+w_p)\}$, the shorter of the arcs starting at $a_p$ or at $a_q$ that
+    contain both intervals. If $h\le\theta-E$, then $\ell(p\to q)\le h$ or $\ell(q\to p)\le h$, against
+    Lemma~\ref{lem:cert-H}.
+  \item[(J)] For known $q$ after $p$, $\ell(p\to q)$ is the counterclockwise angle and lies in
+    $[\ell^-,\ell^+]=[s_q-w_p,\,s_q+w_q]$. The number $m-1$ of pairs strictly between $p$ and $q$ is at least the
+    number $j^-$ of pairs whose known interval lies in the open arc from the end of $I_p$ to the start of $I_q$,
+    and at most the number $j^+$ of pairs other than $p,q$ that are unknown or whose interval meets the open arc from the start of
+    $I_p$ to the end of $I_q$. The test discards the box if no
+    $m\in[j^-+1,j^++1]$ has $(m\theta-E,m\theta)\cap[\ell^-,\ell^+]\ne\emptyset$, against
+    Lemma~\ref{lem:cert-H}; the code also discards it if the set $R_q$ of (M) below is empty (counted as (J)), which cannot happen once (J) has
+    passed.
+  \item[(M)] Fix a pair $p$ with known interval. The map $q\mapsto m_q$ (the number $m$ of
+    Lemma~\ref{lem:cert-H} for $\ell(p\to q)$) is a bijection from the other $L-1$ pairs onto $\{1,\dots,L-1\}$.
+    For $q$ after $p$, $m_q$ lies in the integer interval
+    $R_q=[\lfloor\ell^-/\theta\rfloor+1,\lfloor(\ell^++E-1)/\theta\rfloor]\cap[1,L-1]$, which contains every $m$ with
+    $(m\theta-E,m\theta)\cap[\ell^-,\ell^+]\ne\emptyset$; for every other $q$ put $R_q=\{1,\dots,L-1\}$. The test
+    discards the box if there is no bijection $q\mapsto m_q\in R_q$. For intervals this is decided exactly by the
+    greedy rule of Glover \cite{Glover}: for $m=1,2,\dots,L-1$ in turn, among the unused $q$ with $\min R_q\le m$ take
+    one with the smallest $\max R_q$; the rule fails if there is none, or if that $\max R_q$ is $<m$. If a bijection
+    $\sigma$ exists, the rule never fails. Indeed, suppose $\sigma$ agrees with the rule on the slots $1,\dots,m-1$.
+    The pair $q^*$ with $\sigma(q^*)=m$ is unused and eligible, so the rule picks some $q'$ with
+    $\max R_{q'}\le\max R_{q^*}$. If $q'=q^*$, then $\max R_{q'}\ge m$ as $\sigma(q^*)=m$, so the rule does not fail at $m$.
+    If $q'\ne q^*$, then $\sigma(q')=m'>m$, so $\max R_{q'}\ge m'>m$ (and $m\in R_{q'}$, as $\min R_{q'}\le m$), and
+    $q'\mapsto m$, $q^*\mapsto m'$ (other values unchanged) is again a bijection into the $R_q$, as
+    $\min R_{q^*}\le m<m'\le\max R_{q'}\le\max R_{q^*}$; it agrees with the rule on $1,\dots,m$. By induction the rule
+    succeeds.
+\end{itemize}
+A box that is not discarded is split at the (integer) midpoint of one coordinate; the two halves cover it. A box whose chosen coordinate has
+width at most $2^{-40}$, or whose depth exceeds $200$, is reported as unresolved. The certificate is valid
+when the whole initial box $[0,1]^{n-2}\times[-1,1]^{n-2}$ (for $(x_k)$ and $(y_k)$) is processed with no
+unresolved box: then no normalised configuration satisfies \eqref{eq:cert-ass}, so $\gamma_n\ge\theta$. In the runs,
+the boxes remaining after a breadth-first phase are distributed among several processes with the same
+parameters; a run is valid only if every process ends normally with exit status $0$ and reports no unresolved box.
+
+\paragraph{Runs.} With $\theta=64918$ units ($12.6792\ldots^\circ$) for $n=6$ and $\theta=100488$ units
+($19.6265\ldots^\circ$) for $n=5$, the search trees have 45{,}959{,}045 and 1{,}087{,}209 boxes, and every leaf is
+discarded (22{,}979{,}523 and 543{,}605 leaves; in each run the number of boxes is twice the number of leaves minus one,
+as it must be when no leaf is unresolved). This gives $\gamma_6\ge12.6792^\circ$ and $\gamma_5\ge19.6265^\circ$. The
+comparison with the hexagon needs only $\gamma_6>12.5495^\circ$, already given by the run for $\gamma_6$ above, and also
+by the run with $\theta=64256$ units
+($12.55^\circ$; 27{,}631{,}561 boxes, 13{,}815{,}781 leaves). The upper bounds $\gamma_6\le12.6800^\circ$ and
+$\gamma_5\le19.6270^\circ$ are the largest gaps of the configurations in \texttt{configs.json}, enclosed by
+\texttt{upper.py} in interval arithmetic (200 bits): $12.67996029\ldots^\circ$ and $19.62698568\ldots^\circ$. Commands,
+runtimes, outputs, exit statuses and file hashes are in \texttt{RECORD.txt} and the \texttt{RERUN*} files of this
+directory.
+
+\begin{thebibliography}{9}
+\bibitem{Glover} F.~Glover, Maximum matching in a convex bipartite graph, Naval Res. Logist. Quart. 14 (1967), no.~3,
+313--316, doi:10.1002/nav.3800140304.
+\end{thebibliography}
+\end{document}

@@ -1,7 +1,6 @@
-"""Figures for the paper "Planks through points" (drawn from exact constructions; the data of
-figure 3 are floating-point best-known values from the paper's tables).
-Usage: python3 make_figures.py   (writes ../paper1/figures/fig1_square_hexagon.png, fig2_sums.png, fig3_constants.png,
-       fig4_hexagon_sector.png)
+"""Figures 1, 3, 4 of the paper "Planks through points" (drawn from exact constructions);
+Figure 2 is drawn by make_paper1_testmeasure.py.
+Usage: python3 make_figures.py   (writes ../paper1/figures/fig1_square_hexagon.png, fig3_sums.png, fig4_hexagon_sector.png)
 """
 import numpy as np, matplotlib
 matplotlib.use("Agg")
@@ -10,7 +9,7 @@ from itertools import combinations
 from math import sqrt, pi, sin, cos
 import os
 out = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "paper1", "figures")
-plt.rcParams.update({"font.size": 10, "font.family": "DejaVu Sans"})
+plt.rcParams.update({"font.size": 10, "font.family": "DejaVu Sans", "mathtext.fontset": "dejavusans"})
 INK, STRIP, PT, HI = "#2b2b2b", "#4c78a8", "#d62728", "#f58518"
 
 def line_through(p, q):
@@ -81,28 +80,9 @@ ax.annotate("ρ = sin(π/12) here", m, xytext=(-1.45, 1.38), fontsize=9, color=H
             arrowprops=dict(arrowstyle="-", color=HI, lw=0.8))
 ax.set_aspect("equal"); ax.axis("off"); ax.set_xlim(-1.5, 1.5); ax.set_ylim(-1.4, 1.5)
 ax.set_title("Shrunk to the centre: a pencil with all gaps π/6,\nso ρ → sin(π/12)", fontsize=10)
-fig.tight_layout(rect=(0, 0, 1, 0.97)); fig.savefig(os.path.join(out, "fig2_sums.png"), dpi=200, bbox_inches="tight", pad_inches=0.15); plt.close(fig)
+fig.tight_layout(rect=(0, 0, 1, 0.97)); fig.savefig(os.path.join(out, "fig3_sums.png"), dpi=200, bbox_inches="tight", pad_inches=0.15); plt.close(fig)
 
-# Figure 3: best known n^2 rho against the asymptotic constants (floating point values from the paper)
-best = {3: 9*0.5, 4: 16/sqrt(10+4*sqrt(2)), 5: 4.261, 6: 36/sqrt(56+16*sqrt(3)),
-        7: 4.051, 8: 4.044, 9: 4.045, 10: 4.185, 11: 4.095, 12: 4.274}
-kind = {3: "triangle", 4: "square", 6: "hexagon"}
-fig, ax = plt.subplots(figsize=(8, 4.2))
-ns = sorted(best)
-ax.plot(ns, [best[n] for n in ns], "o-", color=PT, lw=1.2, label="best known configuration (n²ρ)")
-for n in ns:
-    if n in kind: ax.annotate(kind[n], (n, best[n]), xytext=(n - 0.2, best[n] + (-0.17 if n == 6 else 0.08)), fontsize=8)
-refs = [(9*pi/7, "9π/7 ≈ 4.04  upper constant (Thm B)", "#54a24b"),
-        (pi, "π  central clusters, lower (Prop. 3)", "#b279a2"),
-        (32/15, "32/15 ≈ 2.133  lower constant (Thm A)", STRIP),
-        (2.0, "2  Bang's plank bound", "#888888")]
-for y, lab, c in refs:
-    ax.hlines(y, 2.7, 12.25, color=c, lw=1, ls="--"); ax.text(12.4, y, lab, va="center", fontsize=8, color=c)
-ax.set_xlim(2.7, 17.2); ax.set_xticks(range(3, 13)); ax.set_ylim(1.6, 4.8); ax.set_xlabel("n"); ax.set_ylabel("n² · ρ")
-ax.spines[["top", "right"]].set_visible(False)
-fig.tight_layout(); fig.savefig(os.path.join(out, "fig3_constants.png"), dpi=200, bbox_inches="tight", pad_inches=0.15); plt.close(fig)
-
-# Figure 4: the sector argument for the hexagon (Theorem D, n = 6)
+# Figure 4: the sector argument for the hexagon (Proposition 4.4(iii), n = 6)
 r = 1/sqrt(14 + 4*sqrt(3)); h = r/2
 fig, ax = plt.subplots(figsize=(6.2, 4.6))
 X, Y = np.meshgrid(np.linspace(-0.05, 1.32, 1000), np.linspace(-0.12, 0.80, 700))
@@ -117,7 +97,7 @@ ax.contourf(X, Y, free.astype(float), levels=[0.5, 1.5], colors=[HI], alpha=0.35
 th = np.linspace(-0.12, 0.80, 300); ax.plot(np.cos(th), np.sin(th), color=INK, lw=1.3)
 ax.text(cos(0.62)+0.015, sin(0.62), "unit circle", fontsize=9, color=INK)
 for ang in (0, pi/6): ax.plot([0, 1.3*cos(ang)], [0, 1.3*sin(ang)], color=INK, lw=0.8, ls="--")
-ax.text(1.06, 0.585, "arg z = 30°", fontsize=9, rotation=30, color=INK)
+ax.text(1.06, 0.585, "arg z = π/6", fontsize=9, rotation=30, color=INK)
 xs = np.array([-0.05, 1.32])
 ax.plot(xs, 0*xs, color=STRIP, lw=1); ax.plot(xs, 0*xs + r*sqrt(3)/2, color=STRIP, lw=1)
 ax.plot(xs, (xs/2 - r/2)/(sqrt(3)/2), color=STRIP, lw=1)
