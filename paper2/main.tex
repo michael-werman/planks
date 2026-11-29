@@ -11,16 +11,16 @@
 \maketitle
 
 \begin{abstract}
-Let $X_1,\dots,X_n$ be i.i.d.\ points in a convex body $\Omega\subset\R^d$ with a density $f$ that is continuous on $\Omega$, and
-for $1\le j\le d-1$ let $\rho_{\Omega,j}^{(n)}$ be the largest distance from a point of $\Omega$ to the nearest $j$-flat spanned by $j+1$ of
-them. We prove that $n^{j+1}(\rho_{\Omega,j}^{(n)})^{d-j}/\log n$ converges almost surely to $(j+1)!\,(j+1)d/((d-j)\min_\Omega h_f)$,
-where $h_f(z)=\lim_{t\to0}t^{-(d-j)}\Pr(\dist(z,F)<t)$ for the flat $F$ through $j+1$ independent points with density $f$. Moreover,
-the points of $\Omega$ farthest from the spanned flats approach the set of minimizers of $h_f$ on $\Omega$. This first-order
-threshold is the one a Poisson heuristic predicts for independent flats. The spanned flats are dependent: a sample point close to
-a test point lies on many spanned flats close to it. These clumps do not change the threshold, but for $j<d/2$ they would dominate
-the pair term in Janson's inequality. The proof removes them by discarding the $(j+1)$-sets that have a $j$-subset spanning a flat
-very close to the test point, and otherwise uses Poissonization and the inequalities of Harris and Janson. For uniform points in a
-ball the constant is explicit, e.g.\ $54$ for planes and $10$ for lines in the unit $3$-ball.
+Let $X_1,\dots,X_n$ be independent random points in a convex body $\Omega\subset\R^d$ with a density $f$ that is continuous
+on $\Omega$, and for $1\le j\le d-1$ let $\rho_{\Omega,j}^{(n)}$ be the largest distance from a point of $\Omega$ to the nearest
+$j$-flat spanned by $j+1$ of them. We prove that $n^{j+1}(\rho_{\Omega,j}^{(n)})^{d-j}/\log n$ converges almost surely to
+$(j+1)!\,(j+1)d/((d-j)\min_\Omega h_f)$, where $h_f(z)=\lim_{t\to0}t^{-(d-j)}\Pr(\dist(z,F)<t)$ for the flat $F$ through $j+1$
+independent points with density $f$, and that the points of $\Omega$ farthest from the spanned flats approach the set of
+minimizers of $h_f$ on $\Omega$. The threshold is the one predicted for independent flats, although the spanned flats are dependent: a sample point
+near a test point lies on many flats near it, and for $j<d/2$ these clumps would dominate the pair term in Janson's
+inequality. The proof removes them by a restriction on sub-tuples, and otherwise uses Poissonization and the inequalities of
+Harris and Janson. For uniform points in a ball the constant is explicit; for example, it is $54$ for planes and $10$ for lines
+in the unit $3$-ball.
 \end{abstract}
 
 \noindent\textbf{Keywords:} random flats, covering radius, coverage threshold, Janson's inequality, Blaschke--Petkantschin
@@ -31,17 +31,14 @@ formula, geometric probability.
 \section{Introduction}
 
 Take $n$ points in a convex body $\Omega\subset\R^d$. How far from all $j$-flats ($j$-dimensional affine subspaces) spanned by
-$j+1$ of them can a point of $\Omega$ be? This is the \emph{covering radius} $\rho_{\Omega,j}(P)$ of $\Omega$ by the flats spanned by a finite
-point set $P$ (defined in Section~\ref{sec:results}); let $\rho^*_{n,j}(\Omega)=\inf\{\rho_{\Omega,j}(P):P\subset\Omega,\ |P|=n\}$. The $t$-neighbourhood of
-any $j$-flat meets $\Omega$ in volume at most $Ct^{d-j}$ for all $t>0$, with $C$ depending on $\Omega$, $d$ and $j$, so covering $\Omega$ by
-$\binom n{j+1}$ such neighbourhoods forces $\rho^*_{n,j}(\Omega)\ge c\,n^{-(j+1)/(d-j)}$.
-
-Here the points are random: $X_1,X_2,\dots$ are i.i.d.\ with a density $f$ continuous on $\Omega$. Theorem~\ref{thm:main} shows that
-$n^{j+1}(\rho_{\Omega,j}^{(n)})^{d-j}/\log n$, with $\rho_{\Omega,j}^{(n)}=\rho_{\Omega,j}(\{X_1,\dots,X_n\})$, converges almost surely to a constant
-$c_f(\Omega)$, given by the minimum over $\Omega$ of a profile of $f$ defined by an integral over the Grassmannian (Section~\ref{sec:results}).
-As $\rho^*_{n,j}(\Omega)\le\rho_{\Omega,j}^{(n)}$, it follows that $\rho^*_{n,j}(\Omega)=O((\log n/n^{j+1})^{1/(d-j)})$ and, with the volume bound,
-$\rho_{\Omega,j}^{(n)}/\rho^*_{n,j}(\Omega)=O((\log n)^{1/(d-j)})$ almost surely: random points lose at most a logarithmic factor against the
-best configurations.
+$j+1$ of them can a point of $\Omega$ be? This is the \emph{covering radius} $\rho_{\Omega,j}(P)$ of $\Omega$ by the flats spanned by
+the point set $P$ (Section~\ref{sec:results}). We study it for random points: $X_1,X_2,\dots$ are i.i.d.\ with a density $f$
+continuous on $\Omega$, and $\rho_{\Omega,j}^{(n)}=\rho_{\Omega,j}(\{X_1,\dots,X_n\})$. Theorem~\ref{thm:main} shows that
+$n^{j+1}(\rho_{\Omega,j}^{(n)})^{d-j}/\log n$ converges almost surely to a constant $c_f(\Omega)$, the reciprocal of the minimum over
+$\Omega$ of an integral-geometric profile of $f$, up to a factor depending only on $d$ and $j$. For comparison, the
+$t$-neighbourhood of a $j$-flat meets $\Omega$ in volume at most $Ct^{d-j}$, so every $n$-point set $P\subset\Omega$ has
+$\rho_{\Omega,j}(P)\ge c\,n^{-(j+1)/(d-j)}$, with $c>0$ depending on $\Omega$, $d$ and $j$: random points lose at most a factor
+$O((\log n)^{1/(d-j)})$ almost surely against the best configurations.
 
 \paragraph{Where dependence enters.} The $\binom n{j+1}$ flats are dependent through shared sample points. At first order this does
 not matter: by linearity of expectation the mean number of spanned flats near a point is the same as for $\binom n{j+1}$ independent
@@ -52,26 +49,25 @@ spanned flats near $z$, and for $j<d/2$ the pairs of such flats make the pair te
 spans a flat very close to that test point; this costs nothing at first order and makes the pair term negligible
 (Lemma~\ref{lem:share}). Whether these clumps affect the fluctuations is open (Section~\ref{sec:open}).
 
-\paragraph{Related work.} Theorem~\ref{thm:main} identifies a coverage threshold. Janson \cite{Janson86} found the threshold and its
-Gumbel fluctuations for coverage by independent small random convex sets; see \cite{Hall,Penrose,PH} for balls around random points and
+\paragraph{Related work.} Theorem~\ref{thm:main} identifies a coverage threshold. Janson \cite{Janson86} found the threshold and its Gumbel fluctuations for coverage by independent small random convex sets; see \cite{Hall,Penrose,PH} for balls around random points and
 \cite{BCL} for random caps on the sphere. D\"oring, de Jonge and Yang \cite{DJY} cover the unit cube by cylinders around random lines
 through a Poisson number of independent points of one face, with independent random directions; they find the order of the covering
 radius and, for uniformly distributed directions and round cylinders, its first-order constant (in probability). For a Poisson line
 process the covering radius of a window is closely related to the largest inradius of the cells, whose extreme-value limits are known
 \cite{CH,Chenavier}. In all these works the covering sets are independent; ours are neighbourhoods of dependent flats crossing the whole
 body. For fixed $z$ the number of spanned flats near $z$ is a $U$-statistic, and Poisson approximation for such counts and their
-extremes is well developed \cite{ST,DST,STbook,Otto}; for instance, Schulte and Th\"ale \cite{ST} obtain Poisson limits for the order
-statistics of a symmetric function of the $k$-tuples of a Poisson process, with applications that include distances between
-non-intersecting Poisson $k$-flats, $k<d/2$. As far as we can see, however, these bounds are additive errors between distributions and
-are not small compared with the per-point probabilities, of order $n^{-d(j+1)/(d-j)+o(1)}$, that a union over test points requires. We
+extremes is well developed \cite{ST,DST,STbook,Otto} (Schulte and Th\"ale \cite{ST}, for instance, treat order statistics of
+functions of $k$-tuples of a Poisson process, including distances between Poisson $k$-flats). As far as we can see, however,
+these bounds are additive errors between distributions and are not small compared with the per-point probabilities, of order
+$n^{-d(j+1)/(d-j)+o(1)}$, that a union over test points requires. We
 are not aware of earlier results on the covering radius of flats spanned by random points.
 
 \paragraph{The boundary.} For balls around the sample points (the case $j=0$), a point near a smooth part of $\partial\Omega$ is covered
-by about half as many balls as an interior point, and the boundary affects the limit theorems: in the plane both the area and the
-perimeter appear in the limit law, and in higher dimensions boundary effects dominate \cite{Penrose,PH}. For $j\ge1$ nothing of this
-kind happens at first order: the profile $h_f$ is continuous on $\R^d$ (Lemma~\ref{lem:ig}(c)), since a flat close to a boundary point is
-typically spanned by points far from it. The boundary enters only through the location of the minimizers of $h_f$, which for uniform
-points in a ball lie on $\partial\Omega$ (Corollary~\ref{cor:ball}).
+by about half as many balls as an interior point, and the boundary affects the limit theorems; in higher dimensions boundary
+effects dominate \cite{Penrose,PH}. For $j\ge1$ nothing of this kind happens at first order: $h_f$ is continuous on $\R^d$
+(Lemma~\ref{lem:ig}(c)), since a flat close to a boundary point is typically spanned by points far from it. The boundary enters
+only through the location of the minimizers of $h_f$, which for uniform points in a ball form the boundary sphere
+(Corollary~\ref{cor:ball}).
 
 \section{Results}\label{sec:results}
 
@@ -85,12 +81,11 @@ compact set $A\subset\R^d$, the covering radius of $A$ by the flats spanned by $
 \[
   \rho_{A,j}(P)=\max_{x\in A}\min\bigl\{\dist(x,F(u)):u\in\mathcal G_j,\ u_1,\dots,u_{j+1}\in P\bigr\}\qquad(\infty\text{ if there is no such }u),
 \]
-and $\rho_{A,j}^{(n)}=\rho_{A,j}(\{X_1,\dots,X_n\})$; a point of $A$ attaining the maximum is a \emph{deepest point} of $A$. For $n\ge j+1$, on
-the almost sure event that any $j+1$ of the $X_i$ are affinely independent, the function maximized is finite and
-$1$-Lipschitz, so the maximum is attained and the set of deepest points of $A$ is nonempty and compact; and $\rho_{A,j}^{(n)}$ is the
-supremum, over a countable dense subset of $A$, of functions that are continuous in $(X_1,\dots,X_n)$ on that event, hence a random
-variable. Since the maximum is attained, $\rho_{A,j}^{(n)}<\eps$
-if and only if the open $\eps$-neighbourhoods of the spanned flats cover $A$. By Lemma~\ref{lem:ig}, the \emph{profile}
+and $\rho_{A,j}^{(n)}=\rho_{A,j}(\{X_1,\dots,X_n\})$; a point of $A$ attaining the maximum is a \emph{deepest point} of $A$. For $n\ge j+1$, almost surely any $j+1$ of the
+$X_i$ are affinely independent; then the function maximized is finite and $1$-Lipschitz, so the maximum is attained, the set of
+deepest points is nonempty and compact, $\rho_{A,j}^{(n)}<\eps$ if and only if the open $\eps$-neighbourhoods of the spanned flats
+cover $A$, and $\rho_{A,j}^{(n)}$, a supremum over a countable dense subset of $A$ of functions continuous in the $X_i$, is a
+random variable. By Lemma~\ref{lem:ig}, the \emph{profile}
 $h_f(z)=\lim_{t\to0}t^{-a}\Pr(\dist(z,F)<t)$ exists for every $z\in\R^d$ and is continuous and positive. For a nonempty compact $A$ let
 $m_f(A)=\min_Ah_f$, $M_f(A)=\{z\in A:h_f(z)=m_f(A)\}$ and $c_f(A)=(j+1)!\,(j+1)d/(a\,m_f(A))$; for the uniform density $1/|\Omega|$ we write
 $h_\Omega$, $m_\Omega=m_f(\Omega)$ and $c_\Omega=c_f(\Omega)$.
@@ -104,13 +99,11 @@ that vanishes outside $\Omega$ and is continuous on $\Omega$. Then almost surely
 \end{enumerate}
 \end{theorem}
 
+\begin{remark}[Hypotheses and extensions]\label{rem:Lambda}
 The density may vanish on open subsets of $\Omega$ and may jump at $\partial\Omega$. Continuity of $f$ on $\Omega$ is used only for its
-boundedness, for the existence of $h_f$ and the uniform convergence in Lemma~\ref{lem:ig}(c), and for the continuity and positivity of
-$h_f$ (Lemmas~\ref{lem:cont} and~\ref{lem:ig}(c)). Convexity of $\Omega$ is used
-only through three of its consequences: $\Omega$ is compact, it is the closure of its interior, and $|\partial\Omega|=0$.
-
-\begin{remark}\label{rem:Lambda}
-The proof gives (a) and (b) with $\Omega$ replaced by any nonempty compact set $\Lambda\subset\R^d$ that is the closure of its interior,
+boundedness and, through Lemmas~\ref{lem:cont} and~\ref{lem:ig}(c), for the existence, continuity and positivity of $h_f$ and the
+uniform convergence to it. Convexity of $\Omega$ is used only through three of its consequences: $\Omega$ is compact, it is the
+closure of its interior, and $|\partial\Omega|=0$. The proof gives (a) and (b) with $\Omega$ replaced by any nonempty compact set $\Lambda\subset\R^d$ that is the closure of its interior,
 with $c_f(\Lambda)$, $M_f(\Lambda)$ and the deepest points of $\Lambda$; $\Lambda$ need not lie in $\Omega$. For every nonempty compact set
 $A\subset\R^d$, almost surely $\limsup_nn^{j+1}(\rho_{A,j}^{(n)})^a/\log n\le c_f(A)$ (Proposition~\ref{prop:upper} and the claim in the proof
 of Theorem~\ref{thm:main}).
@@ -151,19 +144,14 @@ $d=5$ & $\frac{21}2$ & $30$ & $168$ & $\frac{27000}{13}\approx2076.9$
 \end{table}
 
 \begin{remark}[The square]\label{rem:square}
-Let $d=2$, $j=1$ and $f$ uniform on the unit square $Q_\square=[-\frac12,\frac12]^2$. Here $b=\pi$: by \eqref{eq:BP} with $\psi\equiv1$ for the
-uniform density on the unit disk, where $g_L(p)=8(1-p^2)_+^{3/2}/(3\pi^2)$ and $\int g_L\,dp=1/\pi$. A segment of length $c$ has
-$\int\!\int|\ell_1-\ell_2|\,d\ell_1\,d\ell_2=c^3/3$, so Lemma~\ref{lem:ig}(c), which holds at every $z\in\R^2$ including boundary points, gives
-$h_{Q_\square}(z)=\frac23\int_0^\pi c_\theta(z)^3\,d\theta$, where
-$c_\theta(z)$ is the length of the chord of $Q_\square$ through $z$ in direction $\theta$. At the midpoint $z=(0,-\frac12)$ of an edge, with $\theta$
-measured from that edge, the chord has length $1/(2|\cos\theta|)$ if $|\tan\theta|\le2$ and $1/\sin\theta$ otherwise. With $\phi=\frac{1+\sqrt5}2$
-(so that $\log(2+\sqrt5)=3\log\phi$), $\int_0^{\arctan2}\sec^3\theta\,d\theta=\sqrt5+\frac32\log\phi$ and
-$\int_{\arctan2}^{\pi/2}\csc^3\theta\,d\theta=\frac{\sqrt5}8+\frac12\log\phi$, so
-\[
-  h_{Q_\square}(0,-\tfrac12)=\frac43\Bigl(\frac18\Bigl(\sqrt5+\frac32\log\phi\Bigr)+\frac{\sqrt5}8+\frac12\log\phi\Bigr)=\frac{4\sqrt5+11\log\phi}{12}\approx1.1865 .
-\]
-A floating-point evaluation of $h_{Q_\square}$ on a grid (see the data availability statement) indicates that the four edge midpoints are its
-minimizers on $Q_\square$; we have not proved this. If they are, Theorem~\ref{thm:main} gives $c_{Q_\square}=8/m_{Q_\square}=96/(4\sqrt5+11\log\phi)\approx6.743$,
+For lines ($d=2$, $j=1$) and uniform points in the unit square $Q_\square=[-\frac12,\frac12]^2$, Lemma~\ref{lem:ig}(c) gives
+$h_{Q_\square}(z)=\frac23\int_0^\pi c_\theta(z)^3\,d\theta$, where $c_\theta(z)$ is the length of the chord of $Q_\square$ through $z$ in
+direction $\theta$ (here $b=\pi$, as \eqref{eq:BP} with $\psi\equiv1$ shows for the uniform density on the unit disk, where
+$g_L(p)=8(1-p^2)_+^{3/2}/(3\pi^2)$; and a segment of length $c$ has $\int\!\int|\ell_1-\ell_2|\,d\ell_1\,d\ell_2=c^3/3$). At the
+midpoint of an edge the chord has length $1/(2|\cos\theta|)$ or $1/\sin\theta$ according as $|\tan\theta|\le2$ or not ($\theta$
+measured from the edge), and an elementary integration gives there $h_{Q_\square}=(4\sqrt5+11\log\phi)/12\approx1.1865$, with
+$\phi=(1+\sqrt5)/2$. A floating-point evaluation on a grid (see the data availability statement) indicates that the four edge
+midpoints are the minimizers of $h_{Q_\square}$; we have not proved this. If they are, $c_{Q_\square}=96/(4\sqrt5+11\log\phi)\approx6.743$,
 and the deepest points approach the edge midpoints.
 \end{remark}
 
@@ -196,8 +184,10 @@ this is $Y_a/(Y_a+Y_j)$ with $Y_a$, $Y_j$ independent chi-squared variables with
 
 \paragraph{Measurability.} For $k\ge1$ and Borel $\Phi\ge0$ on $G(d,j)\times(\R^d)^k$ (or with $(L,p)\in G(d,j)\times\R^d$ in
 place of $L$), Fubini on $\R^d=L\oplus L^\perp$ gives
-$\int_{L^k}\Phi(L,\ell)\,d\ell=(2\pi)^{-ak/2}\int_{(\R^d)^k}\Phi(L,P_Lx_1,\dots,P_Lx_k)\,e^{-\sum_i|\pi_Lx_i|^2/2}\,dx$, which is Borel in
-$L$ by Tonelli, as $(L,x)\mapsto P_Lx$ is continuous; likewise for integrals over $(L^\perp)^k$, exchanging
+\[
+  \int_{L^k}\Phi(L,\ell)\,d\ell=(2\pi)^{-ak/2}\int_{(\R^d)^k}\Phi(L,P_Lx_1,\dots,P_Lx_k)\,e^{-\sum_i|\pi_Lx_i|^2/2}\,dx,
+\]
+which is Borel in $L$ by Tonelli, as $(L,x)\mapsto P_Lx$ is continuous; likewise for integrals over $(L^\perp)^k$, exchanging
 $P_L$ with $\pi_L$ and $a$ with $j$. As the simplex volume is a continuous
 function of a Gram determinant, this makes $g_L(p)$ Borel in $(L,p)$, and the other integrals over $L$ and $L^\perp$ in this section
 Borel in $L$.
@@ -522,7 +512,7 @@ $\rho_{A,j}^{(n)}<\rho_{\Lambda,j}^{(n)}$ for all large $n$; then no deepest poi
 along a sequence.
 \end{proof}
 
-\section{Balls}\label{sec:examples}
+\section{Uniform points in a ball}\label{sec:examples}
 
 \begin{proof}[Proof of Corollary~\ref{cor:ball}]
 Let $f=1/\kappa_d$ on $\ball^d$. For $L\in G(d,j)$ and $p\in L^\perp$ with $|p|<1$, $(L+p)\cap\ball^d$ is the $j$-ball of radius
