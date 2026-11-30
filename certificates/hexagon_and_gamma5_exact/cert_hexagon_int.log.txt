@@ -1,0 +1,49 @@
+command: cd certificates/hexagon_and_gamma5_exact && python3 cert_hexagon_int.py
+parameters: none (r = 1/sqrt(14+4sqrt3), h = 1/sqrt(10+4sqrt2); decimals 0.10930, 0.25273, 0.25881, 0.0060 as stated in the paper)
+date: 2026-11-30 18:07:23 UTC
+python: Python 3.13.18 (cpython)
+base commit: 6096c5d2f2f26cc46a5a782990d577906255b9fb (git rev-parse HEAD); script not yet committed (untracked)
+sha256: 346b04d00c9c270356c5fbb94cf6469f5afc69acd801e2a0a405166287fc93e3  cert_hexagon_int.py
+wall time: 0.088 s
+exit status: 0
+--- output (stdout) ---
+=== Proposition smalln(iii): regular hexagon, r = 1/sqrt(14 + 4 sqrt3) ===
+PASS [H0] D = 14 + 4 sqrt3 > 1, so r = 1/sqrt(D) is real with 0 < r < 1 (vertices |p| = r lie in the unit disc)
+PASS [H0b] r = sqrt(D)/D satisfies r > 0 and r^2 * D = 1 (exact, in Q(sqrt3)(sqrt D))
+PASS [H1] the six listed vertices are the rotations of (r, 0) by k*pi/3 (regular hexagon), all at distance r from 0
+PASS [H2] 6 vertices span exactly 15 distinct lines, each through exactly 2 vertices (no three collinear)
+  direction 0*pi/6: scaled offsets [-1/2*sqrt3, 0, 1/2*sqrt3], kinds ['long', 'side', 'side']
+  direction 1*pi/6: scaled offsets [-1/2, 1/2], kinds ['short', 'short']
+  direction 2*pi/6: scaled offsets [-1/2*sqrt3, 0, 1/2*sqrt3], kinds ['long', 'side', 'side']
+  direction 3*pi/6: scaled offsets [-1/2, 1/2], kinds ['short', 'short']
+  direction 4*pi/6: scaled offsets [-1/2*sqrt3, 0, 1/2*sqrt3], kinds ['long', 'side', 'side']
+  direction 5*pi/6: scaled offsets [-1/2, 1/2], kinds ['short', 'short']
+PASS [H3] directions 0, pi/3, 2pi/3: a long diagonal (offset 0) and two sides (offsets +-r sqrt3/2); directions pi/6, pi/2, 5pi/6: two short diagonals (offsets +-r/2)
+PASS [H4] in true coordinates (exact in Q(sqrt3)(sqrt D)), the line {n.x = r*c} contains exactly its two vertices r*W_i
+PASS [H5] rotation by pi/3 and reflection in the x-axis generate a group of 12 orthogonal maps, each mapping the vertex set and the set of 15 lines onto itself
+PASS [H6] the 12 images of the sector 0 <= arg z <= pi/6 are the 12 sectors [j pi/6, (j+1) pi/6] (bounding rays mapped to consecutive rays), so the sector is a fundamental domain and its images cover the plane
+PASS [H7] y = 0, y = r sqrt3/2 and x/2 - (sqrt3/2) y = r/2 are spanned lines (unit normals)
+PASS [H8] in the sector, y >= 0 and x/2 - (sqrt3/2) y >= 0 (both linear forms are >= 0 on the bounding rays e0 = (1,0), e1 = (sqrt3/2, 1/2): values 0, 1/2 and 1/2, 0)
+PASS [H9] r/2 > (sqrt3 - 1) r/2 (i.e. 2 > sqrt3, with r > 0), and r sqrt3/2 +- r/2 = (sqrt3 +- 1) r/2
+PASS [H10] 2r + sqrt3 * (1 + sqrt3) r/2 = (7 + sqrt3) r/2
+PASS [H11] (7+sqrt3)/2 > 0, (1+sqrt3)/2 > 0 and ((7+sqrt3)^2 + (1+sqrt3)^2)/4 = 14 + 4 sqrt3, so x^2 + y^2 > r^2 (14 + 4 sqrt3) = 1 (checked as r^2 * (a7^2 + a1^2) = 1 in Q(sqrt3)(sqrt D))
+PASS [H12] (Figure caption) the corner ((7+sqrt3) r/2, (1+sqrt3) r/2) lies in the sector (y >= 0, x/2 - sqrt3 y/2 = r > 0) and on the unit circle
+PASS [H13] (0,1) is in the unit disc and its distance to every spanned line is >= r/2, with equality exactly for the two lines x = +-r/2 (the short diagonals of direction pi/2)
+PASS [H14] the next smallest distance from (0,1) is 1/2 - r sqrt3/2, attained by exactly two lines, both sides (directions pi/3 and 2pi/3), and every other line is farther
+PASS [H15] 1/2 - r sqrt3/2 > r/2 (equivalently (1 + sqrt3)^2 < 14 + 4 sqrt3)
+PASS [H16] r/2 = 1/sqrt(56 + 16 sqrt3): 4(14 + 4 sqrt3) = 56 + 16 sqrt3, and (r/2)^2 * (56 + 16 sqrt3) = 1
+PASS [H17] 1/sqrt(56 + 16 sqrt3) < 0.10930: 0.10930^2 * (56 + 16 sqrt3) > 1 (sign exact in Q(sqrt3))
+=== Proposition smalln(ii): square, h = 1/sqrt(10 + 4 sqrt2); sin(pi/12) ===
+PASS [S0] D = 10 + 4 sqrt2 >= 2, so h = 1/sqrt(D) > 0 and the vertices (+-h, +-h) (norm sqrt2 h) lie in the unit disc
+PASS [S1] the square spans exactly the 6 lines x = +-h, y = +-h, y = x, y = -x
+PASS [S2] its 8 symmetries permute the 6 lines, and the images of the sector 0 <= y <= x (0 <= arg z <= pi/4) are the 8 sectors [j pi/4, (j+1) pi/4]
+PASS [S3] in the sector, y >= 0 and x - y >= 0 (values on the rays (1,0), (1,1)/sqrt2); (2 + sqrt2) > 0 and (4 + (2 + sqrt2)^2) = 10 + 4 sqrt2, so x^2 + y^2 > (4 + (2+sqrt2)^2) h^2 = 1
+PASS [S4] at (0,1) the distances to the six lines are h, h, 1-h, 1+h, 1/sqrt2, 1/sqrt2 (as a multiset), and their minimum is h
+PASS [S5] h < 0.25273: 0.25273^2 * (10 + 4 sqrt2) > 1 (sign exact in Q(sqrt2))
+PASS [S6] sin(pi/12) > 0.25881: sin^2(pi/12) = (1 - sqrt3/2)/2 = (2 - sqrt3)/4 > 0.25881^2 (sign exact in Q(sqrt3); sin(pi/12) > 0); also ((sqrt6 - sqrt2)/4)^2 = (8 - 4 sqrt3)/16 = (2 - sqrt3)/4
+PASS [S7] sin(pi/12) - h > 0.25881 - 0.25273 = 0.00608 > 0.0060 (exact rationals), hence also h < sin(pi/12)
+=== Proof, first paragraph: equilateral triangle, with and without its centroid ===
+PASS [T1] (i) a1 + a2 + a3 = 0, |a_i| = 1 and <a_i, a_j> = -1/2 for i != j
+PASS [T2] the triangle spans 3 lines with directions in {pi/6, pi/2, 5pi/6} (gaps pi/3); with its centroid, 6 lines with directions k pi/6, k = 0..5 (all gaps pi/6)
+runtime 0.052 s
+ALL CHECKS PASSED

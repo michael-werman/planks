@@ -1,3 +1,12 @@
+command: cd certificates/qd && python3 check_qd.py
+parameters: rows (d, C_d upper bound, c*, s*) = (4, 1.5708, 0.05885, 1), (5, 2, 0.04968, 1), (6, 2.3562, 0.08, 2), (7, 8/3, 0.08, 2.236); d>=8: c*=0.08, 1/sqrt6<=0.40825, sqrt(pi/2)<=1.2534; pi<3.1416
+date: 2026-11-30 18:07:22 UTC
+python: Python 3.13.18 (cpython)
+base commit: 6096c5d2f2f26cc46a5a782990d577906255b9fb (git rev-parse HEAD); script committed, unchanged since this commit
+sha256: 09957840f3cc0232d834faf8700df8c412e60831b60d2050de55ac8e99d2daef  check_qd.py
+wall time: 0.029 s
+exit status: 0
+--- output (stdout) ---
 PASS C_4 bound: pi/2 <= 1.5708 and 3pi/4 <= 2.3562 (from pi < 3.1416)
   d=4: h2=0.966408 h1=-0.145650 h0=0.005492 disc=-1.523e-05
 PASS d=4: h2 > 0 and disc < 0, so q_4 >= (1177/20000)/(1)
@@ -19,4 +28,3 @@ PASS 0.40825^2 >= 1/6 and 1.2534^2 > 1.5708 >= pi/2
 PASS d>=8: h2 > 0 and disc < 0
 PASS (c) 294(d-3)^2 <= 25(d-1)^2(d-2) for d>=8: 25f^3+206f^2+385f identity
 PASS L_4 = 24*(1+0.05885) = 25.4124 >= 25.412 and L_5 = 120*(1+0.04968) = 125.9616 >= 125.96
-exit status 0; wall time .043264336 s

@@ -1,0 +1,21 @@
+command: cd certificates/qd && python3 check_cd_bounds.py
+parameters: none; checks the rational steps of the bounds on c_d in the proof of Theorem A(b) (eq:cd-bounds) and c_d sqrt d > 0.075
+date: 2026-11-30 18:11:53 UTC
+python: Python 3.13.18 (cpython)
+base commit: 6096c5d2f2f26cc46a5a782990d577906255b9fb (git rev-parse HEAD); script not yet committed (untracked)
+sha256: fa53be9ef62dcac43d7b524aa59595cdf9dd453c551d74fa2dd9d47ac2e67203  check_cd_bounds.py
+wall time: 0.181 s
+exit status: 0
+--- output (stdout) ---
+PASS (1a) e/3 <= (1060/2187)/(d+1) and 1060/2187 < 1/2
+PASS (1b) rho_bar^2/9 = (100/729)/(d+1)^2 and 100/729 < 1/7
+PASS (2a) h_2(0.0535) > 0
+PASS (2b) h_3(0.0714) > 0
+PASS (2c) 2*0.0535^2 > 0.075^2
+PASS (2d) 3*0.0714^2 > 0.075^2
+PASS (3) d^3 - (d+1)^2(d-2) == 3d + 2
+PASS (4a) 1400 d(d+1)[0.08(2d+1)/(2d) - 1/(14(d+1)) - 0.075] == 7d^2 - 37d + 56
+PASS (4b) discriminant 37^2 - 4*7*56 = -199 < 0
+PASS (5) d=4..5000: 0.08 sqrt(d/(d-2))(1-1/(2(d+1))) - sqrt(d)/(7(d+1)^2) > 0.075 (smallest at d=5000: 0.080008)
+PASS (6) d=2..5000: e/3 < 1/(2(d+1)) and rho_bar^2/9 < 1/(7(d+1)^2)
+runtime 0.15 s; Python 3.13.18

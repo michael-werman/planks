@@ -33,9 +33,9 @@ Section and appendix numbers below refer to the current sources of the papers.
 ## Rerunning the checks
 
 ```
-cd certificates/qd && python3 check_qd.py && python3 check_cd.py
-cd certificates/blowup_bases && python3 residue_tables.py
-cd certificates/hexagon_and_gamma5_exact && python3 cert_hexagon.py && python3 cert_gamma5.py   # about 25 s
+cd certificates/qd && python3 check_qd.py && python3 check_cd.py && python3 check_cd_exact.py && python3 check_cd_bounds.py && python3 check_qd_table_disc.py
+cd certificates/blowup_bases && python3 seeds.py && python3 residue_tables.py
+cd certificates/hexagon_and_gamma5_exact && python3 cert_hexagon_int.py && python3 cert_hexagon.py && python3 cert_gamma5.py   # about 25 s
 cd certificates/gamma6_gamma5 && gcc -O2 -o cert cert.c -lm && ./cert 5 100488 40 1 0 10      # gamma_5, a few seconds
 cd certificates/gamma6_gamma5 && ./runpar.sh 6 64918                                            # gamma_6, about 3 min on 4 cores
 ```
