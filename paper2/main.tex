@@ -13,14 +13,13 @@
 \maketitle
 
 \begin{abstract}
-Take $n$ independent random points in a convex body in $d$-dimensional space, with a common density that is continuous on the
-body, and consider the $j$-dimensional flats ($1\le j\le d-1$) spanned by $j+1$ of them. The covering radius is the largest distance from a point of the body to the nearest such
-flat. It is shown that, suitably normalized and for nested samples, the covering radius converges almost surely to a constant determined by
-the points of the body near which the flats pass least often, that the points farthest from the flats approach these points, and that for Lipschitz densities
-the relative error is of order at most $\log\log n/\log n$. The constant is the one given by a Poisson heuristic that treats the flats as independent; the dependence
-between flats through shared sample points is controlled by discarding, separately for each test point, the tuples containing $j$ points
-whose affine hull already passes very close to it. For uniform points in a ball, and for lines spanned by uniform points in a square, the constant and the least covered points are
-explicit.
+Take $n$ independent random points in a convex body in $d$-dimensional space, with a density that is continuous on the body,
+and consider the $j$-dimensional flats spanned by $j+1$ of them. The covering radius is the largest distance from a point of the
+body to the nearest such flat. It is shown that, suitably normalized and for nested samples, it converges almost surely to a
+constant determined by the points of the body near which the flats pass least often, and that the farthest points approach these
+points; for Lipschitz densities the relative error is at most of order $\log\log n/\log n$. The constant agrees with a Poisson
+heuristic that treats the flats as independent, although flats sharing sample points are strongly dependent. For uniform points
+in a ball, and for lines in a square, it is explicit.
 \end{abstract}
 
 {\raggedright\noindent\textit{Keywords:} Random flat; covering radius; coverage threshold; Janson's inequality;
@@ -36,8 +35,8 @@ all $j$-flats ($j$-dimensional affine subspaces) spanned by $j+1$ of them can a 
 the point set $P$ (Section~\ref{sec:results}).
 
 We study it for random points: $X_1,\dots,X_n$ are the first $n$ terms of an independent and identically distributed (i.i.d.)\ sequence
-with a density $f$ continuous on $\Omega$, and $\rho_{\Omega,j}^{(n)}=\rho_{\Omega,j}(\{X_1,\dots,X_n\})$. Theorem~\ref{thm:main} shows that
-the covering radius is of order $(\log n/n^{j+1})^{1/(d-j)}$: precisely, $n^{j+1}(\rho_{\Omega,j}^{(n)})^{d-j}/\log n$ converges almost surely
+with a density $f$ continuous on $\Omega$, and $\rho_{\Omega,j}^{(n)}$ is the covering radius of $\{X_1,\dots,X_n\}$.
+Theorem~\ref{thm:main} shows that it is of order $(\log n/n^{j+1})^{1/(d-j)}$. Precisely, $n^{j+1}(\rho_{\Omega,j}^{(n)})^{d-j}/\log n$ converges almost surely
 to a constant $c_f(\Omega)$, inversely proportional to the minimum over $\Omega$ of an integral-geometric profile of $f$; if $f$ is Lipschitz on $\Omega$, then almost surely the difference
 is $O(\log\log n/\log n)$ (Theorem~\ref{thm:rate}). For example, for lines spanned by uniform points in the unit disk ($d=2$, $j=1$),
 $n^2\rho_{\ball^2,1}^{(n)}/\log n\to9\pi^2/8\approx11.10$ almost surely, and the points farthest from the lines approach the boundary
@@ -408,7 +407,10 @@ since the ball $\{q\in L^\perp:|q|<t\}$ has measure $\kappa_at^a$. By \eqref{eq:
 $p+L=z+L$), the absolute value is at most $b\kappa_a\bigl(Ct+C\Phi_t(z)\bigr)\le Ct\log(2/t)$, which is (a). For (b), let $t=\delta$. Then
 $P_{L^\perp}z'=P_{L^\perp}z+q$ with $q=P_{L^\perp}(z'-z)$, $|q|\le t$, so by Lemma~\ref{lem:ig}(c) and \eqref{eq:quant-section},
 \[
-  |h_f(z)-h_f(z')|\le b\kappa_a\int_{G(d,j)}\bigl|g_L(P_{L^\perp}z)-g_L(P_{L^\perp}z')\bigr|\,\nu_j(dL)\le b\kappa_a\bigl(Ct+C\Phi_t(z)\bigr)\le C\delta\log(2/\delta).
+  \begin{aligned}
+  |h_f(z)-h_f(z')|&\le b\kappa_a\int_{G(d,j)}\bigl|g_L(P_{L^\perp}z)-g_L(P_{L^\perp}z')\bigr|\,\nu_j(dL)\\
+  &\le b\kappa_a\bigl(Ct+C\Phi_t(z)\bigr)\le C\delta\log(2/\delta).
+  \end{aligned}
 \]
 For $j\ge2$ the bound on $\Phi_t$ is $Ct$.
 \end{proof}
@@ -734,7 +736,10 @@ $(m-\zeta)c_+/(j+1)!\ge(j+1)d/a+3\zeta$. By Lemma~\ref{lem:ig}(c) and the unifor
 with $\Pr(\dist(z,F)<t)\ge(m-\zeta)t^a$ whenever $\dist(z,A)\le r_A$ and $t\le t_0$. Use the set-up with $c_0=c_+$ and $\lambda=n-n^{2/3}$. For large $n$,
 $\eps\le t_0$ and $\eps/(2\log n)\le r_A$, and for $z$ within $\eps/(2\log n)$ of $A$
 \[
-  \mu_z\ge(1-n^{-1/3})^{j+1}\frac{(m-\zeta)c_+}{(j+1)!}\log n\ge\Bigl(\frac{(j+1)d}a+2\zeta\Bigr)\log n\ge\frac{(j+1)d}a\log n+d\log\log n+\zeta\log n .
+  \begin{aligned}
+  \mu_z&\ge(1-n^{-1/3})^{j+1}\frac{(m-\zeta)c_+}{(j+1)!}\log n\ge\Bigl(\frac{(j+1)d}a+2\zeta\Bigr)\log n\\
+  &\ge\frac{(j+1)d}a\log n+d\log\log n+\zeta\log n .
+  \end{aligned}
 \]
 For large $n$, $(1+1/(2\log n))^ac_+\le c_f(A)+\xi$, so the event in the proposition is contained in the event of
 Lemma~\ref{lem:cover}, which with $L_n=\zeta\log n$ has probability at most $Cn^{-\zeta}+n^{-1/3}\le Cn^{-\zeta}$ (as $\zeta<\frac13$); enlarge $C$ for the remaining $n$.
@@ -880,8 +885,8 @@ $\frac{m_f(\Omega)}{(j+1)!}n^{j+1}(\rho_n^{\mathrm{ind}})^{d-j}-\frac{(j+1)d}{d-
 Janson's theorem~\cite{Janson86} concerns small sets, whereas the neighbourhoods of the flats cross the whole body.
 \item[(iii)] Does the spanned-flat model have the same second-order term and limit law as the independent model of (ii)? In
 particular, do the clumps change them when $j<d/2$?
-\item[(iv)] Let $f$ be Lipschitz and $\hat c_n=\hat c_n(\Omega)$ as in Section~\ref{sec:proof}. By Theorem~\ref{thm:rate},
-$(\hat c_n-c_f(\Omega))\log n/\log\log n$ is almost surely bounded. What are its $\limsup$ and $\liminf$, for instance for the disk or the
+\item[(iv)] Let $f$ be Lipschitz. By Theorem~\ref{thm:rate}, the quantity $(\hat c_n-c_f(\Omega))\log n/\log\log n$, with
+$\hat c_n=\hat c_n(\Omega)$ as in Section~\ref{sec:proof}, is almost surely bounded. What are its $\limsup$ and $\liminf$, for instance for the disk or the
 square? Does it converge in probability, and to what?
 \item[(v)] If $f$ is Lipschitz and $h_f\ge m_f(\Omega)+c_1\dist(\cdot,M_f(\Omega))^\gamma$ on $\Omega$ for some $c_1,\gamma>0$, the argument of
 Theorem~\ref{thm:rate}, applied to the sets $A_n$ of points of $\Omega$ at distance at least $t_n$ from $M_f(\Omega)$, for suitable $t_n$ of
