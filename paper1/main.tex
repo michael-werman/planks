@@ -172,7 +172,9 @@ $1024\pi/33\approx97.5$ & $5000\pi/21\approx748$\\
 
 The bounds differ by factors of about $1.9$, $2.5$, $3.8$, $5.9$ for $d=2,\dots,5$, and by
 $\pi(d+1)^{d-1}/(2\,d!\,(1+q_d))=\Theta(e^dd^{-3/2})$ in general. For every $n$, $p_2(n)>(5/18)(n-1)^2$
-\cite[Theorem~1(2)]{GS}; the bound $\sigma_2\ge7/18$, from a seed of Haanp\"a\"a~\cite{Haanpaa}, is asymptotic.
+\cite[Theorem~1(2)]{GS}; the bound $\sigma_2\ge7/18$, from a seed of Haanp\"a\"a~\cite{Haanpaa}, is asymptotic. It also gives, for every size $|A|$, sets
+$A\subseteq\Z_m$ with $A+A=\Z_m$ and $m\ge(\frac7{18}-o(1))|A|^2$, improving the constant $\frac13$ of Jia and
+Shen~\cite{JS} (Remark~\ref{rem:bases}).
 % Literature search 2026-11-30: no published asymptotic lower bound for p_2(n) above (5/18)(n-1)^2 found (for unrestricted
 % bases of Z_m, Jia-Shen 2017 give (1/3)(1-eps)k^2; integer analogues: Mrose/Pikhurko 2/7, Kohonen 85/294). Haanpaa
 % gives exact p_2(k) for k <= 14 (... 56, 61, 72).
@@ -751,6 +753,21 @@ search over groups of order at most $90$ gives $p_2(12)=n'_{ss}(12)=56$ \cite[Ta
 $p_2(12)\ge56$.
 \end{proof}
 
+\begin{remark}[Bases of order $2$ of cyclic groups]\label{rem:bases}
+Following Jia and Shen~\cite{JS}, let $m(2,k)$ be the largest $m$ for which some $k$-element $A\subseteq\Z_m$ has every element
+of $\Z_m$ as a sum of at most two, not necessarily distinct, elements of $A$. A restricted basis is such a basis, so
+$m(2,k)\ge p_2(k)$ for $k\ge3$, and Lemma~\ref{lem:B-seed} with Proposition~\ref{prop:B-blowup}(c) gives $m(2,k)\ge(\frac7{18}-o(1))k^2$.
+The previous bounds we know are $m(2,k)\ge n_\delta(k)>\frac5{18}(k-1)^2$~\cite[Theorem~1(2)]{GS} (Graham and Sloane's
+$n_\delta$ counts sums of exactly two elements of a set containing $0$), the constant $\frac{85}{294}$ from
+integer bases~\cite{Kohonen}, and $m(2,k)\ge\frac13(1-\eps)k^2$ for large $k$~\cite{JS}, which Bajnok~\cite{Bajnok} describes as the best
+result so far. In terms of the least size $\phi(\Z_m)$ of such a basis this gives
+$\phi(\Z_m)\le(\sqrt{18/7}+o(1))\sqrt m$ along the moduli $m=p_2(k)$; it does not settle~\cite[Problem~B.17]{Bajnok}, which
+asks for such a bound with a constant below $\sqrt3$ for all but finitely many $m$.
+\end{remark}
+% Literature check 2026-11-30 (Crossref abstract of [JS]; Bajnok arXiv:1705.07444v2 pp. 129-130, Problem B.17; Kohonen
+% arXiv:1606.04770; B. Green's open problems list, Problem 33; citing papers of [JS] via Semantic Scholar; Faust-Tait
+% arXiv:2507.23627): no bound above 1/3 found. Full text of [JS] not seen (paywalled).
+
 The seeds for $d=3,4,5$ in Table~\ref{tab:bounds} are $\mathcal A_{95}=\{7,10,26,40,64,65,75,83,85,90\}\subset\Z_{95}$,
 $\mathcal A_{66}=\{0,7,19,23,46,47,48,57\}\subset\Z_{66}$ and
 $\mathcal A_{210}=\{6,64,67,69,74,133,153,173,197,205\}\subset\Z_{210}$, found and checked by computer
@@ -1210,9 +1227,15 @@ arXiv:2211.10886.
 1 (1980), no.~4, 382--404, \href{https://doi.org/10.1137/0601045}{doi:10.1137/0601045}.
 \bibitem{Haanpaa} H.~Haanp\"a\"a, Minimum sum and difference covers of abelian groups, J. Integer Seq. 7 (2004), no.~2,
 Article~04.2.6, \url{https://cs.uwaterloo.ca/journals/JIS/VOL7/Haanpaa/haanpaa.html}; Zbl 1068.11016.
+\bibitem{JS} X.~Jia and J.~Shen, Extremal bases for finite cyclic groups, SIAM J. Discrete Math. 31 (2017), no.~2,
+796--804, \href{https://doi.org/10.1137/15M1013237}{doi:10.1137/15M1013237}.
+% Data and abstract from Crossref (2026-11-30); full text not seen.
 \bibitem{JP} Z.~Jiang and A.~Polyanskii, Proof of L\'aszl\'o Fejes T\'oth's zone conjecture, Geom. Funct. Anal. 27
 (2017), no.~6, 1367--1377, \href{https://doi.org/10.1007/s00039-017-0427-6}{doi:10.1007/s00039-017-0427-6};
 arXiv:1703.10550.
+\bibitem{Kohonen} J.~Kohonen, An improved lower bound for finite additive $2$-bases, J. Number Theory 174 (2017), 518--524,
+\href{https://doi.org/10.1016/j.jnt.2016.11.011}{doi:10.1016/j.jnt.2016.11.011}; arXiv:1606.04770.
+% Data from arXiv and Crossref (2026-11-30); abstract checked (85/294 > 0.2891).
 \bibitem{OEIS} OEIS Foundation, The On-Line Encyclopedia of Integer Sequences, sequence A004131,
 \url{https://oeis.org/A004131}, accessed 29 November 2026.
 \bibitem{OM} O.~Ortega-Moreno, An optimal plank theorem, Proc. Amer. Math. Soc. 149 (2021), no.~3, 1225--1237,
