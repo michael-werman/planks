@@ -43,7 +43,7 @@ Paper I no longer uses Lemma A.1 or the bounds on chi_{i,d}: Lambda_d is now the
 check_qd.py checks only the four hand rows of the table of Proposition A.2, the d >= 8 quadratic and L_4, L_5.
 check_chi.py and its log are kept for the record but are not cited by the paper.
 
-## lambda_2(3) > 0.3511 and lambda_2(4) > 0.1770 (Open problem 2)
+## lambda_2(3) > 0.3511 and lambda_2(4) > 0.1770 (open problem on small n)
 
 - Command: `python3 check_lambda2.py` (from this folder); exit status 0 means every check passed.
 - Method: exact rational arithmetic (`fractions.Fraction`). With F(K,r) = K r - 1 - g_2(r) and
