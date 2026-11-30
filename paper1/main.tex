@@ -173,7 +173,9 @@ $1024\pi/33\approx97.5$ & $5000\pi/21\approx748$\\
 The bounds differ by factors of about $1.9$, $2.5$, $3.8$, $5.9$ for $d=2,\dots,5$, and by
 $\pi(d+1)^{d-1}/(2\,d!\,(1+q_d))=\Theta(e^dd^{-3/2})$ in general. For every $n$, $p_2(n)>(5/18)(n-1)^2$
 \cite[Theorem~1(2)]{GS}; the bound $\sigma_2\ge7/18$, from a seed of Haanp\"a\"a~\cite{Haanpaa}, is asymptotic.
-% TODO verify ref: whether a better asymptotic lower bound for p_2(n) (restricted 2-bases of Z_N) is known after [GS], [Haanpaa].
+% Literature search 2026-11-30: no published asymptotic lower bound for p_2(n) above (5/18)(n-1)^2 found (for unrestricted
+% bases of Z_m, Jia-Shen 2017 give (1/3)(1-eps)k^2; integer analogues: Mrose/Pikhurko 2/7, Kohonen 85/294). Haanpaa
+% gives exact p_2(k) for k <= 14 (... 56, 61, 72).
 Near-central constructions such as ours cannot go below $(\pi/2)\,d!$: if all spanned hyperplanes pass within $o(1)$ of
 the centre, then $\liminf n^d\rho\ge(\pi/2)\,d!$ (Corollary~\ref{cor:barrier}, from the covering theorem for spherical
 segments of Glazyrin, Karasev and Polyanskii \cite[Corollary~1.15]{GKP}), and part (b) there says how far from the
@@ -193,10 +195,13 @@ hexagon ($n=6$).
 
 Directions determined by point sets have been studied since Scott's question~\cite{Scott} (see~\cite{Ungar}, and
 \cite{PPS,PPS2} in $3$-space); $\gamma_n$ asks instead how evenly they can be spread. Other constrained plank
-theorems include~\cite{Polyanskii,Balitskiy,GKP,GKP2} (see \cite[Section~4]{Verreault}); coverings by neighbourhoods of
-arbitrary flats are treated by Bezdek and Litvak~\cite{BL}. Our contributions are Theorem~\ref{thm:general}, Theorem~A,
+theorems include~\cite{Polyanskii,Balitskiy,GKP,GKP2} (see \cite[Section~4]{Verreault}); lower bounds for coverings of
+a ball or a convex body by neighbourhoods of arbitrary flats (cylinders) are due to Bezdek and Litvak~\cite{BL} and Akopyan,
+Karasev and Petrov~\cite{AKP}, and Theorem~\ref{thm:general}(a) is the elementary volume form of such bounds; we know of
+no earlier work on flats spanned by the covering points themselves. Our contributions are Theorem~\ref{thm:general}, Theorem~A,
 the case $d\ge3$ of Theorem~B and the existence of $\sigma_d$, and the square of Proposition~\ref{prop:smalln}.
-% TODO verify ref: check the literature on coverings by neighbourhoods of flats (cylinders) for Theorem 1, in particular (b).
+% Literature search 2026-11-30 (cylinder coverings: BL, AKP, Bezdek's survey arXiv:0903.4637, Kadets; spanned flats,
+% Frankl-Maehara, Heilbronn-type problems): no earlier statement of Theorem 1(b) or of covering by spanned flats found.
 
 \section{Flats in general bodies}\label{sec:general}
 
@@ -321,11 +326,12 @@ $\beta_{d,1}=\beta_{d,d-1}=1$ and $\beta_{d,j}=\Gamma(\frac j2)\Gamma(\frac{d-j}
 Hence $\binom{n}{j+1}\lambda^{(j)}_{\ball^d}(n)^{d-j}\ge\beta_{d,j}$.
 \end{proposition}
 
-For $j=1$ this is the ball case of \cite[Theorem~3.1]{BL}, for $j=d-1$ Bang's bound. For $2\le j\le d-2$,
-\cite[Remark~2 after Theorem~3.1]{BL} gives $k\rho^{d-j}\ge1/\binom dj$; % checked against arXiv:0903.4842v1; TODO (author): numbering in the journal version
-$\beta_{d,j}$ is $d/j$ times the volume bound $\omega_d/(\omega_j\omega_{d-j})$, which is at least $1/\binom dj$
-(Rogers--Shephard \cite[Theorem~2.1]{BL}). As $\beta_{d,2}=1$, $k\rho^{d-j}\ge1$ holds for $j\in\{1,2,d-1\}$; for
-$3\le j\le d-2$, $\beta_{d,j}<1$ (strict log-convexity of $\Gamma$), and we do not know whether it holds.
+This is known: for $j=1$ it is the ball case of \cite[Theorem~3.1]{BL}, for $j=d-1$ Bang's bound, and for
+$2\le j\le d-2$ the case of tubes and equal weights of \cite[Theorem~8.2]{AKP} (for $j=2$, \cite[Corollary~8.3]{AKP});
+\cite[Remark~2 after Theorem~3.1]{BL} gives the weaker $k\rho^{d-j}\ge1/\binom dj$. % BL numbering: arXiv:0903.4842v1 and the authors' submitted version; later papers citing the journal version use the same numbers.
+As $\beta_{d,2}=1$, $k\rho^{d-j}\ge1$ holds for $j\in\{1,2,d-1\}$; for $3\le j\le d-2$, $\beta_{d,j}<1$ (strict
+log-convexity of $\Gamma$), and $k\rho^{d-j}\ge1$ is a conjecture of Akopyan, Karasev and Petrov~\cite[Conjecture~8.4]{AKP}.
+We include the short proof, which covers all $j$ at once.
 
 \begin{proof}
 For $j=d-1$ use Lemma~\ref{lem:bang}. Otherwise let $f_a(x)=(1-|x|^2)^{-a}$ on the open ball, $0\le a<1$, $a\le j/2$. A
@@ -380,8 +386,9 @@ then $\eps\cdot\max_{|v|=1}\sum_j|\ip{u_j}{v}|\ge1$; in particular $\eps\ge1/k$,
 \end{lemma}
 
 \begin{proof}
-This is Bang's argument \cite{Bang} (see also \cite[Lemma~2.5]{Verreault}).
-% TODO verify ref: check that Lemma 2.5 of [Verreault] (Bull. Lond. Math. Soc. 58 (2026)) is this sign-vector form.
+This is Bang's argument \cite{Bang}: it is Bang's weighted sign lemma (see \cite[Lemma~2.5]{Verreault}) with equal weights.
+% Verreault, arXiv:2203.05540v2 (final version, 22 Oct 2025), Lemma 2.5 = Bang's lemma (signs eps_i with x = sum eps_j w_j u_j
+% satisfying |<x,u_i>-m_i| >= w_i); checked 2026-11-30. In v1 it is Lemma 2.6. Published numbering not seen (403).
 For $\eps'>\eps$ choose, among the finitely many sign vectors, signs $\xi_j=\pm1$ maximising
 $|x_\xi|^2-2\eps'\sum_j\xi_jm_j$, where $x_\xi=\eps'\sum_j\xi_ju_j$. Flipping $\xi_i$ changes this quantity by
 $-4\eps'[\xi_i(\ip{x_\xi}{u_i}-m_i)-\eps']$, which is $\le0$ by maximality; so
@@ -716,19 +723,21 @@ $\{0,\dots,d-1\}$ raise the largest element step by step up to $n-1$, then the s
 and $d(n-d)+1\ge n$.
 
 (b) is proved in Appendix~\ref{app:blowup}.
-% TODO verify ref: an analogous blow-up lemma for (restricted) additive bases in the literature, if any (Reviewer 2).
+% Literature search 2026-11-30: no analogous blow-up/product lemma for restricted bases of Z_N found (Li-Yip, arXiv:2509.24034,
+% have a quotient/product construction for unrestricted bases that multiplies sizes); existence of such limits is open
+% in neighbouring problems (Guentuerk-Nathanson for integers).
 
 (c) A set realising $p_d(m)$ is a seed with $(n_0,N_0)=(m,p_d(m))$, so by (b),
 $\liminf_np_d(n)/n^d\ge\sup_{m\ge d+1}p_d(m)/m^d\ge\limsup_np_d(n)/n^d$; so the limit exists and equals the
 supremum, which is at most $1/d!$ by (a) and $\binom nd\le n^d/d!$.
 \end{proof}
 
-For $d\ge3$ we know of no published values of $p_d(n)$; Bajnok's problem book lists the problem without
-results~\cite[Section~B.3.1]{Bajnok}.
-% TODO verify ref: a wider search for values of p_d(n), d >= 3 (restricted h-fold sumsets of cyclic groups).
-% Checked 2026-11-30 against arXiv:1705.07444v2: Section B.3.1 "Fixed number of terms" (restricted sumsets) is empty;
-% B.3.2 treats [0,s]^A (at most s distinct terms). TODO verify ref: the published book version (CRC Press?) and its
-% section numbering.
+For $d\ge3$ we know of no published values of $p_d(n)$ beyond small computations: $p_d(n)$ is the largest $N$
+with $\hat\nu(\Z_N,n,d)=N$ in the notation of Bajnok's book, where determining $\hat\nu$ is posed as
+\cite[Problems~A.29 and~A.31]{Bajnok} and values for $N\le20$, found by computer, are quoted.
+% Checked 2026-11-30 against arXiv:1705.07444v2: Problems A.29, A.31 and Section A.3.1 (computations of D. Manandhar for
+% N <= 20); Section B.3.1 is empty. Goswami-Mistri (arXiv:2508.13125) cite the book with the same Chapter A numbers.
+% No further values of p_d(n), d >= 3, found.
 
 \begin{lemma}[A seed in $\Z_{56}$, after Haanp\"a\"a]\label{lem:B-seed}
 Every residue of $\Z_{56}$ is a sum of two distinct elements of $\mathcal A_{56}=\{0,1,12,15,22,29,32,43,44,48,50,52\}$.
@@ -998,10 +1007,9 @@ only $(d+1)^{1-d}\le\sigma_d\le1/d!$; how does $d!\,\sigma_d$ behave as $d\to\in
 $p_d(n)\le\binom nd$, which for $d=2$ is strict for $n\ge5$ (\cite[Theorem~5]{GS}; Haanp\"a\"a \cite[Theorem~2.1]{Haanpaa} for all abelian
 groups), but this gives nothing asymptotically; we know of no asymptotic upper bound below $1/2$ for $\sigma_2$.
 % [GS, Theorem 5] (p. 386): n_gamma(k) = binom(k,2) iff k = 2, 3, 4; checked 2026-11-30.
-% TODO verify ref: search the literature on upper bounds for additive 2-bases of Z_N, restricted and unrestricted (a
-% restricted basis is also an unrestricted one, so an asymptotic bound N <= c k^2 with c < 1/2 for unrestricted modular
-% bases would give sigma_2 <= c). 2026-11-30: OEIS A004131 (no formula or comment on asymptotics; refs [FM] and [GS]) and a
-% web search found no such bound; bounds below 1/2 are known for the integer analogue, and they do not transfer.
+% Literature search 2026-11-30: no upper bound N <= c k^2 with c < 1/2 is known for 2-bases of Z_N, restricted or
+% unrestricted (Bajnok's book: "no progress"; B. Green's open problems list, Problem 33); integer bounds (Yu 0.4585,
+% Klotz 0.4802) do not transfer.
 \item\label{op:dim} Does the gain over Bang survive in high dimension, that is, is
 $\inf_d\bigl(\liminf_n n^d\lambda_d(n)/d!-1\bigr)>0$? Our $q_d$ is of order $d^{-1/2}$; heuristically, under the averaged
 measure of Section~\ref{sec:A-unified} a central slab of half-width $\eps$ with normal $\perp v$ has $\Phi$-mass about
@@ -1170,8 +1178,12 @@ logs and file hashes) are in the repository \url{https://github.com/michael-werm
 % 2026-11-30 against Crossref, arXiv identifiers against the arXiv API, Zbl numbers against zbMATH Open.
 {\raggedright\small
 \begin{thebibliography}{99}
-\bibitem{Bajnok} B.~Bajnok, Additive combinatorics: a menu of research problems, arXiv:1705.07444v2 (2017).
-% Checked 2026-11-30 against arXiv:1705.07444v2 (Section B.3.1); published book version not checked.
+\bibitem{AKP} A.~Akopyan, R.~Karasev and F.~Petrov, Bang's problem and symplectic invariants, J. Symplectic Geom. 17
+(2019), no.~6, 1579--1611, \href{https://doi.org/10.4310/JSG.2019.v17.n6.a1}{doi:10.4310/JSG.2019.v17.n6.a1}; arXiv:1404.0871.
+% Checked 2026-11-30: arXiv:1404.0871v3, Section 8.1 (Theorem 8.2, Corollary 8.3, Conjecture 8.4); data from arXiv and Crossref.
+\bibitem{Bajnok} B.~Bajnok, Additive Combinatorics: A Menu of Research Problems, CRC Press, Boca Raton, 2018,
+\href{https://doi.org/10.1201/9781351137621}{doi:10.1201/9781351137621}; arXiv:1705.07444.
+% Checked 2026-11-30 against arXiv:1705.07444v2; book data from the publisher (Zbl 1415.11001); its section numbers not seen.
 \bibitem{Balitskiy} A.~Balitskiy, A multi-plank generalization of the Bang and Kadets inequalities, Israel J. Math. 245
 (2021), no.~1, 209--230, \href{https://doi.org/10.1007/s11856-021-2210-5}{doi:10.1007/s11856-021-2210-5}; arXiv:2003.06707.
 \bibitem{Ball} K.~Ball, The plank problem for symmetric bodies, Invent. Math. 104 (1991), no.~1, 535--543,
