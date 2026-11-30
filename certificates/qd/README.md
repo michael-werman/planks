@@ -5,7 +5,7 @@ Exact rational arithmetic (Python `fractions.Fraction`); no floating point enter
 - Command: `python3 check_qd.py` (from this folder); exit status 0 means every check passed.
 - Parameters: rows (d, upper bound for C_d, c, s) = (4, 1.5708, 0.05885, 1), (5, 2, 0.04968, 1), (6, 2.3562, 0.08, 2),
   (7, 8/3, 0.08, 2.236); for d >= 8, c = 0.08 with 1/sqrt6 <= 0.40825 and sqrt(pi/2) <= 1.2534.
-- Checks: every table row (Proposition A.2) has h_2 > 0 and negative discriminant, and its printed entries agree with the
+- Checks: every table row (Proposition A.1 of the current paper; Appendix A writes the quadratic's coefficients as Psi_2, Psi_1, Psi_0 and the parameters as c*, s*, which this script calls h_2, h_1, h_0 and c, s) has h_2 > 0 and negative discriminant, and its printed entries agree with the
   exact values (h_i to six decimals, discriminant to three significant figures); the d >= 8 quadratic likewise; the rational bounds
   (pi < 3.1416, 2.236 <= sqrt5, 0.40825^2 >= 1/6, 1.2534^2 > 1.5708); the polynomial identity in (c);
   L_4 >= 25.412 and L_5 >= 125.96.
@@ -42,3 +42,13 @@ recorded in the commit that adds the logs. The first version of this folder was 
 Paper I no longer uses Lemma A.1 or the bounds on chi_{i,d}: Lambda_d is now the hand formula (formerly Lambda^h_d), and
 check_qd.py checks only the four hand rows of the table of Proposition A.2, the d >= 8 quadratic and L_4, L_5.
 check_chi.py and its log are kept for the record but are not cited by the paper.
+
+## lambda_2(3) > 0.3511 and lambda_2(4) > 0.1770 (Open problem 2)
+
+- Command: `python3 check_lambda2.py` (from this folder); exit status 0 means every check passed.
+- Method: exact rational arithmetic (`fractions.Fraction`). With F(K,r) = K r - 1 - g_2(r) and
+  g_2(r) = ((1-r^2)/3)/(5+r+5r^2/6) (the d = 2 case of the finite-n bound of Proposition A-quant), checks
+  F(3, 35119/100000) < 0 and F(6, 177009/1000000) < 0. As F(K, .) is increasing on [0,1], this gives
+  lambda_2(3) >= 0.35119 > 0.3511 and lambda_2(4) >= 0.177009 > 0.1770.
+- Runtime: 0.03 s (Python 3.13.18). Log: `check_lambda2.log.txt`. Run on top of commit e3b32b7; added in the commit that
+  adds this section.

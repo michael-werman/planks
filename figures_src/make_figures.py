@@ -79,7 +79,7 @@ ax.scatter(*m, s=40, marker="*", color=HI, zorder=6)
 ax.annotate("ρ = sin(π/12) here", m, xytext=(-1.45, 1.38), fontsize=9, color=HI,
             arrowprops=dict(arrowstyle="-", color=HI, lw=0.8))
 ax.set_aspect("equal"); ax.axis("off"); ax.set_xlim(-1.5, 1.5); ax.set_ylim(-1.4, 1.5)
-ax.set_title("Shrunk to the centre: a pencil with all gaps π/6,\nso ρ → sin(π/12)", fontsize=10)
+ax.set_title("Limit as the points shrink to the centre:\na pencil with all gaps π/6, so ρ → sin(π/12)", fontsize=10)
 fig.tight_layout(rect=(0, 0, 1, 0.97)); fig.savefig(os.path.join(out, "fig3_sums.png"), dpi=200, bbox_inches="tight", pad_inches=0.15); plt.close(fig)
 
 # Figure 4: the sector argument for the hexagon (Proposition 4.4(iii), n = 6)
