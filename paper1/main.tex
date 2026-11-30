@@ -119,7 +119,8 @@ For $n>d$ let $p_d(n)$ be the largest $N$ such that some $n$-subset of $\Z_N$ ha
 elements; $n\le p_d(n)\le\binom nd$ (Proposition~\ref{prop:B-blowup}). For $d=2$ these sets are restricted additive bases
 of cyclic groups: $p_2(n)$ is Graham and Sloane's $n_\gamma(n)$~\cite{GS} and Haanp\"a\"a's $n'_{ss}(n)$~\cite{Haanpaa},
 and OEIS sequence A004131~\cite{OEIS} lists it for $n\le11$.
-% TODO verify ref: the notation n_gamma and the item number Theorem 1(2) in [GS] (paper not accessible to the reviewers).
+% [GS] checked 2026-11-30 against the scan at neilsloane.com/doc/RLG/073.pdf: n_gamma (subsets {0=a_1<...<a_k} of Z_n,
+% every r a_i+a_j with i<j) defined p. 382; Theorem 1(2), p. 385: (5/18)(k-1)^2 < n_gamma(k).
 
 \begin{thmB}[Constructions]
 Let $d\ge2$, $n\ge d$, and let $\theta_1,\dots,\theta_n\in(0,\pi)$ be distinct. If the sums $\sum_{k\in F}\theta_k$ over the
@@ -944,8 +945,7 @@ $\{1,4,6,7,8,15\}$ are $11,\dots,30$.
 (iii) The bounds $d!\,W/2$ and $d^dW/2$ follow from (i), and $\pi/(2\sigma_d)$ from $\mu_d\le\lambda_d$ and
 Corollary~\ref{cor:main}. For $d=2$, Graham and Sloane's $n_\alpha(k)$, the largest $N$ such that some integers
 $0=a_1<\dots<a_k$ have every $r\in\{1,\dots,N\}$ as a sum $a_i+a_j$ with $i<j$, exceeds $\frac5{18}(k-1)^2$
-\cite[Theorem~1(1)]{GS}; % TODO verify ref: definition of n_alpha (i<j, integers) and theorem number in [GS]
-% if [GS, Thm 1(1)] cannot be confirmed: the block bound R_2(n) >= floor(n/2)^2 still gives 4 for the ball and 2W.
+\cite[Theorem~1(1)]{GS}; % n_alpha (integers, i<j, a_1=0, every r in [1,n]) p. 382 and Theorem 1(1) p. 385 of [GS], checked 2026-11-30.
 adding $1$ to every element gives $R_2(k)\ge n_\alpha(k)$.
 
 (iv) Let $\rho=\rho(P)<\infty$ and $K'=|\mathcal H_P|$. If $K'<\binom nd$, Lemma~\ref{lem:bang} gives
@@ -995,9 +995,9 @@ asymptotically, and are near-central ones asymptotically optimal?
 Proposition~\ref{prop:A-quant} gives only $\lambda_2(3)>0.3511$ and $\lambda_2(4)>0.1770$ (Section~\ref{sec:comp}(ii)).
 \item\label{op:sigma} Determine $\sigma_d$. We know $7/18\le\sigma_2\le1/2$, $19/200\le\sigma_3\le1/6$, and in general
 only $(d+1)^{1-d}\le\sigma_d\le1/d!$; how does $d!\,\sigma_d$ behave as $d\to\infty$? The upper bounds come only from
-$p_d(n)\le\binom nd$, which for $d=2$ is strict for $n\ge5$ (Haanp\"a\"a \cite[Theorem~2.1]{Haanpaa}, for all abelian
+$p_d(n)\le\binom nd$, which for $d=2$ is strict for $n\ge5$ (\cite[Theorem~5]{GS}; Haanp\"a\"a \cite[Theorem~2.1]{Haanpaa} for all abelian
 groups), but this gives nothing asymptotically; we know of no asymptotic upper bound below $1/2$ for $\sigma_2$.
-% TODO verify ref: [GS, Theorem 5] was cited here for the strict inequality in the cyclic case; not checked against GS.
+% [GS, Theorem 5] (p. 386): n_gamma(k) = binom(k,2) iff k = 2, 3, 4; checked 2026-11-30.
 % TODO verify ref: search the literature on upper bounds for additive 2-bases of Z_N, restricted and unrestricted (a
 % restricted basis is also an unrestricted one, so an asymptotic bound N <= c k^2 with c < 1/2 for unrestricted modular
 % bases would give sigma_2 <= c). 2026-11-30: OEIS A004131 (no formula or comment on asymptotics; refs [FM] and [GS]) and a
