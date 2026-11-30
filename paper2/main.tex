@@ -60,9 +60,10 @@ order and makes the pair term negligible (Lemmas~\ref{lem:share} and~\ref{lem:fa
 \begin{figure}[ht]
 \centering
 \input{fig_clump}
-\caption{Lines ($d=2$, $j=1$) spanned by seven points of $\Omega$. The sample point $X$ lies within $\eps$ of the test point $z$ (dashed
-circle of radius $\eps$), so all six lines through $X$ (dark blue) pass within $\eps$ of $z$: a clump at $z$. Grey lines may also pass near $z$, but
-share no sample point near it.}\label{fig:clump}
+\caption{Lines ($d=2$, $j=1$) spanned by six sample points of $\Omega$. The sample point $X_1$ lies within $\eps$ of the test point $z$
+(dashed circle of radius $\eps$), so every line through $X_1$ (blue) passes within $\eps$ of $z$, whatever the other point: a \emph{clump}
+at $z$. A single event, a sample point falling near $z$, thus brings many lines near $z$ at once; this is the dependence that the
+restriction removes. Grey lines may also pass near $z$, but they join points far from $z$.}\label{fig:clump}
 \end{figure}
 
 \paragraph{Related work.} Janson~\cite{Janson86} found the threshold and its Gumbel fluctuations for coverage by independent small
@@ -121,8 +122,8 @@ Theorem~\ref{thm:main}(b) the deepest points approach the boundary sphere; for l
 (Corollary~\ref{cor:square}), and whether $M_\Omega\subseteq\partial\Omega$ for
 every convex body is open (Section~\ref{sec:open}(i)).
 
-\paragraph{Heuristic.} The constant comes from a simple count. About $\binom n{j+1}h_f(x)\eps^{d-j}$ spanned flats lie within $\eps$ of $x$, so $x$ is uncovered with probability
-about $\exp(-\binom n{j+1}h_f(x)\eps^{d-j})$. For points
+\paragraph{Heuristic.} The constant comes from a simple count. About $\binom n{j+1}h_f(z)\eps^{d-j}$ spanned flats lie within $\eps$ of $z$, so $z$ is uncovered with probability
+about $\exp(-\binom n{j+1}h_f(z)\eps^{d-j})$. For points
 at distance $r\gg\eps$, a flat near one of them is near the other with conditional probability $O((\eps/r)^{d-j})$
 (Lemma~\ref{lem:ig}(b)). So a grid of mesh $\eps^{1-o(1)}$ in a small ball around a minimizer of $h_f$ has about $\eps^{-d+o(1)}$
 nearly independent points, each uncovered with probability about $\exp(-\binom n{j+1}m_f(\Omega)\eps^{d-j})$, and about one of them is
@@ -531,8 +532,8 @@ claim (for $x=\frac12$, $T_\square$ contains only the corner).
 
 \section{Proofs of Theorems~\ref{thm:main} and~\ref{thm:rate}}\label{sec:proof}
 
-\paragraph{Overview.} We replace the sample by a Poisson process $\mathcal X$ with intensity $\lambda f$, $\lambda=n\mp n^{2/3}$, and call $z$
-\emph{uncovered} (event $E_z$) if no $(j+1)$-set of points of $\mathcal X$ spans a flat within $\eps$ of $z$. Lemma~\ref{lem:fam} shows that
+\paragraph{Overview.} We replace the sample by a Poisson process $\eta$ with intensity $\lambda f$, $\lambda=n\mp n^{2/3}$, and call $z$
+\emph{uncovered} (event $E_z$) if no $(j+1)$-set of points of $\eta$ spans a flat within $\eps$ of $z$. Lemma~\ref{lem:fam} shows that
 $\Pr(E_z)\approx e^{-\mu_z}$, with $\mu_z$ the expected number of such sets, and that $E_z$ and $E_{z'}$ are nearly independent when few
 flats are near both points. The upper bound (Proposition~\ref{prop:upper}) is a union bound over a net, the lower bound
 (Proposition~\ref{prop:lower}) a second-moment argument over well-separated test points near a minimizer of $h_f$, and Borel--Cantelli
@@ -567,14 +568,14 @@ parameter $c_0$ introduced below, which itself may depend on $n$. They never dep
 
 \paragraph{Set-up and Poissonization.} Given $n\ge2$, $c_0>0$ and $\lambda\in[1,2n]$, let
 $\eps=(c_0\log n/n^{j+1})^{1/a}$ and $\tau_n=n^{-1/a}=n^{-1/(d-j)}$, let $N \sim \mathrm{Poisson}(\lambda)$ be independent of the $X_i$ (on a product
-extension of the probability space), and $\mathcal X = \{X_1, \dots, X_N\}$, a Poisson process with intensity measure $\lambda f(x)\,dx$. Let
-$\mu$ be the measure $\frac{\lambda^{j+1}}{(j+1)!}\prod_if(u_i)\,du$ on $(\R^d)^{j+1}$; by the multivariate Mecke formula~\cite[Theorem~4.4]{LP}, for permutation-invariant Borel $B$, $\mu(B)$ is the expected number of $(j+1)$-sets of points of $\mathcal X$
+extension of the probability space), and $\eta=\{X_1, \dots, X_N\}$, a Poisson process with intensity measure $\lambda f(x)\,dx$. Let
+$\mu$ be the measure $\frac{\lambda^{j+1}}{(j+1)!}\prod_if(u_i)\,du$ on $(\R^d)^{j+1}$; by the multivariate Mecke formula~\cite[Theorem~4.4]{LP}, for permutation-invariant Borel $B$, $\mu(B)$ is the expected number of $(j+1)$-sets of points of $\eta$
 whose orderings lie in $B$, and we use such sets and tuples interchangeably. Here $\eps$ is the radius tested: $\rho_{A,j}^{(n)}<\eps$ if
 and only if $n^{j+1}(\rho_{A,j}^{(n)})^a/\log n<c_0$. For $z\in\R^d$ let
 \[
   \mathcal N_z=\{u\in\mathcal I_j:\dist(z,F(u))<\eps\},\qquad\mathcal T_z=\{u\in\mathcal N_z:\sigma_z(u)>\tau_n\},
 \]
-both Borel and permutation invariant, and let $E_z$ be the event that no $(j+1)$-tuple of distinct points of $\mathcal X$ lies in
+both Borel and permutation invariant, and let $E_z$ be the event that no $(j+1)$-tuple of distinct points of $\eta$ lies in
 $\mathcal N_z$ ($z$ is uncovered). Let
 \[
   \mu_z=\mu(\mathcal N_z)=\frac{\lambda^{j+1}}{(j+1)!}\Pr(\dist(z,F)<\eps),\qquad
@@ -584,7 +585,7 @@ so that $\mu_{z,z'}=\frac{\lambda^{j+1}}{(j+1)!}\Pr(\dist(z,F)<\eps,\ \dist(z',F
 
 
 \paragraph{De-Poissonization.} Adding points only adds flats, so
-$\rho_{A,j}^{(n)}$ is nonincreasing in $n$; on $\{N\le n\}$ every flat spanned by $\mathcal X$ is spanned by $X_1,\dots,X_n$, and on $\{N\ge n\}$ the
+$\rho_{A,j}^{(n)}$ is nonincreasing in $n$; on $\{N\le n\}$ every flat spanned by $\eta$ is spanned by $X_1,\dots,X_n$, and on $\{N\ge n\}$ the
 converse holds. For $n\ge4$ both $n\mp n^{2/3}$ lie in $[1,2n]$, and by Chebyshev's inequality $\Pr(N>n)\le n^{-1/3}$ if $\lambda=n-n^{2/3}$
 and $\Pr(N<n)\le2n^{-1/3}$ if $\lambda=n+n^{2/3}$. The bounds in Propositions~\ref{prop:upper} and~\ref{prop:lower} have the form $Cn^{-c'}$ for all $n\ge j+1$,
 so it suffices to prove them for large $n$ and then enlarge $C$.
@@ -599,9 +600,9 @@ is not used in the proofs.
 
 The next lemma, Harris's and Janson's inequalities for a Poisson process, is proved directly from the perturbation formula, the
 Harris--FKG inequality and the Mecke formula. For a Borel permutation-invariant $\mathcal T\subseteq\mathcal I_j$ let $E(\mathcal T)$
-be the event that no $(j+1)$-tuple of distinct points of $\mathcal X$ lies in $\mathcal T$, and let
+be the event that no $(j+1)$-tuple of distinct points of $\eta$ lies in $\mathcal T$, and let
 $\Delta(\mathcal T)=\sum_{i=1}^j\lambda^{2(j+1)-i}\Pr((S,V)\in\mathcal T,\ (S,V')\in\mathcal T)$, with $S,V,V'$ as in Lemma~\ref{lem:share}(b) for this $i$;
-thus $\Delta(\mathcal T)$ bounds the expected number of ordered pairs of distinct $(j+1)$-sets of points of $\mathcal X$ in $\mathcal T$ that share
+thus $\Delta(\mathcal T)$ bounds the expected number of ordered pairs of distinct $(j+1)$-sets of points of $\eta$ in $\mathcal T$ that share
 at least one point.
 
 \begin{lemma}[Harris and Janson inequalities]\label{lem:HJ}
@@ -613,7 +614,7 @@ For every Borel permutation-invariant $\mathcal T\subseteq\mathcal I_j$,
 
 \begin{proof}
 Write $k=j+1$ and $\Gamma(dx)=\lambda f(x)\,dx$, so that $\mu=\Gamma^k/k!$, and let $\eta_t$ be a Poisson process with intensity measure $t\Gamma$, $0\le t\le1$; $\eta_1$
-has the law of $\mathcal X$. Call a $k$-set of points of $\eta_t$ \emph{bad} if, in some (hence every) order, it lies in $\mathcal T$; let $G_t$ be the
+has the law of $\eta$. Call a $k$-set of points of $\eta_t$ \emph{bad} if, in some (hence every) order, it lies in $\mathcal T$; let $G_t$ be the
 event that $\eta_t$ has no bad set, and $p(t)=\Pr(G_t)\ge\Pr(\eta_t=\emptyset)>0$. For $x\in\R^d$ let $W_x$ be the number of $(k-1)$-sets of points of
 $\eta_t$ that form a bad set together with $x$. As $\Gamma$ has a density, $x$ is almost surely not a point of $\eta_t$, and adding $x$ to $\eta_t$
 then destroys $G_t$ exactly when $W_x\ge1$; so the perturbation formula~\cite[Theorem~19.1]{LP}, applied with initial intensity $0$ (so that
@@ -689,7 +690,7 @@ of $\R^d$ is within $\sqrt d\,s/2$ of $s\Z^d$, every point of $A$ is within $\ep
 $x+[0,s)^d$, $x\in\mathcal Z_A$, which have diameter $\eps/\log n$, lie in $A^{(1)}$, and as $\eps^{-d}\le(n^{j+1}/c_0)^{d/a}$ for $n\ge3$,
 $|\mathcal Z_A|\le|A^{(1)}|s^{-d}\le Cn^{(j+1)d/a}(\log n)^d$. By Lemma~\ref{lem:fam} and the hypothesis, for $n$ so large that $e^{Cn^{-1/(3a)}}\le2$, $\Pr(E_z)\le e^{Cn^{-1/(3a)}}e^{-\mu_z}\le
 2n^{-(j+1)d/a}(\log n)^{-d}e^{-L_n}$ for $z\in\mathcal Z_A$, so the union of these $E_z$ has probability at most $Ce^{-L_n}$. Off this event every
-point of $A$ is at distance $<(1+1/(2\log n))\eps$ from a flat spanned by points of $\mathcal X$; on $\{N\le n\}$ these flats are spanned by
+point of $A$ is at distance $<(1+1/(2\log n))\eps$ from a flat spanned by points of $\eta$; on $\{N\le n\}$ these flats are spanned by
 $X_1,\dots,X_n$, so $n^{j+1}(\rho_{A,j}^{(n)})^a/\log n<(1+1/(2\log n))^ac_0$. Finally $\Pr(N>n)\le n^{-1/3}$.
 \end{proof}
 
@@ -718,7 +719,7 @@ Let $Y=\sum_{z\in\mathcal Z}\ind_{E_z}$, so that $\E Y\ge c(r_1/s_n)^dn^{-(j+1)d
   \operatorname{Var}Y=\sum_z\bigl(\Pr(E_z)-\Pr(E_z)^2\bigr)+\sum_{z\ne z'}\bigl(\Pr(E_z\cap E_{z'})-\Pr(E_z)\Pr(E_{z'})\bigr)\le\E Y+C(\omega_n+n^{-1/(3a)})(\E Y)^2,
 \]
 so by Chebyshev's inequality $\Pr(Y=0)\le1/\E Y+C\omega_n+Cn^{-1/(3a)}$. On $\{N\ge n\}\cap\{Y>0\}$ some point of $\mathcal Z\subseteq\Lambda$ is at
-distance $\ge\eps$ from every flat spanned by points of $\mathcal X\supseteq\{X_1,\dots,X_n\}$, so $\rho_{\Lambda,j}^{(n)}\ge\eps$, that is,
+distance $\ge\eps$ from every flat spanned by points of $\eta\supseteq\{X_1,\dots,X_n\}$, so $\rho_{\Lambda,j}^{(n)}\ge\eps$, that is,
 $n^{j+1}(\rho_{\Lambda,j}^{(n)})^a/\log n\ge c_0$; and $\Pr(N<n)\le2n^{-1/3}$.
 \end{proof}
 
