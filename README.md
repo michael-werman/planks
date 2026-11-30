@@ -2,7 +2,7 @@
 
 Companion repository to two papers:
 
-- *Planks through points: covering a ball by slabs around spanned hyperplanes* (`paper1/`, Paper I);
+- *Planks through points: covering by neighbourhoods of spanned flats* (`paper1/`, Paper I);
 - *The covering radius of flats spanned by random points in a convex body* (`paper2/`, Paper II).
 
 Section and appendix numbers below refer to the current sources of the papers.
