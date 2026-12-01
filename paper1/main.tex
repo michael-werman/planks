@@ -24,11 +24,13 @@ Choose $n$ points in the unit ball $\ball^d$ and take the hyperplanes through $d
 infimum, over all choices of the points, of the $t$ for which the $t$-neighbourhoods of these hyperplanes cover $\ball^d$. We
 connect this plank-type problem with additive bases. Points clustered near a $(d-2)$-flat through the centre, with
 parameters taken from an $n$-subset ($n>d$) of $\Z_N$ whose sums of $d$ distinct elements cover $\Z_N$, give
-$\lambda_d(n)\le\sin(\pi/(2N))$; hence $\limsup n^d\lambda_d(n)\le\pi/(2\sigma_d)\le(\pi/2)(d+1)^{d-1}$, $\sigma_d$ being the
+$\lambda_d(n)\le\sin(\pi/(2N))$; hence $\limsup n^d\lambda_d(n)\le\pi/(2\sigma_d)$, $\sigma_d$ being the
 limiting density of such restricted bases. A blow-up of finite seeds gives $\sigma_2\ge7/18$ and, as a by-product,
 $k$-element bases of order $2$ of cyclic groups $\Z_m$ with $m\ge(7/18-o(1))k^2$. Bang's plank theorem gives
 $\lambda_d(n)\ge1/\binom nd$; for $n>d$ we show $\lambda_d(n)\ge(1+c_d)/\binom nd$ and $\liminf n^d\lambda_d(n)\ge
-d!\,(1+q_d)$, where our method gives $q_2=1/15$, $q_3=1/12$ and $c_d\sim q_d\sim1/(2\sqrt{2\pi d})$; in the plane
+d!\,(1+q_d)$, where our method gives $q_2=1/15$, $q_3=1/12$ and $c_d\sim q_d\sim1/(2\sqrt{2\pi d})$. Random finite seeds
+give $\sigma_d\,d!\ge(1+o(1))/(4d\log d)$, so that in every dimension the constant is $d!$ up to a polynomial factor:
+$d!\le\liminf n^d\lambda_d(n)\le\limsup n^d\lambda_d(n)\le(2\pi+o(1))\,d!\,d\log d$ as $d\to\infty$. In the plane
 $32/15\le\liminf n^2\lambda_2(n)\le\limsup n^2\lambda_2(n)\le9\pi/7$. Configurations whose spanned hyperplanes all pass
 within $o(1)$ of the centre, as ours can, have covering radius at least $(\pi/2-o(1))\,d!/n^d$. For $j$-flats spanned by
 $n$ points in a compact set with nonempty interior the optimal order is $n^{-(j+1)/(d-j)}$; a companion paper shows that
@@ -137,8 +139,16 @@ one hyperplane, and $\lambda_d(d)=1$.
 Both parts follow from the finite-$n$ bounds of Proposition~\ref{prop:A-quant}, which refine Bang's sign argument. The
 gain is small: $L_2=32/15$ and $L_3=13/2$, against Bang's $2$ and $6$. The bounds of Theorem~A and
 Corollary~\ref{cor:main} differ by factors of about $1.9$, $2.5$, $3.8$, $5.6$ for $d=2,\dots,5$
-(Table~\ref{tab:bounds}), and in general by at most $\pi d^d(16/111)^{\lfloor d/5\rfloor}/(2\,d!\,(1+q_d))=e^{\gamma d+O(\log d)}$,
-$\gamma\approx0.613$ (Proposition~\ref{prop:B-product}).
+(Table~\ref{tab:bounds}). In every dimension the gap is only polynomial in $d$.
+
+\begin{corollary}\label{cor:dlogd}
+As $d\to\infty$, $d!\,(1+q_d)\le\liminf_{n\to\infty}n^d\lambda_d(n)\le\limsup_{n\to\infty}n^d\lambda_d(n)\le(2\pi+o(1))\,d!\,d\log d$.
+\end{corollary}
+
+This follows from Theorem~A, Corollary~\ref{cor:main} and Proposition~\ref{prop:B-random}, which bounds $\sigma_d$ below by
+a random finite seed and Suen's inequality; the general bound of Corollary~\ref{cor:main} only gives $d!\,e^{d+O(\log d)}$,
+and products of seeds (Proposition~\ref{prop:B-product}) $d!\,e^{\gamma d+O(\log d)}$ with $\gamma=1-\frac15\log\frac{111}{16}\approx0.613$. Whether the constant is $\Theta(d!)$
+is open (Problem~\ref{op:sigma}).
 
 \begin{table}[ht]
 \centering
@@ -204,8 +214,8 @@ theorems include~\cite{Polyanskii,Balitskiy,GKP,GKP2} (see \cite[Section~4]{Verr
 a ball or a convex body by neighbourhoods of arbitrary flats (cylinders) are due to Bezdek and Litvak~\cite{BL} and
 Akopyan, Karasev and Petrov~\cite{AKP}, and Theorem~\ref{thm:general}(a) is the elementary volume form of such bounds.
 Apart from the cluster case in~\cite{FM}, we know of no earlier work on covering by flats spanned by the points
-themselves. To our knowledge new are: the problem; the case $d\ge3$ of Theorem~B, the existence of $\sigma_d$ and
-Corollary~\ref{cor:bases}; Theorem~A, whose new ingredients are the tilt budget and the averaged test measures; the
+themselves. To our knowledge new are: the problem; the case $d\ge3$ of Theorem~B, the existence of $\sigma_d$,
+Corollary~\ref{cor:bases}, Proposition~\ref{prop:B-random} and Corollary~\ref{cor:dlogd}; Theorem~A, whose new ingredients are the tilt budget and the averaged test measures; the
 barrier, a short consequence of~\cite{GKP}; Theorem~\ref{thm:general}, a short extension of the ball case by
 Lemma~\ref{lem:B-lemma2-flats}; the square of Proposition~\ref{prop:smalln}; and the variants of Section~\ref{sec:ext}.
 % Literature search 2026-11-30 (cylinder coverings: BL, AKP, Bezdek's survey arXiv:0903.4637, Kadets; spanned flats,
@@ -519,7 +529,45 @@ seeds of bounded order cannot give $\sigma_dd!\ge e^{-o(d)}$: as $\sigma_{d_i}\l
 most $\binom d{d_1,\dots,d_k}\prod_i(d_i/d)^{d_i}$, the probability of the most likely outcome $(d_1,\dots,d_k)$ of $d$
 trials with cell probabilities $d_i/d$. By $j^je^{-j}/j!\le(2\pi j)^{-1/2}$ and $d!\,e^d/d^d\le e\sqrt d$, this is at most
 $e\sqrt d\,(2\pi)^{-k/2}$, which is exponentially small in $d$ when all $d_i\le B$, since then $k\ge d/B$
-(Section~\ref{sec:open}).
+(Section~\ref{sec:open}). Random seeds do much better. For fixed $d$, random subsets of $\Z_N$ of size about
+$(d!\,N\log N)^{1/d}$ are additive $d$-bases with high probability (S\'andor~\cite[Theorem~1.2]{Sandor}, sums not
+necessarily distinct); we need a version with explicit dependence on $d$, and one finite seed suffices.
+
+\begin{proposition}[Random seeds]\label{prop:B-random}
+Let $d\ge3$, and let $m,N$ be integers with $\mu:=\binom md/N\ge2\log N$, $4\mu d^2\le m-d+1$ and $m^2\le N$. Then some
+$m$-subset of $\Z_N$ is a $d$-seed $(m,N)$. Consequently $\sigma_d\,d!\ge(1+o(1))/(4d\log d)$ as $d\to\infty$.
+\end{proposition}
+
+\begin{proof}
+Let $x_1,\dots,x_m$ be independent and uniform in $\Z_N$, fix $r\in\Z_N$, and for each $d$-subset $T\subseteq[m]$ let
+$A_T$ be the event $\sum_{i\in T}x_i=r$. Then $\Pr(A_T)=1/N$, and for $T\ne T'$ conditioning on $(x_j)_{j\ne i}$ for some
+$i\in T\setminus T'$ gives $\Pr(A_T\cap A_{T'})=1/N^2$. Join $T\ne T'$ if $T\cap T'\ne\emptyset$. If two families of
+$d$-sets have no edge between them, the unions of their members are disjoint, so the two families of events are
+independent; thus this is a dependency graph in the sense of~\cite{Janson}. Each $T$ meets
+$\binom md-\binom{m-d}d-1\le\binom md d^2/(m-d+1)$ other $d$-sets, as $\binom{m-d}d/\binom md=\prod_{i<d}\frac{m-d-i}{m-i}\ge
+\bigl(1-\frac d{m-d+1}\bigr)^d\ge1-\frac{d^2}{m-d+1}$ (here $m\ge2d$, as $m-d+1\ge4\mu d^2$). Hence
+$\delta:=\max_T\sum_{T'\sim T}\Pr(A_{T'})\le\mu d^2/(m-d+1)\le\frac14$, and the sum $\Delta$ of $\Pr(A_T\cap A_{T'})$ over
+the edges $\{T,T'\}$ is at most $\frac12\binom md\cdot\binom md\frac{d^2}{m-d+1}\cdot\frac1{N^2}\le\frac\mu8$. Suen's
+inequality in Janson's form \cite[Theorem~2]{Janson} gives
+$\Pr(\text{no }A_T)\le\exp(-\mu+\Delta e^{2\delta})\le\exp(-\mu(1-e^{1/2}/8))\le N^{-2\cdot0.79}$. So the probability that some
+residue is not a sum of $x_i$ over $d$ distinct indices is at most $N^{-0.58}<\frac12$ (as $N\ge m^2\ge9$), and
+$\Pr(x_i=x_j\text{ for some }i<j)\le\binom m2/N<\frac12$. Some outcome therefore has distinct $x_i$ whose sums of $d$
+distinct elements cover $\Z_N$.
+
+For the consequence let $m=\lceil64d^3\log d\rceil$ and let $N$ be the largest integer with $\binom md\ge2N\log N$. Then
+$\mu\ge2\log N$, and by maximality $\mu<2(1+\frac1N)\log(N+1)\le2(1+o(1))\,d\log\frac{em}d=(4+o(1))\,d\log d$, as
+$N+1\le2N\log N\le\binom md\le(\frac{em}d)^d$ (for $N\ge3$) and $\log\frac{em}d=(2+o(1))\log d$. So $4\mu d^2\le(16+o(1))d^3\log d\le m-d+1$
+and $m^2\le(\frac md)^d/\mu\le\binom md/\mu=N$ for large $d$, and, as $m>d$, by Proposition~\ref{prop:B-blowup}(c)
+$\sigma_d\,d!\ge N\,d!/m^d=\binom md\frac{d!}{m^d}\big/\mu\ge\bigl(1-\frac{d^2}{2m}\bigr)\big/\mu\ge(1+o(1))/(4d\log d)$, using
+$\binom md d!/m^d=\prod_{i<d}(1-i/m)\ge1-d^2/(2m)$.
+\end{proof}
+
+For small $d$ the seeds of Table~\ref{tab:bounds} and Proposition~\ref{prop:B-product} are far better: the $o(1)$ above
+converges slowly.
+% Referee (2026-12-01, accept with fixes; numerics floating point): the hypotheses of the first part hold with
+% m = ceil(64 d^3 log d) for every d >= 3 (checked exactly for d = 3,5,10,20,40,80); exact covering tests of random sets
+% (DP over Z_N): with mu = 2 log N all sets covered, e.g. d = 3, m = 1147, N = 7893667 (3 of 3). Details:
+% experiments/random_seeds/NOTES.md.
 
 \begin{proof}[Proof of Corollary~\ref{cor:main}]
 By Theorem~B and $\sin x\le x$, $n^d\lambda_d(n)\le\pi n^d/(2p_d(n))$ for $n>d$. By
@@ -1113,10 +1161,9 @@ $18/5<9\pi/7$ for the disc, with asymptotically parallel hyperplanes; can such c
 \item\label{op:small} Is $\lambda_2(3)=1/2$, and is $\lambda_2(4)=1/\sqrt{10+4\sqrt2}\approx0.25272$?
 Proposition~\ref{prop:A-quant} gives only $\lambda_2(3)>0.3511$ and $\lambda_2(4)>0.1770$ (Section~\ref{sec:comp}(ii)).
 \item\label{op:sigma} Determine $\sigma_d$. We know $7/18\le\sigma_2\le1/2$, $19/200\le\sigma_3\le1/6$, and in general
-only $(111/16)^{\lfloor d/5\rfloor}d^{-d}\le\sigma_d\le1/d!$ ($d\ge5$, Proposition~\ref{prop:B-product}). Is
-$\sigma_dd!\ge e^{-o(d)}$? Then $\lim n^d\lambda_d(n)$, if it exists, would be $d!\,e^{o(d)}$. For linear covering codes
-over $\mathbb F_2$, where products of Hamming codes play the role of Proposition~\ref{prop:B-product}, the analogous
-question is open \cite[Problem~40]{Green}. The upper bounds come only from $p_d(n)\le\binom nd$, which for $d=2$ is strict for
+$(1+o(1))/(4d\log d)\le\sigma_d\,d!\le1$ (Proposition~\ref{prop:B-random}). Is $\sigma_d\,d!$ bounded away from $0$? Then,
+with Theorem~A, $\limsup n^d\lambda_d(n)=\Theta(d!)$. For linear covering codes over $\mathbb F_2$, where products of
+Hamming codes play the role of Proposition~\ref{prop:B-product}, the analogous question is open \cite[Problem~40]{Green}. The upper bounds come only from $p_d(n)\le\binom nd$, which for $d=2$ is strict for
 $n\ge5$ (\cite[Theorem~5]{GS}; Haanp\"a\"a \cite[Theorem~2.1]{Haanpaa} for all abelian groups) but gives nothing
 asymptotically; we know of no asymptotic upper bound below $1/2$ for $\sigma_2$.
 % [GS, Theorem 5] (p. 386): n_gamma(k) = binom(k,2) iff k = 2, 3, 4; checked 2026-11-30.
@@ -1281,8 +1328,11 @@ only the statement, the proof and the definitions it needs) and revised in respo
 and rational arithmetic. References were checked against the sources, not taken from the model's memory, except that
 \cite{FM} was not seen (only its zbMATH review); \cite{JS} is known to us only from its abstract and from~\cite{Bajnok};
 \cite{Tarski} was checked through secondary sources; the theorem and problem numbers cited from \cite{Verreault},
-\cite{BL}, \cite{AKP} and~\cite{Bajnok} were checked in their arXiv versions; and \cite{Companion} is the author's
-submitted manuscript.
+\cite{BL}, \cite{AKP} and~\cite{Bajnok} were checked in their arXiv versions; \cite{Janson} was checked in the author's
+preprint, \cite{Mrose} in a scan of the journal and \cite{Green} in its December 2025 version; and \cite{Companion} is the
+author's submitted manuscript.
+% TODO (author): Propositions B-product and B-random (added 2026-12-01) were checked by AI referee sessions; check them
+% yourself before keeping the sentence "The author has checked and verified every proof".
 
 \section*{Statements and declarations}
 
@@ -1336,6 +1386,10 @@ arXiv:2211.10886.
 % TODO (author): add URL / exact version of Green's list. Problem 40 text checked 2026-12-01 in the December 2025 PDF.
 \bibitem{Haanpaa} H.~Haanp\"a\"a, Minimum sum and difference covers of abelian groups, J. Integer Seq. 7 (2004), no.~2,
 Article~04.2.6, \url{https://cs.uwaterloo.ca/journals/JIS/VOL7/Haanpaa/haanpaa.html}; Zbl 1068.11016.
+\bibitem{Janson} S.~Janson, New versions of Suen's correlation inequality, Random Structures Algorithms 13 (1998),
+467--483.
+% Checked 2026-12-01 in the author's preprint (sj121, 23 Sept 1997): Theorem 2, Delta over unordered pairs, strong dependency
+% graph (Section 2). Theorem number not checked against the printed version (TODO verify ref).
 \bibitem{JS} X.~Jia and J.~Shen, Extremal bases for finite cyclic groups, SIAM J. Discrete Math. 31 (2017), no.~2,
 796--804, \href{https://doi.org/10.1137/15M1013237}{doi:10.1137/15M1013237}.
 % Data and abstract from Crossref (2026-11-30); full text not seen.
@@ -1364,6 +1418,8 @@ point set in 3-space, Discrete Comput. Geom. 38 (2007), no.~2, 399--441,
 Paper No.~P1.24, \href{https://doi.org/10.37236/8308}{doi:10.37236/8308}; arXiv:1811.01055.
 \bibitem{Polyanskii} A.~Polyanskii, A cap covering theorem, Combinatorica 41 (2021), no.~5, 695--702,
 \href{https://doi.org/10.1007/s00493-021-4554-1}{doi:10.1007/s00493-021-4554-1}; arXiv:2006.02192.
+\bibitem{Sandor} C.~S\'andor, Random $B_h$ sets and additive bases in $\Z_n$, Integers 7 (2007), Paper A32.
+% Theorem 1.2 checked 2026-12-01 in the author's PDF (Bernoulli model, fixed h, sums not necessarily distinct).
 \bibitem{Scott} P.~R. Scott, On the sets of directions determined by $n$ points, Amer. Math. Monthly 77 (1970), no.~5,
 502--505, \href{https://doi.org/10.1080/00029890.1970.11992527}{doi:10.1080/00029890.1970.11992527}.
 \bibitem{Tarski} A.~Tarski, Uwagi o stopniu r\'ownowa\.zno\'sci wielok\k{a}t\'ow [Further remarks about the degree of equivalence

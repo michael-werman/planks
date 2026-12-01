@@ -1,39 +1,65 @@
-# Random seeds: sigma_d d! >= c/(d log d)  (DRAFT, not refereed; Suen's inequality: TODO verify ref)
+# Random seeds: sigma_d d! >= (1+o(1))/(4 d ln d)
 
-Idea. sigma_d = sup over seeds (Paper I, Proposition B-blowup(c)): a single finite seed of density N/n^d suffices, and
-the blow-up keeps d fixed. A random n-set at n of order d^3 log d covers Z_N with N = C(n,d)/(C log N): the log loss is
-in N, i.e. only a factor O(d log d), while (1 - d^2/(2n)) ~ 1. Products of bounded seeds lose e^{-cd}.
+Status (2026-12-01): refereed, verdict "accept with fixes", fixes applied below. Suen's inequality checked in Janson's
+preprint (see Reference). Not yet in Paper I.
+
+Idea. sigma_d = sup over seeds (Paper I, Proposition B-blowup(c)): one finite seed of density N/m^d suffices, and the
+blow-up keeps d fixed. A random m-set with m of order d^3 log d covers Z_N with N ~ C(m,d)/(2 ln N): the log loss is
+in N, i.e. only a factor O(d log d), while prod (1 - i/m) ~ 1. Products of bounded seeds lose e^{-cd}.
+(Seed size is called m here, to keep n for the number of points in lambda_d(n).)
 
 ## Claim R
-Let d >= 2, theta = 1/4, and let n, N be integers with
-  (i)  mu := C(n,d)/N >= 1.3 ln N,       (ii)  mu d^2 <= theta (n - d),       (iii)  n^2 <= N.
-Then some n-subset of Z_N is a d-seed. Hence sigma_d >= N/n^d.
+Let d >= 3, theta = 1/4, and let m, N be integers with
+  (i)  mu := C(m,d)/N >= 2 ln N,       (ii)  mu d^2 <= theta (m - d + 1),       (iii)  m^2 <= N.
+Then some m-subset of Z_N is a d-seed (m distinct residues, every residue a sum of d distinct elements). Hence
+sigma_d >= N/m^d.
+(For d = 2 the hypotheses are inconsistent: (iii) gives mu < 1/2.)
 
-*Proof.* Let x_1, ..., x_n be independent uniform in Z_N. For a d-subset T of [n] let A_T(r) = {sum_{i in T} x_i = r}.
-Fix r. P(A_T) = 1/N. If T != T', pick i in T \ T'; conditioned on (x_j)_{j != i}, A_{T'} is determined and A_T has
-probability 1/N; so P(A_T A_T') = 1/N^2. Dependency graph: T ~ T' iff T ∩ T' != ∅, T != T' (A_T is a function of
-(x_i)_{i in T}, so A_T is independent of the family {A_T' : T' ∩ T = ∅}).
-  mu = sum_T P(A_T) = C(n,d)/N.
-  The number of T' != T meeting T is C(n,d) - C(n-d,d) - 1 <= C(n,d) * (1 - C(n-d,d)/C(n,d)) <= C(n,d) d^2/(n-d+1),
-  since C(n-d,d)/C(n,d) = prod_{i<d} (n-d-i)/(n-i) >= (1 - d/(n-d+1))^d >= 1 - d^2/(n-d+1).
-  delta := max_T sum_{T' ~ T} P(A_T') <= mu d^2/(n-d+1) <= theta.
-  Delta := (1/2) sum_T sum_{T' ~ T} P(A_T A_T') <= (1/2) C(n,d) * C(n,d) d^2/(n-d+1) / N^2 <= (theta/2) mu.
-Suen's inequality (Janson 1998, TODO verify ref and exact form): P(no A_T(r)) <= exp(-mu + Delta e^{2 delta}).
-So P(r is not a sum) <= exp(-mu (1 - (theta/2) e^{2 theta})) = exp(-mu (1 - e^{1/2}/8)) <= exp(-0.79 mu).
-Union bound over r: P(some r missed) <= N exp(-0.79 * 1.3 ln N) = N^{1 - 1.027} < 1/2 for N >= 2^{38}? -- FIX:
-need N^{-0.027} < 1/2, i.e. N > 2^{37}. (Or take mu >= 2 ln N: N^{-0.58} <= 1/2 for N >= 4.)
-P(x_i = x_j for some i < j) <= C(n,2)/N <= 1/2 by (iii). So with positive probability the x_i are distinct and every r
-is a sum of d of them with distinct indices, i.e. of d distinct elements. □
+*Proof.* Let x_1, ..., x_m be independent uniform in Z_N. For a d-subset T of [m] let A_T = {sum_{i in T} x_i = r}, r fixed.
+P(A_T) = 1/N. If T != T', pick i in T \ T'; conditioned on (x_j)_{j != i}, A_{T'} is determined and A_T has probability 1/N;
+so P(A_T A_T') = 1/N^2 (pairwise independence). Graph: T ~ T' iff T != T' and T ∩ T' != ∅. It is a dependency graph in
+the strong sense required by Suen's inequality: if two families I, J of d-sets have no edge between them, the unions of the
+sets in I and in J are disjoint subsets of [m], so the two families of events are functions of disjoint blocks of
+independent variables, hence independent.
+  mu = sum_T P(A_T) = C(m,d)/N.
+  #{T' ~ T} = C(m,d) - C(m-d,d) - 1 <= C(m,d) d^2/(m-d+1), since C(m-d,d)/C(m,d) = prod_{i<d}(m-d-i)/(m-i)
+  >= (1 - d/(m-d+1))^d >= 1 - d^2/(m-d+1) (trivial if m < 2d).
+  delta := max_T sum_{T' ~ T} P(A_T') <= mu d^2/(m-d+1) <= theta.
+  Delta := sum over unordered adjacent pairs {T,T'} of P(A_T A_T') <= (1/2) C(m,d) * C(m,d) d^2/(m-d+1) / N^2
+        <= (theta/2) mu.
+Suen's inequality (Janson's version, Theorem 2): P(no A_T) <= exp(-mu + Delta e^{2 delta}). So
+P(r is not a sum) <= exp(-mu (1 - (theta/2) e^{2 theta})) = exp(-mu (1 - e^{1/2}/8)) <= exp(-0.7939 mu).
+Union bound over r, with (i): P(some r missed) <= N^{1 - 2*0.7939} = N^{-0.5878} <= 0.443 for N >= 4 (N >= 9 is forced
+by (iii) and m >= 3). P(x_i = x_j for some i < j) <= C(m,2)/N < 1/2 by (iii). So with positive probability the x_i are
+distinct and every r is a sum of d of them with distinct indices, i.e. of d distinct elements. □
+
+(Sensitivity, from the referee: with mu >= 2 ln N the argument survives a missing factor 1/2 in Delta or e^{4 delta} in
+place of e^{2 delta}; lowering theta rescues any such variant at the cost of a constant in K.)
 
 ## Consequence
-Take mu = 2 ln N (to avoid the large-N condition). Choose n = ceil(K d^3 ln d) with K large and N = floor(C(n,d)/mu).
-Then ln N <= d ln n, so mu <= 2 d ln n, and (ii) holds if 2 d ln n * d^2 <= (n-d)/4, i.e. n >= 8 d^3 ln n + d,
-true for n = K d^3 ln d with K a suitable absolute constant and d >= d_0. Then
-  sigma_d d! >= N d!/n^d >= (C(n,d) d!/n^d) / mu - d!/n^d >= (1 - d^2/(2n)) / (2 d ln n) - o(1)
-            = (1 + o(1)) / (2 d ln(K d^3 ln d)) = (1 + o(1)) / (6 d ln d).
-So limsup n^d lambda_d(n) <= pi/(2 sigma_d) <= (1 + o(1)) 3 pi d! d ln d, against Theorem A's
-liminf >= d!(1 + q_d). The constant is d! e^{O(log d)} (exponential gap closed; polynomial gap O(d log d) remains).
+Let d >= 3, m = ceil(64 d^3 ln d), and N the largest integer with C(m,d) >= 2 N ln N. Then (i) holds, and by maximality
+mu < 2 ln(N+1)(1 + 1/N), with ln(N+1) <= ln C(m,d) <= d ln(e m/d) = d(2 ln d + O(ln ln d)). Condition (ii) holds for
+K = 64 and all d >= 3 (referee: up to rounding (ii) reads K ln d >= 8 ln K + 24 ln d + 8 ln ln d + O(d^{-2}); with K = 64,
+40 ln d >= 33.3 + 8 ln ln d; checked exactly for d = 3, 5, 10, 20, 40, 80). Condition (iii): N >= C(m,d)/(2 d ln m) - 1
+and C(m,d) >= (K d^2 ln d)^d. Then
+  sigma_d d! >= N d!/m^d = (C(m,d) d!/m^d)/mu >= (1 - d^2/(2m))/mu = (1 + o(1))/(4 d ln d).
+Hence, with limsup_{n} n^d lambda_d(n) <= pi/(2 sigma_d) (Paper I, Corollary main):
+  d!(1 + q_d) <= liminf n^d lambda_d(n) <= limsup n^d lambda_d(n) <= (1 + o(1)) 2 pi d! d ln d.
+The constant is d! e^{O(log d)}: the exponential gap is closed; a factor O(d log d) remains.
+The o(1) converges slowly (referee, floating point: N d!/m^d * 6 d ln d = 0.53, 0.61, 0.69, 0.76, 0.81, 0.86 for
+d = 3, 5, 10, 20, 40, 80 with the earlier constant), so for small d the seeds of Table 1 and Proposition B-product are better;
+comparisons must use actual numbers.
+Referee's unrefereed sketch: theta -> 0 and mu = c ln N with c -> 1 should give (1+o(1))/(2 d ln d).
 
-Points to check: the dependency graph claim; the exact form of Suen's inequality (Janson, Random Structures Algorithms
-13 (1998); TODO verify); the arithmetic of (ii) and the final constant; integrality; d=2,3 small cases are irrelevant
-(the result is asymptotic in d; for small d the seeds of Table 1 are better).
+## Numerical evidence (referee; exact covering check by DP over Z_N, parameters floating point)
+Random sets with mu = 2 ln N always covered (d = 3, 4, 5; 40 sets each); mu = ln N fails about half the time; missed
+residues track N e^{-mu} (Poisson-like). Inside the hypotheses: d = 3, m = 1147, N = 7 893 667: 3 of 3 random sets covered.
+
+## Reference
+S. Janson, New versions of Suen's correlation inequality, Random Structures Algorithms 13 (1998), 467-483. Checked in the
+author's preprint (sj121.pdf, 23 Sept 1997): strong dependency graph (Section 2), Delta over unordered pairs, Theorem 2:
+P(S=0) <= exp(-mu + Delta e^{2 delta}). Journal theorem numbering not checked against the printed version.
+Prior art (literature agent): C. Sandor, Random B_h sets and additive bases in Z_n, Integers 7 (2007) A32, Theorem 1.2:
+sharp threshold for random h-bases of Z_n in the Bernoulli model, |A|^h/h! ~ n log n, for FIXED h (no explicit
+h-dependence; Brun's sieve + Janson). Yadin, Israel J. Math. 174 (2009) (h = 2, Suen). Bogart-Morales arXiv:2411.13767
+(h ~ log q). No statement found combining random seeds with a blow-up, uniformly in d.
