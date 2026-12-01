@@ -137,7 +137,8 @@ one hyperplane, and $\lambda_d(d)=1$.
 Both parts follow from the finite-$n$ bounds of Proposition~\ref{prop:A-quant}, which refine Bang's sign argument. The
 gain is small: $L_2=32/15$ and $L_3=13/2$, against Bang's $2$ and $6$. The bounds of Theorem~A and
 Corollary~\ref{cor:main} differ by factors of about $1.9$, $2.5$, $3.8$, $5.6$ for $d=2,\dots,5$
-(Table~\ref{tab:bounds}), and by $\pi(d+1)^{d-1}/(2\,d!\,(1+q_d))=\Theta(e^dd^{-3/2})$ in general.
+(Table~\ref{tab:bounds}), and in general by at most $\pi d^d(16/111)^{\lfloor d/5\rfloor}/(2\,d!\,(1+q_d))=e^{\gamma d+O(\log d)}$,
+$\gamma\approx0.613$ (Proposition~\ref{prop:B-product}).
 
 \begin{table}[ht]
 \centering
@@ -417,9 +418,12 @@ $\{0,\dots,d-1\}$ raise the largest element step by step up to $n-1$, then the s
 and $d(n-d)+1\ge n$.
 
 (b) is proved in Appendix~\ref{app:blowup}.
-% Literature search 2026-11-30: no analogous blow-up/product lemma for restricted bases of Z_N found (Li-Yip, arXiv:2509.24034,
+% Literature search 2026-11-30: no analogous blow-up lemma for restricted bases of Z_N found (Li-Yip, arXiv:2509.24034,
 % have a quotient/product construction for unrestricted bases that multiplies sizes); existence of such limits is open
-% in neighbouring problems (Guentuerk-Nathanson for integers).
+% in neighbouring problems (Guentuerk-Nathanson for integers). Literature search 2026-12-01: the product of
+% Proposition B-product (orders add) is Mrose's [Mrose, Hilfssatz 2] for integer bases (checked in the GDZ scan, p. 215);
+% no statement for Z_N or for distinct summands found (Bajnok's book, Li-Yip, Jia-Shen abstract, arXiv:2601.21423
+% Prop. 8 restates Mrose for integers).
 
 (c) A set realising $p_d(m)$ is a seed with $(n_0,N_0)=(m,p_d(m))$, so by (b),
 $\liminf_np_d(n)/n^d\ge\sup_{m>d}p_d(m)/m^d\ge\limsup_np_d(n)/n^d$; so the limit exists and equals the
@@ -472,6 +476,50 @@ $\mathcal A_{66}=\{0,7,19,23,46,47,48,57\}\subset\Z_{66}$ and
 $\mathcal A_{222}=\{7,20,25,33,59,61,98,102,171,211\}\subset\Z_{222}$, found and checked by computer
 (Section~\ref{sec:comp}(i)). We do not know whether $p_d(n_0)=N_0$ for these $n_0$.
 % TODO (author): search method and range for the seeds d = 3, 4, 5.
+
+Seeds can be multiplied; this is the cyclic, distinct-summand version of Mrose's product of integer bases
+\cite[Hilfssatz~2]{Mrose}. For $d=1$ a seed is defined in the same way; a $1$-seed in $\Z_N$ is $\Z_N$ itself, a seed $(N,N)$, so we put
+$p_1(n)=n$ and $\sigma_1=1$.
+
+\begin{proposition}[Products of seeds]\label{prop:B-product}
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+  \item If $\mathcal A_i\subset\Z_{N_i}$ is a $d_i$-seed $(n_i,N_i)$ for $i=1,2$, and $\mathcal A_1\ne\Z_{N_1}$ or
+    $\mathcal A_2\ne\Z_{N_2}$, then there is a $(d_1+d_2)$-seed $(n_1+n_2,N_1N_2)$.
+  \item $\sigma_{a+b}\ge\sigma_a\sigma_b\,a^ab^b/(a+b)^{a+b}$ for all $a,b\ge1$ with $a+b\ge3$; hence
+    $\sigma_d\ge d^{-d}\prod_i\sigma_{d_i}d_i^{d_i}$ whenever $d=d_1+\dots+d_k$ with integers $d_i\ge1$, some $d_i\ge2$.
+  \item For $d\ge5$, $\sigma_d\ge(111/16)^{\lfloor d/5\rfloor}d^{-d}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) A translate of a seed is a seed (each sum of $d$ distinct elements moves by $d$ times the translation). If
+$\mathcal A_1\ne\Z_{N_1}$, translate it so that $0\notin\mathcal A_1$ and represent its elements by integers in
+$[1,N_1-1]$ and those of $\mathcal A_2$ by integers in $[0,N_2-1]$; otherwise translate $\mathcal A_2$ so that
+$0\notin\mathcal A_2$ and use $[0,N_1-1]$ and $[1,N_2-1]$. Let $\mathcal A=\mathcal A_1\cup N_1\mathcal A_2\subset\Z_{N_1N_2}$.
+Its $n_1+n_2\ge d_1+d_2$ elements are distinct: those of $\mathcal A_1$ are distinct integers in $[0,N_1-1]$, the
+$N_1a$ are distinct as the $a$ are distinct mod $N_2$, and $N_1a\equiv0\pmod{N_1}$ while the elements of $\mathcal A_1$ are not (first case), or $N_1a$ lies in
+$[N_1,N_1N_2-N_1]$ (second case). Given $r\in\Z$, choose $d_1$ distinct elements of $\mathcal A_1$ with integer sum
+$u\equiv r\pmod{N_1}$, then $d_2$ distinct elements of $\mathcal A_2$ with integer sum $v\equiv(r-u)/N_1\pmod{N_2}$;
+then $u+N_1v\equiv r\pmod{N_1N_2}$ is a sum of $d_1+d_2$ distinct elements of $\mathcal A$.
+
+(b) By symmetry we may assume $a\ge2$. As $\sigma_a\ge(a+1)^{1-a}>0$ (Proposition~\ref{prop:B-blowup}(a),(c)), $p_a(ma)>ma$ for large $m$,
+so a set realising $p_a(ma)$ is not all of $\Z_{p_a(ma)}$. By (a), with a set realising $p_b(mb)$ (for $b=1$:
+$\Z_m$, and $p_1(m)=m$), $p_{a+b}(m(a+b))\ge p_a(ma)\,p_b(mb)$. Dividing by $(m(a+b))^{a+b}$ and letting $m\to\infty$
+gives the inequality, as the limits $\sigma$ exist. The product form follows by induction, taking a block $d_i\ge2$ first.
+
+(c) Write $d=5m+r$ with $m\ge1$, $0\le r\le4$, and use (b) with $m$ blocks $5$ and, if $r\ge1$, one block $r$. By the
+seed $\mathcal A_{222}$, $\sigma_55^5\ge3125\cdot111/50000=111/16$; and $\sigma_rr^r\ge1$ for $r=1,\dots,4$ (by
+$\sigma_1=1$, Table~\ref{tab:bounds}, or $\sigma_r\ge(r+1)^{1-r}$ and $r^r\ge(r+1)^{r-1}$).
+\end{proof}
+
+So for $d\ge5$, $\limsup n^d\lambda_d(n)\le\frac\pi2d^d(16/111)^{\lfloor d/5\rfloor}=d!\,e^{\gamma d+O(\log d)}$ with
+$\gamma=1-\frac15\log\frac{111}{16}\approx0.613$, against $d!\,e^{d+O(\log d)}$ from $\sigma_d\ge(d+1)^{1-d}$. Products of
+seeds of bounded order cannot give $\sigma_dd!\ge e^{-o(d)}$: as $\sigma_{d_i}\le1/d_i!$, $d!$ times the bound of (b) is at
+most $\binom d{d_1,\dots,d_k}\prod_i(d_i/d)^{d_i}$, the probability of the most likely outcome $(d_1,\dots,d_k)$ of $d$
+trials with cell probabilities $d_i/d$. By $j^je^{-j}/j!\le(2\pi j)^{-1/2}$ and $d!\,e^d/d^d\le e\sqrt d$, this is at most
+$e\sqrt d\,(2\pi)^{-k/2}$, which is exponentially small in $d$ when all $d_i\le B$, since then $k\ge d/B$
+(Section~\ref{sec:open}).
 
 \begin{proof}[Proof of Corollary~\ref{cor:main}]
 By Theorem~B and $\sin x\le x$, $n^d\lambda_d(n)\le\pi n^d/(2p_d(n))$ for $n>d$. By
@@ -1065,7 +1113,10 @@ $18/5<9\pi/7$ for the disc, with asymptotically parallel hyperplanes; can such c
 \item\label{op:small} Is $\lambda_2(3)=1/2$, and is $\lambda_2(4)=1/\sqrt{10+4\sqrt2}\approx0.25272$?
 Proposition~\ref{prop:A-quant} gives only $\lambda_2(3)>0.3511$ and $\lambda_2(4)>0.1770$ (Section~\ref{sec:comp}(ii)).
 \item\label{op:sigma} Determine $\sigma_d$. We know $7/18\le\sigma_2\le1/2$, $19/200\le\sigma_3\le1/6$, and in general
-only $(d+1)^{1-d}\le\sigma_d\le1/d!$. The upper bounds come only from $p_d(n)\le\binom nd$, which for $d=2$ is strict for
+only $(111/16)^{\lfloor d/5\rfloor}d^{-d}\le\sigma_d\le1/d!$ ($d\ge5$, Proposition~\ref{prop:B-product}). Is
+$\sigma_dd!\ge e^{-o(d)}$? Then $\lim n^d\lambda_d(n)$, if it exists, would be $d!\,e^{o(d)}$. For linear covering codes
+over $\mathbb F_2$, where products of Hamming codes play the role of Proposition~\ref{prop:B-product}, the analogous
+question is open \cite[Problem~40]{Green}. The upper bounds come only from $p_d(n)\le\binom nd$, which for $d=2$ is strict for
 $n\ge5$ (\cite[Theorem~5]{GS}; Haanp\"a\"a \cite[Theorem~2.1]{Haanpaa} for all abelian groups) but gives nothing
 asymptotically; we know of no asymptotic upper bound below $1/2$ for $\sigma_2$.
 % [GS, Theorem 5] (p. 386): n_gamma(k) = binom(k,2) iff k = 2, 3, 4; checked 2026-11-30.
@@ -1281,6 +1332,8 @@ Math. Soc. 56 (2024), no.~3, 1014--1028, \href{https://doi.org/10.1112/blms.1297
 arXiv:2211.10886.
 \bibitem{GS} R.~L. Graham and N.~J.~A. Sloane, On additive bases and harmonious graphs, SIAM J. Algebraic Discrete Methods
 1 (1980), no.~4, 382--404, \href{https://doi.org/10.1137/0601045}{doi:10.1137/0601045}.
+\bibitem{Green} B.~Green, 100 open problems, manuscript (circulated since 2018; version of December 2025).
+% TODO (author): add URL / exact version of Green's list. Problem 40 text checked 2026-12-01 in the December 2025 PDF.
 \bibitem{Haanpaa} H.~Haanp\"a\"a, Minimum sum and difference covers of abelian groups, J. Integer Seq. 7 (2004), no.~2,
 Article~04.2.6, \url{https://cs.uwaterloo.ca/journals/JIS/VOL7/Haanpaa/haanpaa.html}; Zbl 1068.11016.
 \bibitem{JS} X.~Jia and J.~Shen, Extremal bases for finite cyclic groups, SIAM J. Discrete Math. 31 (2017), no.~2,
@@ -1293,6 +1346,9 @@ arXiv:1703.10550.
 \bibitem{Kohonen} J.~Kohonen, An improved lower bound for finite additive $2$-bases, J. Number Theory 174 (2017), 518--524,
 \href{https://doi.org/10.1016/j.jnt.2016.11.011}{doi:10.1016/j.jnt.2016.11.011}; arXiv:1606.04770.
 % Data from arXiv and Crossref (2026-11-30); abstract checked (85/294 > 0.2891).
+\bibitem{Mrose} A.~Mrose, Ein rekursives Konstruktionsverfahren f\"ur Abschnittsbasen, J. Reine Angew. Math. 271 (1974),
+214--217.
+% Hilfssatz 2 (p. 215): n_{h1+h2}(k1+k2) >= (n_{h1}(k1)+1)(n_{h2}(k2)+1), proof with B = B1 cup n1 B2; checked 2026-12-01.
 \bibitem{OEIS} OEIS Foundation, The On-Line Encyclopedia of Integer Sequences, sequence A004131,
 \url{https://oeis.org/A004131}, accessed 29 November 2026.
 \bibitem{OM} O.~Ortega-Moreno, An optimal plank theorem, Proc. Amer. Math. Soc. 149 (2021), no.~3, 1225--1237,
