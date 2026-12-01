@@ -1,6 +1,7 @@
 # lambda_2(3) = 1/2 — exploration and a computer-assisted proof
 
-Folder: `experiments/lambda2_three/`. Base commit `a670f4820f635e5698b4224b9c08bfe3319d3e68` (nothing committed).
+Folder: `experiments/lambda2_three/` (explorations, floating point). The exact certificate is in
+`certificates/lambda2_three/` (scripts, logs, README). Refereed: accept with fixes, fixes applied (`referee_report.md`).
 Problem: Open problem (op:small) of `paper1/main.tex`: for three non-collinear points of the closed unit disc
 $B$, with side lines $L_1,L_2,L_3$, is $\inf\rho = 1/2$? Here $\rho=\max_{x\in B}\min_i \operatorname{dist}(x,L_i)$.
 
@@ -59,10 +60,11 @@ equilateral triangle, in any position and of any size (Remark 7.2). It gives not
 ## 2. Set-up and the vertex constraints
 
 Let $T$ be a triangle with vertices in $B$ and side lines $L_1,L_2,L_3$ (pairwise non-parallel). Write
-$e(\theta)=(\cos\theta,\sin\theta)$. Choose unit normals $u_j=e(\psi_j)$ with
-$\psi_1<\psi_2<\psi_3<\psi_1+\pi$. Here the orientation of each normal is fixed by asking $\psi_j\in[\psi_1,\psi_1+\pi)$. Put
+$e(\theta)=(\cos\theta,\sin\theta)$. Label the lines and choose unit normals $u_j=e(\psi_j)$ so that
+$\psi_1<\psi_2<\psi_3<\psi_1+\pi$ (the lines are labelled in increasing order of $\psi$; the orientation of each normal is
+fixed by asking $\psi_j\in[\psi_1,\psi_1+\pi)$). Put
 $$\alpha_1=\psi_2-\psi_1,\quad \alpha_2=\psi_3-\psi_2,\quad \alpha_3=\psi_1+\pi-\psi_3 ,$$
-so $\alpha_i>0$ and $\alpha_1+\alpha_2+\alpha_3=\pi$. These are the angles of $T$. Write $L_j=\{x:\langle x,u_j\rangle=p_j\}$.
+so $\alpha_i>0$ and $\alpha_1+\alpha_2+\alpha_3=\pi$. (These are the angles of $T$; this is not used.) Write $L_j=\{x:\langle x,u_j\rangle=p_j\}$.
 Each $L_j$ contains two distinct points of $B$, so $|p_j|<1$. Let $\tau_j\in(-\pi/2,\pi/2)$ be defined by
 $p_j=-\sin\tau_j$.
 
@@ -123,7 +125,7 @@ centres are increasing, (A), (B), (C) say that these intervals intersect pairwis
 point, and its image $X$ on the circle lies in the three caps. The indices $c-1,c,c+1$ are distinct mod 3, so the three caps
 belong to the three different lines, and Lemma 2 gives the distance bounds. $\square$
 
-(Geometrically, a passing triple means that one of the six unbounded cells of the arrangement, shrunk by $1/2$, meets the
+(Heuristic remark, not proved and not used: a passing triple means that one of the six unbounded cells of the arrangement, shrunk by $1/2$, meets the
 circle. Three of these cells are the vertical angles at the vertices; the other three are the regions beyond the sides.)
 
 ---------------------------------------------------------------------------------------------------------------------
@@ -209,7 +211,7 @@ Choose $i$ maximising $k|s_i|+a_i$. Its value is at least the average, $\frac13\
 $kS/3-KS^2/2\ge0$ whenever $S\le2k/(3K)=5/(3\sqrt3)$. On $N_{cen}$, $S\le6\delta=\pi/4\le5/(3\sqrt3)$, i.e.
 $27\pi^2\le400$, an exact check.
 
-The bound $|R''|\le1.6$ on $[-\delta,\delta]$, each step checked exactly in `cen_constants.py` / `cen_constants.log`:
+The bound $|R''|\le1.6$ on $[-\delta,\delta]$, each step checked exactly in `certificates/lambda2_three/cen_constants.py` (log `cen_constants.log.txt`):
 * $|\sin t|\le\sin(\pi/24)\le0.1306$, so $g\in[0.3694,0.6306]$;
 * $1-g^2\ge0.6023$, so $(1-g^2)^{3/2}\ge0.4674$;
 * $|\text{numerator}|\le0.1306\,(1-0.3694^2)+0.6306\le0.7435$;
@@ -219,10 +221,10 @@ The bound $|R''|\le1.6$ on $[-\delta,\delta]$, each step checked exactly in `cen
 
 ## 6. The computer part (EXACT arithmetic certificate)
 
-`cert_lambda2_three.py`, log `cert_lambda2_three.log`.
+`certificates/lambda2_three/cert_lambda2_three.py`, log `cert_lambda2_three.log.txt` there (see its README).
 
-* Command: `python3 cert_lambda2_three.py 60`.
-* Run: Python 3.13.18, base commit `a670f48…`, script SHA-256 recorded in the log. Runtime 1.7 s; exit status 0.
+* Command: `cd certificates/lambda2_three && python3 cert_lambda2_three.py 60`.
+* Run: Python 3.13.18; the script is identified by the SHA-256 in the log. Runtime 1.7 s; exit status 0.
 * Units: $\pi/6$. Coordinates $(\alpha_1,\alpha_2,\tau_1,\tau_2,\tau_3)$ in the box $[0,8]^2\times[-4,4]^3$, with
   $\alpha_3=6-\alpha_1-\alpha_2$. Boxes are dyadic, so the thresholds $\tau=\pm1,0$ and $\alpha=2$ are grid values.
 
@@ -244,8 +246,9 @@ The four exact values $R(-1)=0$, $R(0)=2$, $R(1)=3$, $R(3)=4$ (in units) are use
 Output: 20 301 boxes, deepest level 34, 27 certified values of $R_{lo}$. Discards: 6 552 by a triple, 3 177 infeasible, 366
 by BC, 46 by CEN and 10 by EQ. **Every box is discarded.**
 
-Sanity checks (`cert_mutation_tests.py`): removing any one of BC, CEN, EQ leaves undecided boxes (74 028 / 322 / 346 at
-depth 26). Each $R_{lo}$ lies below the floating-point $R$, by at most $10^{-9}$.
+Sanity checks (`certificates/lambda2_three/cert_mutation_tests.py`): at the production depth 60, switching off BC / CEN /
+EQ leaves 132 / 168 / 18 undecided boxes, so each lemma is needed. Each $R_{lo}$ satisfies $0\le R-R_{lo}\le1.0009\cdot10^{-9}$
+(floating-point comparison).
 
 Floating-point dry runs of the same design: `bnb_design_float.py`; an earlier prototype that revealed the boundary
 cluster: `bnb_proto.py`.
@@ -254,7 +257,7 @@ cluster: `bnb_proto.py`.
 
 ## 7. What exactly is proved, and remarks
 
-**7.1 Proved** (modulo refereeing of Sections 2–5 and of the certificate code): for every three non-collinear points of
+**7.1 Proved** (refereed: accept with fixes, fixes applied): for every three non-collinear points of
 the closed unit disc, some point of the unit circle is at distance $\ge1/2$ from all three lines they span. Hence
 $\lambda_2(3)=1/2$, answering the first half of Open problem (op:small).
 
@@ -274,7 +277,7 @@ and $|\sum\varepsilon_iu_i|\le2$ for equiangular normals. This is not used above
 * The orientation convention in Section 2: normals in a half-open half-circle, and the extension $\tau_{j+3}=-\tau_j$.
 * Lemma 1 for the pair $(3,4)$.
 * That Lemma 3 needs only the sufficiency direction.
-* That the worst-corner rule (D3) is conservative: it needs $R$ increasing on $[-\pi/2,\pi/2]$ (in units $[-3,3]$); caps with
+* That the worst-corner rule (D3) is conservative: it needs $R$ increasing on $[-\pi/6,\pi/2]$ (in units $[-1,3]$); caps with
   $\tau<-1$ (empty) are skipped; the maximum of $\alpha_{c-1}+\alpha_c$ is $6-\alpha_{c+1}^{\min}$.
 * That (D2) only discards boxes inside the neighbourhoods where the lemmas are proved.
 

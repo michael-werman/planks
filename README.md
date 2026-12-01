@@ -24,6 +24,8 @@ Section and appendix numbers below refer to the current sources of the papers.
     exact check of the γ₅ upper bound.
   - `certificates/blowup_bases/` — the seeds of Paper I, Table 1, with their residue tables (`residue_tables.txt`; the
     table for d = 2 is Paper I, Appendix C), and two large blown-up restricted bases (illustrations, not used in proofs).
+  - `certificates/lambda2_three/` — the computer part of the proof that λ₂(3) = 1/2 (exact branch and bound; the proof is in
+    `experiments/lambda2_three/NOTES.md`).
   - `certificates/sigma2_seven_eighteenths/` — checks for an earlier, superseded d = 2 version of the blow-up; part (1)
     re-checks the seed A₅₆ of Paper I, Lemma 3.3.
 - `experiments/` — floating-point explorations, not used in any proof, and the exact constants of Paper II:
@@ -36,6 +38,7 @@ Section and appendix numbers below refer to the current sources of the papers.
 cd certificates/qd && python3 check_qd.py && python3 check_cd.py && python3 check_cd_exact.py && python3 check_cd_bounds.py && python3 check_qd_table_disc.py
 cd certificates/blowup_bases && python3 seeds.py && python3 residue_tables.py
 cd certificates/hexagon_and_gamma5_exact && python3 cert_hexagon_int.py && python3 cert_hexagon.py && python3 cert_gamma5.py   # about 25 s
+cd certificates/lambda2_three && python3 cert_lambda2_three.py 60 && python3 cen_constants.py && python3 cert_mutation_tests.py   # about 10 s
 cd certificates/gamma6_gamma5 && gcc -O2 -o cert cert.c -lm && ./cert 5 100488 40 1 0 10      # gamma_5, a few seconds
 cd certificates/gamma6_gamma5 && ./runpar.sh 6 64918                                            # gamma_6, about 3 min on 4 cores
 ```

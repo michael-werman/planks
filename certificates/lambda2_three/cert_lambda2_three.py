@@ -3,7 +3,8 @@
 EXACT-ARITHMETIC CERTIFICATE (Python ints / fractions.Fraction only; floats are used solely to *propose* candidate
 rationals, every inequality that is used is checked exactly).
 
-Statement checked (Proposition P of NOTES.md, Section 4).  Units: u = pi/6.  Variables a1,a2 (a3 = 6-a1-a2) and t1,t2,t3,
+Statement checked (Proposition P of experiments/lambda2_three/NOTES.md, Section 4; Paper I, proof of the theorem
+lambda_2(3) = 1/2).  Units: u = pi/6.  Variables a1,a2 (a3 = 6-a1-a2) and t1,t2,t3,
 all in units of u.  Put t4=-t1, t5=-t2, t6=-t3, a_{j+3}=a_j.  R(t) := arccos(1/2 - sin(t*u))/u  (radius, in units).
 For every point of the domain
       a1,a2,a3 >= 0,   |t2-t1| <= a1,  |t3-t2| <= a2,  |t1+t3| <= a3,  -3 <= t_i <= 3
@@ -15,13 +16,16 @@ Method: branch and bound over dyadic boxes.  A box is discarded if
   (D1) two adjacent caps have t >= 1 on the whole box (Lemma BC applies),
   (D2) it lies inside N_cen = {|a_i-2|<=1/4, |t_i|<=1/4} (Lemma CEN) or inside
        N_eq^{+-} = {|a_i-2|<=1/2, |t-(1,-1,1)|<=1/2} or its negative (Lemma EQ),
-  (D3) some triple c passes the test at the worst corner: R is increasing on [-3,3] (t in units), so each radius is
+  (D3) some triple c passes the test at the worst corner: R is increasing on [-1,3] (t in units; caps with t < -1
+       are empty and are skipped), so each radius is
        bounded below by R_lo(lower end of the cap's t-interval), and a_{c-1}, a_c, a_{c-1}+a_c = 6-a_{c+1} are bounded
        above by their box maxima.  R_lo(t) <= R(t) is certified by  cos(R_lo*u) >= 1/2 - sin(t*u)  with rigorous
        rational enclosures of pi (Machin formula), sin and cos (Taylor polynomials with Lagrange remainder).
 The run fails (exit status 1) if some box reaches the maximal depth without being discarded.
+DISABLED (empty here) lets cert_mutation_tests.py switch off rules D1/D2; it is never changed by this script.
+Run with certificates/run_logged.py, which records command, date, Python version, commit and sha256.
 """
-import sys, time, hashlib, platform, subprocess, math
+import sys, time, math
 from fractions import Fraction as Fr
 
 # ---------- rigorous pi -------------------------------------------------------------------------------------------
@@ -83,6 +87,7 @@ def R_lo(t):
 
 # ---------- branch and bound --------------------------------------------------------------------------------------
 H = Fr(1, 2); Q = Fr(1, 4)
+DISABLED = set()                          # rule names switched off (mutation tests only)
 def cap_lo(tl, th, j):
     j %= 6
     lo = tl[j] if j < 3 else -th[j - 3]
@@ -100,10 +105,10 @@ def box_status(lo, hi):
         return 'inf'
     caps = [cap_lo(tl, th, j) for j in range(6)]
     # (D1) Lemma BC
-    if any(caps[j] >= 1 and caps[(j + 1) % 6] >= 1 for j in range(6)): return 'BC'
+    if 'BC' not in DISABLED and any(caps[j] >= 1 and caps[(j + 1) % 6] >= 1 for j in range(6)): return 'BC'
     # (D2) Lemma CEN / Lemma EQ
-    if all(abs(x - 2) <= Q for x in al + ah) and all(abs(x) <= Q for x in tl + th): return 'CEN'
-    if all(abs(x - 2) <= H for x in al + ah):
+    if 'CEN' not in DISABLED and all(abs(x - 2) <= Q for x in al + ah) and all(abs(x) <= Q for x in tl + th): return 'CEN'
+    if 'EQ' not in DISABLED and all(abs(x - 2) <= H for x in al + ah):
         for s in ((1, -1, 1), (-1, 1, -1)):
             if all(abs(tl[i] - s[i]) <= H and abs(th[i] - s[i]) <= H for i in range(3)): return 'EQ'
     # (D3) worst-corner triple test
@@ -136,12 +141,8 @@ if __name__ == '__main__':
     t0 = time.time()
     counts, fails, deepest, nbox = run(maxdepth)
     dt = time.time() - t0
-    try: commit = subprocess.run(['git', '-C', '/home/user/planks', 'rev-parse', 'HEAD'], capture_output=True, text=True).stdout.strip()
-    except Exception: commit = 'unknown'
-    sha = hashlib.sha256(open(__file__, 'rb').read()).hexdigest()
     print('command: python3 %s %s' % (sys.argv[0], ' '.join(sys.argv[1:])))
     print('parameters: maxdepth=%d, Taylor centre precision 2^-%d, R_lo dyadic precision 2^-40, pi via Machin' % (maxdepth, P))
-    print('python %s; base commit %s; script sha256 %s' % (platform.python_version(), commit, sha))
     print('pi enclosure width < 1e-70: %s' % (PI_HI - PI_LO < Fr(1, 10 ** 70)))
     print('boxes processed %d; discarded by rule: %s; deepest level %d; distinct R_lo values certified %d' % (nbox, counts, deepest, len(R_CACHE)))
     print('runtime %.1f s' % dt)

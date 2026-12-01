@@ -1,5 +1,7 @@
 # EXACT check (Fractions; pi enclosure and sin enclosure from cert_lambda2_three.py) of the numerical constants used in
-# the proof of Lemma CEN (NOTES.md, Section 5).  delta = pi/24.
+# the proof of Lemma CEN (experiments/lambda2_three/NOTES.md, Section 5).  delta = pi/24.
+import os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))   # works also under python3 -I
 from fractions import Fraction as F
 import cert_lambda2_three as C
 pl,ph=C.PI_LO,C.PI_HI
