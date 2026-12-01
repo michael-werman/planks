@@ -1,0 +1,67 @@
+command: cd certificates/lambda2_three_independent && python3 verify_independent.py --max-depth 40 --remove n0 --show 3 --audit 20
+parameters: sanity test: region n0 removed; max depth 40 (modest limit); audit 20 pts/leaf
+date: 2026-12-01 18:30:13 UTC
+python: Python 3.13.18 (cpython)
+base commit: ad90452833d61777563aa71fe44b0fe5a3219fd6 (git rev-parse HEAD); script not yet committed (untracked)
+sha256: 9dff246d2d8107cb098b4f01bd3c36c616214a6525cff1eec0ed9a378790738f  verify_independent.py
+wall time: 2.141 s
+exit status: 1
+--- output (stdout) ---
+python 3.13.18 | mpmath 1.3.0 | backend python
+grid K=32, working precision 256 bits, max depth 40, removed regions: ['n0']
+boxes examined: 34497 (splits 17248, decided leaves 17021, undecided 228)
+maximal depth reached: 40
+  BC          556
+  N+          5
+  N-          5
+  infeasible  3879
+  triple1     2417
+  triple2     2391
+  triple3     2079
+  triple4     2046
+  triple5     1877
+  triple6     1766
+R table: 31 certified entries, 0 decrements after a failed certification
+runtime (B&B loop incl. any audit): 1.2 s
+AUDIT (floating point, diagnostic only): 340420 sampled points in decided leaves, 0 contradict the verdict
+AUDIT (floating point, diagnostic only) of R table: all 31 entries below the float value; max gap (where L>0) <= 1.952 grid units
+UNDECIDED box (units 2^-32): [(Fraction(63, 32), Fraction(2, 1)), (Fraction(63, 32), Fraction(2, 1)), (Fraction(-1, 32), Fraction(0, 1)), (Fraction(-1, 16), Fraction(-1, 32)), (Fraction(-1, 32), Fraction(0, 1))]
+   float diagnostic: centre (a1,a2,t1,t2,t3)=(1.98438, 1.98438, -0.015625, -0.046875, -0.015625) admissible=True best triple slack (float)=0.0672
+UNDECIDED box (units 2^-32): [(Fraction(63, 32), Fraction(2, 1)), (Fraction(63, 32), Fraction(2, 1)), (Fraction(-1, 32), Fraction(0, 1)), (Fraction(-1, 32), Fraction(0, 1)), (Fraction(-1, 32), Fraction(0, 1))]
+   float diagnostic: centre (a1,a2,t1,t2,t3)=(1.98438, 1.98438, -0.015625, -0.015625, -0.015625) admissible=True best triple slack (float)=0.0672
+UNDECIDED box (units 2^-32): [(Fraction(61, 32), Fraction(31, 16)), (Fraction(65, 32), Fraction(33, 16)), (Fraction(-1, 32), Fraction(0, 1)), (Fraction(-1, 32), Fraction(0, 1)), (Fraction(-1, 32), Fraction(0, 1))]
+   float diagnostic: centre (a1,a2,t1,t2,t3)=(1.92188, 2.04688, -0.015625, -0.015625, -0.015625) admissible=True best triple slack (float)=0.0672
+exact-rational re-certification of the 31 table entries (mpmath-free): all proved (0.9 s)
+certified lower bounds L(t) used (t, L as exact dyadics; L <= R(t)):
+   t = -1           L = 0 / 2^32  (~0.0000000000)
+   t = -7/8         L = 2800385375 / 2^32  (~0.6520155293)
+   t = -3/4         L = 4013249213 / 2^32  (~0.9344073974)
+   t = -5/8         L = 4977988724 / 2^32  (~1.1590283187)
+   t = -1/2         L = 5818220706 / 2^32  (~1.3546600719)
+   t = -3/8         L = 6580689455 / 2^32  (~1.5321861615)
+   t = -1/4         L = 7288709148 / 2^32  (~1.6970348423)
+   t = -3/16        L = 7626714102 / 2^32  (~1.7757327533)
+   t = -1/8         L = 7955669568 / 2^32  (~1.8523236662)
+   t = -3/32        L = 8117047951 / 2^32  (~1.8898974990)
+   t = -1/16        L = 8276494025 / 2^32  (~1.9270214310)
+   t = -1/32        L = 8434096207 / 2^32  (~1.9637160485)
+   t = 0            L = 8589934591 / 2^32  (~1.9999999998)
+   t = 1/32         L = 8744081837 / 2^32  (~2.0358902023)
+   t = 1/16         L = 8896603952 / 2^32  (~2.0714020245)
+   t = 3/32         L = 9047560959 / 2^32  (~2.1065494416)
+   t = 1/8          L = 9197007471 / 2^32  (~2.1413451692)
+   t = 3/16         L = 9491563436 / 2^32  (~2.2099268241)
+   t = 1/4          L = 9780618451 / 2^32  (~2.2772276893)
+   t = 3/8          L = 10343322061 / 2^32  (~2.4082423330)
+   t = 1/2          L = 10886847058 / 2^32  (~2.5347916079)
+   t = 5/8          L = 11412311326 / 2^32  (~2.6571357916)
+   t = 3/4          L = 11920358284 / 2^32  (~2.7754246918)
+   t = 7/8          L = 12411245343 / 2^32  (~2.8897182418)
+   t = 1            L = 12884901887 / 2^32  (~2.9999999998)
+   t = 5/4          L = 13778816624 / 2^32  (~3.2081307434)
+   t = 3/2          L = 14596139391 / 2^32  (~3.3984285293)
+   t = 7/4          L = 15327138071 / 2^32  (~3.5686274224)
+   t = 2            L = 15958767236 / 2^32  (~3.7156900475)
+   t = 5/2          L = 16860632339 / 2^32  (~3.9256718799)
+   t = 3            L = 17179869183 / 2^32  (~3.9999999998)
+RESULT: FAIL (undecided boxes at the maximal depth)
