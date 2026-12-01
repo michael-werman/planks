@@ -332,8 +332,8 @@ $\{x:\dist_{\mathcal K}(x,H)\le t\}$ is a plank of relative width $t$: its width
 $2h_{\mathcal K}(u)$ of $\mathcal K$ in the direction $u$. Put
 $\rho_{\mathcal K}(P)=\max_{x\in\mathcal K}\min_{H\in\mathcal H_P}\dist_{\mathcal K}(x,H)$ ($=\infty$ if $\mathcal H_P$
 is empty) and $\lambda_{\mathcal K}(n)=\inf\{\rho_{\mathcal K}(P):P\subset\mathcal K,\ |P|=n\}$, so that
-$\lambda_{\ball^d}=\lambda_d$. Finally let $D_2(\mathcal K)$ be the infimum of $\beta/\alpha$ over linear maps $\Pi:\R^d\to\R^2$ of rank $2$ and $0<\alpha\le\beta$ with $\alpha\ball^2\subset\Pi\mathcal K\subset
-\beta\ball^2$; thus $D_2(\ball^d)=1$.
+$\lambda_{\ball^d}=\lambda_d$. Finally let $D_2(\mathcal K)$ be the infimum of $r_+/r_-$ over linear maps $\Pi:\R^d\to\R^2$ of rank $2$ and $0<r_-\le r_+$ with $r_-\ball^2\subset\Pi\mathcal K\subset
+r_+\ball^2$; thus $D_2(\ball^d)=1$.
 
 \begin{proposition}[Symmetric bodies in their own norm]\label{prop:bodies}
 Let $d\ge2$, $n>d$, and let $\mathcal K\subset\R^d$ be an origin-symmetric convex body. Then $D_2(\mathcal K)\le2$ and
@@ -356,11 +356,11 @@ independence, so $\mathcal H_{AP}=\{AH:H\in\mathcal H_P\}$ and, by the second ex
 $\dist_{A\mathcal K}(Ax,AH)=\dist_{\mathcal K}(x,H)$; as $A$ maps $\mathcal K$ onto $A\mathcal K$,
 $\rho_{A\mathcal K}(AP)=\rho_{\mathcal K}(P)$ and $\lambda_{A\mathcal K}=\lambda_{\mathcal K}$.
 
-\emph{Reduction to a plane.} Fix $\Pi$, $\alpha$, $\beta$ as in the definition of $D_2(\mathcal K)$, and let
+\emph{Reduction to a plane.} Fix $\Pi$, $r_-$, $r_+$ as in the definition of $D_2(\mathcal K)$, and let
 $\pi_2:\R^d\to\R^2$ be the projection to the last two coordinates. Complete the two rows of $\Pi$ to $d$ linearly
 independent linear forms, the rows of some $A\in GL(d)$, those of $\Pi$ last. Then $\pi_2\circ A=\Pi$, so
 $\pi_2(A\mathcal K)=\Pi\mathcal K$; replacing $\mathcal K$ by $A\mathcal K$, we may assume $\Pi=\pi_2$, and put
-$L=\pi_2\mathcal K$, so $\alpha\ball^2\subset L\subset\beta\ball^2$.
+$L=\pi_2\mathcal K$, so $r_-\ball^2\subset L\subset r_+\ball^2$.
 
 \emph{The configuration.} Let $N=p_d(n)$, take $\theta_k$, $b_k$, $\theta_0$ from the proof of Theorem~B and $\tau_k$,
 $\eta$, $y_k(r)$ ($r^2\le1/2$, so $|y_k(r)|\le1$) from Lemma~\ref{lem:B-moment}, and put
@@ -390,17 +390,17 @@ Write $\nu_F=(0,\bar\nu_F)$. As $\ip x{\nu_F}=\ip{\pi_2x}{\bar\nu_F}$ and $h_{\m
 $\rho_*$ is the maximum over $y\in L$ of $\min_F|\ip y{\bar\nu_F}|/h_L(\bar\nu_F)$. The quotient is even in $\bar\nu_F$ (as $L=-L$), so only
 the lines $\R\bar\nu_F$ matter; they are the lines $\R w_F$ turned by $\pi/2$, so their directions mod $\pi$ are $N$
 equally spaced directions. For $y\in L\setminus\{0\}$ and a unit $y^\perp\perp y$, choose $F$ with angle
-$\varphi\le\pi/(2N)$ between $\R\bar\nu_F$ and $\R y^\perp$. Then $|\ip y{\bar\nu_F}|=|y|\sin\varphi\le\beta\sin(\pi/(2N))$,
-while $h_L(\bar\nu_F)\ge\alpha$ as $\alpha\ball^2\subset L$. So $\rho_*\le(\beta/\alpha)\sin(\pi/(2N))$ (trivially at
+$\varphi\le\pi/(2N)$ between $\R\bar\nu_F$ and $\R y^\perp$. Then $|\ip y{\bar\nu_F}|=|y|\sin\varphi\le r_+\sin(\pi/(2N))$,
+while $h_L(\bar\nu_F)\ge r_-$ as $r_-\ball^2\subset L$. So $\rho_*\le(r_+/r_-)\sin(\pi/(2N))$ (trivially at
 $y=0$), and as $\lambda_{\mathcal K}(n)\le\rho_{\mathcal K}(P'_r)$ for every $r$,
-$\lambda_{\mathcal K}(n)\le(\beta/\alpha)\sin(\pi/(2p_d(n)))$; take the infimum over $\Pi$, $\alpha$, $\beta$.
+$\lambda_{\mathcal K}(n)\le(r_+/r_-)\sin(\pi/(2p_d(n)))$; take the infimum over $\Pi$, $r_-$, $r_+$.
 
 \emph{$D_2(\mathcal K)\le2$.} Let $\Pi$ have rank $2$; then $L=\Pi\mathcal K$ is an origin-symmetric convex body in
 $\R^2$. Choose $u,v\in L$ maximising $|\det(u,v)|$, which is positive, and $T\in GL(2)$ with $Tu=e_1$, $Tv=e_2$. As $T$
 multiplies all determinants by $\det T$, $e_1,e_2$ maximise $|\det|$ on $TL$. So for $z\in TL$,
 $|z_1|=|\det(z,e_2)|\le1$ and $|z_2|=|\det(e_1,z)|\le1$, that is, $TL\subset[-1,1]^2\subset\sqrt2\,\ball^2$; and $TL$
-contains $\pm e_1,\pm e_2$, hence their convex hull, which contains $\ball^2/\sqrt2$. So $T\Pi$, $\alpha=1/\sqrt2$ and
-$\beta=\sqrt2$ give $D_2(\mathcal K)\le2$.
+contains $\pm e_1,\pm e_2$, hence their convex hull, which contains $\ball^2/\sqrt2$. So $T\Pi$, $r_-=1/\sqrt2$ and
+$r_+=\sqrt2$ give $D_2(\mathcal K)\le2$.
 
 \emph{Asymptotics.} By $\sin x\le x$, $n^d\lambda_{\mathcal K}(n)\le\pi D_2(\mathcal K)n^d/(2p_d(n))$, and
 $n^d/p_d(n)\to1/\sigma_d$ by Proposition~\ref{prop:B-blowup}(c). Finally $\pi/\sigma_d\le(2\pi+o(1))\,d!\,d\log d$ by
@@ -527,8 +527,8 @@ fixed $d$, random subsets of $\Z_N$ of size about $(d!\,N\log N)^{1/d}$ are addi
 on $d$, and one finite seed suffices.
 
 \begin{proposition}[Random seeds]\label{prop:B-random}
-Let $d\ge3$ and $0<\theta\le\frac14$, and let $n_0,N$ be integers with $\mu:=\binom{n_0}d/N\ge(1+2\theta)\log(2N)$,
-$\mu d^2\le\theta(n_0-d+1)$ and $n_0^2\le N$. Then some $n_0$-subset of $\Z_N$ is a $d$-seed $(n_0,N)$. Consequently
+Let $d\ge3$ and $0<\vartheta\le\frac14$, and let $n_0,N$ be integers with $\mu:=\binom{n_0}d/N\ge(1+2\vartheta)\log(2N)$,
+$\mu d^2\le\vartheta(n_0-d+1)$ and $n_0^2\le N$. Then some $n_0$-subset of $\Z_N$ is a $d$-seed $(n_0,N)$. Consequently
 $\sigma_d\,d!\ge(1+o(1))/(2d\log d)$ as $d\to\infty$.
 \end{proposition}
 
@@ -541,26 +541,26 @@ independent: this is a dependency graph in the sense of~\cite{Janson}. Here $n_0
 $n_0-d+1\ge4\log2\cdot d^2\ge d+1$. Each $T$ meets $\binom{n_0}d-\binom{n_0-d}d-1\le\binom{n_0}d d^2/(n_0-d+1)$ other
 $d$-sets, since
 $\binom{n_0-d}d/\binom{n_0}d=\prod_{i<d}\frac{n_0-d-i}{n_0-i}\ge\bigl(1-\frac d{n_0-d+1}\bigr)^d\ge1-\frac{d^2}{n_0-d+1}$.
-Hence $\delta:=\max_T\sum_{T'\sim T}\Pr(A_{T'})\le\mu d^2/(n_0-d+1)\le\theta$, and the sum $\Delta$ of
+Hence $\delta:=\max_T\sum_{T'\sim T}\Pr(A_{T'})\le\mu d^2/(n_0-d+1)\le\vartheta$, and the sum $\Delta$ of
 $\Pr(A_T\cap A_{T'})$ over the edges $\{T,T'\}$ is at most
-$\frac12\binom{n_0}d\cdot\binom{n_0}d\frac{d^2}{n_0-d+1}\cdot\frac1{N^2}\le\frac{\theta\mu}2$. Suen's inequality in
+$\frac12\binom{n_0}d\cdot\binom{n_0}d\frac{d^2}{n_0-d+1}\cdot\frac1{N^2}\le\frac{\vartheta\mu}2$. Suen's inequality in
 Janson's form~\cite[Theorem~2]{Janson}, in which, as here, $\Delta$ is a sum over unordered pairs of adjacent events,
 gives
-$\Pr(\text{no }A_T)\le\exp(-\mu+\Delta e^{2\delta})\le\exp(-\mu(1-\frac\theta2e^{2\theta}))\le\exp(-\log(2N))=\frac1{2N}$,
-since $e^{2\theta}\le e^{1/2}<1.65$ gives
-$(1+2\theta)(1-\frac\theta2e^{2\theta})\ge(1+2\theta)(1-0.825\theta)=1+1.175\theta-1.65\theta^2\ge1$. By the union
+$\Pr(\text{no }A_T)\le\exp(-\mu+\Delta e^{2\delta})\le\exp(-\mu(1-\frac\vartheta2e^{2\vartheta}))\le\exp(-\log(2N))=\frac1{2N}$,
+since $e^{2\vartheta}\le e^{1/2}<1.65$ gives
+$(1+2\vartheta)(1-\frac\vartheta2e^{2\vartheta})\ge(1+2\vartheta)(1-0.825\vartheta)=1+1.175\vartheta-1.65\vartheta^2\ge1$. By the union
 bound over the $N$ choices of $r$, the probability that some residue is not a sum of $x_i$ over $d$ distinct indices is
 at most $\frac12$, while $\Pr(x_i=x_j\text{ for some }i<j)\le\binom{n_0}2/N<\frac12$. So some outcome has distinct $x_i$
 whose sums of $d$ distinct elements cover $\Z_N$.
 
-For the consequence let $\theta=1/\log d$, so that $\theta\le\frac14$ for $d\ge55$ (the other hypotheses are checked below
+For the consequence let $\vartheta=1/\log d$, so that $\vartheta\le\frac14$ for $d\ge55$ (the other hypotheses are checked below
 for all large $d$), let $n_0=\lceil d^3(\log d)^3\rceil$, and let $N$ be the largest integer with
-$\binom{n_0}d\ge(1+2\theta)N\log(2N)$. As $(1+2\theta)\,11\log22<52\le\binom{n_0}d$, $N\ge11$, so
+$\binom{n_0}d\ge(1+2\vartheta)N\log(2N)$. As $(1+2\vartheta)\,11\log22<52\le\binom{n_0}d$, $N\ge11$, so
 $2N+2\le3N<N\log(2N)\le\binom{n_0}d\le n_0^d/d!\le(\frac{en_0}d)^d$. Also $N\to\infty$, as
 $\binom{n_0}d<\frac32(N+1)\log(2N+2)$ and $\binom{n_0}d\ge(\frac{n_0}d)^d$. By maximality,
-$\mu<(1+2\theta)(1+\frac1N)\log(2N+2)\le(1+o(1))\,d\log\frac{en_0}d=(2+o(1))\,d\log d$, since
+$\mu<(1+2\vartheta)(1+\frac1N)\log(2N+2)\le(1+o(1))\,d\log\frac{en_0}d=(2+o(1))\,d\log d$, since
 $\log\frac{en_0}d\le1+2\log d+3\log\log d+\log(1+d^{-3}(\log d)^{-3})$. So for large $d$,
-$\mu d^2/\theta\le(2+o(1))d^3(\log d)^2\le n_0-d+1$ and $n_0^2\le(\frac{n_0}d)^d/\mu\le\binom{n_0}d/\mu=N$. As $n_0>d$,
+$\mu d^2/\vartheta\le(2+o(1))d^3(\log d)^2\le n_0-d+1$ and $n_0^2\le(\frac{n_0}d)^d/\mu\le\binom{n_0}d/\mu=N$. As $n_0>d$,
 Proposition~\ref{prop:B-blowup}(c) and
 $\binom{n_0}d d!/n_0^d=\prod_{i<d}(1-i/n_0)\ge1-d^2/(2n_0)$ give
 $\sigma_d\,d!\ge N\,d!/n_0^d=\binom{n_0}d\frac{d!}{n_0^d}\big/\mu\ge\bigl(1-\frac{d^2}{2n_0}\bigr)\big/\mu\ge(1+o(1))/(2d\log d)$.
@@ -739,6 +739,12 @@ and $(2a^2-b^2)/6\le1/3$.
 \end{proof}
 
 For a $d$-subset $F$ of $P$ let $X_F$ be its mean height minus $m_0$, and $\mathcal V_F$ the population variance of its heights.
+The term $(m_Ha-m_0)^2$ of $Q_H(m_H)$ is the squared distance from $m_0$ of the height of the point of $H$ nearest the
+centre, and it cannot be bounded hyperplane by hyperplane. The next identity bounds its total instead: over all
+$d$-subsets, the squared deviations of the mean heights from $m_0$ add up to a fixed fraction of the variances of the
+heights within the subsets. A subset spanning $H$ has height variance at most $b^2\le2\kappa_H$, as a hyperplane
+whose points have different heights must be tilted, and the tilt budget \eqref{eq:tilt} pays for this
+(Lemma~\ref{lem:sumQ}).
 
 \begin{lemma}[Variance identity]\label{lem:variance}
 With sums over all $d$-subsets $F$ of $P$,
@@ -802,10 +808,10 @@ Let $d\ge4$. For $|s|<1$, $\bar Q_H(s)\le Q_H(s)+\Errt_H$, where
 \end{lemma}
 
 \begin{proof}
-On $\{|s| < r\}$ let $\tilde c = sa/r^2$, $U = \widetilde Q_H(s/r)$ and $\omega = a/r \in [0, 1]$, so the random variable in
-the definition of $\bar Q_H(s)$ is $r^{-1}U\Aone\{|s|<r\}$. First, $U \le (1+|m_0|)^2$. Indeed $|\tilde c| = (|s|/r)\omega
-\le \omega$ and $\beta b^2/r^2 = 1 - \omega^2$, so, using $1-s^2/r^2\le1$, $U \le (\omega + |m_0|)^2 + (1 - \omega^2)/2$,
-which is nondecreasing in $\omega\in[0,1]$ and equals $(1+|m_0|)^2$ at $\omega=1$. Second,
+On $\{|s| < r\}$ let $\tilde c = sa/r^2$, $U = \widetilde Q_H(s/r)$ and $\hat a = a/r \in [0, 1]$, so the random variable in
+the definition of $\bar Q_H(s)$ is $r^{-1}U\Aone\{|s|<r\}$. First, $U \le (1+|m_0|)^2$. Indeed $|\tilde c| = (|s|/r)\hat a
+\le \hat a$ and $\beta b^2/r^2 = 1 - \hat a^2$, so, using $1-s^2/r^2\le1$, $U \le (\hat a + |m_0|)^2 + (1 - \hat a^2)/2$,
+which is nondecreasing in $\hat a\in[0,1]$ and equals $(1+|m_0|)^2$ at $\hat a=1$. Second,
 $U \le Q_H(s) + 2(1 + |m_0|)(1 - r^2)$. Indeed $(\tilde c - m_0)^2 - (sa - m_0)^2 = (\tilde c - sa)(\tilde c + sa - 2m_0)$
 with $|\tilde c - sa| = |\tilde c|(1 - r^2) \le 1 - r^2$ and $|\tilde c + sa - 2m_0| \le 2(1 + |m_0|)$; and
 $(1 - s^2/r^2)\beta b^2/(2r^2) \le (1 - s^2)b^2/2$, as $\beta \le r^2 \le 1$. So on $\{|s|<r\}$, as $r\le1$,
@@ -833,6 +839,11 @@ $W' = -(2k_d + 1)J \le 0$ (the other terms cancel), and $W(a) \to 0$ as $a \to 1
 $W$ is continuous and nonincreasing on $[0,1)$ with limit $0$, $W \ge 0$, so $\varphi' \le 0$ and
 $\varphi(a) \le \varphi(0) = C_d - 1$.
 \end{proof}
+
+An elementary argument gives a slightly weaker bound: as $1-r^2=(1-\beta)b^2$, $b^2=(1-a)(1+a)$ and
+$r\ge\max(a,\sqrt\beta)$, we have $(1-r)/r=(1-\beta)b^2/(r(1+r))\le(1-a)(\beta^{-1/2}-\beta^{1/2})$, and
+$\E\beta^{1/2}=k_d\,\mathrm B(\frac32,k_d)=C_d/(d-2)$; so $\E[r^{-1}]-1\le C_d\frac{d-3}{d-2}\,\kappa_H$. This exceeds
+$(C_d-1)\kappa_H$ when $\kappa_H>0$, as $C_d\le\sqrt{\pi(d-2)/2}<d-2$ for $d\ge4$ by \eqref{eq:A-Cd}, and would lower $q_d$ (numerically by $4$--$7\%$ for $4\le d\le100$).
 
 \begin{lemma}[The error term]\label{lem:Err}
 Let $d\ge4$. For every $H\in\mathcal H_P$ and $|s|<1$,
@@ -960,16 +971,16 @@ of $P_+=\{p\in P:t(p)>0\}$. Distinct hyperplanes need distinct $d$-subsets, so t
 with $\Sigma_H\cap Z_+\ne\emptyset$, where $n_+=|P_+|$.
 
 So \eqref{eq:ball-cyl} gives $2\eps\binom{n_+}d/(w_0c_0)\ge1-\eta_0f_B$, and as $\eps\le(1+\eta_0)/K$,
-$\binom{n_+}d\ge\beta_0K$ with $\beta_0=w_0c_0(1-\eta_0f_B)/(2(1+\eta_0))$. The same argument with $Z_-=-Z_+$ (same $v$
+$\binom{n_+}d\ge\gamma_0K$ with $\gamma_0=w_0c_0(1-\eta_0f_B)/(2(1+\eta_0))$. The same argument with $Z_-=-Z_+$ (same $v$
 and orientation: for shallow $H$ meeting $Z_-$, $m_H\le-c_0t_0+s_0r_1+\eps<-\sin\psi_H$, while
-$\ip x{u_H}\ge-\sin\psi_H$ if $x\in\ball^d$ and $t(x)\ge0$) gives $\binom{n_-}d\ge\beta_0K$ with
-$n_-=|\{p\in P:t(p)<0\}|$. As $n_++n_-\le n$ and $\binom md/\binom nd\le(m/n)^d$, we get $n_\pm\ge\beta_0^{1/d}n$, so
-$2\beta_0^{1/d}\le1$. But $\beta_0>2^{-12}\ge2^{-d}$, a contradiction; so $K\eps>1+\eta_0$ for every $P$.
+$\ip x{u_H}\ge-\sin\psi_H$ if $x\in\ball^d$ and $t(x)\ge0$) gives $\binom{n_-}d\ge\gamma_0K$ with
+$n_-=|\{p\in P:t(p)<0\}|$. As $n_++n_-\le n$ and $\binom md/\binom nd\le(m/n)^d$, we get $n_\pm\ge\gamma_0^{1/d}n$, so
+$2\gamma_0^{1/d}\le1$. But $\gamma_0>2^{-12}\ge2^{-d}$, a contradiction; so $K\eps>1+\eta_0$ for every $P$.
 
 The numerical conditions are checked by hand, using $433/500\le c_0\le8661/10000$, as
 $(433/500)^2<3/4<(8661/10000)^2$: $(t_0+w_0)^2+r_1^2=0.9881\le1$;
 $c_0t_0-s_0(1+r_1)\ge397/5000>51/700=(1+\eta_0)/14$; $f_B=5/(1-c_0)\le50000/1339$, so $\eta_0f_B\le1000/1339<1$; and
-$\beta_0\ge\frac{433}{50000}\cdot\frac{339}{1339}\cdot\frac{25}{51}=\frac{48929}{45526000}>2^{-12}$.
+$\gamma_0\ge\frac{433}{50000}\cdot\frac{339}{1339}\cdot\frac{25}{51}=\frac{48929}{45526000}>2^{-12}$.
 \end{proof}
 
 Optimising $t_0,w_0,r_1,s_0$ (floating point) gives about $0.036$ in place of $\frac1{50}$ as $d\to\infty$, which we
@@ -1013,15 +1024,15 @@ radius at most $\eps$), then $k\,[\arccos(\delta-\eps)-\arccos(\delta+\eps)]\ge\
 
 \begin{proof}
 Write a slab as $\{x:|\ip xu-m|\le\eps\}$ with $|u|=1$ and, changing the sign of $(u,m)$ if needed, $0\le m\le\delta$. As
-$m\pm\eps\in(-1,1)$, $\alpha=\arccos(m+\eps)$ and $\beta=\arccos(m-\eps)$ lie in $(0,\pi)$, and the slab meets
-$\Sph^{d-1}$ in $\{x:\alpha\le\angle(x,u)\le\beta\}$. Here $\beta-\alpha=f(m)$ with
+$m\pm\eps\in(-1,1)$, $\phi_-=\arccos(m+\eps)$ and $\phi_+=\arccos(m-\eps)$ lie in $(0,\pi)$, and the slab meets
+$\Sph^{d-1}$ in $\{x:\phi_-\le\angle(x,u)\le\phi_+\}$. Here $\phi_+-\phi_-=f(m)$ with
 $f(\mu)=\arccos(\mu-\eps)-\arccos(\mu+\eps)$, and
 $f'(\mu)=(1-(\mu+\eps)^2)^{-1/2}-(1-(\mu-\eps)^2)^{-1/2}\ge0$ on $[0,\delta]$, as $|\mu+\eps|\ge|\mu-\eps|$; so
-$\beta-\alpha\le w:=f(\delta)$. For $d=2$ the slab meets the circle in two arcs of length at most $w$, so $2kw\ge2\pi$. In
-general, for $\theta_0=(\alpha+\beta)/2$ and $H=\{\ip xu=\cos\theta_0\}$ the geodesic distance from $x\in\Sph^{d-1}$ to
-$\Sph^{d-1}\cap H$ is $|\angle(x,u)-\theta_0|$ (triangle inequality for angles, with equality on a great circle through
-$u$ and $x$). So the slab meets $\Sph^{d-1}$ in a spherical segment of width $\beta-\alpha\le w$, the closed geodesic
-$(\beta-\alpha)/2$-neighbourhood of $\Sph^{d-1}\cap H$~\cite[Definition~1.14]{GKP}. Segments covering
+$\phi_+-\phi_-\le w:=f(\delta)$. For $d=2$ the slab meets the circle in two arcs of length at most $w$, so $2kw\ge2\pi$. In
+general, for $\phi_0=(\phi_-+\phi_+)/2$ and $H=\{\ip xu=\cos\phi_0\}$ the geodesic distance from $x\in\Sph^{d-1}$ to
+$\Sph^{d-1}\cap H$ is $|\angle(x,u)-\phi_0|$ (triangle inequality for angles, with equality on a great circle through
+$u$ and $x$). So the slab meets $\Sph^{d-1}$ in a spherical segment of width $\phi_+-\phi_-\le w$, the closed geodesic
+$(\phi_+-\phi_-)/2$-neighbourhood of $\Sph^{d-1}\cap H$~\cite[Definition~1.14]{GKP}. Segments covering
 $\Sph^{d-1}$ have total width at least $\pi$~\cite[Corollary~1.15]{GKP}, so $kw\ge\pi$.
 \end{proof}
 
@@ -1461,32 +1472,32 @@ $q_5=4/(41+\sqrt{1561})>0.04968$.
 \end{proposition}
 
 \begin{proof}
-Put $\xi=\sqrt{d-2}$, $\theta=\frac{d-3}{d-1}$ and $\kappa=\sqrt{\pi/2}<1.2534$; as $\Lambda_d$ depends only on $|m|$, let
+Put $\xi=\sqrt{d-2}$ and $\omega=\frac{d-3}{d-1}$; as $\Lambda_d$ depends only on $|m|$, let
 $m\in[0,1]$. As $\Lambda_d\ge A_d>0$ there, $q_d\ge q$ whenever $1/3+m^2-q\Lambda_d(m)\ge0$ on $[0,1]$. With $y=(d-2)/2$,
 log-convexity of $\Gamma$ gives $\Gamma(y+\frac12)\le\Gamma(y)^{1/2}\Gamma(y+1)^{1/2}=\sqrt y\,\Gamma(y)$, so
 \begin{equation}\label{eq:A-Cd}
-C_d\le\sqrt{\pi y}=\kappa\xi\qquad(d\ge3).
+C_d\le\sqrt{\pi y}=\sqrt{\pi/2}\,\xi\qquad(d\ge3).
 \end{equation}
 
 \emph{$d=4,5$.} Here $C_4=\pi/2$ and $C_5=2$, so $\Lambda_4(m)=xm^2+(2x+\frac43)m+5+x$ with $x=\frac\pi2-1$, and
-$\Lambda_5(m)=m^2+4m+\frac{13}2$. Let $\Lambda(m)=\alpha m^2+\beta m+\gamma$ be one of these, and
-$\Psi_q(m)=1/3+m^2-q\Lambda(m)$. For $0\le q<1/\alpha$, $\Psi_q>0$ on $\R$ if and only if
-$D(q)=\beta^2q^2-4(1-\alpha q)(\frac13-\gamma q)<0$. As $D(0)=-\frac43$, this holds for $0\le q<q_*$, $q_*$ the least
-positive root of $D$ (below $1/\alpha$ in both cases), and $\Psi_{q_*}$ has the double root $m_*=\beta q_*/(2(1-\alpha q_*))$; if $m_*\in[0,1]$, then
+$\Lambda_5(m)=m^2+4m+\frac{13}2$. Let $\Lambda(m)=a_2m^2+a_1m+a_0$ be one of these, and
+$\Psi_q(m)=1/3+m^2-q\Lambda(m)$. For $0\le q<1/a_2$, $\Psi_q>0$ on $\R$ if and only if
+$D(q)=a_1^2q^2-4(1-a_2q)(\frac13-a_0q)<0$. As $D(0)=-\frac43$, this holds for $0\le q<q_*$, $q_*$ the least
+positive root of $D$ (below $1/a_2$ in both cases), and $\Psi_{q_*}$ has the double root $m_*=a_1q_*/(2(1-a_2q_*))$; if $m_*\in[0,1]$, then
 $q_d=q_*$. For $d=5$, $D(q)=-\frac23(15q^2-41q+2)$, so $q_*=4/(41+\sqrt{1561})$ and $m_*\approx0.105$ (in both cases $0<m_*<4\cdot0.06/(2\cdot0.9)<1$). For $d=4$,
 $-D(q)=(\frac{22\pi}3-\frac{148}9)q^2-\frac{44+8\pi}3q+\frac43$, whose least root is the stated value, with
 $m_*\approx0.075$. As $\pi<3.1416$, $(511+66\pi+12\pi^2)/3<278.93<16.7012^2$, so $q_4>2/33.9844>0.05885$; and
 $\sqrt{1561}<39.51$ gives $q_5>4/80.51>0.04968$. Both exceed $0.08/\xi$, which is below $0.0566$ and $0.0462$.
 
 \emph{$d\ge5$.} Let $c=0.08$ and $u=1+m\in[1,2]$, so that $1/3+m^2=u^2-2u+\frac43$ and
-$\Lambda_d(m)=(C_d-1)u^2+4\theta u+A_d$. By \eqref{eq:A-Cd}, and then minimising the first bracket over $u\in\R$ and
-maximising $4\theta u-u^2$ at $u=2\theta$,
+$\Lambda_d(m)=(C_d-1)u^2+4\omega u+A_d$. By \eqref{eq:A-Cd}, and then minimising the first bracket over $u\in\R$ and
+maximising $4\omega u-u^2$ at $u=2\omega$,
 \[
-\xi\bigl(\tfrac13+m^2\bigr)-c\Lambda_d(m)\ \ge\ \xi\bigl((1-c\kappa)u^2-2u+\tfrac43\bigr)-c\bigl(4\theta u-u^2+A_d\bigr)
-\ \ge\ \xi\Bigl(\frac43-\frac1{1-c\kappa}\Bigr)-c\bigl(4\theta^2+A_d\bigr).
+\xi\bigl(\tfrac13+m^2\bigr)-c\Lambda_d(m)\ \ge\ \xi\bigl((1-c\sqrt{\pi/2})u^2-2u+\tfrac43\bigr)-c\bigl(4\omega u-u^2+A_d\bigr)
+\ \ge\ \xi\Bigl(\frac43-\frac1{1-c\sqrt{\pi/2}}\Bigr)-c\bigl(4\omega^2+A_d\bigr).
 \]
-Here $1-c\kappa>0.8997$, so $\frac43-\frac1{1-c\kappa}>0.2218=2.7725\,c$; and with $t=\frac1{d-1}\le\frac14$,
-$4\theta^2+A_d=7-14t+16t^2\le7-10t=7-10/(\xi^2+1)$. So $q_d\ge c/\xi$ follows from $2.7725\,\xi+10/(\xi^2+1)\ge7$ for
+Here $1-c\sqrt{\pi/2}>0.8997$, as $\sqrt{\pi/2}<1.2534$, so $\frac43-\frac1{1-c\sqrt{\pi/2}}>0.2218=2.7725\,c$; and with $t=\frac1{d-1}\le\frac14$,
+$4\omega^2+A_d=7-14t+16t^2\le7-10t=7-10/(\xi^2+1)$. So $q_d\ge c/\xi$ follows from $2.7725\,\xi+10/(\xi^2+1)\ge7$ for
 $\xi\ge\sqrt3$. This holds at $\xi=\sqrt3$ ($4.80+2.5$), and the left side increases for $\xi\ge\sqrt3$: its derivative
 is $2.7725-20\xi/(\xi^2+1)^2$, and $\xi/(\xi^2+1)^2$ decreases for $\xi^2\ge1/3$, from $\sqrt3/16<0.11$ at $\sqrt3$, so the derivative exceeds $2.7725-2.2>0$.
 
