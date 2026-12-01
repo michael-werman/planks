@@ -63,3 +63,35 @@ Prior art (literature agent): C. Sandor, Random B_h sets and additive bases in Z
 sharp threshold for random h-bases of Z_n in the Bernoulli model, |A|^h/h! ~ n log n, for FIXED h (no explicit
 h-dependence; Brun's sieve + Janson). Yadin, Israel J. Math. 174 (2009) (h = 2, Suen). Bogart-Morales arXiv:2411.13767
 (h ~ log q). No statement found combining random seeds with a blow-up, uniformly in d.
+
+## Sharpening (2026-12-01; refereed: accept with fixes, fixes applied): sigma_d d! >= (1+o(1))/(2 d log d)
+
+Lemma A. Let d >= 3, 0 < theta <= 1/4, and m, N integers with
+ (i) mu := C(m,d)/N >= (1 + 2 theta) log(2N),  (ii) mu d^2 <= theta (m - d + 1),  (iii) m^2 <= N.
+Then some m-subset of Z_N is a d-seed.
+Proof: as Claim R with general theta (here m >= 2d: by (i) mu >= log 2, so by (ii) m - d + 1 >= 4 log 2 d^2 >= d):
+delta <= theta, Delta <= theta mu/2, so P(r missed) <= exp(-mu (1 - theta e^{2theta}/2)) <= exp(-log 2N) = 1/(2N), since
+e^{2theta} <= e^{1/2} < 1.65 gives (1 + 2theta)(1 - theta e^{2theta}/2) >= 1 + 1.175 theta - 1.65 theta^2 >= 1 on (0, 1/4].
+Union over residues <= 1/2; collisions < m^2/(2N) <= 1/2. □
+
+Consequence A. theta = 1/log d (d >= 55), m = ceil(d^3 (log d)^3), N the largest integer with C(m,d) >= (1 + 2theta) N log(2N).
+- 2N + 2 <= C(m,d) <= (em/d)^d: (1+2theta) 11 log 22 <= 1.5 * 34.01 < 52 <= C(m,d), so N >= 11, log(2N) > 3 and
+  C(m,d) >= 3N >= 2N + 2; and C(m,d) <= m^d/d! <= (em/d)^d.
+- N -> oo, since C(m,d) < 1.5 (N+1) log(2N+2) and C(m,d) >= (m/d)^d -> oo.
+- mu < (1+2theta)(1+1/N) log(2N+2) <= (1+o(1)) d log(em/d), and log(em/d) <= 1 + 2 log d + 3 log log d + log(1 + d^{-3}(log d)^{-3})
+  = (2 + o(1)) log d; so mu <= (2 + o(1)) d log d.
+- (ii) holds for large d (referee, exact/interval arithmetic: fails for 55 <= d <= 97, holds for d = 98, 99, 100, 150, ...,
+  2000); (iii) holds for large d.
+- sigma_d d! >= (1 - d^2/(2m))/mu >= (1 + o(1))/(2 d log d); explicitly
+  sigma_d d! >= (1 - d^2/(2m)) / [(1+2theta)(1+1/N) d log(em/d)].
+Hence limsup_n n^d lambda_d(n) <= (pi + o(1)) d! d log d (Paper I currently states 2 pi, from (1+o(1))/(4 d log d)).
+The o(1) is slow: N d!/m^d * 2 d log d = 0.41, 0.44, 0.50, 0.52, 0.54 at d = 55, 100, 500, 1000, 2000 (floating point).
+
+Limit of the method. Suen-type inequalities need delta ~ mu d^2/m small, i.e. m >> d^3 log d. Reaching
+(1+o(1))/(d log d) would need a Poisson approximation for seeds of size m ~ d^{2+o(1)} (numerically the Poisson heuristic
+holds there; no proof). Random seeds cannot beat 1/(d log d): coverage needs mu >= ln N ~ d ln(m/d), and m >> d^2 is
+forced by the blow-up loss prod(1 - i/m).
+
+## (b) structured seeds (2026-12-01): see experiments/structured_seeds/
+Multiplicative subgroups beat random sets by 1.5-1.9x but also lose a logarithm (heuristic: a multiplier group G reduces
+ln N to ln(N/|G|) >= ln(N/m), a factor about d/(d-1)). No construction found that removes the logarithm.

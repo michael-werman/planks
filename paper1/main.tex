@@ -29,8 +29,8 @@ limiting density of such restricted bases. A blow-up of finite seeds gives $\sig
 $k$-element bases of order $2$ of cyclic groups $\Z_m$ with $m\ge(7/18-o(1))k^2$. Bang's plank theorem gives
 $\lambda_d(n)\ge1/\binom nd$; for $n>d$ we show $\lambda_d(n)\ge(1+c_d)/\binom nd$ and $\liminf n^d\lambda_d(n)\ge
 d!\,(1+q_d)$, where our method gives $q_2=1/15$, $q_3=1/12$ and $c_d\sim q_d\sim1/(2\sqrt{2\pi d})$. Random finite seeds
-give $\sigma_d\,d!\ge(1+o(1))/(4d\log d)$, so that in every dimension the constant is $d!$ up to a polynomial factor:
-$d!\le\liminf n^d\lambda_d(n)\le\limsup n^d\lambda_d(n)\le(2\pi+o(1))\,d!\,d\log d$ as $d\to\infty$. In the plane
+give $\sigma_d\,d!\ge(1+o(1))/(2d\log d)$, so that in every dimension the constant is $d!$ up to a polynomial factor:
+$d!\le\liminf n^d\lambda_d(n)\le\limsup n^d\lambda_d(n)\le(\pi+o(1))\,d!\,d\log d$ as $d\to\infty$. In the plane
 $32/15\le\liminf n^2\lambda_2(n)\le\limsup n^2\lambda_2(n)\le9\pi/7$. Configurations whose spanned hyperplanes all pass
 within $o(1)$ of the centre, as ours can, have covering radius at least $(\pi/2-o(1))\,d!/n^d$. For $j$-flats spanned by
 $n$ points in a compact set with nonempty interior the optimal order is $n^{-(j+1)/(d-j)}$; a companion paper shows that
@@ -142,10 +142,11 @@ Corollary~\ref{cor:main} differ by factors of about $1.9$, $2.5$, $3.8$, $5.6$ f
 (Table~\ref{tab:bounds}). In every dimension the gap is only polynomial in $d$.
 
 \begin{corollary}\label{cor:dlogd}
-As $d\to\infty$, $d!\,(1+q_d)\le\liminf_{n\to\infty}n^d\lambda_d(n)\le\limsup_{n\to\infty}n^d\lambda_d(n)\le(2\pi+o(1))\,d!\,d\log d$.
+For every $d\ge2$, $\liminf_{n\to\infty}n^d\lambda_d(n)\ge d!\,(1+q_d)$; and as $d\to\infty$,
+\[\limsup_{n\to\infty}n^d\lambda_d(n)\le(\pi+o(1))\,d!\,d\log d.\]
 \end{corollary}
 
-This follows from Theorem~A, Corollary~\ref{cor:main} and Proposition~\ref{prop:B-random}, which bounds $\sigma_d$ below by
+The first part is Theorem~A; the second follows from $\limsup n^d\lambda_d(n)\le\pi/(2\sigma_d)$ (Corollary~\ref{cor:main}) and Proposition~\ref{prop:B-random}, which bounds $\sigma_d$ below by
 a random finite seed and Suen's inequality; the general bound of Corollary~\ref{cor:main} only gives $d!\,e^{d+O(\log d)}$,
 and products of seeds (Proposition~\ref{prop:B-product}) $d!\,e^{\gamma d+O(\log d)}$ with $\gamma=1-\frac15\log\frac{111}{16}\approx0.613$. Whether the constant is $\Theta(d!)$
 is open (Problem~\ref{op:sigma}).
@@ -534,40 +535,47 @@ $(d!\,N\log N)^{1/d}$ are additive $d$-bases with high probability (S\'andor~\ci
 necessarily distinct); we need a version with explicit dependence on $d$, and one finite seed suffices.
 
 \begin{proposition}[Random seeds]\label{prop:B-random}
-Let $d\ge3$, and let $m,N$ be integers with $\mu:=\binom md/N\ge2\log N$, $4\mu d^2\le m-d+1$ and $m^2\le N$. Then some
-$m$-subset of $\Z_N$ is a $d$-seed $(m,N)$. Consequently $\sigma_d\,d!\ge(1+o(1))/(4d\log d)$ as $d\to\infty$.
+Let $d\ge3$ and $0<\theta\le\frac14$, and let $m,N$ be integers with $\mu:=\binom md/N\ge(1+2\theta)\log(2N)$,
+$\mu d^2\le\theta(m-d+1)$ and $m^2\le N$. Then some $m$-subset of $\Z_N$ is a $d$-seed $(m,N)$. Consequently
+$\sigma_d\,d!\ge(1+o(1))/(2d\log d)$ as $d\to\infty$.
 \end{proposition}
 
 \begin{proof}
 Let $x_1,\dots,x_m$ be independent and uniform in $\Z_N$, fix $r\in\Z_N$, and for each $d$-subset $T\subseteq[m]$ let
 $A_T$ be the event $\sum_{i\in T}x_i=r$. Then $\Pr(A_T)=1/N$, and for $T\ne T'$ conditioning on $(x_j)_{j\ne i}$ for some
-$i\in T\setminus T'$ gives $\Pr(A_T\cap A_{T'})=1/N^2$. Join $T\ne T'$ if $T\cap T'\ne\emptyset$. If two families of
+$i\in T\setminus T'$ gives $\Pr(A_T\cap A_{T'})=1/N^2$. Join $T\ne T'$ if $T\cap T'\ne\emptyset$. If two disjoint families of
 $d$-sets have no edge between them, the unions of their members are disjoint, so the two families of events are
-independent; thus this is a dependency graph in the sense of~\cite{Janson}. Each $T$ meets
-$\binom md-\binom{m-d}d-1\le\binom md d^2/(m-d+1)$ other $d$-sets, as $\binom{m-d}d/\binom md=\prod_{i<d}\frac{m-d-i}{m-i}\ge
-\bigl(1-\frac d{m-d+1}\bigr)^d\ge1-\frac{d^2}{m-d+1}$ (here $m\ge2d$, as $m-d+1\ge4\mu d^2$). Hence
-$\delta:=\max_T\sum_{T'\sim T}\Pr(A_{T'})\le\mu d^2/(m-d+1)\le\frac14$, and the sum $\Delta$ of $\Pr(A_T\cap A_{T'})$ over
-the edges $\{T,T'\}$ is at most $\frac12\binom md\cdot\binom md\frac{d^2}{m-d+1}\cdot\frac1{N^2}\le\frac\mu8$. Suen's
+independent; thus this is a dependency graph in the sense of~\cite{Janson}. Here $m\ge2d$, as $\mu\ge\log2$ and so
+$m-d+1\ge4\log2\cdot d^2\ge d+1$. Each $T$ meets $\binom md-\binom{m-d}d-1\le\binom md d^2/(m-d+1)$ other $d$-sets, as
+$\binom{m-d}d/\binom md=\prod_{i<d}\frac{m-d-i}{m-i}\ge\bigl(1-\frac d{m-d+1}\bigr)^d\ge1-\frac{d^2}{m-d+1}$. Hence
+$\delta:=\max_T\sum_{T'\sim T}\Pr(A_{T'})\le\mu d^2/(m-d+1)\le\theta$, and the sum $\Delta$ of $\Pr(A_T\cap A_{T'})$ over
+the edges $\{T,T'\}$ is at most $\frac12\binom md\cdot\binom md\frac{d^2}{m-d+1}\cdot\frac1{N^2}\le\frac{\theta\mu}2$. Suen's
 inequality in Janson's form \cite[Theorem~2]{Janson} gives
-$\Pr(\text{no }A_T)\le\exp(-\mu+\Delta e^{2\delta})\le\exp(-\mu(1-e^{1/2}/8))\le N^{-2\cdot0.79}$. So the probability that some
-residue is not a sum of $x_i$ over $d$ distinct indices is at most $N^{-0.58}<\frac12$ (as $N\ge m^2\ge9$), and
+$\Pr(\text{no }A_T)\le\exp(-\mu+\Delta e^{2\delta})\le\exp(-\mu(1-\frac\theta2e^{2\theta}))\le\exp(-\log(2N))=\frac1{2N}$, since
+$e^{2\theta}\le e^{1/2}<1.65$ gives $(1+2\theta)(1-\frac\theta2e^{2\theta})\ge(1+2\theta)(1-0.825\theta)=1+1.175\theta-1.65\theta^2\ge1$.
+By the union bound over the $N$ choices of $r$, the probability that some residue is not a sum of $x_i$ over $d$ distinct indices is at most $\frac12$, while
 $\Pr(x_i=x_j\text{ for some }i<j)\le\binom m2/N<\frac12$. Some outcome therefore has distinct $x_i$ whose sums of $d$
 distinct elements cover $\Z_N$.
 
-For the consequence let $m=\lceil64d^3\log d\rceil$ and let $N$ be the largest integer with $\binom md\ge2N\log N$. Then
-$\mu\ge2\log N$, and by maximality $\mu<2(1+\frac1N)\log(N+1)\le2(1+o(1))\,d\log\frac{em}d=(4+o(1))\,d\log d$, as
-$N+1\le2N\log N\le\binom md\le(\frac{em}d)^d$ (for $N\ge3$) and $\log\frac{em}d=(2+o(1))\log d$. So $4\mu d^2\le(16+o(1))d^3\log d\le m-d+1$
-and $m^2\le(\frac md)^d/\mu\le\binom md/\mu=N$ for large $d$, and, as $m>d$, by Proposition~\ref{prop:B-blowup}(c)
-$\sigma_d\,d!\ge N\,d!/m^d=\binom md\frac{d!}{m^d}\big/\mu\ge\bigl(1-\frac{d^2}{2m}\bigr)\big/\mu\ge(1+o(1))/(4d\log d)$, using
+For the consequence let $\theta=1/\log d$ ($d\ge55$, so that $\theta\le\frac14$), $m=\lceil d^3(\log d)^3\rceil$, and let $N$ be the largest integer with
+$\binom md\ge(1+2\theta)N\log(2N)$. As $(1+2\theta)\,11\log22<52\le\binom md$, $N\ge11$, so
+$2N+2\le3N<N\log(2N)\le\binom md\le m^d/d!\le(\frac{em}d)^d$; and $N\to\infty$, as
+$\binom md<\frac32(N+1)\log(2N+2)$ and $\binom md\ge(\frac md)^d$. By maximality
+$\mu<(1+2\theta)(1+\frac1N)\log(2N+2)\le(1+o(1))\,d\log\frac{em}d=(2+o(1))\,d\log d$, as
+$\log\frac{em}d\le1+2\log d+3\log\log d+\log(1+d^{-3}(\log d)^{-3})$. So for large $d$, $\mu d^2/\theta\le(2+o(1))d^3(\log d)^2\le m-d+1$ and
+$m^2\le(\frac md)^d/\mu\le\binom md/\mu=N$, and, as $m>d$, by Proposition~\ref{prop:B-blowup}(c)
+$\sigma_d\,d!\ge N\,d!/m^d=\binom md\frac{d!}{m^d}\big/\mu\ge\bigl(1-\frac{d^2}{2m}\bigr)\big/\mu\ge(1+o(1))/(2d\log d)$, using
 $\binom md d!/m^d=\prod_{i<d}(1-i/m)\ge1-d^2/(2m)$.
 \end{proof}
 
-For small $d$ the seeds of Table~\ref{tab:bounds} and Proposition~\ref{prop:B-product} are far better: the $o(1)$ above
-converges slowly.
-% Referee (2026-12-01, accept with fixes; numerics floating point): the hypotheses of the first part hold with
-% m = ceil(64 d^3 log d) for every d >= 3 (checked exactly for d = 3,5,10,20,40,80); exact covering tests of random sets
-% (DP over Z_N): with mu = 2 log N all sets covered, e.g. d = 3, m = 1147, N = 7893667 (3 of 3). Details:
-% experiments/random_seeds/NOTES.md.
+For small $d$ the seeds of Table~\ref{tab:bounds} and Proposition~\ref{prop:B-product} give better bounds than
+Proposition~\ref{prop:B-random} with any admissible $\theta$ and $m$ (Proposition~\ref{prop:B-product} alone for $d\le8$, by a
+floating-point comparison), and the $o(1)$ above converges slowly.
+% Referees (2026-12-01, accept with fixes): first version (theta = 1/4) and sharpened version (theta = 1/log d).
+% Referee numerics (exact/interval arithmetic, not in the repository's certificates): with theta = 1/log d and
+% m = ceil(d^3 (log d)^3), the hypotheses hold for d = 98, 99, 100, 150, 200, 500, 1000, 2000 and fail for 55 <= d <= 97;
+% N d!/m^d * 2 d log d = 0.44 (d = 100), 0.54 (d = 2000). Random sets with mu = 2 log N covered Z_N in all exact tests
+% (e.g. d = 3, m = 1147, N = 7893667). Details: experiments/random_seeds/NOTES.md.
 
 \begin{proof}[Proof of Corollary~\ref{cor:main}]
 By Theorem~B and $\sin x\le x$, $n^d\lambda_d(n)\le\pi n^d/(2p_d(n))$ for $n>d$. By
@@ -1161,7 +1169,7 @@ $18/5<9\pi/7$ for the disc, with asymptotically parallel hyperplanes; can such c
 \item\label{op:small} Is $\lambda_2(3)=1/2$, and is $\lambda_2(4)=1/\sqrt{10+4\sqrt2}\approx0.25272$?
 Proposition~\ref{prop:A-quant} gives only $\lambda_2(3)>0.3511$ and $\lambda_2(4)>0.1770$ (Section~\ref{sec:comp}(ii)).
 \item\label{op:sigma} Determine $\sigma_d$. We know $7/18\le\sigma_2\le1/2$, $19/200\le\sigma_3\le1/6$, and in general
-$(1+o(1))/(4d\log d)\le\sigma_d\,d!\le1$ (Proposition~\ref{prop:B-random}). Is $\sigma_d\,d!$ bounded away from $0$? Then,
+$(1+o(1))/(2d\log d)\le\sigma_d\,d!\le1$ (Proposition~\ref{prop:B-random}). Is $\sigma_d\,d!$ bounded away from $0$? Then,
 with Theorem~A, $\limsup n^d\lambda_d(n)=\Theta(d!)$. For linear covering codes over $\mathbb F_2$, where products of
 Hamming codes play the role of Proposition~\ref{prop:B-product}, the analogous question is open \cite[Problem~40]{Green}. The upper bounds come only from $p_d(n)\le\binom nd$, which for $d=2$ is strict for
 $n\ge5$ (\cite[Theorem~5]{GS}; Haanp\"a\"a \cite[Theorem~2.1]{Haanpaa} for all abelian groups) but gives nothing
