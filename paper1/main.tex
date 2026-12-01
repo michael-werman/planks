@@ -29,7 +29,7 @@ $\Z_N$, gives $\lambda_d(n)\le\sin(\pi/(2N))$; the largest such $N$ is $(\sigma_
 $\limsup_nn^d\lambda_d(n)\le(\pi+o(1))\,d!\,d\log d$ as $d\to\infty$, and $2\pi$ in place of $\pi$ in every symmetric
 convex body in its own norm. As a by-product, $\Z_m$ has $k$-element bases of order~$2$ with $m\ge(7/18-o(1))k^2$.
 Configurations whose spanned hyperplanes all pass within $o(1)$ of the centre, as ours do, have covering radius at least
-$(\pi/2-o(1))\,d!/n^d$. Finally, $\lambda_2(3)=1/2$ (computer-assisted), and for $j$-flats spanned by $n$ points of a
+$(\pi/2-o(1))\,d!/n^d$. Finally, $\lambda_2(3)=1/2$, and for $j$-flats spanned by $n$ points of a
 compact set with nonempty interior the optimal order is $n^{-(j+1)/(d-j)}$.
 \end{abstract}
 
@@ -177,7 +177,7 @@ within $o(1)$ of the centre, then $\liminf n^d\rho(P_n)\ge(\pi/2)\,d!$ (Corollar
 theorem for spherical segments of Glazyrin, Karasev and Polyanskii~\cite[Corollary~1.15]{GKP}).
 
 \paragraph{Small $n$ and variants.} In the plane, $\lambda_2(3)=1/2$ against Bang's $1/3$
-(Proposition~\ref{prop:three}, computer-assisted), and for $n=4$ a square beats every
+(Proposition~\ref{prop:three}), and for $n=4$ a square beats every
 near-central sequence of four-point sets (Proposition~\ref{prop:smalln}). Section~\ref{sec:ext} treats variants.
 
 \paragraph{General flats and bodies.} For flats of any dimension the order of magnitude is easy to settle. Let
@@ -297,15 +297,18 @@ The $\tau_k$ are distinct, and as $|1/(\mathrm i-\tau_k)|=\sin\theta_k\le1$, all
 $r^2\le1/2$. We apply Lemma~\ref{lem:B-lemma2-flats} with $j=d-1$ and $s=r$: for a $d$-subset $F$ the base points are the moment-curve
 points $t^F_k=\eta(\tau_k,\dots,\tau_k^{d-2})$ and the lifts are $a^F_k=a_k=1/(\mathrm i-\tau_k)$, $k\in F$.
 
-\emph{The dependency.} Let $c^F_k=1/\prod_{l\in F,\,l\ne k}(\tau_k-\tau_l)$ for $k\in F$. By partial fractions (the first
+\emph{The dependency.} Let $c^F_k=1/\prod_{l\in F,\,l\ne k}(\tau_k-\tau_l)$ for $k\in F$ (the weights of the divided difference at the nodes $\tau_k$, $k\in F$). By partial fractions (the first
 equality for $z\notin\{\tau_k\}$, the second for $|z|>\max_k|\tau_k|$),
 \[
 \frac1{\prod_{k\in F}(z-\tau_k)}=\sum_{k\in F}\frac{c^F_k}{z-\tau_k}=\sum_{e\ge0}\Bigl(\sum_{k\in F}c^F_k\tau_k^e\Bigr)z^{-e-1}.
 \]
 The left side is $O(|z|^{-d})$, so $\sum_kc^F_k\tau_k^e=0$ for $0\le e\le d-2$. Thus $c^F$ is an affine dependence of the
-$t^F_k$, which affinely span $\R^{d-2}$ (Vandermonde), so it spans their dependencies. At $z=\mathrm i$, as
-$\mathrm i-\tau_k=e^{\mathrm i\theta_k}/\sin\theta_k$, we get $w_F=\sum_kc^F_ka_k=1/\prod_{k\in F}(\mathrm i-\tau_k)
-=\bigl(\prod_{k\in F}\sin\theta_k\bigr)e^{-\mathrm i\sum_{k\in F}\theta_k}\ne0$.
+$t^F_k$, which affinely span $\R^{d-2}$ (Vandermonde), so it spans their dependencies. At $z=\mathrm i$, as $\mathrm i-\tau_k=e^{\mathrm i\theta_k}/\sin\theta_k$,
+\[
+  w_F=\sum_{k\in F}c^F_ka_k=\frac1{\prod_{k\in F}(\mathrm i-\tau_k)}=\Bigl(\prod_{k\in F}\sin\theta_k\Bigr)\,e^{-\mathrm i\sum_{k\in F}\theta_k}\ne0 .
+\]
+So the moment curve supplies the dependency, the lifts turn it into a product, and the argument of the product is
+$-\sum_{k\in F}\theta_k$, as the factor $\prod\sin\theta_k$ is positive.
 
 \emph{The limit.} By Lemma~\ref{lem:B-lemma2-flats}(i) any $d$ of the $y_k(r)$ are affinely independent (so, as
 $d\ge2$, the $n$ points are distinct); hence $\mathcal H_{P_r}$ is the set of the $\mathcal M^F_r$ (repetitions do not
@@ -800,6 +803,10 @@ With $(n-d)\binom{n-1}{d-1}=(n-1)\binom{n-2}{d-1}$ this gives
 $(n-d)\sum_F\mathcal V_F=\binom{n-2}{d-1}\frac S{d^2}\bigl(d(n-1)-(n-d)\bigr)=(d-1)n\sum_FX_F^2$.
 \end{proof}
 
+Equivalently, with $\sigma^2=S/n$ the variance of the heights and $F$ a uniformly random $d$-subset,
+$\E X_F^2=\frac{n-d}{d(n-1)}\sigma^2$ and $\E\mathcal V_F=\frac{(d-1)n}{d(n-1)}\sigma^2$: the formulas for the mean and
+the variance of a sample drawn without replacement.
+
 \begin{lemma}[Sum over hyperplanes]\label{lem:sumQ}
 For every $d\ge2$, $\sum_{H\in\mathcal H_P}Q_H(m_H)\le A_d(K-1/\eps)$.
 \end{lemma}
@@ -1155,8 +1162,9 @@ Every triangle with vertices in $\ball^2$ has a point of the unit circle at dist
 side lines. Hence $\rho\ge1/2$ for every three non-collinear points of $\ball^2$, and $\lambda_2(3)=1/2$.
 \end{proposition}
 
-The proof is an exact branch and bound, with three regions treated by hand, where the margin tends to $0$: numerically
-(floating point), $\rho=1/2$ is attained by the inscribed equilateral triangle and approached by shrinking equilateral triangles at the centre and by tiny triangles at a boundary point with angles $2\pi/3,\pi/6,\pi/6$, longest side along the radius.
+Numerically (floating point), $\rho=1/2$ is attained by the inscribed equilateral triangle and approached by shrinking
+equilateral triangles at the centre and by tiny triangles at a boundary point with angles $2\pi/3,\pi/6,\pi/6$, longest
+side along the radius.
 
 \begin{proof}
 Let the three vertices be non-collinear points of $\ball^2$, and write $e(\theta)=(\cos\theta,\sin\theta)$. Label the
@@ -1177,78 +1185,108 @@ $|h'|=r|\sin(\theta-\varphi)|/\sqrt{1-r^2\cos^2(\theta-\varphi)}\le1$; if $r=1$,
 $h(\psi_j)=\pi/2+\tau_j$, as $\ip V{u_j}=p_j=\cos(\pi/2+\tau_j)$, and $h(\psi_{j+1})=\pi/2+\tau_{j+1}$, since
 $V\in L_{j+1}=\{\ip x{u_{j+1}}=p_{j+1}\}$ for every $j$. So $|\tau_{j+1}-\tau_j|\le\psi_{j+1}-\psi_j=\alpha_j$.
 
-\emph{Caps.} For $X=e(\theta)$, $\ip X{u_j}-p_j=\cos(\theta-\psi_j)+\sin\tau_j$. This is at least $1/2$ if and only if
-$\tau_j\ge-\pi/6$ and $\theta$ lies within angular distance $R(\tau_j)$ of $\psi_j$, where $R(t)=\arccos(\frac12-\sin t)$;
-then $\dist(X,L_j)\ge1/2$. $R$ is increasing on $[-\pi/6,\pi/2]$, with $R(-\pi/6)=0$, $R(0)=\pi/3$, $R(\pi/6)=\pi/2$,
-$R(\pi/2)=2\pi/3$, and $R(t)\ge\pi/3+t$ on $[0,\pi/6]$ (this is equivalent to $\tan\frac t2\le2-\sqrt3=\tan\frac\pi{12}$).
+\emph{Caps.} For $X=e(\theta)$, $\ip X{u_j}-p_j=\cos(\theta-\psi_j)+\sin\tau_j$. This is at least $1/2$, and then
+$\dist(X,L_j)\ge1/2$, if $\tau_j\ge-\pi/6$ and $\theta$ lies within angular distance $R(\tau_j)$ of $\psi_j$, where
+$R(t)=\arccos(\frac12-\sin t)$ for $t\in[-\pi/6,\pi/2]$.
 
-\emph{Triples.} Write $R_j=R(\tau_j)$. Suppose that for some $c$, $\tau_{c-1},\tau_c,\tau_{c+1}\ge-\pi/6$ and
+\emph{Triples.} Write $R_j=R(\tau_j)$. Suppose that for some $k$, $\tau_{k-1},\tau_k,\tau_{k+1}\ge-\pi/6$ and
 \[
-  \text{(A) } R_{c-1}+R_c\ge\alpha_{c-1},\qquad\text{(B) } R_c+R_{c+1}\ge\alpha_c,\qquad
-  \text{(C) } R_{c-1}+R_{c+1}\ge\alpha_{c-1}+\alpha_c.
+  \text{(A) } R_{k-1}+R_k\ge\alpha_{k-1},\qquad\text{(B) } R_k+R_{k+1}\ge\alpha_k,\qquad
+  \text{(C) } R_{k-1}+R_{k+1}\ge\alpha_{k-1}+\alpha_k.
 \]
 Then some $X$ on the circle is at distance at least $1/2$ from all three lines: lifted to the line, the three arcs are
-intervals centred at $0<\alpha_{c-1}<\alpha_{c-1}+\alpha_c$ of radii at most $2\pi/3$; by (A), (B), (C) they meet
-pairwise, so they share a point (Helly in dimension $1$), and $c-1,c,c+1$ are distinct mod $3$. We say that $c$
-\emph{passes} if $\tau_{c-1},\tau_c,\tau_{c+1}\ge-\pi/6$ and (A)--(C) hold. It remains to show that for all $\alpha_i\ge0$
-with $\sum\alpha_i=\pi$ and $\tau\in[-\pi/2,\pi/2]^3$ satisfying (V), some $c\in\{1,\dots,6\}$ passes. Shifting all
-indices by one preserves (V) and the triple conditions.
+intervals centred at $0\le\alpha_{k-1}\le\alpha_{k-1}+\alpha_k$ of radii at most $2\pi/3<\pi$; by (A), (B), (C) they
+meet pairwise, so they share a point (Helly in dimension $1$), whose image lies in the three caps, and these belong to
+three different lines as $k-1,k,k+1$ are distinct mod $3$. We say that the triple
+$\mathcal T_k$ \emph{passes} if $\tau_{k-1},\tau_k,\tau_{k+1}\ge-\pi/6$ and (A)--(C) hold. It remains to show:
+\emph{for all $\alpha_i\ge0$ with $\sum\alpha_i=\pi$ and $\tau\in[-\pi/2,\pi/2]^3$ satisfying} (V), \emph{some
+$\mathcal T_k$ passes.}
 
-\emph{Boundary cluster: $\tau_j,\tau_{j+1}\ge\pi/6$ for some $j$.} Then $R_j,R_{j+1}\ge\pi/2$, so $R_j+R_{j+1}\ge\pi$
-is at least every $\alpha$, and $R_j\ge2\pi/3-\tau_j$, $R_{j+1}\ge2\pi/3-\tau_{j+1}$. If $\tau_{j+2}\ge0$, take the triple
-$(j,j+1,j+2)$: $R_{j+2}\ge\pi/3$, and (V) for $(j+2,j+3)$ gives $\alpha_{j+2}\ge\tau_j+\tau_{j+2}\ge\pi/6$; so
-(B) $R_{j+1}+R_{j+2}\ge5\pi/6\ge\pi-\alpha_{j+2}\ge\alpha_{j+1}$ and (C) $R_j+R_{j+2}\ge\pi-\tau_j-\tau_{j+2}\ge\pi-\alpha_{j+2}
-=\alpha_j+\alpha_{j+1}$. If $\tau_{j+2}<0$, take $(j-1,j,j+1)$: $\tau_{j-1}=-\tau_{j+2}>0$, $R_{j-1}\ge\pi/3$, (V) for $(j+1,j+2)$ gives
-$\alpha_{j+1}\ge\tau_{j+1}+\tau_{j-1}\ge\pi/6$, so (A) $R_{j-1}+R_j\ge5\pi/6\ge\pi-\alpha_{j+1}=\alpha_{j-1}+\alpha_j\ge\alpha_{j-1}$,
-(B) $R_j+R_{j+1}\ge\pi\ge\alpha_j$, and (C) $R_{j-1}+R_{j+1}\ge\pi-\tau_{j-1}-\tau_{j+1}\ge\pi-\alpha_{j+1}=\alpha_{j-1}+\alpha_j$.
+\emph{Facts about $R$.} Put $w=\frac12-\sin t$, so $R=\arccos w$, and $|w|<1$ for $-\pi/6<t<\pi/2$.
+(R1) $R(-\frac\pi6)=0$, $R(0)=\frac\pi3$, $R(\frac\pi6)=\frac\pi2$, $R(\frac\pi2)=\frac{2\pi}3$; and as
+$\sin\frac\pi{10}=\frac{\sqrt5-1}4=\cos\frac{2\pi}5$ and $\cos\frac\pi5=\frac{1+\sqrt5}4$, $R(-\frac\pi{10})=\frac\pi5$ and
+$R(\frac\pi{10})=\arccos\frac{3-\sqrt5}4\ge\frac{2\pi}5$, as $\frac{3-\sqrt5}4\le\frac{\sqrt5-1}4$.
+(R2) $R'=\cos t/\sqrt{1-w^2}>0$ on $(-\frac\pi6,\frac\pi2)$, so $R$ increases.
+(R3) $R$ is concave: on $(-\frac\pi6,\frac\pi2)$, using $w+\sin t=\frac12$,
+\[
+  R''=-\frac{\sin t\,(1-w^2)+w\cos^2t}{(1-w^2)^{3/2}}=-\frac{1-w\sin t}{2(1-w^2)^{3/2}}<0 ,
+\]
+and $R$ is continuous on $[-\frac\pi6,\frac\pi2]$, so it is concave there.
+(R4) $g(t)=R(t)+R(-t)$ is even and concave on $[-\frac\pi6,\frac\pi6]$, hence nonincreasing in $|t|$; $g(0)=\frac{2\pi}3$,
+$g(\frac\pi{10})\ge\frac{3\pi}5$ and $g(\frac\pi6)=\frac\pi2$.
+(R5) $2R(s)+R(-s)\ge\pi$ for $0\le s\le\frac\pi6$, as the left side is concave and equals $\pi$ at both ends; hence
+also $3R(s)+R(-s)\ge\pi$.
+(R6) By concavity, comparing with chords and using (R1), (R4): $R(-x)\ge\frac\pi3-\frac43x$ and
+$g(x)+2x\ge\frac{2\pi}3+\frac43x$ on $[0,\frac\pi{10}]$; $g(x)\ge\frac{3\pi}5-\frac32(x-\frac\pi{10})$ and $g(x)+4x\ge\pi$
+on $[\frac\pi{10},\frac\pi6]$.
 
-\emph{Inscribed equilateral triangle:} on $N^+=\{|\alpha_i-\frac\pi3|\le\frac\pi{12},\ |\tau_1-\frac\pi6|,|\tau_2+\frac\pi6|,|\tau_3-\frac\pi6|\le\frac\pi{12}\}$
-and its image $N^-$ under $\tau\mapsto-\tau$ (which is the shift by $3$). On $N^+$ one of $\tau_2,\tau_4=-\tau_1,
-\tau_6=-\tau_3$ is $\ge-\pi/6$: otherwise $\tau_1,\tau_3>\pi/6>-\tau_2$, and (V) gives
-$\alpha_1\ge\tau_1-\tau_2$, $\alpha_2\ge\tau_3-\tau_2$, $\alpha_3\ge\tau_1+\tau_3$, all $>\pi/3$, contradicting $\sum\alpha_i=\pi$. The caps $1,3,5$ have
-$\tau\in[\pi/12,\pi/4]$, so radius at least $R(\pi/12)\ge5\pi/12\ge\max\alpha_i$, and every sum of two angles is at most
-$3\pi/4\le5\pi/6$. The triple whose middle cap is a non-empty even cap passes: in (A), (B) an outer radius alone is at least
-the angle, and in (C) the two outer radii sum to at least $5\pi/6$.
+\emph{Normalisation.} Shifting all indices by some $s$ preserves (V) and maps triples to triples. Choose $j$ with
+$\tau_j=\max_i|\tau_i|$ (possible, as $\tau_{i+3}=-\tau_i$) and shift it to $1$. Then, with $a=\tau_1$, $b=\tau_2$, $c=\tau_3$,
+we have $(\tau_1,\dots,\tau_6)=(a,b,c,-a,-b,-c)$, $0\le a\le\frac\pi2$, $|b|,|c|\le a$, and (V) reads
+\[
+  \text{(V$'$)}\qquad \alpha_1\ge a-b,\qquad\alpha_2\ge|c-b|,\qquad\alpha_3\ge a+c .
+\]
+We show that one of the triples $\mathcal T_6$ (caps $5,6,1$), $\mathcal T_1$ (caps $6,1,2$), $\mathcal T_2$ (caps $1,2,3$)
+passes; their conditions (A), (B), (C) read
+\[
+\begin{array}{llll}
+\mathcal T_6:&R(-b)+R(-c)\ge\alpha_2,&R(-c)+R(a)\ge\alpha_3,&R(-b)+R(a)\ge\alpha_2+\alpha_3;\\
+\mathcal T_1:&R(-c)+R(a)\ge\alpha_3,&R(a)+R(b)\ge\alpha_1,&R(-c)+R(b)\ge\alpha_3+\alpha_1;\\
+\mathcal T_2:&R(a)+R(b)\ge\alpha_1,&R(b)+R(c)\ge\alpha_2,&R(a)+R(c)\ge\alpha_1+\alpha_2.
+\end{array}
+\]
+The \emph{reflection} $(a,b,c;\alpha_1,\alpha_2,\alpha_3)\mapsto(a,-c,-b;\alpha_3,\alpha_2,\alpha_1)$ preserves the
+normalisation and (V$'$), and by the table it exchanges $\mathcal T_2$ and $\mathcal T_6$ and fixes $\mathcal T_1$ (with
+(A) and (B) exchanged). We distinguish the cases I: $b>\frac\pi6$; II: $c<-\frac\pi6$; III: $b<-\frac\pi6$; IV:
+$c>\frac\pi6$; V: $b,c\in[-\frac\pi6,\frac\pi6]$, each assuming that the earlier ones do not apply. The reflected data of
+Case II are in Case I, and those of Case IV in Case III (with $b'=-c<-\frac\pi6\le-b=c'$); so it suffices to treat Cases
+I, III and V. (Case II then yields $\mathcal T_6$ if $b\le0$ and $\mathcal T_1$ if $b>0$, and Case IV yields $\mathcal T_2$.)
 
-\emph{Centre cluster:} on $N_0=\{|\alpha_i-\frac\pi3|\le\delta_0,\ |\tau_i|\le\delta_0\}$, $\delta_0=\pi/24$. Here all caps
-are non-empty, and $|R''|\le1.6$ on $[-\delta_0,\delta_0]$: there
-$R''=-\bigl(\sin t\,(1-w^2)+w\cos^2t\bigr)/(1-w^2)^{3/2}$ with $w=\frac12-\sin t\in[0.36,0.64]$, so
-$(1-w^2)^{3/2}\ge0.59^{3/2}>0.45$, and the numerator has absolute value at most $\frac12+\sin\delta_0<0.64$ (its two terms
-are nonnegative for $t\ge0$, where $w\le\frac12$, and of opposite signs for $t<0$); so $|R''|<0.64/0.45<1.6$. With
-$R'(0)=2/\sqrt3$ this gives $R(t)\ge\pi/3+\kappa_1t-\kappa_2t^2$ with $\kappa_1=2/\sqrt3$, $\kappa_2=0.8$, and
-$2R(-\delta_0)\ge3\pi/8\ge\max\alpha_i$ gives (A), (B) for every triple. For (C), put $(x,y,z)=(\tau_1,\tau_2,\tau_3)$,
-$a_i=\alpha_i-\pi/3$ ($\sum a_i=0$), $s_3=x+z$, $s_1=y-x$, $s_2=z-y$, $(p_3,q_3)=(x,z)$, $(p_1,q_1)=(y,-x)$,
-$(p_2,q_2)=(z,-y)$. The triples $(1,2,3),(4,5,6)$ need $R(\sigma p_3)+R(\sigma q_3)\ge\pi-\alpha_3$ with $\sigma=\pm1$, and
-similarly $(2,3,4),(5,6,1)$ for $i=1$ and $(3,4,5),(6,1,2)$ for $i=2$; with $\sigma=\operatorname{sign}s_i$ the slack is at
-least $\kappa_1|s_i|+a_i-\kappa_2(p_i^2+q_i^2)$. With $S=\sum|s_i|$, $x,y,z$ are half sums of $\pm s_i$, so
-$p_i^2+q_i^2\le S^2/2$, and the best $i$ has $\kappa_1|s_i|+a_i\ge\kappa_1S/3$; so the slack is at least
-$\kappa_1S/3-\kappa_2S^2/2\ge0$, as $S\le6\delta_0=\pi/4\le5/(3\sqrt3)=2\kappa_1/(3\kappa_2)$.
+\emph{Case I: $b>\frac\pi6$.} Then $a\ge b>\frac\pi6$, so $R(a),R(b)\ge\frac\pi2$, $R(a)+R(b)\ge\pi$ is at least every
+$\alpha_i$, and $R(a)\ge\frac{2\pi}3-a$, $R(b)\ge\frac{2\pi}3-b$. In particular (A) holds for $\mathcal T_2$ and (B) for $\mathcal T_1$. If $c\ge0$, take $\mathcal T_2$: $R(c)\ge\frac\pi3$, and
+$\alpha_3\ge a+c\ge\frac\pi6$ by (V$'$); so (B) $R(b)+R(c)\ge\frac{5\pi}6\ge\pi-\alpha_3\ge\alpha_2$ and (C)
+$R(a)+R(c)\ge\pi-a-c\ge\pi-\alpha_3=\alpha_1+\alpha_2$. If $c<0$, take $\mathcal T_1$: $R(-c)\ge\frac\pi3\ge\frac\pi3+c$, and
+$\alpha_2\ge b-c\ge\frac\pi6$; so (A) $R(-c)+R(a)\ge\frac{5\pi}6\ge\pi-\alpha_2\ge\alpha_3$ and (C)
+$R(-c)+R(b)\ge\pi-(b-c)\ge\pi-\alpha_2=\alpha_3+\alpha_1$.
 
-\emph{The rest} is checked by an exact branch and bound over $(\alpha_1,\alpha_2,\tau_1,\tau_2,\tau_3)$, in units of
-$\pi/6$ (so $\alpha_3=6-\alpha_1-\alpha_2$), starting from $[0,8]^2\times[-4,4]^3$. A box is discarded if, in
-rational arithmetic from its coordinate bounds, one of the following holds: (1) it is \emph{infeasible}: interval tests
-show that $\alpha_3\ge0$, $|\tau_i|\le3$ or (V) fails on the whole box; (2) it lies in the boundary cluster: the lower
-ends of $\tau_j$ and $\tau_{j+1}$ are at least $1$ for some $j$ (with $\tau_{j+3}=-\tau_j$); (3) it lies in $N_0$ or
-$N^\pm$: all coordinate bounds, including $\alpha_3\in[6-\alpha_1^{\max}-\alpha_2^{\max},6-\alpha_1^{\min}-\alpha_2^{\min}]$,
-lie in the defining intervals; (4) some $c$ passes at the worst corner: each $\tau_j$, $j\in\{c-1,c,c+1\}$, at its lower
-end over the box ($-\max\tau_{j-3}$ for $j\ge4$; as $R$ increases this bounds $R_j$ below), and each of
-$\alpha_{c-1},\alpha_c,\alpha_{c-1}+\alpha_c$ at an upper bound for its maximum over the box (valid as the left sides of
-(A)--(C) depend only on $\tau$ and the right sides only on $\alpha$). Caps whose lower end is below $-1$ are not used. At
-a lower end $t$, $R$ is bounded below by its exact value if $t\in\{-1,0,1,3\}$ ($R=0,2,3,4$), and otherwise by a dyadic
-rational $r\in[0,4]$ with denominator $2^{40}$, certified by $\cos(r\pi/6)\ge\frac12-\sin(t\pi/6)$; here $\pi$ is enclosed
-by Machin's formula (partial sums of the series for $\arctan\frac15$ and $\arctan\frac1{239}$, width below $10^{-70}$),
-and $\sin$, $\cos$ by Taylor polynomials of degree $61$ about a dyadic centre (precision $2^{-240}$), with the Lagrange
-remainder plus the radius of the enclosure of the argument. A box not discarded is bisected at the midpoint of
-its widest coordinate; its depth is the number of bisections that produced it. With maximal depth $60$, the run
-processes $20{,}301$ boxes and discards all $10{,}151$ leaves ($6{,}552$ by a passing $c$, $3{,}177$ as infeasible, $366$
-in the boundary cluster, $46$ in $N_0$ and $10$ in $N^\pm$), the deepest at depth $34$; $27$ distinct values $r$ are
-certified (Section~\ref{sec:comp}(iii)). The constants used for $N_0$ are also checked exactly.
+\emph{Case III: $b<-\frac\pi6\le c$.} Then $a\ge-b>\frac\pi6$, so $R(a),R(-b)>\frac\pi2$. If $c>\frac\pi6$, (V$'$) gives
+$\alpha_1\ge a-b$, $\alpha_2\ge c-b$, $\alpha_3\ge a+c$, all $>\frac\pi3$, contradicting $\sum\alpha_i=\pi$; so
+$|c|\le\frac\pi6$. Take $\mathcal T_6$ (caps with $\tau=-b,-c,a\ge-\frac\pi6$). (C) holds as $R(-b)+R(a)>\pi$. For (A), by
+(V$'$) $\alpha_2\le\pi-(a-b)-(a+c)<\frac{2\pi}3-(a+c)$, so it suffices that $R(-c)+a+c\ge\frac\pi6$: if $c\le0$,
+$R(-c)\ge\frac\pi3$ and $a+c\ge0$; if $c>0$, $a+c>\frac\pi6$. For (B), $\alpha_3\le\pi-(a-b)-|c-b|<\frac{2\pi}3-|c-b|$, so
+it suffices that $R(-c)+|c-b|\ge\frac\pi6$: if $c\le0$, $R(-c)\ge\frac\pi3$; if $c>0$, $|c-b|>\frac\pi6$.
+
+\emph{Case V: $|b|,|c|\le\frac\pi6$.} Caps $1,2,3,5,6$ are non-empty. Put
+\[
+  S_6=R(a)+R(-b)+\alpha_1-\pi,\qquad S_1=R(b)+R(-c)+\alpha_2-\pi,\qquad S_2=R(a)+R(c)+\alpha_3-\pi,
+\]
+so that (C) for $\mathcal T_k$ reads $S_k\ge0$. Then $S_6+S_1+S_2=2R(a)+g(b)+g(c)-2\pi\ge0$: with
+$m=\max(|b|,|c|)\le\min(a,\frac\pi6)$, (R2), (R4) and (R5) give $2R(a)+g(b)+g(c)\ge2(2R(m)+R(-m))\ge2\pi$.
+(The angles $\alpha_i$ drop out.)
+
+\emph{If $S_1\ge0$, $\mathcal T_1$ passes:} (C) is $S_1\ge0$, and as $R(a)\ge R(b),R(-c)$, (A) and (B) follow from (C).
+
+\emph{If $S_1<0$ and $S_2\ge S_6$, $\mathcal T_2$ passes.} (C): $2S_2\ge S_2+S_6=(S_6+S_1+S_2)-S_1>0$. (A): $S_2\ge S_6$
+means $\alpha_3-\alpha_1\ge R(-b)-R(c)$, so $2\alpha_1\le\pi-\alpha_2-R(-b)+R(c)\le\pi-R(-b)+R(a)$; hence (A) follows from
+$R(a)+2R(b)+R(-b)\ge\pi$, which holds by $R(a)\ge R(b)$ and (R5) if $b\ge0$, and by $R(a)\ge R(-b)$ and
+$2g(b)\ge\pi$ if $b<0$. (B): suppose $R(b)+R(c)<\alpha_2$. With $S_1<0$ this gives $2R(b)+g(c)<\pi$, and with
+$\alpha_3\ge\alpha_1+R(-b)-R(c)$ and (V$'$) it gives $\pi>2\alpha_1+g(b)\ge2(a-b)+g(b)$. If $b\ge0$, the first is false,
+as $2R(b)+g(c)\ge\frac{2\pi}3+\frac\pi2$. If $b<0$, put $\beta=-b\in(0,\frac\pi6]$ and $\gamma=|c|\le a$, so that
+$2R(-\beta)+g(\gamma)<\pi$ and $g(\beta)+2a+2\beta<\pi$, with $a\ge\max(\beta,\gamma)$. This is impossible:
+if $\beta\ge\frac\pi{10}$, $g(\beta)+2a+2\beta\ge g(\beta)+4\beta\ge\pi$ by (R6); if $\beta,\gamma<\frac\pi{10}$,
+$2R(-\beta)+g(\gamma)\ge\frac{2\pi}5+\frac{3\pi}5$ by (R1), (R2), (R4); and if $\beta<\frac\pi{10}\le\gamma$, (R6) gives
+$2R(-\beta)+g(\gamma)\ge\frac{17\pi}{12}-\frac83\beta-\frac32\gamma$ and $g(\beta)+2a+2\beta\ge\frac{2\pi}3+\frac43\beta+2\gamma$,
+so both inequalities would give $16\beta+9\gamma>\frac{5\pi}2$ and $4\beta+6\gamma<\pi$, whence
+$16\beta+9\gamma<4\pi-15\gamma\le\frac{5\pi}2$, a contradiction.
+
+\emph{If $S_1<0$ and $S_6>S_2$, $\mathcal T_6$ passes:} the reflection keeps Case V, fixes $S_1$ and exchanges $S_2$
+and $S_6$, so the previous paragraph applies to the reflected data.
 
 Finally, the lines spanned by two of three non-collinear points are the three side lines and $X\in\ball^2$, so $\rho\ge1/2$;
 for collinear points $\rho\ge1$. So $\lambda_2(3)\ge1/2$, and Proposition~\ref{prop:smalln}(i) gives equality.
 \end{proof}
-% Referees 2026-11-30/12-01 (accept with fixes, applied): experiments/lambda2_three/NOTES.md and referee_report.md.
-% Without any one of the three hand-treated regions the run leaves 132 / 168 / 18 undecided boxes at depth 60.
+% Referees 2026-12-01: experiments/human_three/NOTES.md, Sections 1-3, and this text (both correct; cosmetic fixes applied). The earlier
+% computer-assisted proof (exact branch and bound) is kept as an independent check, Section sec:comp(iii).
 
 \begin{figure}[t]
 \centering
@@ -1481,7 +1519,7 @@ For $2\le d\le8$, is $\binom nd\lambda_d(n;R)\ge1+g_d(R)$ with $g_d(R)>0$ indepe
 
 \section{Computations}\label{sec:comp}
 
-Only Proposition~\ref{prop:three} and the seeds for $d=3,4,5$ (used only in Table~\ref{tab:bounds} and for
+Only the seeds for $d=3,4,5$ (used only in Table~\ref{tab:bounds} and for
 $\sigma_3\ge19/200$ in Open problem~\ref{op:sigma})
 depend on a computer. All other proofs, including their numerical steps, are by hand; the scripts in (ii) only confirm
 them. Programs, data and logs (command, parameters, Python version, base commit, script SHA-256, runtime, exit status)
@@ -1503,7 +1541,8 @@ $\Q(\sqrt3)$ and their extensions by $\sqrt{10+4\sqrt2}$ and $\sqrt{14+4\sqrt3}$
 % Note: the older scripts in certificates/qd (check_cd_exact, check_cd_bounds, check_qd, check_lambda2) check the
 % computer-assisted arguments of an earlier version (quadratics for d = 4..7, exact h_2, h_3); kept for the record.
 
-(iii) \emph{Three points.} The branch and bound of Proposition~\ref{prop:three} is
+(iii) \emph{Three points.} An earlier version proved Proposition~\ref{prop:three} by an exact branch and bound, with
+three regions near the equality cases treated by hand; it remains as an independent check of the proposition. It is
 \nolinkurl{lambda2_three/cert_lambda2_three.py} (maximal depth $60$; all decisions in Python integers and fractions;
 $1.7$\,s with Python~3.13). The centre-cluster constants are checked by \nolinkurl{lambda2_three/cen_constants.py},
 and \nolinkurl{lambda2_three/cert_mutation_tests.py} checks that removing any hand-treated region leaves undecided
@@ -1547,10 +1586,10 @@ $\sqrt{1561}<39.51$ gives $q_5>4/80.51>0.04968$. Both exceed $0.08/\xi$, which i
 \emph{$d\ge5$.} Let $c=0.08$ and $u=1+m\in[1,2]$, so that $1/3+m^2=u^2-2u+\frac43$ and
 $\Lambda_d(m)=(C_d-1)u^2+4\omega u+A_d$. By \eqref{eq:A-Cd}, and then minimising the first bracket over $u\in\R$ and
 maximising $4\omega u-u^2$ at $u=2\omega$,
-\[
-\xi\bigl(\tfrac13+m^2\bigr)-c\Lambda_d(m)\ \ge\ \xi\bigl((1-c\sqrt{\pi/2})u^2-2u+\tfrac43\bigr)-c\bigl(4\omega u-u^2+A_d\bigr)
-\ \ge\ \xi\Bigl(\frac43-\frac1{1-c\sqrt{\pi/2}}\Bigr)-c\bigl(4\omega^2+A_d\bigr).
-\]
+\begin{align*}
+\xi\bigl(\tfrac13+m^2\bigr)-c\Lambda_d(m)\ &\ge\ \xi\bigl((1-c\sqrt{\pi/2})u^2-2u+\tfrac43\bigr)-c\bigl(4\omega u-u^2+A_d\bigr)\\
+&\ge\ \xi\Bigl(\frac43-\frac1{1-c\sqrt{\pi/2}}\Bigr)-c\bigl(4\omega^2+A_d\bigr).
+\end{align*}
 Here $1-c\sqrt{\pi/2}>0.8997$, as $\sqrt{\pi/2}<1.2534$, so $\frac43-\frac1{1-c\sqrt{\pi/2}}>0.2218=2.7725\,c$; and with $t=\frac1{d-1}\le\frac14$,
 $4\omega^2+A_d=7-14t+16t^2\le7-10t=7-10/(\xi^2+1)$. So $q_d\ge c/\xi$ follows from $2.7725\,\xi+10/(\xi^2+1)\ge7$ for
 $\xi\ge\sqrt3$. This holds at $\xi=\sqrt3$ ($4.80+2.5$), and the left side increases for $\xi\ge\sqrt3$: its derivative
@@ -1618,7 +1657,8 @@ were unable to obtain \cite{FM} and know it only from its review in zbMATH; \cit
 \cite{BL}, \cite{AKP} and~\cite{Bajnok} were checked in their arXiv versions; \cite{Janson} was checked in the author's
 preprint, \cite{Mrose} in a scan of the journal and \cite{Green} in its December 2025 version; and \cite{Companion} is the
 author's submitted manuscript.
-% TODO (author): Propositions B-product, B-random and uniform (added 2026-12-01) were checked by AI referee sessions; check them
+% TODO (author): Propositions B-product, B-random and uniform and the hand proof of Proposition three (added 2026-12-01)
+% were checked by AI referee sessions; check them
 % yourself before keeping the sentence "The author has checked and verified every proof".
 
 \section*{Statements and declarations}
