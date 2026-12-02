@@ -89,7 +89,7 @@ our constructions put the points near a $(d-2)$-flat through the centre, so that
 pencil around it; what matters then is how evenly their directions are spread. In our constructions this becomes an
 additive problem: the directions are sums of $d$ of $n$ prescribed angles, so their best spread is governed by
 restricted additive bases of cyclic groups (Section~\ref{sec:intro-upper}). We conjecture that, to first order, spanned
-hyperplanes cannot beat the zone-theorem bound for $\binom nd$ central hyperplanes.
+hyperplanes cannot do better than the zone-theorem bound for $\binom nd$ central hyperplanes.
 
 \begin{conjecture}\label{conj:asymp}
 For every $d\ge2$, $\liminf_{n\to\infty}n^d\lambda_d(n)\ge\frac\pi2\,d!$.
@@ -119,8 +119,8 @@ $d$, its upper bound holds (Main Theorem~(c)), and so does its lower bound for s
 to the centre (the near-central barrier below). No other case of either conjecture is known; in general we have only
 the weaker bound of Main Theorem~(b). For $d=2$ and $n=4$, configurations with spanned lines away from the centre do
 better: the centred square of Remark~\ref{rem:square}, two of whose spanned lines are at distance $h\approx0.253$ from
-the centre, beats the limit bound $\sin(\pi/12)$ for near-central configurations. It has $n^2\rho\approx4.04>\pi$, and
-we do not know whether such configurations can win as $n\to\infty$. For $d=3$ and $d=4$, a floating-point search over
+the centre, has covering radius below the limit bound $\sin(\pi/12)$ for near-central configurations. It has $n^2\rho\approx4.04>\pi$, and
+we do not know whether such configurations can stay below it as $n\to\infty$. For $d=3$ and $d=4$, a floating-point search over
 simplices (Section~\ref{sec:comp}) found nothing below $\sin(\pi/(2(d+1)))$; its best values, $0.3831$ and $0.3117$
 against $0.3827$ and $0.3090$, come from simplices near a central line or $2$-plane, as in our construction. This
 evidence is weak, as for $d\ge3$ the only simplices known to approach the conjectured value degenerate
@@ -163,7 +163,7 @@ This is a direct consequence of the covering theorem of Glazyrin, Karasev and Po
 segments~\cite[Corollary~1.15]{GKP} (Proposition~\ref{prop:nearcentral}). It gives both conjectured bounds in the limit
 for configurations whose spanned hyperplanes tend to the centre, and the asymptotic one when, for each $\delta>0$, only
 $o(n^{d/2})$ spanned hyperplanes, or only $o(\sqrt n)$ points, are farther than $\delta$ from the centre
-(Corollary~\ref{cor:barrier}). So beating either conjectured bound requires spanned hyperplanes far from the centre.
+(Corollary~\ref{cor:barrier}). So a configuration below either conjectured bound must have spanned hyperplanes far from the centre.
 
 \emph{Flats and other bodies.} For $j$-flats spanned by $n$ points of a compact set $\Omega\subset\R^d$ with nonempty
 interior, the covering radius in $\Omega$ has optimal order $n^{-(j+1)/(d-j)}$, and for $j=d-1$ and convex $\Omega$ the
@@ -258,7 +258,7 @@ For $d=2$, the bound $9\pi/7$ comes from a seed of Haanp\"a\"a~\cite{Haanpaa}, w
 If the closed $\eps$-slabs around $k$ hyperplanes $H$ cover $\ball^d$, Bang's sign argument gives a unit vector $v$
 with $\sum_H\cos\psi_H\ge1/\eps$, where $\psi_H\in[0,\pi/2]$ is the angle between $v$ and a normal of $H$. So if $k\eps$
 is close to $1$ (for spanned hyperplanes $k\le K$, so it suffices that $K\eps$ is), the total tilt
-$\sum_H(1-\cos\psi_H)$, which is at most $k-1/\eps$, is a small fraction of $k$. Section~\ref{sec:bang} refines this to the \emph{tilt budget}, a sum over $d$-subsets.
+$\sum_H(1-\cos\psi_H)$, which is at most $k-1/\eps$, is a small fraction of $k$. Section~\ref{sec:bang} refines this to the \emph{tilt budget} (Lemma~\ref{lem:tilt}), a sum over $d$-subsets.
 Because the hyperplanes are spanned by only $n$ points, a small tilt budget forces the heights $\ip pv$ of the points to
 concentrate: if $K\eps\le1+\xi$, the population variance of the $n$ heights is at most $4\xi$
 (Lemma~\ref{lem:heights}), so almost all points lie near one hyperplane. Applied to a thin cylinder near a pole, Ball's
@@ -288,7 +288,7 @@ by clusters, whereas Conjecture~\ref{conj:simplex} concerns hyperplanes spanned 
 in the planar cluster case, which~\cite{FM} settles. OEIS A004131~\cite{OEIS} cites~\cite{FM}, which suggests
 that~\cite{FM} relates $\rho^{\mathrm{FM}}_2(n)$ to $p_2(n)$. We were unable to obtain~\cite{FM}, but the cluster case
 of $\lambda_2(3)=\frac12$ and the cluster value $\sin(\pi/12)$ for $n=4$ (which the square of Remark~\ref{rem:square}
-beats only because it is not a cluster) appear to be in it; we claim no novelty for these or for the planar bound
+improves on only because it is not a cluster) appear to be in it; we claim no novelty for these or for the planar bound
 $\lambda_2(n)\le\sin(\pi/(2p_2(n)))$.
 
 \emph{Planks and directions.} Directions determined by point sets have been studied since Scott's question~\cite{Scott} (see~\cite{Ungar}, and
@@ -517,14 +517,22 @@ For fixed $d$, random subsets of $\Z_N$ of size about $(d!\,N\log N)^{1/d}$ are 
 (S\'andor~\cite[Theorem~1.2]{Sandor}, with summands not necessarily distinct). We need distinct summands and explicit
 dependence on $d$; on the other hand, a single finite seed suffices.
 
-\begin{proposition}[Random seeds]\label{prop:B-random}
+The idea, and the source of the factor $2$ below, is as follows. Every residue is a sum of $d$ distinct elements of a
+random $n_0$-subset of $\Z_N$ with positive probability if the expected number $\mu=\binom{n_0}d/N$ of representations is
+somewhat larger than $\log N$ and the representations of a residue are nearly independent. Suen's inequality gives the
+near-independence when $\mu d^2\le\vartheta(n_0-d+1)$; as $\mu\gtrsim\log N\approx d\log(n_0/d)$, this forces
+$n_0\ge d^{3+o(1)}$. Then $\log N\ge(2+o(1))\,d\log d$, and with $n_0=d^{3+o(1)}$ we get $\mu\approx2d\log d$ (so $n_0$ must be
+at least about $2d^3\log d/\vartheta$), while $\sigma_dd!\ge Nd!/n_0^d\approx1/\mu$. Removing the factor $2$ by this method
+would need $n_0=d^{2+o(1)}$, hence a sharper concentration argument. Lemma~\ref{lem:B-random} is the finite statement and
+Proposition~\ref{prop:B-random} the choice of parameters.
+
+\begin{lemma}[Random seeds]\label{lem:B-random}
 Let $d\ge3$ and $0<\vartheta\le\frac14$, and let $n_0,N$ be integers with $\mu:=\binom{n_0}d/N\ge(1+2\vartheta)\log(2N)$,
-$\mu d^2\le\vartheta(n_0-d+1)$ and $n_0^2\le N$. Then some $n_0$-subset of $\Z_N$ is a seed $(n_0,N)$ (for this $d$). Consequently
-$\sigma_d\,d!\ge(1+o(1))/(2d\log d)$ as $d\to\infty$.
-\end{proposition}
+$\mu d^2\le\vartheta(n_0-d+1)$ and $n_0^2\le N$. Then some $n_0$-subset of $\Z_N$ is a seed $(n_0,N)$ (for this $d$).
+\end{lemma}
 
 (For $d=2$ the hypotheses are inconsistent: $n_0^2\le N$ gives $\mu<\frac12$. With $\vartheta=1/\log d$ and
-$n_0=\lceil d^3(\log d)^3\rceil$, as in the proof below, they hold for all large $d$; we use the proposition only
+$n_0=\lceil d^3(\log d)^3\rceil$, as in the proof of Proposition~\ref{prop:B-random}, they hold for all large $d$; we use the lemma only
 through its asymptotic consequence, and for moderate $d\ge3$ the bound we have is \eqref{eq:sigma-lower}.) We use Suen's inequality~\cite{Suen} in Janson's
 form~\cite[Theorem~2]{Janson}: if events $A_i$ have a dependency graph $\Gamma$ (that is, for disjoint index sets $I,I'$ with no edge of $\Gamma$
 between them, the families $(A_i)_{i\in I}$ and $(A_{i'})_{i'\in I'}$ are independent), then $\Pr(\text{no }A_i)\le\exp(-\mu+\Delta_Je^{2\delta_J})$, where $\mu=\sum_i\Pr(A_i)$,
@@ -553,8 +561,14 @@ $(1+2\vartheta)(1-\frac\vartheta2e^{2\vartheta})\ge(1+2\vartheta)(1-0.825\varthe
 bound over the $N$ choices of $b$, the probability that some residue is not a sum of $x_i$ over $d$ distinct indices is
 at most $\frac12$, while $\Pr(x_i=x_j\text{ for some }i<j)\le\binom{n_0}2/N<\frac12$. So some outcome has distinct $x_i$
 whose sums of $d$ distinct elements cover $\Z_N$.
+\end{proof}
 
-For the consequence let $\vartheta=1/\log d$, so that $\vartheta\le\frac14$ for $d\ge55$ (the other hypotheses are checked below
+\begin{proposition}\label{prop:B-random}
+$\sigma_d\,d!\ge(1+o(1))/(2d\log d)$ as $d\to\infty$, with $o(1)=O(\log\log d/\log d)$.
+\end{proposition}
+
+\begin{proof}
+We apply Lemma~\ref{lem:B-random}. Let $\vartheta=1/\log d$, so that $\vartheta\le\frac14$ for $d\ge55$ (the other hypotheses are checked below
 for all large $d$), let $n_0=\lceil d^3(\log d)^3\rceil$, and let $N$ be the largest integer with
 $\binom{n_0}d\ge(1+2\vartheta)N\log(2N)$. Since $\vartheta\le\frac14$ and $\binom{n_0}d\ge52>\frac32\cdot11\log22$, we have $N\ge11$; hence
 $\log(2N)>3$ and $2N+2\le3N<N\log(2N)\le\binom{n_0}d\le n_0^d/d!\le(\frac{en_0}d)^d$, so
@@ -563,15 +577,14 @@ $\binom{n_0}d<\frac32(N+1)\log(2N+2)$ and $\binom{n_0}d\ge(\frac{n_0}d)^d$. By m
 $\mu<(1+2\vartheta)(1+\frac1N)\log(2N+2)\le(1+o(1))\,d\log\frac{en_0}d=(2+o(1))\,d\log d$, since
 $\log\frac{en_0}d\le1+2\log d+3\log\log d+\log(1+d^{-3}(\log d)^{-3})$. So for large $d$,
 $\mu d^2/\vartheta\le(2+o(1))d^3(\log d)^2\le n_0-d+1$ and, as $\frac{n_0}d\ge d^2$ and $n_0^2\mu=O(d^7(\log d)^7)$,
-$n_0^2\le d^{2d}/\mu\le(\frac{n_0}d)^d/\mu\le\binom{n_0}d/\mu=N$. As $n_0>d$,
-Proposition~\ref{prop:B-blowup}(c) and
+$n_0^2\le d^{2d}/\mu\le(\frac{n_0}d)^d/\mu\le\binom{n_0}d/\mu=N$. So Lemma~\ref{lem:B-random} gives a seed $(n_0,N)$, and
+$p_d(n_0)\ge N$; as $n_0>d$, Proposition~\ref{prop:B-blowup}(c) and
 $\binom{n_0}d d!/n_0^d=\prod_{i<d}(1-i/n_0)\ge1-d^2/(2n_0)$ give
 $\sigma_d\,d!\ge N\,d!/n_0^d=\binom{n_0}d\frac{d!}{n_0^d}\big/\mu\ge\bigl(1-\frac{d^2}{2n_0}\bigr)\big/\mu\ge(1+o(1))/(2d\log d)$.
+The relative error comes from the factors $1+2\vartheta=1+2/\log d$ and $1+\frac1N\le1+d^{-6}$ (as $N\ge n_0^2$) in the bound for $\mu$, from
+$\log\frac{en_0}d=2\log d\,\bigl(1+O(\frac{\log\log d}{\log d})\bigr)$, and from $1-\frac{d^2}{2n_0}=1-O(d^{-1}(\log d)^{-3})$. The
+logarithm dominates, so the $o(1)$ term is $O(\log\log d/\log d)$.
 \end{proof}
-
-Tracking the estimates shows that the $o(1)$ term is $O(\log\log d/\log d)$; the statement is only asymptotic. The factor
-$2$ comes from the condition $\mu d^2\le\vartheta(n_0-d+1)$, which forces $\log(n_0/d)\ge(2+o(1))\log d$; removing it
-would need a sharper concentration argument.
 
 \begin{proof}[Proof of Corollary~\ref{cor:main}]
 By the Construction Theorem and $\sin x\le x$, $n^d\lambda_d(n)\le\pi n^d/(2p_d(n))$ for $n>d$. By Proposition~\ref{prop:B-blowup}(c)
@@ -629,15 +642,22 @@ $\kappa_H=1-\cos\psi_H\in[0,1]$, and
 \begin{equation}\label{eq:tilt-a}
   \sum_{H \in \mathcal H_P} \kappa_H \le K' - 1/\eps \le K - 1/\eps.
 \end{equation}
-So far only Lemma~\ref{lem:bang} has been used. Counting $d$-subsets instead of hyperplanes, which uses the fact that
-the hyperplanes are spanned by $P$, gives the \emph{tilt budget}. Let $F$ range over the $d$-subsets of $P$, let
-$H(F)$ be the hyperplane of an independent $F$, and let $\Adep$ be the number of dependent $d$-subsets, so that
-$\sum_HN_H=K-\Adep$. Then
+So far only Lemma~\ref{lem:bang} has been used. Counting $d$-subsets instead of hyperplanes uses the fact that the
+hyperplanes are spanned by $P$. Let $F$ range over the $d$-subsets of $P$, let $H(F)$ be the hyperplane of an
+independent $F$, and let $\Adep$ be the number of dependent $d$-subsets, so that $\sum_HN_H=K-\Adep$.
+
+\begin{lemma}[Tilt budget]\label{lem:tilt}
+Let $P\subset\ball^d$ be an $n$-point set with $\eps=\rho(P)<\infty$, and let $v$, $\kappa_H$ and $\Adep$ be as above. Then
 \begin{equation}\label{eq:tilt}
-  \sum_{F \text{ indep}} \kappa_{H(F)} + \Adep \le K - \frac1\eps ,
+  \sum_{F \text{ indep}} \kappa_{H(F)} + \Adep \le K - \frac1\eps .
 \end{equation}
-since, using $\kappa_H\le1$,
+\end{lemma}
+
+\begin{proof}
+Using $\kappa_H\le1$ and \eqref{eq:tilt-a},
 $\sum_{F\text{ indep}}\kappa_{H(F)}=\sum_HN_H\kappa_H\le\sum_H\kappa_H+\sum_H(N_H-1)\le(K'-1/\eps)+(K-\Adep-K')$.
+\end{proof}
+
 The \emph{height} of $x$ is $t(x)=\ip{x}{v}$; write $x_\perp=x-t(x)v$. For $p\in P$ write $t_p=t(p)$, and let $m_0$ be
 the mean of the $t_p$, so $|m_0|\le1$.
 
@@ -680,6 +700,35 @@ $N_{-Z}$ the number of shallow $H\in\mathcal H_P$ with $\Sigma_H\cap(-Z)\ne\empt
 $N_{-Z}$ in place of $N_Z$, and \eqref{eq:cyl-points} with $\{p\in P:t_p\le-t_*\}$ in place of
 $\{p\in P:t_p\ge t_*\}$.
 
+Table~\ref{tab:params} lists the parameters of this cylinder step, their roles, and the values used in
+Propositions~\ref{prop:alld} and~\ref{prop:uniform}; each proof first derives a contradiction from inequalities between
+these quantities and then checks the inequalities in a separate paragraph.
+
+\begin{table}[t]
+\centering\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}lll@{\quad}l@{}}
+\toprule
+Quantity & Role & Prop.~\ref{prop:alld} & Prop.~\ref{prop:uniform}\\
+\midrule
+$\eta_0$ & we assume $K\eps\le1+\eta_0$ & $1/800$ & $1/50$\\
+$s_0$ & $H$ steep if $\sin\psi_H>s_0$, else shallow & $1/4$ & $1/2$\\
+$c_0=\sqrt{1-s_0^2}$ & lower bound for $\cos\psi_H$, $H$ shallow & $\sqrt{15}/4$ & $\sqrt3/2$\\
+$h_0,\ w_0,\ r_1$ & base height, length, radius of $Z$ & $0.89,\ 0.08,\ 0.24$ & $0.9,\ 0.01,\ 0.4$\\
+$f_B$ & $1/(r_1s_0(1-c_0))$; steep terms are $\le f_B\eps\kappa_H$ & $<525.8$ & $<37.4$\\
+$t_*$ & min.\ height of points on shallow $H$ meeting $Z$ & $\ge t_{\min}=0.2177$ & $>0$\\
+$\gamma_0$ & lower bound for $N_Z/K$ forced by \eqref{eq:cyl-count} & $>0.01325$ & $>2^{-12}$\\
+$q$ & bound for the fraction of $p$ with $t_p-m_0\ge t_{\min}$ & $<0.1054$ & ---\\
+\midrule
+contradiction & & $q^2<\gamma_0$ & $2\gamma_0^{1/d}>1$\\
+\bottomrule
+\end{tabular}
+\caption{Parameters of the cylinder argument in Section~\ref{sec:lower}. In Proposition~\ref{prop:alld}, heights are
+measured from the mean $m_0\le0$; in Proposition~\ref{prop:uniform}, $\gamma_0$ bounds both $\binom{n_+}d/K$ and
+$\binom{n_-}d/K$.}
+\label{tab:params}
+\end{table}
+
 \subsection{All dimensions}\label{sec:alld}
 
 A configuration close to Bang's bound has almost all its points near one hyperplane:
@@ -695,7 +744,7 @@ $\{x:t(x)=m_0\}$. Replacing $v$ by $-v$ changes neither statement.
 \end{lemma}
 
 \begin{proof}
-Let $\eps=\rho(P)$; then $0<\eps<\infty$. By the tilt budget \eqref{eq:tilt} and $1/\eps\ge K/(1+\xi)$,
+Let $\eps=\rho(P)$; then $0<\eps<\infty$. By the tilt budget (Lemma~\ref{lem:tilt}) and $1/\eps\ge K/(1+\xi)$,
 \begin{equation}\label{eq:alld-tilt}
   \sum_{F\text{ indep}}\kappa_{H(F)}+\Adep\le K-\frac1\eps\le\frac{\xi K}{1+\xi}.
 \end{equation}
@@ -749,7 +798,7 @@ and $q<\frac{1054}{10000}$, so $q^2<\frac{1112}{100000}<\gamma_0$.
 \subsection{Larger dimensions}\label{sec:uniform}
 
 For $d\ge12$, two cylinders, one near each pole, give a better constant than Proposition~\ref{prop:alld}. Steep
-hyperplanes are paid for by the tilt budget; shallow ones meeting the upper (lower) cylinder are spanned by points of the
+hyperplanes are paid for by their tilt \eqref{eq:tilt-a}; shallow ones meeting the upper (lower) cylinder are spanned by points of the
 upper (lower) half, and each half would need at least $\gamma_0^{1/d}n>n/2$ of the points. The argument needs
 $\eps\le(1+\eta_0)/(d+1)<c_0h_0-s_0(1+r_1)$ (the case $n=d+1$ binds) and $\gamma_0>2^{-d}$. With our parameters, the
 first condition holds for $d\ge12$ and is the binding one, as $\gamma_0>2^{-10}$. For small $d$,
@@ -1040,7 +1089,7 @@ $2R(a)+g(b)+g(c)\ge2(2R(m)+R(-m))\ge2\pi$.
     \[\text{(B1)}\quad 2R(b)+g(c)<\pi,\]
     and together with $\alpha_3\ge\alpha_1+R(-b)-R(c)$ and (V$'$) it gives
     \[\text{(B2)}\quad \pi>2\alpha_1+g(b)\ge2(a-b)+g(b).\]
-    If $b\ge0$, (B1) is false, as $2R(b)+g(c)\ge\frac{2\pi}3+\frac\pi2$. If $b<0$, put $\beta=-b\in(0,\frac\pi6]$ and
+    If $b\ge0$, (B1) is false, as $2R(b)+g(c)\ge\frac{2\pi}3+\frac\pi2$ (R1, R2, R4). If $b<0$, put $\beta=-b\in(0,\frac\pi6]$ and
     $\gamma=|c|\le a$; then (B1) reads $2R(-\beta)+g(\gamma)<\pi$ and (B2) gives $g(\beta)+2a+2\beta<\pi$, with
     $a\ge\max(\beta,\gamma)$. This is impossible:
     \begin{itemize}[leftmargin=1.2em]
@@ -1096,7 +1145,7 @@ $x=(x_1,x_2)$, $P$ spans $x_1=\pm h$, $x_2=\pm h$ and $x_2=\pm x_1$, and its sym
 it suffices to consider $x\in\ball^2$ with $0\le x_2\le x_1$; for these we use only the lines $x_2=h$ and $x_2=x_1$.
 If $x$ is at distance more than $h$ from both, then $x_2>2h$ and $x_1>x_2+\sqrt2\,h$, so $|x|^2>(4+(2+\sqrt2)^2)h^2=1$. Hence
 $\rho(P)\le h$, with equality at $(0,1)$, whose distances to the six lines are $h,h,1-h,1+h,1/\sqrt2,1/\sqrt2$. So, with
-Main Theorem~(b), $0.1668<\frac{801}{800}\cdot\frac16\le\lambda_2(4)\le h<\sin(\pi/12)$: a fixed square, four of whose six spanned lines stay at distance $h$ from the centre, beats every near-central
+Main Theorem~(b), $0.1668<\frac{801}{800}\cdot\frac16\le\lambda_2(4)\le h<\sin(\pi/12)$: a fixed square, four of whose six spanned lines stay at distance $h$ from the centre, has smaller covering radius than every near-central
 configuration in the limit.
 \end{remark}
 
@@ -1110,6 +1159,11 @@ $n\ge j+1$; so $\lambda^{(d-1)}_{\ball^d}=\lambda_d$. Adding a point (possible, 
 flats, so $\lambda^{(j)}_\Omega$ is nonincreasing in $n$. Let $m'=d-j+1$, let $|\Omega|$ be the volume of $\Omega$ and $\omega_k$ that of the unit ball of
 $\R^k$, and let $R_j(\Omega)$ be the infimum of $R_{o,E}(\Omega)=\max_{x\in\Omega}\dist(x,o+E)$ over $o\in\inter\Omega$
 and $(j-1)$-dimensional linear subspaces $E$.
+
+The exponent has a simple source: $n$ points span at most $\binom n{j+1}\approx n^{j+1}/(j+1)!$ flats of dimension $j$, and
+the $\rho$-neighbourhood of a $j$-flat meets $\Omega$ in volume $O(\rho^{d-j})$; so covering $\Omega$ needs
+$n^{j+1}\rho^{d-j}\gtrsim|\Omega|$, that is, $\rho\gtrsim n^{-(j+1)/(d-j)}$. Theorem~\ref{thm:flats} shows that this
+order is attained.
 
 \begin{theorem}\label{thm:flats}
 \leavevmode
@@ -1218,6 +1272,11 @@ $\liminf_nn^d\lambda_d(n)/d!\ge\frac{51}{50}$ for each $d\ge12$; the conjecture 
 barrier (Corollary~\ref{cor:barrier}). Even $\liminf_nn^2\lambda_2(n)>2\cdot\frac{801}{800}$ would be progress; in the plane, one might try
 the cap calculus of Section~\ref{sec:three} and the covering of the circle by the arcs of the slabs.
 \item\label{op:limit} Does $\lim_n n^d\lambda_d(n)$ exist?
+\item\label{op:stability} Stability. Let $P_n$ be $n$-point sets with $n^d\rho(P_n)-n^d\lambda_d(n)\to0$. Must the spanned
+hyperplanes, apart from a vanishing fraction, tend (after rotations) to a pencil around a $(d-2)$-flat through the centre, as
+in our constructions? This would be a structural counterpart of Conjecture~\ref{conj:asymp}. For small $n$, near-optimal sets need not be of this kind:
+the square of Remark~\ref{rem:square} does better than every near-central configuration. Lemma~\ref{lem:heights}
+is a statement of this kind near Bang's bound: there, almost all points lie near one hyperplane.
 \item\label{op:simplex} Conjecture~\ref{conj:simplex} for $d\ge3$. The upper bound is
 Corollary~\ref{cor:simplex}, the near-central case is Corollary~\ref{cor:barrier}(a), and the case $d=2$ is
 Proposition~\ref{prop:three}. The inscribed regular simplex is not extremal
