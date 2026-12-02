@@ -94,3 +94,50 @@ angle 0 mod pi). Consequences:
 ## d = 4 (`python3 search.py 4 40 0 4 600`, 2008 s, `log_d4_seeds0-39.txt`; FLOATING POINT)
 Conjecture sin(pi/10) = 0.3090170. Best 0.3116953 (ratio 1.0087); nothing below. The six best configurations have their
 vertices within 0.02-0.08 of a 2-plane through the centre (the (d-2)-flat of Theorem B), as for d = 3.
+
+## Second order on the D = 0 curve (2026-12-02; FLOATING POINT)
+`python3 second_order.py > log_second_order.txt` (231 s; float64, rho values spot-checked by an independent 50-digit
+mpmath KKT enumeration, agreement <= 4e-16). Derivations by hand, checked numerically, NOT refereed.
+
+**The zero set is empty; the expected curve does not exist.**
+- Reduced tetrahedron: Q = conv{(e_k, t_k)} is the image of P(r) under diag(1/r, 1/r, 1), so (n_i, tau_i, mu_i) are
+  EXACTLY the facet planes <n_i, y> + tau_i z = mu_i of Q (|n_i| = 1), for every r. min over alpha of D = 0 iff
+  mu_i + <n_i, alpha> = 0 for all i iff the four facet planes of Q pass through the point (-alpha, 0). Three facet planes
+  of a tetrahedron meet only in a vertex, which is not on the fourth, so this never happens (not even with a vertical
+  shift). The count "two conditions on the 3-dim hypersurface" fails because the conditions are incompatible.
+- The hypersurface, explicitly: by the divided-difference recursion z_i = Z - t_i T (Z, T complex), so the z_i are points
+  of one line cut by four evenly spaced lines through 0. Hence det4(t) = 0 iff the cross ratio (t1, t3; t2, t4) = -1, i.e.
+  (t1 + t3)(t2 + t4) = 2(t1 t3 + t2 t4) (for local_D's assignment facet i <-> angle i pi/4; residual 1e-15 on 30 roots of
+  det4). Modulo affine maps of t it is the curve t_i = tan(i pi/4 - psi), psi in (0, pi/4), symmetric under
+  psi <-> pi/4 - psi; at the ends (psi -> 0) three heights merge. With e_k = A t_k^2 + B t_k^3 + alpha + beta t_k
+  (T = B, Z = A + B sum t): mu_i = <n_i, B> prod_{k != i} t_k + <n_i, alpha> (checked to 2e-16).
+- D depends on psi, alpha and a vertical shift g of t (any g is realised after scaling t by lambda, which leaves D
+  unchanged). With |e0|_2 = 1: m(psi) = min over (g, alpha) of D lies in [sqrt(3)/8 = 0.216506 (limit psi -> 0, to 8
+  digits), 0.234345 (psi = pi/8)]. (The earlier 0.238 was minimised over alpha, beta only, not over g.)
+
+**Correction: D is not the infimum of the first-order coefficient.** D is the coefficient for p_k = t_k w + r e_k with t
+exactly on the hypersurface. Corrections r^2 f_k (horizontal) or r s_k w (vertical) move the gaps between consecutive
+normals by r gamma_j (sum gamma_j = 0), which adds cos(pi/8) gamma_j / 2 at both midpoints of gap j. The coefficient is
+max_j (cos(pi/8) gamma_j / 2 + |w_j|), w = (mu2-mu1, mu3-mu2, mu4-mu3, mu4+mu1)/2, and its infimum over the corrections
+is the MEAN: Dbar = (1/4) sum_j |w_j| (still 0 iff all mu_i = 0, so never). min over (g, alpha) of Dbar along the curve:
+[0.141440 (psi = pi/8), 0.153094 (psi -> 0)]; the optimum has one w_j != 0. Checks: an explicit family realising the gap
+changes (configurations in the log, section 3) has (rho - s)/r -> Dbar (7 digits); Nelder-Mead over all 12 first-order
+corrections, started at f = 0 (0.5658 at psi = pi/8), ends at 0.141447 (r = 1e-4) and 0.141440 (r = 1e-5), never below
+Dbar; a cruder 12-parameter search from 30 noisy starts (r = 1e-4) gives min 0.2037.
+
+**Second order.** There is no point where it decides. At the minimisers of both families, psi in {pi/8, 0.3, 0.2, 0.1,
+0.03, 0.01, 0.003}, lambda = 0.9 and 0.3 of its maximum: C = lim (rho - s - D1 r)/r^2 > 0 in all 28 cases, from 0.21 to
+1.1e5, with C ~ kappa/(lambda psi)^2 near the end (C psi^2 -> 0.106 and 0.96 for the two lambdas). Scans over 120 values
+r in [1e-7, 0.5]: rho > sin(pi/8) throughout, (rho - s)/r smallest at the smallest r.
+
+**Conclusion (a), stronger form:** to first order rho - sin(pi/8) >= (0.14144 + o(1)) r |e0|_2 for every degenerating
+family (floating point), so no second-order question arises. The non-uniformity is at the ends psi -> 0 (three vertices
+in a small cluster, one far) and lambda -> 0 (all four near the centre), where C blows up (positively in every check) and
+the expansion holds only for r << lambda psi.
+
+**What a rigorous local proof would need** (not a proof): (1) a lower bound for rho near each of the 8 midpoints with an
+explicit error, rho >= sin(g_j/2) + r|w_j| - K r^2 (g_j the gaps), from the exact reduced description; (2) averaging,
+using sum g_j = pi: max_j (sin(g_j/2) + r|w_j|) >= sin(pi/8) + (r/4) sum_j |w_j| - O(max (g_j - pi/4)^2); (3) the
+inequality min over (g, alpha) of sum_j |w_j| >= c |e0|_2 near the curve (a quantitative non-concurrency of the facet
+planes of Q; one-parameter in psi, LP in (g, alpha), suitable for exact arithmetic); (4) separate arguments for the
+regimes psi -> 0 and lambda -> 0, where K is not uniform.

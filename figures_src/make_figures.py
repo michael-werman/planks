@@ -1,6 +1,6 @@
 """Figures 1, 3, 4 of the paper "Planks through points" (drawn from exact constructions);
 Figure 2 is drawn by make_paper1_testmeasure.py.
-Usage: python3 make_figures.py   (writes ../paper1/figures/fig1_square_hexagon.png, fig3_sums.png, fig4_hexagon_sector.png)
+Usage: python3 make_figures.py   (writes ../paper1/figures/fig1_square_hexagon.png, fig3_sums.png and .pdf, fig4_hexagon_sector.png)
 """
 import numpy as np, matplotlib
 matplotlib.use("Agg")
@@ -80,7 +80,7 @@ ax.annotate("ρ = sin(π/12) here", m, xytext=(-1.45, 1.38), fontsize=9, color=H
             arrowprops=dict(arrowstyle="-", color=HI, lw=0.8))
 ax.set_aspect("equal"); ax.axis("off"); ax.set_xlim(-1.5, 1.5); ax.set_ylim(-1.4, 1.5)
 ax.set_title("Limit as the points shrink to the centre:\na pencil with all gaps π/6, so ρ → sin(π/12)", fontsize=10)
-fig.tight_layout(rect=(0, 0, 1, 0.97)); fig.savefig(os.path.join(out, "fig3_sums.png"), dpi=200, bbox_inches="tight", pad_inches=0.15); plt.close(fig)
+fig.tight_layout(rect=(0, 0, 1, 0.97)); fig.savefig(os.path.join(out, "fig3_sums.png"), dpi=200, bbox_inches="tight", pad_inches=0.15); fig.savefig(os.path.join(out, "fig3_sums.pdf"), bbox_inches="tight", pad_inches=0.15); plt.close(fig)
 
 # Figure 4: the sector argument for the hexagon (Proposition 4.4(iii), n = 6)
 r = 1/sqrt(14 + 4*sqrt(3)); h = r/2
