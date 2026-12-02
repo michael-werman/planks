@@ -114,12 +114,12 @@ read $\lim_nn^d\lambda_d(n)=\pi/(2\sigma_d)$.
 $\liminf n^2\lambda_2(n)\ge\pi$. Conjecture~\ref{conj:simplex} is proved for $d=2$ (Main Theorem~(a) below). For every
 $d$, its upper bound is proved (Main Theorem~(d)), and so is its lower bound for simplices whose facet hyperplanes tend
 to the centre (Main Theorem~(b)). More generally, Main Theorem~(b) proves the conjectured bounds for families whose
-spanned hyperplanes tend to the centre, and Proposition~\ref{prop:farpoints} proves the asymptotic bound for families in
-which, for each $\delta>0$, only $o(\sqrt n)$ points lie at distance more than $\delta$ from the centre. Nothing is
+spanned hyperplanes tend to the centre, and the asymptotic bound for families in which, for each $\delta>0$, only
+$o(n^{d/2})$ spanned hyperplanes lie at distance more than $\delta$ from the centre (for instance, families with only
+$o(\sqrt n)$ such points). Nothing is
 known beyond these cases. For small $n$, configurations with some spanned lines far from the centre can do better. For
-$d=2$ and $n=4$, a small centred square (Remark~\ref{rem:square}) beats the limit bound $\sin(\pi/12)$ for near-central configurations; for $n=6$, a regular
-hexagon beats the bound $\sin(\pi/(2p_2(6)))$ of the Construction Theorem, though not the near-central bound
-(Remark~\ref{rem:square}). Both have $n^2\rho>\pi$, and we do not know whether such configurations can win as
+$d=2$ and $n=4$, a small centred square (Remark~\ref{rem:square}) beats the limit bound $\sin(\pi/12)$ for near-central
+configurations. It has $n^2\rho\approx4.04>\pi$, and we do not know whether such configurations can win as
 $n\to\infty$. For $d=3$ and $d=4$, a floating-point search over simplices found nothing below $\sin(\pi/(2(d+1)))$, and
 its best simplices have their vertices near a line ($d=3$) or a $2$-plane ($d=4$) through the centre, as in our
 construction (Section~\ref{sec:comp}). However, its best values are slightly above $\sin(\pi/(2(d+1)))$, and for
@@ -127,14 +127,15 @@ $d\ge3$ the only simplices known to approach that value degenerate (Corollary~\r
 weak.
 
 \begin{thmM}
-\leavevmode
+Let $d\ge2$.
 \begin{enumerate}[label=(\alph*)]
   \item $\lambda_2(3)=\frac12$; that is, Conjecture~\ref{conj:simplex} holds for $d=2$.
-    \item (After~\cite{GKP}.) If every hyperplane spanned by an $n$-point set $P\subset\ball^d$ passes within $\delta<1$ of
-    the centre and $\rho(P)<1-\delta$, then $\binom nd[\arccos(\delta-\rho(P))-\arccos(\delta+\rho(P))]\ge\pi$. Hence, if
-    all hyperplanes spanned by $P_i\subset\ball^d$ pass within $\delta_i\to0$ of the centre, then
-    $\liminf_in_i^d\rho(P_i)\ge\frac\pi2\,d!$ when $|P_i|=n_i\to\infty$, and $\liminf_i\rho(P_i)\ge\sin(\pi/(2(d+1)))$
-    when $|P_i|=d+1$.
+    \item (After~\cite{GKP}.) If $P\subset\ball^d$ is an $n$-point set with $\rho(P)<1-\delta$, $0\le\delta<1$, and at
+    most $h$ of its spanned hyperplanes are at distance more than $\delta$ from the centre, then
+    $\binom nd[\arccos(\delta-\rho(P))-\arccos(\delta+\rho(P))]+h\cdot2\arcsin\sqrt{\rho(P)}\ge\pi$. Hence
+    $\liminf_in_i^d\rho(P_i)\ge\frac\pi2\sqrt{1-\delta^2}\,d!$ if $|P_i|=n_i\to\infty$ and at most $o(n_i^{d/2})$
+    hyperplanes spanned by $P_i$ are farther than $\delta$ from the centre; and $\liminf_i\rho(P_i)\ge\sin(\pi/(2(d+1)))$
+    if $|P_i|=d+1$ and all hyperplanes spanned by $P_i$ pass within $\delta_i\to0$ of the centre.
   \item For all $d\ge2$ and $n>d$, $\binom nd\lambda_d(n)\ge1+\frac1{800}$, and $\binom nd\lambda_d(n)\ge1+\frac1{50}$
     if $d\ge12$; hence $n^d\lambda_d(n)\ge\frac{801}{800}\,d!$, and $\ge\frac{51}{50}\,d!$ for $d\ge12$.
   \item For every $d\ge2$, $\limsup_{n\to\infty}n^d\lambda_d(n)\le\pi/(2\sigma_d)$, with $\sigma_d$ as in the
@@ -153,8 +154,8 @@ and~\ref{cor:simplex}; and (e) is Theorem~\ref{thm:flats}, which gives explicit 
 body, see also Proposition~\ref{prop:convex}. By (b), a configuration that beats either conjectured
 bound has a spanned hyperplane far from the centre. For instance, if $\limsup_nn^d\rho(P_n)\le c\,d!$ with
 $c<\frac\pi2$, then $P_n$ spans a hyperplane at distance at least $\sqrt{1-(2c/\pi)^2}-o(1)$ from the centre as
-$n\to\infty$, and, for each $\delta<\sqrt{1-(2c/\pi)^2}$, has at least of order $\sqrt n$ points at distance more than
-$\delta$ from the centre (Section~\ref{sec:barrier}, Proposition~\ref{prop:farpoints}). For $d=2$ and $n=3$, the
+$n\to\infty$; indeed, for each $\delta<\sqrt{1-(2c/\pi)^2}$, it has at least of order $n^{d/2}$ spanned hyperplanes and
+of order $\sqrt n$ points at distance more than $\delta$ from the centre (Section~\ref{sec:barrier}). For $d=2$ and $n=3$, the
 extremal configurations are not all near-central: $\rho=\frac12$ is also attained by the inscribed equilateral
 triangle, whose side lines are at distance $\frac12$ from the centre, and it is approached by tiny triangles at a
 boundary point (Remark~\ref{rem:boundary}). The proof of (a) handles all of them at once. Part (c) shows that Bang's
@@ -171,8 +172,9 @@ value $\lambda_2(3)=\frac12$ for triangles anywhere in the disc (Main Theorem~(a
 bound by a factor independent of $d$ and $n$. Two mechanisms underlie them: for the upper bounds, clusters near a
 $(d-2)$-flat whose spanned hyperplanes form near-pencils with directions controlled by additive bases; for the lower
 bounds, Bang's sign argument, which forces a small total tilt and hence concentrates the heights of the points
-(Lemma~\ref{lem:heights}). We also record the near-central barrier~(b) and its variant,
-Proposition~\ref{prop:farpoints}; both are short consequences of~\cite{GKP} and motivate the conjectured constants.
+(Lemma~\ref{lem:heights}). We also record the near-central barrier~(b), in a form that allows $o(n^{d/2})$
+spanned hyperplanes far from the centre; it is a short consequence of~\cite{GKP} and motivates the conjectured
+constants.
 The paper~\cite{FM} of Frankl and Maehara concerns the cluster version for spanned lines; for what it may already
 contain, see Section~\ref{sec:related}. Our results concern points anywhere in the ball and hyperplanes in every
 dimension.
@@ -294,7 +296,7 @@ conjecture that the regular simplex is extremal for $\rho^{\mathrm{FM}}_d(d+1)$.
 by clusters, whereas Conjecture~\ref{conj:simplex} concerns hyperplanes spanned by arbitrary points; the two agree only
 in the planar cluster case, which~\cite{FM} settles. OEIS A004131~\cite{OEIS} cites~\cite{FM}, which suggests
 that~\cite{FM} relates $\rho^{\mathrm{FM}}_2(n)$ to $p_2(n)$. We were unable to obtain~\cite{FM}, but the cluster cases
-of $\lambda_2(3)=\frac12$ and of Remark~\ref{rem:square}(i) appear to be in it; we claim no novelty for these or for
+of $\lambda_2(3)=\frac12$ and of Remark~\ref{rem:square} appear to be in it; we claim no novelty for these or for
 the planar bound $\lambda_2(n)\le\sin(\pi/(2p_2(n)))$.
 % TODO (author): obtain [FM] (Ryukyu Math. J. 8 (1995) 27-35, ISSN 1344-008X; not online: zbMATH flags an open version
 % but gives no link; not in the Ryukyu repository, 2026-12-02) and settle what it contains.
@@ -320,8 +322,8 @@ themselves (apart from the cluster case for lines in~\cite{FM}), Conjectures~\re
 Main Theorem~(a) (apart from its cluster case) and~(c), the Construction Theorem for $d\ge3$ and hence (d) for $d\ge3$,
 the existence of $\sigma_d$,
 Theorem~\ref{thm:flats}(b) (for $j=1$, subject to what~\cite{FM} contains) and the upper bound of
-Proposition~\ref{prop:convex}. Part (b) of the Main Theorem and Proposition~\ref{prop:farpoints} are short consequences
-of~\cite[Corollary~1.15]{GKP}, and Proposition~\ref{prop:B-random} is a
+Proposition~\ref{prop:convex}. Part (b) of the Main Theorem, with Corollary~\ref{prop:farpoints}, is a short
+consequence of~\cite[Corollary~1.15]{GKP}, and Proposition~\ref{prop:B-random} is a
 routine variant of S\'andor's random bases~\cite[Theorem~1.2]{Sandor} with distinct summands and explicit dependence
 on $d$.
 
@@ -677,6 +679,19 @@ So, if $N_Z$ is the number of shallow $H$ with $\Sigma_H\cap Z\ne\emptyset$, the
 \begin{equation}\label{eq:cyl-count}
   1\le f_B(K\eps-1)+2\eps N_Z/(w_0c_0).
 \end{equation}
+Such hyperplanes are spanned by high points. Put $\tau=c_0h_0-s_0(1+r_1)-\eps$. If $x\in\ball^d$ lies on a shallow $H$
+with $\Sigma_H\cap Z\ne\emptyset$, then $m_H=\ip x{u_H}=\cos\psi_H\,t(x)+\sin\psi_H\ip x{e_H}\le\cos\psi_H\,t(x)+s_0$, as
+$|\ip x{e_H}|\le1$; so $\cos\psi_H\,t(x)\ge\tau$ by \eqref{eq:shallow}, and, if $\tau>0$, $t(x)\ge\tau$ as
+$0<\cos\psi_H\le1$. As distinct hyperplanes need distinct $d$-subsets, it follows that
+\begin{equation}\label{eq:cyl-points}
+  N_Z\le\binom{|\{p\in P:t_p\ge\tau\}|}d\qquad\text{if }\tau>0.
+\end{equation}
+The same holds for the cylinder $-Z$. Apply the above to $-P$: then $\rho(-P)=\rho(P)$, the spanned hyperplanes are the
+$-H$, with the same normals and offsets $-m_H$, so $v$ is still a maximiser and every $\psi_H$ and $\kappa_H$ is
+unchanged, the heights change sign, and the slab of $-H$ meets $Z$ if and only if $\Sigma_H$ meets $-Z$. Hence, with
+$N_{-Z}$ the number of shallow $H\in\mathcal H_P$ with $\Sigma_H\cap(-Z)\ne\emptyset$, \eqref{eq:cyl-count} holds with
+$N_{-Z}$ in place of $N_Z$, and \eqref{eq:cyl-points} with $\{p\in P:t_p\le-\tau\}$ in place of
+$\{p\in P:t_p\ge\tau\}$.
 
 \subsection{All dimensions}\label{sec:alld}
 
@@ -726,14 +741,10 @@ Lemma~\ref{lem:heights} with $\xi=\eta_0$, $S=\sum_{p\in P}(t_p-m_0)^2\le4\eta_0
 
 \emph{A cylinder near the pole.} Take $s_0=\frac14$, $c_0=\frac{\sqrt{15}}4$, $r_1=\frac6{25}$, $w_0=\frac2{25}$,
 $h_0=\frac{89}{100}$ (so $(h_0+w_0)^2+r_1^2=0.9985\le1$) and $Z=Z(h_0,w_0,r_1)$. As $K\eps\le1+\eta_0$,
-\eqref{eq:cyl-count} gives $1\le f_B\eta_0+2(1+\eta_0)N_Z/(Kw_0c_0)$. Let $H$ be shallow with $\Sigma_H\cap Z\ne\emptyset$. Each of the $d$
-points $p$ spanning $H$ has $\ip p{u_H}=m_H$, so by \eqref{eq:shallow}, as $|\ip p{e_H}|\le|p|\le1$,
-$\cos\psi_H\,t_p=m_H-\sin\psi_H\ip p{e_H}\ge m_H-s_0\ge\tau:=c_0h_0-s_0(1+r_1)-\eps$. We check below that
-$\tau\ge\tau_0:=0.2177$. As $0<\cos\psi_H\le1$, this gives $t_p\ge\tau_0$, and hence $t_p-m_0\ge\tau_0$, as $m_0\le0$.
-So every independent $d$-subset spanning such an $H$ lies in $P_+=\{p\in P:t_p-m_0\ge\tau_0\}$, and choosing one such
-subset for each $H$ gives an injective map; hence
-$N_Z\le\binom{n_+}d$ with $n_+=|P_+|$, and, by \eqref{eq:alld-S}, $n_+\le S/\tau_0^2\le qn$ with
-$q=4\eta_0/((1+\eta_0)\tau_0^2)$.
+\eqref{eq:cyl-count} gives $1\le f_B\eta_0+2(1+\eta_0)N_Z/(Kw_0c_0)$. We check below that
+$\tau=c_0h_0-s_0(1+r_1)-\eps\ge\tau_0:=0.2177$. A point with $t_p\ge\tau$ has $t_p-m_0\ge\tau_0$, as $m_0\le0$; so,
+by \eqref{eq:cyl-points}, $N_Z\le\binom{n_+}d$ with $n_+=|P_+|$, $P_+=\{p\in P:t_p-m_0\ge\tau_0\}$, and, by
+\eqref{eq:alld-S}, $n_+\le S/\tau_0^2\le qn$ with $q=4\eta_0/((1+\eta_0)\tau_0^2)$.
 
 So $\binom{n_+}d/K\ge\gamma_0:=w_0c_0(1-f_B\eta_0)/(2(1+\eta_0))$. But $\binom{n_+}d/\binom nd\le(n_+/n)^d\le q^d\le q^2$ (as
 $q\le1$ and $d\ge2$; the left side is $0$ if $n_+<d$), and $q^2<\gamma_0$: a contradiction. So $K\rho(P)>1+\eta_0$
@@ -766,18 +777,10 @@ $n^d\lambda_d(n)\ge\frac{51}{50}\,d!$ for all $n>d$.
 Let $d\ge12$ and $\eta_0=1/50$, let $P\subset\ball^d$ be an $n$-point set with $\eps=\rho(P)$ and
 $K=\binom nd\ge d+1\ge13$, and suppose $K\eps\le1+\eta_0$; then $\eps\le(1+\eta_0)/13<1$. Take $v$, $\psi_H$, $\kappa_H$,
 $t(x)$ and $x_\perp$ from Section~\ref{sec:bang}, and put $h_0=\frac9{10}$, $w_0=\frac1{100}$, $r_1=\frac25$,
-$s_0=\frac12$, so $c_0=\frac{\sqrt3}2$. For $Z_+=Z(h_0,w_0,r_1)$, \eqref{eq:cyl-count} gives
-$1\le f_B\eta_0+2(1+\eta_0)N_{Z_+}/(Kw_0c_0)$. For a shallow $H$ with $\Sigma_H\cap Z_+\ne\emptyset$, \eqref{eq:shallow} gives
-$m_H\ge c_0h_0-s_0r_1-\eps>s_0\ge\sin\psi_H$, as $\eps\le(1+\eta_0)/13<c_0h_0-s_0(1+r_1)$. If $x\in\ball^d$ and
-$t(x)\le0$, then $\ip x{u_H}\le\sin\psi_H|x_\perp|\le\sin\psi_H<m_H$. So $H\cap\ball^d\subset\{t>0\}$, and $H$ is spanned
-by a $d$-subset of $P_+=\{p\in P:t(p)>0\}$; distinct hyperplanes need distinct $d$-subsets, so
-$N_{Z_+}\le\binom{n_+}d$ with $n_+=|P_+|$, and $\binom{n_+}d\ge\gamma_0K$ with
-$\gamma_0=w_0c_0(1-\eta_0f_B)/(2(1+\eta_0))$. The same argument applies to
-$Z_-=-Z_+=\{x:-h_0-w_0\le t(x)\le-h_0,\ |x_\perp|\le r_1\}$, with $v$ and the orientations unchanged.
-Inequalities \eqref{eq:ball-cyl} and \eqref{eq:cyl-count} hold for $Z_-$ with the same proof. For a shallow $H$
-with $\Sigma_H\cap Z_-\ne\emptyset$, some $z\in Z_-$ gives $m_H\le\ip z{u_H}+\eps\le-c_0h_0+s_0r_1+\eps<-\sin\psi_H$,
-while $\ip x{u_H}\ge-\sin\psi_H$ if $x\in\ball^d$ and $t(x)\ge0$. This gives $\binom{n_-}d\ge\gamma_0K$ with
-$n_-=|\{p\in P:t(p)<0\}|$. As $n_++n_-\le n$ and
+$s_0=\frac12$, so $c_0=\frac{\sqrt3}2$. Let $Z=Z(h_0,w_0,r_1)$. As $\eps\le(1+\eta_0)/13<c_0h_0-s_0(1+r_1)$, we have $\tau>0$, so \eqref{eq:cyl-count} and
+\eqref{eq:cyl-points}, for $Z$ and for $-Z$, give $1\le f_B\eta_0+2(1+\eta_0)\binom{n_\pm}d/(Kw_0c_0)$, where
+$n_+=|\{p\in P:t(p)>0\}|$ and $n_-=|\{p\in P:t(p)<0\}|$. Hence $\binom{n_\pm}d\ge\gamma_0K$ with
+$\gamma_0=w_0c_0(1-\eta_0f_B)/(2(1+\eta_0))$. As $n_++n_-\le n$ and
 $\binom md/\binom nd\le(m/n)^d$, we get $n_\pm\ge\gamma_0^{1/d}n$, so $2\gamma_0^{1/d}\le1$. But
 $\gamma_0>2^{-12}\ge2^{-d}$, a contradiction; so $K\eps>1+\eta_0$ for every $P$.
 
@@ -795,26 +798,37 @@ The best constant is open (Open problem~\ref{op:dim}).
 
 \subsection{Near-central configurations: a barrier}\label{sec:barrier}
 
-\begin{proposition}[Slabs around near-central hyperplanes]\label{prop:nearcentral}
-Let $d\ge2$, $0\le\delta<1$ and $0\le\eps<1-\delta$. If the closed $\eps$-slabs around $k$ arbitrary hyperplanes in $\R^d$,
-each at distance at most $\delta$ from the centre, cover $\Sph^{d-1}$ (in particular, if the hyperplanes have covering
-radius at most $\eps$), then $k\,[\arccos(\delta-\eps)-\arccos(\delta+\eps)]\ge\pi$.
+\begin{proposition}[Slabs near and far from the centre]\label{prop:nearcentral}
+Let $d\ge2$, $0\le\delta<1$ and $0\le\eps<1-\delta$. If the closed $\eps$-slabs around $k$ hyperplanes in $\R^d$ cover
+$\Sph^{d-1}$ (in particular, if the hyperplanes have covering radius at most $\eps$), and at most $h$ of these hyperplanes
+are at distance more than $\delta$ from the centre, then
+\[
+  (k-h)\bigl[\arccos(\delta-\eps)-\arccos(\delta+\eps)\bigr]+h\cdot2\arcsin\sqrt\eps\ \ge\ \pi .
+\]
+In particular, if all of them are within $\delta$ of the centre, then
+$k\,[\arccos(\delta-\eps)-\arccos(\delta+\eps)]\ge\pi$.
 \end{proposition}
 
 \begin{proof}
-Write a slab as $\{x:|\ip xu-m|\le\eps\}$ with $|u|=1$ and, changing the sign of $(u,m)$ if needed, $0\le m\le\delta$. As
-$m\pm\eps\in(-1,1)$, $\phi_-=\arccos(m+\eps)$ and $\phi_+=\arccos(m-\eps)$ lie in $(0,\pi)$, and the slab meets
-$\Sph^{d-1}$ in $\{x:\phi_-\le\angle(x,u)\le\phi_+\}$. Here $\phi_+-\phi_-=f(m)$ with
-$f(\mu)=\arccos(\mu-\eps)-\arccos(\mu+\eps)$, and
-$f'(\mu)=(1-(\mu+\eps)^2)^{-1/2}-(1-(\mu-\eps)^2)^{-1/2}\ge0$ on $[0,\delta]$, as $|\mu+\eps|\ge|\mu-\eps|$; so
-$\phi_+-\phi_-\le\omega:=f(\delta)$. (For $d=2$, the slab meets the circle in two arcs of length at most $\omega$, so
-directly $2k\omega\ge2\pi$.) In general, for $\phi_0=(\phi_-+\phi_+)/2$ and $H=\{\ip xu=\cos\phi_0\}$, the geodesic
-distance from $x\in\Sph^{d-1}$ to
-$\Sph^{d-1}\cap H$ is $|\angle(x,u)-\phi_0|$ (triangle inequality for angles, with equality on a great circle through
-$u$ and $x$). So the slab meets $\Sph^{d-1}$ in a spherical segment of width $\phi_+-\phi_-\le\omega$. Here, following
-\cite[Definition~1.14]{GKP}, a spherical segment of width $\omega'$ is the closed geodesic $\omega'/2$-neighbourhood in
-$\Sph^{d-1}$ of $\Sph^{d-1}\cap H$ for a hyperplane $H$ meeting the open ball (here $|\cos\phi_0|<1$). Segments covering
-$\Sph^{d-1}$ have total width at least $\pi$~\cite[Corollary~1.15]{GKP}, so $k\omega\ge\pi$.
+Finitely many hyperplanes do not cover $\Sph^{d-1}$, so $\eps>0$. Write a slab as $\{x:|\ip xu-m|\le\eps\}$ with
+$|u|=1$ and, changing the sign of $(u,m)$ if needed, $m\ge0$; then $m$ is the distance of the hyperplane from the
+centre. If $m-\eps\ge1$, the slab meets $\Sph^{d-1}$ at most in the
+point $u$, so the other (closed) slabs cover the dense set $\Sph^{d-1}\setminus\{u\}$ and hence $\Sph^{d-1}$; as such a
+hyperplane is far ($m>\delta$), dropping it decreases $k$ and the number of far hyperplanes by one, and the inequality
+for the remaining slabs implies the original one. Otherwise, as $m-\eps>-1$, the slab meets $\Sph^{d-1}$ in
+$\{x:\phi_-\le\angle(x,u)\le\phi_+\}$ with $\phi_+=\arccos(m-\eps)\in(0,\pi)$ and
+$\phi_-=\arccos(\min(1,m+\eps))\in[0,\phi_+)$. For $\phi_0=(\phi_-+\phi_+)/2\in(0,\pi)$ and $H=\{\ip xu=\cos\phi_0\}$,
+the geodesic distance from $x\in\Sph^{d-1}$ to $\Sph^{d-1}\cap H$ is $|\angle(x,u)-\phi_0|$ (triangle inequality for
+angles, with equality on a great circle through $u$ and $x$). So the slab meets $\Sph^{d-1}$ in a spherical segment of
+width $w(m)=\phi_+-\phi_-$. Here, following \cite[Definition~1.14]{GKP}, a spherical segment of width $\omega'$ is the
+closed geodesic $\omega'/2$-neighbourhood in $\Sph^{d-1}$ of $\Sph^{d-1}\cap H$ for a hyperplane $H$ meeting the open
+ball (here $|\cos\phi_0|<1$). Segments covering $\Sph^{d-1}$ have total width at least $\pi$~\cite[Corollary~1.15]{GKP}.
+
+It remains to bound the widths. On $[0,1-\eps]$, $w(\mu)=f(\mu):=\arccos(\mu-\eps)-\arccos(\mu+\eps)$, and
+$f'(\mu)=(1-(\mu+\eps)^2)^{-1/2}-(1-(\mu-\eps)^2)^{-1/2}\ge0$, as $|\mu+\eps|\ge|\mu-\eps|$; on $[1-\eps,1+\eps)$,
+$w(\mu)=\arccos(\mu-\eps)$ is decreasing. Hence $w(m)\le f(\delta)$ if $m\le\delta$ (as $\delta<1-\eps$), and
+$w(m)\le w(1-\eps)=\arccos(1-2\eps)=2\arcsin\sqrt\eps$ for every $m$. Adding up gives the inequality with the actual
+number of far hyperplanes, and as $f(\delta)\le2\arcsin\sqrt\eps$, also with any larger $h$.
 \end{proof}
 
 \begin{corollary}[A barrier for near-central configurations]\label{cor:barrier}
@@ -822,80 +836,60 @@ Let $d\ge2$.
 \begin{enumerate}[label=(\alph*)]
   \item Let $n\ge d$, and let $P_i\subset\ball^d$ be $n$-point sets whose spanned hyperplanes all pass within $\delta_i$ of
     the centre, with $\delta_i\to0$. Then $\liminf_{i\to\infty}\rho(P_i)\ge\sin(\pi/(2\binom nd))$.
-  \item Let $n_i\to\infty$, and let $P_i\subset\ball^d$ be $n_i$-point sets whose spanned hyperplanes all pass within
-    $\delta_i$ of the centre, with $\limsup_i\delta_i\le\delta<1$. Then
-    $\liminf_{i\to\infty}n_i^d\rho(P_i)\ge\frac\pi2\sqrt{1-\delta^2}\,d!$.
+  \item Let $0\le\delta<1$, let $n_i\to\infty$, and let $P_i\subset\ball^d$ be $n_i$-point sets of whose spanned
+    hyperplanes at most $o(n_i^{d/2})$ are at distance more than $\delta$ from the centre. Then
+    $\liminf_{i\to\infty}n_i^d\rho(P_i)\ge\frac\pi2\sqrt{1-\delta^2}\,d!$. In particular, this holds if all spanned
+    hyperplanes of $P_i$ pass within $\delta_i$ of the centre, with $\limsup_i\delta_i\le\delta$.
 \end{enumerate}
 \end{corollary}
 
 \begin{proof}
 Write $\eps_i=\rho(P_i)$. (a) Let $K=\binom nd$, pass to a subsequence with $\eps_i\to\eps_*=\liminf\eps_i$, and assume
 $\eps_*<1$ (otherwise there is nothing to prove, as $\sin(\pi/(2K))\le1$). For large $i$, $\eps_i<1-\delta_i$, and
-Proposition~\ref{prop:nearcentral}, applied to the $k\le K$ hyperplanes of $\mathcal H_{P_i}$ (there is at least one, as
-$\eps_i<\infty$), gives $k[\arccos(\delta_i-\eps_i)-\arccos(\delta_i+\eps_i)]\ge\pi$, and hence the same with $K$ in
-place of $k$, as the bracket is positive. As $i\to\infty$, the bracket tends to
+Proposition~\ref{prop:nearcentral} with $h=0$, applied to the $k\le K$ hyperplanes of $\mathcal H_{P_i}$ (there is at
+least one, as $\eps_i<\infty$), gives $k[\arccos(\delta_i-\eps_i)-\arccos(\delta_i+\eps_i)]\ge\pi$, and hence the same
+with $K$ in place of $k$, as the bracket is positive. As $i\to\infty$, the bracket tends to
 $\arccos(-\eps_*)-\arccos\eps_*=2\arcsin\eps_*$, so $\eps_*\ge\sin(\pi/(2K))$.
 
-(b) Let $K_i=\binom{n_i}d$, and pass to a subsequence along which $n_i^d\eps_i$ tends to the liminf, assumed finite;
-then $\eps_i\to0$. For $\delta'_i=\max(\delta_i,\delta)\to\delta$, we have $\eps_i<1-\delta'_i$ for large $i$, and
-Proposition~\ref{prop:nearcentral} gives, as in (a), $K_i[\arccos(\delta'_i-\eps_i)-\arccos(\delta'_i+\eps_i)]\ge\pi$.
-By the mean value theorem, the bracket is $2\eps_i/\sqrt{1-\zeta_i^2}$ with $\zeta_i$ between $\delta'_i\pm\eps_i$, so
-$\zeta_i\to\delta$ and $n_i^d\eps_i\ge(n_i^d/K_i)\,(\pi/2)\sqrt{1-\zeta_i^2}\to d!\,(\pi/2)\sqrt{1-\delta^2}$.
+(b) Let $K_i=\binom{n_i}d$, let $h_i$ be the number of spanned hyperplanes of $P_i$ at distance more than $\delta$ from the
+centre, and pass to a subsequence along which $n_i^d\eps_i$ tends to the liminf, assumed finite, say at most $C_*$. Then
+$\eps_i\to0$, so $\eps_i<1-\delta$ for large $i$, and Proposition~\ref{prop:nearcentral} gives
+$K_i[\arccos(\delta-\eps_i)-\arccos(\delta+\eps_i)]+h_i\cdot2\arcsin\sqrt{\eps_i}\ge\pi$. As $2\arcsin y\le\pi y$ for
+$0\le y\le1$, the second term is at most $\pi h_i\sqrt{C_*+1}\,n_i^{-d/2}\to0$. By the mean value theorem, the bracket
+is $2\eps_i/\sqrt{1-\zeta_i^2}$ with $\zeta_i$ between $\delta\pm\eps_i$, so
+$n_i^d\eps_i\ge(n_i^d/K_i)\,\frac\pi2\sqrt{1-\zeta_i^2}\,(1-o(1))\to\frac\pi2\sqrt{1-\delta^2}\,d!$. For the last
+claim, take any $\delta'\in(\delta,1)$: for large $i$ no spanned hyperplane is farther than $\delta'$ from the centre,
+so the bound holds with $\delta'$, and we let $\delta'\downarrow\delta$.
 \end{proof}
 
-The hypothesis of (b) concerns hyperplanes; a hypothesis about points suffices, provided that few points are far from
-the centre.
+A hyperplane far from the centre needs far points: every point on it is at least as far from the centre. So a
+condition on points suffices.
 
-\begin{proposition}[Few points far from the centre]\label{prop:farpoints}
-Let $d\ge2$ and $0\le\delta<1$, let $P\subset\ball^d$ be an $n$-point set with $\eps=\rho(P)<1-\delta$, and let $n_{\mathrm f}$ be the
-number of points of $P$ at distance more than $\delta$ from the centre. Then
-\[
-  \binom nd\bigl[\arccos(\delta-\eps)-\arccos(\delta+\eps)\bigr]+\binom{n_{\mathrm f}}d\,2\arcsin\sqrt\eps\ \ge\ \pi .
-\]
-Hence, if $P_i\subset\ball^d$, $|P_i|=n_i\to\infty$, and at most $o(\sqrt{n_i})$ points of $P_i$ lie at distance more
-than $\delta$ from the centre, then $\liminf_in_i^d\rho(P_i)\ge\frac\pi2\sqrt{1-\delta^2}\,d!$.
-\end{proposition}
+\begin{corollary}[Few points far from the centre]\label{prop:farpoints}
+Let $d\ge2$ and $0\le\delta<1$, let $n_i\to\infty$, and let $P_i\subset\ball^d$ be $n_i$-point sets with at most
+$o(\sqrt{n_i})$ points at distance more than $\delta$ from the centre. Then
+$\liminf_in_i^d\rho(P_i)\ge\frac\pi2\sqrt{1-\delta^2}\,d!$.
+\end{corollary}
 
 \begin{proof}
-For $H\in\mathcal H_P$, choose a unit normal $u$ with $H=\{\ip xu=m_H\}$ and $m_H\ge0$, so $m_H=\dist(0,H)\le1$. Here
-$0<\eps<1$ ($\mathcal H_P\ne\emptyset$ as $\rho(P)<\infty$, and finitely many hyperplanes cannot cover $\ball^d$), so the
-closed $\eps$-slab of $H$ meets $\Sph^{d-1}$ in $\{x:\phi_-\le\angle(x,u)\le\phi_+\}$ with
-$\phi_+=\arccos(m_H-\eps)\in(0,\pi)$ and $\phi_-=\arccos(\min(1,m_H+\eps))\in[0,\phi_+)$.
-As in the proof of Proposition~\ref{prop:nearcentral}, this is a spherical segment of width $w(m_H)=\phi_+-\phi_-$ (for
-$\phi_-=0$, a cap of radius $\phi_+$, the $\frac{\phi_+}2$-neighbourhood of $\Sph^{d-1}\cap\{\ip xu=\cos\frac{\phi_+}2\}$).
-These segments cover $\Sph^{d-1}$, so their widths add up to at least $\pi$~\cite[Corollary~1.15]{GKP}.
-
-On $[0,1-\eps]$, $w(\mu)=\arccos(\mu-\eps)-\arccos(\mu+\eps)$ is nondecreasing (see the proof of
-Proposition~\ref{prop:nearcentral}); on $[1-\eps,1]$, $w(\mu)=\arccos(\mu-\eps)$ is decreasing. Hence
-$w(\mu)\le\arccos(\delta-\eps)-\arccos(\delta+\eps)$ for $\mu\le\delta$ (as $\delta<1-\eps$), and
-$w(\mu)\le w(1-\eps)=\arccos(1-2\eps)=2\arcsin\sqrt\eps$ for all $\mu\in[0,1]$. There are at most $\binom nd$
-hyperplanes with $m_H\le\delta$. If $m_H>\delta$, every point $p$ of $P$ on $H$ has $|p|\ge m_H>\delta$, so $H$ is
-spanned by a $d$-subset of the $n_{\mathrm f}$ points at distance more than $\delta$ from the centre, and distinct hyperplanes need
-distinct $d$-subsets; so there are at most $\binom{n_{\mathrm f}}d$ such $H$. This gives the inequality.
-
-For the limit, let $\eps_i=\rho(P_i)$ and $K_i=\binom{n_i}d$, let $n_{\mathrm f,i}$ be as above, and pass to a
-subsequence along which
-$n_i^d\eps_i$ tends to the liminf, assumed finite, say at most $C_*$. Then $\eps_i\to0$, so $\eps_i<1-\delta$ for large
-$i$, and, as $2\arcsin y\le\pi y$ for $0\le y\le1$, the second term is at most
-$\pi\frac{n_{\mathrm f,i}^d}{d!}\sqrt{C_*+1}\,n_i^{-d/2}\to0$, since $n_{\mathrm f,i}=o(\sqrt{n_i})$. By the mean value theorem, the
-bracket is
-$2\eps_i/\sqrt{1-\zeta_i^2}$ with $\zeta_i$ between $\delta\pm\eps_i$, so
-$n_i^d\eps_i\ge(n_i^d/K_i)\,\frac\pi2\sqrt{1-\zeta_i^2}\,(1-o(1))\to\frac\pi2\sqrt{1-\delta^2}\,d!$.
+If a spanned hyperplane $H$ of $P_i$ is at distance more than $\delta$ from the centre, then so is every point of $P_i$
+on $H$; so $H$ is spanned by a $d$-subset of the $n_{\mathrm f,i}$ points of $P_i$ at distance more than $\delta$, and
+distinct hyperplanes need distinct $d$-subsets. There are therefore at most
+$\binom{n_{\mathrm f,i}}d\le n_{\mathrm f,i}^d/d!=o(n_i^{d/2})$ such hyperplanes, and
+Corollary~\ref{cor:barrier}(b) applies.
 \end{proof}
 
-The exponent $\frac12$ has a simple origin: the hyperplanes far from the centre number at most $\binom{n_{\mathrm f}}d$,
-and each covers a part of width $O(\sqrt\eps)=O(n^{-d/2})$ of the sphere, so together they matter only if
-$n_{\mathrm f}$ is at least of order $\sqrt n$, for every $d$.
+The exponents have a simple origin: a slab around a hyperplane far from the centre meets the sphere in a part of width
+at most $2\arcsin\sqrt\eps$ (a cap, when $m+\eps\ge1$), which is $O(n^{-d/2})$ if $\rho=O(n^{-d})$, so $o(n^{d/2})$ such hyperplanes
+do not matter, and they need $d$ far points each.
 
-By Corollary~\ref{cor:barrier}(b), if $|P_n|=n$ and $\limsup n^d\rho(P_n)\le c\,d!$ with $c<\pi/2$ (necessarily $c\ge\frac{801}{800}$, by
-Proposition~\ref{prop:alld} and $n^d\ge d!\binom nd$),
-then $\liminf_n\delta_n\ge\sqrt{1-(2c/\pi)^2}$, where $\delta_n$ is the largest distance from the centre to a hyperplane
-of $\mathcal H_{P_n}$. Otherwise, Corollary~\ref{cor:barrier}(b), applied along a subsequence on which $\delta_n$
-tends to its liminf, gives $\liminf n^d\rho(P_n)>c\,d!$ along it. Similarly, by Proposition~\ref{prop:farpoints}, for
-every $0\le\delta<\sqrt{1-(2c/\pi)^2}$ there is $\beta'>0$ such that, for all large $n$, at least $\beta'\sqrt n$ points
-of $P_n$ are at distance more than $\delta$ from the centre. Otherwise, along a subsequence with $o(\sqrt n)$ such
-points (choose $n_k$ increasing with fewer than $\sqrt{n_k}/k$ such points), the proposition gives
-$\liminf n^d\rho(P_n)\ge\frac\pi2\sqrt{1-\delta^2}\,d!>c\,d!$. The configurations $P_r$ of Lemma~\ref{lem:B-moment}
+By Corollary~\ref{cor:barrier}(b), if $|P_n|=n$ and $\limsup n^d\rho(P_n)\le c\,d!$ with $c<\pi/2$ (necessarily
+$c\ge\frac{801}{800}$, by Proposition~\ref{prop:alld} and $n^d\ge d!\binom nd$), then for every
+$0\le\delta<\sqrt{1-(2c/\pi)^2}$ there is $\beta>0$ such that, for all large $n$, at least $\beta n^{d/2}$ spanned
+hyperplanes of $P_n$, and (Corollary~\ref{prop:farpoints}) at least $\beta\sqrt n$ points of $P_n$, are at distance more
+than $\delta$ from the centre. Otherwise, along a subsequence with fewer such hyperplanes or points (choose $n_k$
+increasing with fewer than $n_k^{d/2}/k$, resp.\ $\sqrt{n_k}/k$, of them), these corollaries give
+$\liminf_kn_k^d\rho(P_{n_k})\ge\frac\pi2\sqrt{1-\delta^2}\,d!>c\,d!$, contradicting $\limsup_nn^d\rho(P_n)\le c\,d!$. The configurations $P_r$ of Lemma~\ref{lem:B-moment}
 are near-central: their spanned hyperplanes are the $\mathcal M^F_r$, and by Lemma~\ref{lem:B-lemma2-flats}(ii) at
 $x=0$, $\dist(0,\mathcal M^F_r)\to\dist(0,L_{w_F})=0$ as $r\to0$. So they cannot beat $\frac\pi2\,d!$ asymptotically
 (with $r=r_n\to0$). For them, this also follows directly, as $\rho(P_r)\to\sin(G/2)$ with $G$ as in
@@ -1118,12 +1112,9 @@ $x$-axis is $-\sin2\varphi\le\frac12$ on $[\frac{11\pi}{12},\pi]$; smaller value
 $x\in\ball^2$ is within $\frac12$ of one of the lines, with equality at $q+e(\frac{2\pi}3)$.
 \end{remark}
 
-\begin{remark}[Four and six points]\label{rem:square}
+\begin{remark}[Four points]\label{rem:square}
 For $d=2$ and $n=4$, the natural extension $\lambda_d(n)=\sin(\pi/(2\binom nd))$ of Conjecture~\ref{conj:simplex} (here
-$p_2(4)=\binom42=6$) fails. For $n=6$, a configuration whose spanned lines are not all near the centre beats the bound
-$\sin(\pi/(2p_2(6)))$ of the Construction Theorem.
-
-(i) By Corollary~\ref{cor:barrier}(a), every sequence of four-point sets in $\ball^2$ whose spanned lines all tend to
+$p_2(4)=\binom42=6$) fails. By Corollary~\ref{cor:barrier}(a), every sequence of four-point sets in $\ball^2$ whose spanned lines all tend to
 the centre has $\liminf\rho\ge\sin(\pi/12)$. However, the square $P$ with vertices $(\pm h,\pm h)$, $h=1/\sqrt{10+4\sqrt2}$,
 has $\rho(P)=h<\sin(\pi/12)$ ($h<0.2528$, $\sin(\pi/12)>0.2588$). The inequality amounts to
 $4<(2-\sqrt3)(10+4\sqrt2)$, that is, $8(2+\sqrt2)>2\sqrt3(5+2\sqrt2)$, which holds as
@@ -1132,20 +1123,6 @@ $x=(x_1,x_2)$, $P$ spans $x_1=\pm h$, $x_2=\pm h$ and $x_2=\pm x_1$, and its sym
 it suffices to consider $x\in\ball^2$ with $0\le x_2\le x_1$; for these we use only the lines $x_2=h$ and $x_2=x_1$.
 If $x$ is at distance more than $h$ from both, then $x_2>2h$ and $x_1>x_2+\sqrt2\,h$, so $|x|^2>(4+(2+\sqrt2)^2)h^2=1$. Hence
 $\rho(P)\le h$, with equality at $(0,1)$, whose distances to the six lines are $h,h,1-h,1+h,1/\sqrt2,1/\sqrt2$.
-
-(ii) The regular hexagon with vertices $(\pm r_6,0)$, $(\pm r_6/2,\pm r_6\sqrt3/2)$, $r_6=1/\sqrt{14+4\sqrt3}$, has
-$\rho=r_6/2<0.1093$, while $p_2(6)=13$ (a computed value~\cite{OEIS}), so the bound
-$\lambda_2(6)\le\sin(\pi/(2p_2(6)))=\sin(\pi/26)$ of the Construction Theorem exceeds $0.1205$. The hexagon does not
-beat the near-central bound
-$\sin(\pi/30)>0.1045$ of Corollary~\ref{cor:barrier}(a). Its $15$ lines are: in each of the directions $0,\pi/3,2\pi/3$,
-a long diagonal and two sides at offsets $\pm r_6\sqrt3/2$; and in each of the directions $\pi/6,\pi/2,5\pi/6$, two
-short diagonals at offsets $\pm r_6/2$. The symmetries of the hexagon permute these lines, and the sector
-$0\le\arg z\le\pi/6$ is a fundamental domain. Let $(x,y)$ be a point
-of the sector at distance more than $r_6/2$ from the lines $y=0$, $y=r_6\sqrt3/2$ and $x/2-(\sqrt3/2)y=r_6/2$. Then
-$y>r_6/2$, hence $y>(1+\sqrt3)r_6/2$ (as $r_6/2>(\sqrt3-1)r_6/2$), and $x>2r_6+\sqrt3y>(7+\sqrt3)r_6/2$ (as
-$x/2-(\sqrt3/2)y\ge0$ in the sector). So $x^2+y^2>r_6^2(14+4\sqrt3)=1$, and hence $\rho\le r_6/2$. At $(0,1)$ the
-nearest lines are $x=\pm r_6/2$, and the next nearest are two sides, at distance $1/2-r_6\sqrt3/2>r_6/2$; so
-$\rho=r_6/2$.
 \end{remark}
 
 \section{Lower-dimensional flats and other bodies}\label{sec:flats}
