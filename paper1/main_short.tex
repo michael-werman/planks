@@ -8,7 +8,7 @@
 \newtheorem{conjecture}{Conjecture}
 
 % Notation for Section~\ref{sec:lower} (the lower bound).
-\newcommand{\Adep}{D_{\mathrm{dep}}}
+\newcommand{\Adep}{N_{\mathrm{dep}}}
 
 \title{Planks through points: covering by neighbourhoods\\ of spanned flats}
 \author{Michael Werman\\[2pt]
@@ -101,11 +101,16 @@ For every $d\ge2$, $\liminf_{n\to\infty}n^d\lambda_d(n)\ge\frac\pi2\,d!$.
 For every $d\ge2$, $\lambda_d(d+1)=\sin\bigl(\pi/(2(d+1))\bigr)$.
 \end{conjecture}
 
+For $n>d$, let $p_d(n)$ be the largest $N$ such that some $n$-subset of $\Z_N$ has every residue as a sum of $d$
+distinct elements (a restricted additive basis of order $d$ of $\Z_N$), and let $\sigma_d=\lim_np_d(n)/n^d$; this limit
+exists and $\sigma_d\le1/d!$ (Construction Theorem below). These numbers govern our constructions
+(Section~\ref{sec:intro-upper}).
+
 The value $\frac\pi2\,d!$ is what the zone theorem gives, asymptotically, for $\binom nd$ central hyperplanes, and
 $\sin(\pi/(2(d+1)))$ is the optimum for $d+1=\binom{d+1}d$ central hyperplanes (the case $\delta=0$ of
 Proposition~\ref{prop:nearcentral}); Bang's bound gives only $d!$ and $1/(d+1)$, respectively. Our constructions attain the second
 value in the limit (Corollary~\ref{cor:simplex}); with angles taken from additive bases they attain the first only if
-$\sigma_d=1/d!$ (see below), and we do not know whether other angles in the Construction Theorem do better. So
+$\sigma_d=1/d!$, and we do not know whether other angles in the Construction Theorem do better. So
 Conjecture~\ref{conj:asymp} is about an ideal pencil of $\binom nd$ equally spaced central hyperplanes, which spanned
 hyperplanes may be unable to approach. The stronger statement that the additive-basis constructions are
 asymptotically optimal would read $\lim_nn^d\lambda_d(n)=\pi/(2\sigma_d)$.
@@ -130,8 +135,8 @@ Let $d\ge2$.
   \item $\lambda_2(3)=\frac12$; that is, Conjecture~\ref{conj:simplex} holds for $d=2$.
   \item For all $n>d$, $\binom nd\lambda_d(n)\ge1+\frac1{800}$, and $\binom nd\lambda_d(n)\ge1+\frac1{50}$
     if $d\ge12$; hence $n^d\lambda_d(n)\ge\frac{801}{800}\,d!$, and $\ge\frac{51}{50}\,d!$ for $d\ge12$.
-  \item $\limsup_{n\to\infty}n^d\lambda_d(n)\le\pi/(2\sigma_d)$, with $\sigma_d$ as in the
-    Construction Theorem below ($\sigma_d\ge p_d(d+1)/(d+1)^d=(d+1)^{1-d}$); and
+  \item $\limsup_{n\to\infty}n^d\lambda_d(n)\le\pi/(2\sigma_d)$, with $\sigma_d$ as above
+    ($\sigma_d\ge p_d(d+1)/(d+1)^d=(d+1)^{1-d}$); and
     $\pi/(2\sigma_d)\le(\pi+o(1))\,d!\,d\log d$ as $d\to\infty$. Moreover,
     $\lambda_d(d+1)\le\sin(\pi/(2(d+1)))$.
 \end{enumerate}
@@ -166,15 +171,12 @@ $o(n^{d/2})$ spanned hyperplanes, or only $o(\sqrt n)$ points, are farther than 
 interior, the covering radius in $\Omega$ has optimal order $n^{-(j+1)/(d-j)}$, and for $j=d-1$ and convex $\Omega$ the
 Construction Theorem and Bang's bound transfer to $\Omega$ (Theorem~\ref{thm:flats}).
 
-\paragraph{Contributions.} New here are the extension of the cluster construction to hyperplanes in all dimensions by
-a moment-curve identity (Lemma~\ref{lem:B-moment}), which bounds $\lambda_d(n)$ by the largest gap of the sums of $d$ of
-$n$ angles and hence by restricted additive bases of cyclic groups; a blow-up lemma for such bases, giving the existence
-of $\sigma_d$, and random seeds giving $1/(\sigma_dd!)\le(2+o(1))\,d\log d$; the value $\lambda_2(3)=\frac12$ for
-triangles anywhere in the disc; and a uniform improvement of Bang's bound. The lower bound (b) uses Bang's sign
-argument, which forces a small total tilt; this concentrates the heights of the points (Lemma~\ref{lem:heights}), and
-for $d\ge12$ it is combined with two cylinders. The proof of (a) is a separate case analysis on the circle
-(Section~\ref{sec:three}). The paper~\cite{FM} of Frankl and Maehara concerns the cluster version for spanned lines; for
-what it may already contain, see Section~\ref{sec:related}.
+\paragraph{Contributions.} New here are the moment-curve construction for hyperplanes in all dimensions
+(Lemma~\ref{lem:B-moment}), which reduces upper bounds to restricted additive bases of cyclic groups; a blow-up lemma
+for such bases, giving the existence of $\sigma_d$, and random seeds giving $1/(\sigma_dd!)\le(2+o(1))\,d\log d$; the
+value $\lambda_2(3)=\frac12$ for triangles anywhere in the disc; and the uniform improvement of Bang's bound. The methods
+are outlined in Sections~\ref{sec:intro-upper} and~\ref{sec:intro-lower}. For what the paper~\cite{FM} of Frankl and
+Maehara on the cluster version for spanned lines may already contain, see Section~\ref{sec:related}.
 
 \begin{table}[t]
 \centering\small
@@ -215,9 +217,8 @@ these angles are shifted multiples of $\pi/N$, and their largest gap is $\pi/N$ 
 sum of $d$ distinct $b_k$. So, for angles of this form, the construction is as good as the largest $N$ for which $\Z_N$ has such an $n$-element
 restricted additive basis.
 
-For $n>d$, let $p_d(n)$ be the largest $N$ such that some $n$-subset of $\Z_N$ has every residue as a sum of $d$
-distinct elements; then $n\le p_d(n)\le\binom nd$ (Proposition~\ref{prop:B-blowup}). Such subsets are restricted
-additive bases of order $d$ of $\Z_N$. An $n_0$-subset of $\Z_{N_0}$ whose sums of $d$ distinct elements cover
+Recall that $p_d(n)$ is the largest $N$ for which $\Z_N$ has an $n$-element restricted additive basis of order $d$;
+then $n\le p_d(n)\le\binom nd$ (Proposition~\ref{prop:B-blowup}). An $n_0$-subset of $\Z_{N_0}$ whose sums of $d$ distinct elements cover
 $\Z_{N_0}$ is called a \emph{seed} $(n_0,N_0)$; thus $p_d(n_0)\ge N_0$ if $n_0>d$. For $d=2$, $p_2(n)$ is Graham and
 Sloane's $n_\gamma(n)$~\cite{GS} and Haanp\"a\"a's $n'_{ss}(n)$~\cite{Haanpaa}
 (the largest $N$ for which $\Z_N$ has an $n$-element strict sum cover, that is, a cover by sums of two distinct
@@ -300,12 +301,18 @@ beats only because it is not a cluster) appear to be in it; we claim no novelty 
 $\lambda_2(n)\le\sin(\pi/(2p_2(n)))$.
 % TODO (author): obtain [FM] (Ryukyu Math. J. 8 (1995) 27-35, ISSN 1344-008X; not online: zbMATH flags an open version
 % but gives no link; not in the Ryukyu repository, 2026-12-02) and settle what it contains.
-Directions determined by point sets have been studied since Scott's question~\cite{Scott} (see~\cite{Ungar}, and
+
+
+\emph{Planks and directions.} Directions determined by point sets have been studied since Scott's question~\cite{Scott} (see~\cite{Ungar}, and
 \cite{PPS,PPS2} in $3$-space); here what matters is how evenly they are spread. Other constrained plank theorems
 appear in~\cite{Polyanskii,Balitskiy,GKP,GKP2} (see \cite[Section~4]{Verreault}). Equality in Bang's inequality is
 characterised in two special planar cases by Hunter~\cite{Hunter}, and Bakaev and Yehudayoff~\cite{BY} prove volume
 stability for plank covers that leave a small uncovered hole; neither gives a strict improvement of Bang's bound for
-complete covers, as Main Theorem~(b) does for planks centred on spanned hyperplanes. Seeds are restricted additive bases of
+complete covers, as Main Theorem~(b) does for planks centred on spanned hyperplanes. Lower bounds for coverings by
+neighbourhoods of arbitrary flats (cylinders) are due to Bezdek and Litvak~\cite{BL} and Akopyan, Karasev and
+Petrov~\cite{AKP}; Theorem~\ref{thm:flats}(a) is the elementary volume form of such bounds.
+
+\emph{Additive bases and covering codes.} Seeds are restricted additive bases of
 $\Z_N$~\cite{Bajnok}; for $d=2$ they are Haanp\"a\"a's strict sum covers~\cite{Haanpaa}, whose packing counterpart is
 studied in~\cite{HHO}. For finite additive $2$-bases of the integers, constructions giving lower bounds include
 Mrose's~\cite{Mrose}; see Kohonen~\cite{Kohonen} for a later bound and further references. We found no analogue of
@@ -320,9 +327,9 @@ asks for constants below $d$ in place of this $d$. Random seeds with the blow-up
 no earlier polynomial bound. This holds only for the moduli $N=p_d(n)$ and for large $d$, so it does not answer
 \cite[Problem~B.16]{Bajnok}. It is the additive analogue of the random covering codes of Krivelevich, Sudakov and
 Vu~\cite{KSV}, whose density is $O(t\log t)$ for covering radius $t$ but which are not known to be linear; for linear codes, no comparable bound seems to be
-known~\cite[Problem~40]{Green}. Lower bounds for coverings by
-neighbourhoods of arbitrary flats (cylinders) are due to Bezdek and Litvak~\cite{BL} and Akopyan, Karasev and
-Petrov~\cite{AKP}; Theorem~\ref{thm:flats}(a) is the elementary volume form of such bounds. To our knowledge, the
+known~\cite[Problem~40]{Green}.
+
+\emph{What is new.} To our knowledge, the
 following are new: the problem of covering by the hyperplanes spanned by the points
 themselves (apart from the cluster case for lines in~\cite{FM}), Conjectures~\ref{conj:asymp} and~\ref{conj:simplex},
 Main Theorem~(a) (apart from its cluster case) and~(b), the Construction Theorem for $d\ge3$ and hence (c) for $d\ge3$,
@@ -734,7 +741,7 @@ $\mathcal V_F\le\frac1d\sum_{p\in F}(t_p-am_H)^2\le b^2=(1-a)(1+a)\le2\kappa_H$.
 $\mathcal V_F\le1$, as heights lie in $[-1,1]$. So, by \eqref{eq:alld-tilt},
 $\sum_F\mathcal V_F\le2\xi K/(1+\xi)$. On the other hand,
 $\mathcal V_F=\frac1{2d^2}\sum_{p,p'\in F}(t_p-t_{p'})^2$ (sum over ordered pairs); each pair of distinct points lies in
-$\binom{n-2}{d-2}=K\frac{d(d-1)}{n(n-1)}$ of the sets $F$; and $\sum_{p,p'\in P}(t_p-t_{p'})^2=2nS$, as $m_0$ is the mean.
+$\binom{n-2}{d-2}=K\frac{d(d-1)}{n(n-1)}$ of the sets $F$; and $\sum_{p,p'\in P}(t_p-t_{p'})^2=2nQ_P$, as $m_0$ is the mean.
 So $\sum_F\mathcal V_F=K\frac{d-1}{d(n-1)}Q_P$, which gives \eqref{eq:alld-S}, as $d/(d-1)\le2$. The distance of $p$ from
 $\{t(x)=m_0\}$ is $|t_p-m_0|$, so the last claim follows by Chebyshev's inequality. Replacing $v$ by $-v$ negates all heights and
 changes neither $Q_P$ nor the hyperplane.
@@ -1059,22 +1066,31 @@ $2R(a)+g(b)+g(c)\ge2(2R(m)+R(-m))\ge2\pi$.
 
 \emph{If $S_1\ge0$, $\mathcal T_1$ passes.} (C) is $S_1\ge0$, and as $R(a)\ge R(b),R(-c)$, (A) and (B) follow from (C).
 
-\emph{If $S_1<0$ and $S_2\ge S_6$, $\mathcal T_2$ passes.} (C): $2S_2\ge S_2+S_6=(S_6+S_1+S_2)-S_1>0$. (A): $S_2\ge S_6$
-means $\alpha_3-\alpha_1\ge R(-b)-R(c)$, so $2\alpha_1\le\alpha_1+\alpha_3-R(-b)+R(c)=\pi-\alpha_2-R(-b)+R(c)\le\pi-R(-b)+R(a)$ (as $\alpha_2\ge0$ and
-$R(c)\le R(a)$); hence (A) follows from
-$R(a)+2R(b)+R(-b)\ge\pi$. If $b\ge0$, this holds by $R(a)\ge0$ and (R5); if $b<0$, it holds by $R(a)\ge R(-b)$ and
-$2g(b)\ge2g(\frac\pi6)=\pi$ (R4). (B): suppose, for a contradiction, that $R(b)+R(c)<\alpha_2$. Together with $S_1<0$
-this gives (B1) $2R(b)+g(c)<\pi$, and together with
-$\alpha_3\ge\alpha_1+R(-b)-R(c)$ and (V$'$) it gives (B2) $\pi>2\alpha_1+g(b)\ge2(a-b)+g(b)$. If $b\ge0$, (B1) is false,
-as $2R(b)+g(c)\ge\frac{2\pi}3+\frac\pi2$. If $b<0$, put $\beta=-b\in(0,\frac\pi6]$ and $\gamma=|c|\le a$; then (B1) reads
-$2R(-\beta)+g(\gamma)<\pi$ and (B2) gives $g(\beta)+2a+2\beta<\pi$, with $a\ge\max(\beta,\gamma)$. This is impossible.
-If $\beta\ge\frac\pi{10}$, then $g(\beta)+2a+2\beta\ge g(\beta)+4\beta\ge\pi$ by (R6), contradicting (B2). If
-$\beta,\gamma<\frac\pi{10}$, then $2R(-\beta)+g(\gamma)\ge\frac{2\pi}5+\frac{3\pi}5$ by (R1), (R2), (R4), contradicting
-(B1). If $\beta<\frac\pi{10}\le\gamma$, the first and third bounds of (R6) give
-$2R(-\beta)+g(\gamma)\ge\frac{17\pi}{12}-\frac83\beta-\frac32\gamma$, and the second bound together with $a\ge\gamma$ gives
-$g(\beta)+2a+2\beta\ge\frac{2\pi}3+\frac43\beta+2\gamma$. So (B1) and (B2) yield $16\beta+9\gamma>\frac{5\pi}2$ and
-$4\beta+6\gamma<\pi$, respectively, whence $16\beta+9\gamma<4\pi-15\gamma\le\frac{5\pi}2$ (as $\gamma\ge\frac\pi{10}$), a
-contradiction.
+\emph{If $S_1<0$ and $S_2\ge S_6$, $\mathcal T_2$ passes.}
+\begin{itemize}[leftmargin=2.2em]
+  \item[(C)] $2S_2\ge S_2+S_6=(S_6+S_1+S_2)-S_1>0$.
+  \item[(A)] $S_2\ge S_6$ means $\alpha_3-\alpha_1\ge R(-b)-R(c)$, so
+    $2\alpha_1\le\alpha_1+\alpha_3-R(-b)+R(c)=\pi-\alpha_2-R(-b)+R(c)\le\pi-R(-b)+R(a)$ (as $\alpha_2\ge0$ and
+    $R(c)\le R(a)$); hence (A) follows from $R(a)+2R(b)+R(-b)\ge\pi$. If $b\ge0$, this holds by $R(a)\ge0$ and (R5); if
+    $b<0$, it holds by $R(a)\ge R(-b)$ and $2g(b)\ge2g(\frac\pi6)=\pi$ (R4).
+  \item[(B)] Suppose, for a contradiction, that $R(b)+R(c)<\alpha_2$. Together with $S_1<0$ this gives
+    \[\text{(B1)}\quad 2R(b)+g(c)<\pi,\]
+    and together with $\alpha_3\ge\alpha_1+R(-b)-R(c)$ and (V$'$) it gives
+    \[\text{(B2)}\quad \pi>2\alpha_1+g(b)\ge2(a-b)+g(b).\]
+    If $b\ge0$, (B1) is false, as $2R(b)+g(c)\ge\frac{2\pi}3+\frac\pi2$. If $b<0$, put $\beta=-b\in(0,\frac\pi6]$ and
+    $\gamma=|c|\le a$; then (B1) reads $2R(-\beta)+g(\gamma)<\pi$ and (B2) gives $g(\beta)+2a+2\beta<\pi$, with
+    $a\ge\max(\beta,\gamma)$. This is impossible:
+    \begin{itemize}[leftmargin=1.2em]
+      \item if $\beta\ge\frac\pi{10}$, then $g(\beta)+2a+2\beta\ge g(\beta)+4\beta\ge\pi$ by (R6), contradicting (B2);
+      \item if $\beta,\gamma<\frac\pi{10}$, then $2R(-\beta)+g(\gamma)\ge\frac{2\pi}5+\frac{3\pi}5$ by (R1), (R2), (R4),
+        contradicting (B1);
+      \item if $\beta<\frac\pi{10}\le\gamma$, the first and third bounds of (R6) give
+        $2R(-\beta)+g(\gamma)\ge\frac{17\pi}{12}-\frac83\beta-\frac32\gamma$, and the second bound together with
+        $a\ge\gamma$ gives $g(\beta)+2a+2\beta\ge\frac{2\pi}3+\frac43\beta+2\gamma$. So (B1) and (B2) yield
+        $16\beta+9\gamma>\frac{5\pi}2$ and $4\beta+6\gamma<\pi$, respectively, whence
+        $16\beta+9\gamma<4\pi-15\gamma\le\frac{5\pi}2$ (as $\gamma\ge\frac\pi{10}$), a contradiction.
+    \end{itemize}
+\end{itemize}
 
 \emph{If $S_1<0$ and $S_6>S_2$, $\mathcal T_6$ passes.} The reflection preserves Case V, fixes $S_1$ and exchanges $S_2$
 and $S_6$, so the previous paragraph applies to the reflected data.
@@ -1156,11 +1172,11 @@ constants depending on $d$, $j$ and $\Omega$.
 \end{theorem}
 
 \begin{proof}[Proof of (a)]
-Let $D=\operatorname{diam}\Omega$ and $\rho=\rho_{\Omega,j}(P)<\infty$. For a $j$-flat $\Lambda$, the orthogonal projection
-onto $\Lambda$ is $1$-Lipschitz, so it maps $\Omega$ onto a compact set of diameter at most $D$, whose $j$-volume is at
-most $\omega_j(D/2)^j$ by the isodiametric inequality. By Fubini's theorem, the closed $\rho$-neighbourhood of $\Lambda$
-meets $\Omega$ in a set of volume at most $\omega_j(D/2)^j\omega_{d-j}\rho^{d-j}$. These neighbourhoods of the at most $\binom n{j+1}$ flats of $\mathcal F_j(P)$ cover
-$\Omega$, so $|\Omega|\le\binom n{j+1}\omega_j(D/2)^j\omega_{d-j}\rho^{d-j}$.
+Let $\rho=\rho_{\Omega,j}(P)<\infty$. For a $j$-flat $\Lambda$, the orthogonal projection
+onto $\Lambda$ is $1$-Lipschitz, so it maps $\Omega$ onto a compact set of diameter at most $\operatorname{diam}\Omega$, whose $j$-volume is at
+most $\omega_j(\frac12\operatorname{diam}\Omega)^j$ by the isodiametric inequality. By Fubini's theorem, the closed $\rho$-neighbourhood of $\Lambda$
+meets $\Omega$ in a set of volume at most $\omega_j(\frac12\operatorname{diam}\Omega)^j\omega_{d-j}\rho^{d-j}$. These neighbourhoods of the at most $\binom n{j+1}$ flats of $\mathcal F_j(P)$ cover
+$\Omega$, so $|\Omega|\le\binom n{j+1}\omega_j(\frac12\operatorname{diam}\Omega)^j\omega_{d-j}\rho^{d-j}$.
 \end{proof}
 
 Part (b) rests on a grid construction, Proposition~\ref{prop:flats-constr}, proved in Appendix~\ref{app:flats}:
@@ -1259,7 +1275,7 @@ line and have normals with gaps $45^\circ\pm1.5^\circ$ around it. Near the degen
 perturbation (not refereed; \nolinkurl{experiments/simplex_d3/}) suggests $\rho\ge\sin(\pi/8)+c\,r$ with $c>0$ for every
 perturbation: the first-order coefficient could vanish only if the four facet planes of a tetrahedron were concurrent.
 The expansion is not uniform near further degenerations (three vertices merging, or all vertices tending to the
-centre), so this is local evidence only. The planar proof uses the cyclic order of the side lines and the one-dimensional Helly theorem,
+centre), so this is local evidence only; it says nothing about simplices whose facet planes stay away from the centre. The planar proof uses the cyclic order of the side lines and the one-dimensional Helly theorem,
 neither of which is available for $d\ge3$.
 % Source: experiments/simplex_d3/NOTES.md (search.py, log_d3_seeds0-63.txt, log_d4_seeds0-39.txt; floating point;
 % not in certificates/); earlier local search: experiments/generalise/NOTES.md, Section 7.
