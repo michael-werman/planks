@@ -168,7 +168,10 @@ the bounds.
 \paragraph{Contributions.} The main new results are: the moment-curve construction (the Construction Theorem below,
 for $d\ge3$), which reduces the upper bound to a question about restricted additive bases of cyclic groups; the exact
 value $\lambda_2(3)=\frac12$ for triangles anywhere in the disc (Main Theorem~(a)); and the improvement~(c) of Bang's
-bound by a factor independent of $d$ and $n$. We also record the near-central barrier~(b) and its variant,
+bound by a factor independent of $d$ and $n$. Two mechanisms underlie them: for the upper bounds, clusters near a
+$(d-2)$-flat whose spanned hyperplanes form near-pencils with directions controlled by additive bases; for the lower
+bounds, Bang's sign argument, which forces a small total tilt and hence concentrates the heights of the points
+(Lemma~\ref{lem:heights}). We also record the near-central barrier~(b) and its variant,
 Proposition~\ref{prop:farpoints}; both are short consequences of~\cite{GKP} and motivate the conjectured constants.
 The paper~\cite{FM} of Frankl and Maehara concerns the cluster version for spanned lines; for what it may already
 contain, see Section~\ref{sec:related}. Our results concern points anywhere in the ball and hyperplanes in every
@@ -421,7 +424,10 @@ $\mathrm i-\tau_k=e^{\mathrm i\theta_k}/\sin\theta_k$, we get
 \[
   w_F=\sum_{k\in F}c^F_ka_k=\frac1{\prod_{k\in F}(\mathrm i-\tau_k)}=\Bigl(\prod_{k\in F}\sin\theta_k\Bigr)\,e^{-\mathrm i\sum_{k\in F}\theta_k}\ne0 .
 \]
-So the moment curve supplies the dependency, the lifts turn it into a product, and the argument of the product is
+This explains the choice of lifts: the weights $c^F_k$ are the partial-fraction coefficients of
+$1/\prod_{k\in F}(z-\tau_k)$, so lifting the $k$-th point by $1/(\mathrm i-\tau_k)$, the value at $z=\mathrm i$ of the
+$k$-th partial fraction, turns the dependency into a product. So the moment curve supplies the dependency, the lifts
+turn it into a product, and the argument of the product is
 $-\sum_{k\in F}\theta_k$, as the factor $\prod\sin\theta_k$ is positive. The lifts lie on a circle:
 $1/(\mathrm i-\tau_k)=\sin\theta_k\,e^{-\mathrm i\theta_k}=(1-e^{-2\mathrm i\theta_k})/(2\mathrm i)$. As $\sum_kc^F_k=0$,
 the lifts $e^{-2\mathrm i\theta_k}$ give $-2\mathrm i\,w_F$, that is, the same directions turned by $\pi/2$. For $d=2$ and
@@ -876,6 +882,10 @@ bracket is
 $2\eps_i/\sqrt{1-\zeta_i^2}$ with $\zeta_i$ between $\delta\pm\eps_i$, so
 $n_i^d\eps_i\ge(n_i^d/K_i)\,\frac\pi2\sqrt{1-\zeta_i^2}\,(1-o(1))\to\frac\pi2\sqrt{1-\delta^2}\,d!$.
 \end{proof}
+
+The exponent $\frac12$ has a simple origin: the hyperplanes far from the centre number at most $\binom{n_{\mathrm f}}d$,
+and each covers a part of width $O(\sqrt\eps)=O(n^{-d/2})$ of the sphere, so together they matter only if
+$n_{\mathrm f}$ is at least of order $\sqrt n$, for every $d$.
 
 By Corollary~\ref{cor:barrier}(b), if $|P_n|=n$ and $\limsup n^d\rho(P_n)\le c\,d!$ with $c<\pi/2$ (necessarily $c\ge\frac{801}{800}$, by
 Proposition~\ref{prop:alld} and $n^d\ge d!\binom nd$),
@@ -1387,10 +1397,21 @@ $M$.
 $V_J^{-1}=\adj(V_J)/\det V_J$ and $D_J\mid W_0$. Coordinate $k$ of $V_J\Theta_Jz=\operatorname{diag}(a)V_Jz$ is
 $\equiv0\pmod{a_k}$, so $\Theta_J\Z^d\subset\ker\chi_J$; as $\abs{\det\Theta_J}=M$, $\ker\chi_J=\Theta_J\Z^d$.
 
-\emph{A box meets every coset.} Every coset of $\Theta_J\Z^d$ contains some $z=\Theta_Jv$ with $v\in[0,1)^d$ (subtract
-$\Theta_J\lfloor\Theta_J^{-1}z_0\rfloor$ from any element $z_0$). With $\varsigma_{J,k}$ the sum of the negative entries of
-row $k$ of $\Theta_J$ and $T_{J,k}$ the $\ell^1$-norm of that row, $z_k\in\varsigma_{J,k}+\{0,\dots,T_{J,k}\}$.
-Hence, with $b_J=(\varsigma_{J,1},\dots,\varsigma_{J,d})$, $T=1+\max_{J,k}T_{J,k}$ and $B_T=\{0,\dots,T-1\}^d$, the box
+\emph{A box meets every coset.} We use an elementary fact about lattices.
+
+\begin{lemma}\label{lem:box}
+Let $\Theta$ be a $d\times d$ integer matrix with $\det\Theta\ne0$, and for each row $k$ let $\varsigma_k$ be the sum of
+its negative entries and $T_k$ its $\ell^1$-norm. Then every coset of $\Theta\Z^d$ in $\Z^d$ meets the box
+$\prod_k(\varsigma_k+\{0,\dots,T_k\})$.
+\end{lemma}
+
+\begin{proof}
+A coset $z_0+\Theta\Z^d$ contains $z=z_0-\Theta\lfloor\Theta^{-1}z_0\rfloor=\Theta v$ with
+$v=\Theta^{-1}z_0-\lfloor\Theta^{-1}z_0\rfloor\in[0,1)^d$. Each $z_k=\sum_s\Theta_{ks}v_s$ is an integer between the sum
+$\varsigma_k$ of the negative entries of row $k$ and the sum $\varsigma_k+T_k$ of its positive entries.
+\end{proof}
+
+Apply Lemma~\ref{lem:box} to $\Theta_J$, with $\varsigma_{J,k}$ and $T_{J,k}$ the quantities of its row $k$. Then, with $b_J=(\varsigma_{J,1},\dots,\varsigma_{J,d})$, $T=1+\max_{J,k}T_{J,k}$ and $B_T=\{0,\dots,T-1\}^d$, the box
 $b_J+B_T$ meets every coset of $\ker\chi_J$. So $\chi_J(b_J+B_T)=\Z_M$ and, translating, $\chi_J(B_T)=\Z_M$. That is, with
 $X_j=\{i\,g_j:0\le i<T\}\subset\Z_M$, $X_{j_1}+\dots+X_{j_d}=\Z_M$ for every $J\in\mathcal J$. Also $T\le\nu+C_0$ with
 $C_0=1+W_0\max_{J,k}\sum_s\abs{(V_J^{-1}\Delta V_J)_{ks}}$ independent of $\nu$.
