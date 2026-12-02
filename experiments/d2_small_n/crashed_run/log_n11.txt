@@ -1,0 +1,24 @@
+n=11 K=55 references: construction sin(pi/2p2)=0.037391194276325625  barrier sin(pi/2K)=0.0285561  Bang 1/K=0.0181818  [K*: 2.0565, 1.5706, 1]
+n=11 family ring            rho=0.0354307  K*rho=1.9487  n^2*rho=4.2871  (201s)
+n=11 family ring+c          rho=0.0406531  K*rho=2.2359  n^2*rho=4.9190  (320s)
+n=11 family two:5           rho=0.0760848  K*rho=4.1847  n^2*rho=9.2063  (476s)
+Traceback (most recent call last):
+  File "/home/user/planks/experiments/d2_small_n/search.py", line 79, in <module>
+    v, P = opt_family(n, kind, rng); line('family ' + kind, v); results.append((v, kind, P))
+           ~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/home/user/planks/experiments/d2_small_n/search.py", line 47, in opt_family
+    r = minimize(f, x0, method='Nelder-Mead', options=dict(xatol=1e-9, fatol=1e-12, maxfev=200))
+  File "/usr/local/lib/python3.13/site-packages/scipy/optimize/_minimize.py", line 772, in minimize
+    res = _minimize_neldermead(fun, x0, args, callback, bounds=bounds,
+                               **options)
+  File "/usr/local/lib/python3.13/site-packages/scipy/optimize/_optimize.py", line 852, in _minimize_neldermead
+    fsim[k] = func(sim[k])
+              ~~~~^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/scipy/optimize/_optimize.py", line 561, in function_wrapper
+    fx = function(np.copy(x), *(wrapper_args + args))
+  File "/home/user/planks/experiments/d2_small_n/search.py", line 46, in <lambda>
+    f = lambda x: F(fam(n, kind, np.clip(x, [1e-3] * min(dim, 2) + [-10] * (dim - 2), [1] * min(dim, 2) + [10] * (dim - 2))))
+                    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/planks/experiments/d2_small_n/search.py", line 31, in fam
+    k1 = int(kind.split(':')[1]); c = kind.endswith('+c'); k2 = n - k1 - (1 if c else 0)
+ValueError: invalid literal for int() with base 10: '5+c'

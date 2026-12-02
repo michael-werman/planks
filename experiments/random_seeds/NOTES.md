@@ -95,3 +95,47 @@ forced by the blow-up loss prod(1 - i/m).
 ## (b) structured seeds (2026-12-01): see experiments/structured_seeds/
 Multiplicative subgroups beat random sets by 1.5-1.9x but also lose a logarithm (heuristic: a multiplier group G reduces
 ln N to ln(N/|G|) >= ln(N/m), a factor about d/(d-1)). No construction found that removes the logarithm.
+
+## Removing the factor 2 (attempt, 2026-12-02; analysis only, no new result)
+
+Target: sigma_d d! >= (1+o(1))/(d log d), the limit of single-stage random arguments with a union bound. It needs seeds
+of size m = omega d^2 (omega -> oo slowly, so the blow-up loss prod(1 - i/m) -> 1), N ~ C(m,d)/mu and
+mu ~ log N ~ d log(m/d) ~ d log d, i.e. a lower-tail bound Pr(r(b) = 0) <= e^{-(1-o(1)) mu} for r(b) = #{d-sets T :
+sum_T x = b} while delta = mu d^2/m ~ log N/omega is LARGE.
+
+Facts. The events A_T = {sum_{i in T} x_i = b} are pairwise independent (Pr(A_T and A_T') = 1/N^2 for T != T'), so
+Var r(b) = mu (1 - 1/N): the second moment is exactly Poisson-like and all dependence is of higher order. For N prime,
+Pr(A_{T_1},...,A_{T_k}) = N^{-rank} (if consistent), rank over F_N of the 0/1 incidence rows; the smallest dependent
+configurations are 4 sets with T_1 + T_2 = T_3 + T_4 as multisets, and their relative weight in the k-th factorial
+moment is about k^4 4^d/(mu^2 N).
+
+Tools tried, all fail at the same place:
+ - Suen / Janson (exp(-mu + Delta e^{2 delta}), exp(-mu^2/(mu + 2 Delta))): Delta sums Pr(A and A'), not covariances,
+   Delta ~ mu^2 (e^{d^2/m} - 1); both need mu d^2 << m, i.e. m >> d^3 log d, hence log(m/d) >= 2 log d: exactly the 2.
+ - The Bernoulli model (A a random subset of Z_N, events "T subset of A" are up-sets, so Janson applies): same Delta,
+   same constraint.
+ - Brun's sieve with the factorial moments above: rank-deficient tuples are rare, but the alternating sum must be
+   accurate at the scale e^{-mu} ~ 1/N while the terms are of size up to e^{mu} ~ N, so the relative error must be
+   about N^{-2}; the counting gives only about N^{-1}.
+ - Talagrand-type lower tails for certifiable functions: certificates have size d, which loses a factor d.
+ - Alteration (cover the few uncovered residues by one new element each): only reduces log N to log(N d/m), a relative
+   gain of order 1/d.
+Conclusion: not removed. A proof would need a lower-tail inequality that uses the pairwise independence (vanishing
+covariances), not Pr(A and A'). Floating-point evidence that the Poisson heuristic holds for m ~ d^2: see above.
+
+## Is sigma_d d! bounded below? Literature (2026-12-02, looked up, sources read)
+
+Open, and not posed in this exact form. Nearest:
+ - Bajnok, Additive Combinatorics: A Menu of Research Problems (arXiv:1705.07444v2): Prop. B.11 (base-a digits,
+   phi(Z_n,[0,s]) < s n^{1/s}, ratio about s^s/s! ~ e^s; also with distinct terms, Prop. B.74), Problems B.15-B.16
+   (constants for fixed s), B.72 (perfect restricted bases); Section B.3.1 (exactly h distinct terms) is empty.
+ - Integers (postage stamp): best constructions exponential in h (about 2.35^h, Faust-Tait arXiv:2507.23627 Thm 1.3;
+   their v2 is withdrawn for a gap in the LOWER bound; Mrose-type products about 2.54^h); best uniform lower bound
+   ratio >= 1/(1 - 0.083) (Yu, J. Number Theory 156 (2015), as quoted by Faust-Tait).
+ - Covering codes: nonlinear density (1+o(1)) R log R (Krivelevich-Sudakov-Vu 2003, Cor. 1.4 with factor e; Shapiro
+   arXiv:2605.19094 removes the e); conjecture mu*(R) = 1 open for R >= 2. Linear codes (Green, 100 open problems,
+   Problem 40): f(1) = 1, f(2) <= 1.27 (Davydov et al. arXiv:2609.16078), f(r) <= r^r/r! ~ e^r, f(r) -> oo? open.
+ - Perfect restricted s-bases (Bajnok-Berson-Just arXiv:2211.13675, Question 12): open.
+Consequence: our (2+o(1)) d log d (Prop. B-random + blow-up) appears to be the first polynomial-in-d bound for additive
+bases of Z_N (the blow-up needs CRT in Z, so it does not transfer to F_2 and Green's Problem 40). A bounded ratio would
+need structure beyond any known construction; not attempted.
