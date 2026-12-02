@@ -151,7 +151,7 @@ Let $d\ge2$.
 Part (a) is Proposition~\ref{prop:three}; (b) is Proposition~\ref{prop:nearcentral} and Corollary~\ref{cor:barrier};
 (c) is Propositions~\ref{prop:alld} and~\ref{prop:uniform}; (d) is Corollaries~\ref{cor:main}, \ref{cor:dlogd}
 and~\ref{cor:simplex}; and (e) is Theorem~\ref{thm:flats}, which gives explicit constants. For hyperplanes in a convex
-body, see also Proposition~\ref{prop:convex}. By (b), a configuration that beats either conjectured
+body, see Theorem~\ref{thm:flats}(c). By (b), a configuration that beats either conjectured
 bound has a spanned hyperplane far from the centre. For instance, if $\limsup_nn^d\rho(P_n)\le c\,d!$ with
 $c<\frac\pi2$, then $P_n$ spans a hyperplane at distance at least $\sqrt{1-(2c/\pi)^2}-o(1)$ from the centre as
 $n\to\infty$; indeed, for each $\delta<\sqrt{1-(2c/\pi)^2}$, it has at least of order $n^{d/2}$ spanned hyperplanes and
@@ -278,7 +278,7 @@ the sizes of the caps to the angles between the lines. A case analysis using the
 arcs lifted to the line) finds a point in all three caps.
 % TODO (author): Theorem A of the long version (test measures; 1 + c_d with c_2 > 0.0535, c_d ~ 1/(2 sqrt(2 pi d)),
 % liminf n^d lambda_d(n) >= d!(1 + q_d)) and the results on small n > 6 and points anywhere are not in this version
-% (other bodies are: thm:flats, prop:convex); decide where they go, and whether to tell the editor.
+% (other bodies are: thm:flats); decide where they go, and whether to tell the editor.
 
 
 \subsection{Related work}\label{sec:related}
@@ -322,7 +322,7 @@ themselves (apart from the cluster case for lines in~\cite{FM}), Conjectures~\re
 Main Theorem~(a) (apart from its cluster case) and~(c), the Construction Theorem for $d\ge3$ and hence (d) for $d\ge3$,
 the existence of $\sigma_d$,
 Theorem~\ref{thm:flats}(b) (for $j=1$, subject to what~\cite{FM} contains) and the upper bound of
-Proposition~\ref{prop:convex}. Part (b) of the Main Theorem, with Corollary~\ref{prop:farpoints}, is a short
+Theorem~\ref{thm:flats}(c). Part (b) of the Main Theorem, with Corollary~\ref{prop:farpoints}, is a short
 consequence of~\cite[Corollary~1.15]{GKP}, and Proposition~\ref{prop:B-random} is a
 routine variant of S\'andor's random bases~\cite[Theorem~1.2]{Sandor} with distinct summands and explicit dependence
 on $d$.
@@ -1144,6 +1144,13 @@ and $(j-1)$-dimensional linear subspaces $E$.
     $\lambda^{(j)}_\Omega(n)\ge\bigl(|\Omega|/(\omega_j\omega_{d-j}(\frac12\operatorname{diam}\Omega)^j\binom n{j+1})\bigr)^{1/(d-j)}$.
   \item $\limsup_{n\to\infty}n^{(j+1)/(d-j)}\lambda^{(j)}_\Omega(n)\le U_{d,j}R_j(\Omega)$, where
     $U_{d,j}=\sqrt{d-j}\,\bigl((d-j+1)(j+1)\bigr)^{(j+1)/(d-j)}$.
+  \item For hyperplanes ($j=d-1$) and $n>d$,
+    \[
+      \lambda^{(d-1)}_\Omega(n)\le R_{d-1}(\Omega)\sin\frac\pi{2p_d(n)},\qquad\text{so}\qquad
+      \limsup_nn^d\lambda^{(d-1)}_\Omega(n)\le\frac{\pi R_{d-1}(\Omega)}{2\sigma_d}.
+    \]
+    If $\Omega$ is a convex body of minimal width $W$, then also
+    $\lambda^{(d-1)}_\Omega(n)\ge W/(2\binom nd)$, and hence $\liminf_nn^d\lambda^{(d-1)}_\Omega(n)\ge d!\,W/2$.
 \end{enumerate}
 Hence, for fixed $d$, $j$ and $\Omega$, $\lambda^{(j)}_\Omega(n)=\Theta(n^{-(j+1)/(d-j)})$ as $n\to\infty$, with
 constants depending on $d$, $j$ and $\Omega$.
@@ -1240,33 +1247,24 @@ Petrov~\cite[Conjecture~8.4]{AKP}, which restates a problem of Bezdek (Problem~3
 in~\cite{AKP}): for cylinders covering an ellipsoid, the relative cross-sectional volumes add up to at least~$1$.
 
 For $j=d-1$, Theorem~\ref{thm:flats}(b) is much weaker than the Construction Theorem: $U_{d,d-1}=(2d)^d$, compared with
-$\pi/(2\sigma_d)\le\frac\pi2(d+1)^{d-1}$ (Corollary~\ref{cor:main}). For hyperplanes the Construction Theorem
-extends to convex bodies.
+$\pi/(2\sigma_d)\le\frac\pi2(d+1)^{d-1}$ (Corollary~\ref{cor:main}). Part (c) transfers the Construction Theorem to
+$\Omega$; only its lower bound uses convexity.
 
-\begin{proposition}[Hyperplanes in a convex body]\label{prop:convex}
-Let $\Omega\subset\R^d$ be a convex body of minimal width $W$, and $n>d$. Then
-\[
-  \frac W{2\binom nd}\le\lambda^{(d-1)}_\Omega(n)\le R_{d-1}(\Omega)\sin\frac\pi{2p_d(n)},
-\]
-so $d!\,W/2\le\liminf_nn^d\lambda^{(d-1)}_\Omega(n)\le\limsup_nn^d\lambda^{(d-1)}_\Omega(n)\le\pi R_{d-1}(\Omega)/(2\sigma_d)$.
-\end{proposition}
-
-\begin{proof}
-\emph{Lower bound.} If $\rho=\rho_{\Omega,d-1}(P)<\infty$, the closed $\rho$-neighbourhoods of the at most $\binom nd$
-hyperplanes of $\mathcal F_{d-1}(P)$ are planks of width $2\rho$ covering $\Omega$, so by Bang's
-theorem~\cite{Bang50,Bang} $2\rho\binom nd\ge W$.
-
+\begin{proof}[Proof of Theorem~\ref{thm:flats}(c)]
 \emph{Upper bound.} Let $N=p_d(n)$, and take the $\theta_k$ of the proof of the Construction Theorem and the sets $P_r$ of
 Lemma~\ref{lem:B-moment}. Fix $o\in\inter\Omega$, a $(d-2)$-dimensional linear subspace $E$, an orthogonal $Q$ with
-$Q(\R^{d-2}\times\{0\})=E$ and $r_0>0$ with $o+r_0\ball^d\subset\Omega$, and put $P'_r=o+r_0QP_r\subset\Omega$ for $0<r\le1/\sqrt2$ (as $P_r\subset\ball^d$, Lemma~\ref{lem:B-moment}). The points of $P'_r$
-are $o+Q(r_0t_k,(r_0r)a_k)$ in the notation of the proof of Lemma~\ref{lem:B-moment}: base points $r_0t_k$ (with the
-same affine dependencies), lifts $a_k$ and $s=r_0r$. So, as there, every $d$-subset is affinely independent, the
-directions of the $w_F$ have largest gap $\pi/N$, and Lemma~\ref{lem:B-lemma2-flats}(iii) gives
+$Q(\R^{d-2}\times\{0\})=E$ and $r_0>0$ with $o+r_0\ball^d\subset\Omega$, and put $P'_r=o+r_0QP_r\subset\Omega$ for
+$0<r\le1/\sqrt2$ (as $P_r\subset\ball^d$, Lemma~\ref{lem:B-moment}). The points of $P'_r$ are $o+Q(r_0t_k,(r_0r)a_k)$
+in the notation of the proof of Lemma~\ref{lem:B-moment}: base points $r_0t_k$ (with the same affine dependencies),
+lifts $a_k$ and $s=r_0r$. So, as there, every $d$-subset is affinely independent, the directions of the $w_F$ have
+largest gap $\pi/N$, and Lemma~\ref{lem:B-lemma2-flats}(iii) gives
 $\limsup_{r\to0}\rho_{\Omega,d-1}(P'_r)\le R_{o,E}(\Omega)\sin(\pi/(2N))$. Take the infimum over $o$ and $E$. The
-asymptotics follow from $\binom nd\le n^d/d!$, $\sin x\le x$ and $p_d(n)/n^d\to\sigma_d$.
-\end{proof}
+asymptotic bound follows from $\sin x\le x$ and $p_d(n)/n^d\to\sigma_d$.
 
-Only the lower bound uses convexity: the upper bound holds for every compact $\Omega$ with nonempty interior.
+\emph{Lower bound.} If $\rho=\rho_{\Omega,d-1}(P)<\infty$, the closed $\rho$-neighbourhoods of the at most $\binom nd$
+hyperplanes of $\mathcal F_{d-1}(P)$ are planks of width $2\rho$ covering $\Omega$, so by Bang's
+theorem~\cite{Bang50,Bang} $2\rho\binom nd\ge W$; and $n^d\ge d!\binom nd$.
+\end{proof}
 
 \section{Open problems}\label{sec:open}
 
