@@ -90,3 +90,7 @@ angle 0 mod pi). Consequences:
   space {(<n_i, alpha>)_i}: two conditions, so (expected) a CURVE on the 3-dim hypersurface det4(t) = 0, where the
   second-order term decides. The 26 random samples (min D 0.238) did not come near it. Next: locate that curve and
   compute the second-order coefficient there; a negative value would be a counterexample to the conjecture for d = 3.
+
+## d = 4 (`python3 search.py 4 40 0 4 600`, 2008 s, `log_d4_seeds0-39.txt`; FLOATING POINT)
+Conjecture sin(pi/10) = 0.3090170. Best 0.3116953 (ratio 1.0087); nothing below. The six best configurations have their
+vertices within 0.02-0.08 of a 2-plane through the centre (the (d-2)-flat of Theorem B), as for d = 3.

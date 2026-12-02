@@ -1,0 +1,59 @@
+% Draft (2026-12-02) of a proposition for the short version of Paper I. Uses, from the paper: Lemma lem:bang (Bang's
+% sign argument), the set-up after it (v, psi_H, kappa_H, (eq:tilt-a), (eq:tilt)) and Ball's plank theorem.
+
+\begin{proposition}\label{prop:alld}
+For all $d\ge2$ and $n>d$, $\binom nd\lambda_d(n)\ge1+\frac1{800}$.
+\end{proposition}
+
+\begin{proof}
+Let $\eta=\frac1{800}$, let $P\subset\ball^d$ be an $n$-point set with $\eps=\rho(P)$, put $K=\binom nd$, and suppose
+$K\eps\le1+\eta$; we derive a contradiction. Then $\eps<\infty$ and, as $K\ge d+1\ge3$, $\eps\le(1+\eta)/3$. Take $v$,
+$\psi_H$, $\kappa_H$, $t_p$, $m_0$ and the tilt budget \eqref{eq:tilt} from Section~\ref{sec:bang}. Replacing $v$ by $-v$
+(which maximises the same sum and reverses the oriented normals; $\kappa_H$ is unchanged) we may assume $m_0\le0$. By
+\eqref{eq:tilt} and $1/\eps\ge K/(1+\eta)$,
+\begin{equation}\label{eq:alld-tilt}
+  \sum_{F\text{ indep}}\kappa_{H(F)}+\Adep\le K-\frac1\eps\le\frac{\eta K}{1+\eta}.
+\end{equation}
+
+\emph{The heights concentrate.} For a $d$-subset $F$ of $P$ let $\mathcal V_F$ be the population variance of the heights
+$t_p$, $p\in F$. If $F$ is independent, $H=H(F)=\{\ip x{u_H}=m_H\}$, $a=\cos\psi_H$ and $b=\sin\psi_H$, then each $p\in F$
+is $m_Hu_H+y$ with $y\perp u_H$ and $|y|\le1$, and $v=au_H+be'$ with $e'\perp u_H$ a unit vector, so
+$t_p=am_H+b\ip y{e'}\in[am_H-b,am_H+b]$; hence $\mathcal V_F\le b^2=(1-a)(1+a)\le2\kappa_H$. If $F$ is dependent,
+$\mathcal V_F\le1$, as heights lie in $[-1,1]$. So, by \eqref{eq:alld-tilt},
+$\sum_F\mathcal V_F\le2\eta K/(1+\eta)$. On the other hand
+$\mathcal V_F=\frac1{2d^2}\sum_{p,p'\in F}(t_p-t_{p'})^2$ (ordered pairs), each pair of distinct points lies in
+$\binom{n-2}{d-2}=K\frac{d(d-1)}{n(n-1)}$ of the $F$, and $\sum_{p,p'\in P}(t_p-t_{p'})^2=2nS$ with
+$S=\sum_{p\in P}(t_p-m_0)^2$. So $\sum_F\mathcal V_F=K\frac{d-1}{d(n-1)}S$, and, as $d/(d-1)\le2$,
+\begin{equation}\label{eq:alld-S}
+  S\le\frac{2\eta}{1+\eta}\cdot\frac{d(n-1)}{d-1}\le\frac{4\eta n}{1+\eta}.
+\end{equation}
+
+\emph{A cylinder near the pole.} Put $s_0=\frac14$, $c_0=\frac{\sqrt{15}}4$, $r_1=\frac6{25}$, $w_0=\frac2{25}$,
+$t_0=\frac{89}{100}$, and write $x_\perp=x-t(x)v$. The cylinder
+$Z=\{x:t_0\le t(x)\le t_0+w_0,\ |x_\perp|\le r_1\}$ is a convex body, symmetric about $(t_0+\frac{w_0}2)v$, contained
+in $\ball^d$ as $(t_0+w_0)^2+r_1^2=0.9985\le1$, and of width $w_0\cos\psi+2r_1\sin\psi$ in the direction of a unit $u$
+with $\ip uv=\cos\psi\ge0$. The $\eps$-slabs of the hyperplanes of $\mathcal H_P$ cover $Z$, so Ball's
+theorem~\cite[Theorem~1]{Ball}, applied after translating by $-(t_0+\frac{w_0}2)v$, gives
+\begin{equation}\label{eq:alld-ball}
+  \sum_{H:\,\Sigma_H\cap Z\ne\emptyset}\frac{2\eps}{w_0\cos\psi_H+2r_1\sin\psi_H}\ \ge\ 1,
+\end{equation}
+$\Sigma_H$ the closed $\eps$-slab of $H$. \emph{Steep $H$} ($\sin\psi_H>s_0$): as $s\mapsto s(1-\sqrt{1-s^2})$
+increases on $[0,1]$, the term is at most $\eps/(r_1\sin\psi_H)\le f_B\eps\kappa_H$ with $f_B=1/(r_1s_0(1-c_0))$, and by
+\eqref{eq:tilt-a} these terms add up to at most $f_B(K\eps-1)\le f_B\eta$. \emph{Shallow $H$} ($\sin\psi_H\le s_0$, so
+$\cos\psi_H\ge c_0$): the term is at most $2\eps/(w_0c_0)$. Write $u_H=\cos\psi_H\,v+\sin\psi_H\,e$ with $e\perp v$ a
+unit vector. Some $z\in Z$ has $|\ip z{u_H}-m_H|\le\eps$ and $\ip z{u_H}\ge c_0t_0-s_0r_1$, so
+$m_H\ge c_0t_0-s_0r_1-\eps$. Each of the $d$ points $p$ spanning $H$ has $\cos\psi_H\,t_p=m_H-\sin\psi_H\ip pe\ge
+m_H-s_0\ge\tau:=c_0t_0-s_0(1+r_1)-\eps$, and $\tau\ge\tau_0:=0.2177$ (below), so $t_p\ge\tau_0$ and, as $m_0\le0$,
+$t_p-m_0\ge\tau_0$. Distinct hyperplanes need distinct $d$-subsets, so at most $\binom{n_+}d$ shallow $H$ meet $Z$,
+where $n_+$ is the number of $p$ with $t_p-m_0\ge\tau_0$; by \eqref{eq:alld-S}, $n_+\le S/\tau_0^2\le xn$ with
+$x=4\eta/((1+\eta)\tau_0^2)$.
+
+So \eqref{eq:alld-ball} and $\eps\le(1+\eta)/K$ give $1\le f_B\eta+2(1+\eta)\binom{n_+}d/(Kw_0c_0)$, that is,
+$\binom{n_+}d/K\ge\beta:=w_0c_0(1-f_B\eta)/(2(1+\eta))$. But $\binom{n_+}d/\binom nd\le(n_+/n)^d\le x^d\le x^2$ (as
+$x\le1$ and $d\ge2$), and $x^2<\beta$: a contradiction.
+
+The numbers, using $0.968<c_0<0.9683$ (as $0.968^2<\frac{15}{16}<0.9683^2$) and $\eps\le\frac{801}{2400}$:
+$\tau\ge0.968\cdot0.89-0.31-\frac{801}{2400}>0.2177$; $f_B\le1/(0.06\cdot0.0317)<525.8$, so $f_B\eta<0.6573$ and
+$\beta>0.08\cdot0.968\cdot0.3427/(2\cdot1.00125)>0.01325$; and $x<0.005/(1.00125\cdot0.2177^2)<0.1054$, so
+$x^2<0.01112<\beta$.
+\end{proof}
