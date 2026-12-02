@@ -44,7 +44,7 @@ def _plan(d):
     _PLAN[d] = (groups, sig_int)
     return _PLAN[d]
 
-def rho(P, return_x=False):
+def rho(P, return_x=False, sphere_only=False):
     P = np.asarray(P, float)
     n, d = P.shape
     U, m = facets(P)
@@ -56,7 +56,7 @@ def rho(P, return_x=False):
     M = np.zeros((len(sig_int), n, n)); rhs = sig_int * m[None, :]
     M[:, :, :d] = sig_int[:, :, None] * U[None, :, :]; M[:, :, d] = -1.0
     ok = np.abs(np.linalg.det(M)) > 1e-12
-    if ok.any():
+    if ok.any() and not sphere_only:
         sol = np.linalg.solve(M[ok], rhs[ok][..., None])[..., 0]
         cands.append(sol[:, :d])
     # sphere candidates

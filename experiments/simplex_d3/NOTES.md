@@ -38,4 +38,38 @@ only one: four facet planes containing (in the limit) a common central line, nor
      only gives 4[arccos(delta - eps) - arccos(delta + eps)] >= pi, which allows eps < sin(pi/8). One needs that the
      offsets of a simplex's facet planes cannot all be small and nonzero in a way that helps, i.e. the coupling of
      offsets through the vertices (four points near a central line force the four planes to nearly contain it).
-Not attempted yet.
+(First steps below.)
+
+## Stability (2026-12-01; ALL FLOATING POINT)
+
+### Global profile (`python3 stability.py 8 300`, `log_stability.txt`, `results_stability.json`)
+Penalised searches (noisy; read the lower envelope):
+- (S) sphere version, max over the unit SPHERE only: best 0.3895, nothing below sin(pi/8). So "some point of S^2 is at
+  distance >= sin(pi/8) from all four facet planes" is a sound target (all near-extremal maximisers are on S^2).
+- (O) some facet plane at distance >= delta from 0: best 0.4034 (delta = 0.05), 0.4078 (0.1), <= 0.4146 (0.2, 0.3;
+  the 0.2 run found only 0.4342), and the boundary family of the main search gives <= 0.4066 with max|m| = 0.59.
+- (L) Lrms (rms distance of the vertices to the best line through 0) >= eta: 0.3895 (eta = 0.02, actual 0.030), 0.4003
+  (0.05), 0.4030 (0.1), 0.4328 (0.2).
+So outside a neighbourhood of size ~0.05 of the central-line clusters, rho >= ~0.400 (margin ~0.02, 5%), with the
+boundary family (limit ~0.4025) as the next-best type; inside, the excess shrinks roughly linearly.
+
+### First order at the extremal limit (`local_D.py`, `log_local_D.txt`)
+Vertices p_k(r) = t_k w + r e_k. The limiting facet planes are span(w, z_i), z = C(t) e with C the divided-difference
+weights. C kills complex-affine lifts e_k = alpha + beta t_k (moving the axis), so z ranges over a 2-dim complex space,
+and rotating all e_k rotates all z_i (phi0 is a symmetry). Hence evenly spaced limit directions (rho -> sin(pi/8))
+occur exactly on a HYPERSURFACE det4(t) = 0 in t-space (the Theorem B configurations lie on it: checked, gaps 45.000
+degrees), with e = e0 + alpha + beta t, e0 unique up to scale. D(t, alpha, beta) = lim (rho(r) - sin(pi/8))/r,
+estimated at r = 1e-5 with |e0| = 1 and minimised over alpha, beta in C:
+- 26 points t on the hypersurface (60 random (t1,t2,t3), roots t4): min D = 0.238, quartiles 0.52, 0.93, 2.92; D > 0
+  in every case.
+So, numerically, the extremal limit is FIRST-ORDER STABLE: rho = sin(pi/8) + D r + O(r^2) with D > 0 in every sample
+(the smallest D occur when two t_k are close; whether D -> 0 as two t_k merge is not known; 26 samples only).
+
+### Proof plan suggested by this (d = 3)
+(i) Local: an explicit first-order formula. At the limit the only points of B^3 at distance sin(pi/8) from all four
+    planes are the 8 equator points midway between the planes; rho(r) - sin(pi/8) ~ r * max over these 8 points (and
+    their first-order displacements) of the min over the two neighbouring planes of the first-order change. Showing
+    this max-min is positive on the hypersurface is a finite-dimensional linear problem (LP duality), possibly by hand.
+(ii) Global: away from the clusters the margin is ~5%; a proof there needs either a new inequality or an exact branch
+    and bound (9 parameters after rotations; heavy).
+(iii) Middle: uniform control of the O(r^2) term between (i) and (ii).
