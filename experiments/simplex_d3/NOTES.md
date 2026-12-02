@@ -73,3 +73,20 @@ So, numerically, the extremal limit is FIRST-ORDER STABLE: rho = sin(pi/8) + D r
 (ii) Global: away from the clusters the margin is ~5%; a proof there needs either a new inequality or an exact branch
     and bound (9 parameters after rotations; heavy).
 (iii) Middle: uniform control of the O(r^2) term between (i) and (ii).
+
+### Explicit first-order formula (2026-12-02; derivation by hand, checked numerically, NOT refereed)
+To first order in r, facet plane i has horizontal unit normal n_i (exactly independent of r: the horizontal part of
+the cross product is r R(v_i), v_i proportional to z_i), tilt r tau_i and offset r mu_i, mu_i = <n_i, e_a> + tau_i t_a
+(any vertex a on the plane). Number the normals by angle in [0, pi). At the limit the maximisers are the 8 equator points
+midway between consecutive planes, two planes active at each; the gradients are horizontal with opposite tangential
+parts, so the best O(r) tangential shift equalises them, and the first-order gain at a midpoint is the average of the
+two active planes' changes, -(sigma_a mu_a + sigma_b mu_b)/2. Antipodal midpoints have opposite signs. Hence
+  D = (1/2) max(|mu2 - mu1|, |mu3 - mu2|, |mu4 - mu3|, |mu4 + mu1|) >= 0      (sign flip at the wrap: normals mod pi).
+`d_formula.py`: agrees with rho(r) at r = 1e-6 to <= 2e-4 in 12 cases (after fixing an orientation bug for normals at
+angle 0 mod pi). Consequences:
+- near the extremal limit rho never decreases to first order: D >= 0 always;
+- D = 0 iff mu_1 = ... = mu_4 = 0, i.e. all four planes pass through the centre to first order. A translation by
+  r alpha adds <n_i, alpha> to mu_i, a rotation changes no mu_i; so min over alpha of D vanishes iff mu lies in the 2-dim
+  space {(<n_i, alpha>)_i}: two conditions, so (expected) a CURVE on the 3-dim hypersurface det4(t) = 0, where the
+  second-order term decides. The 26 random samples (min D 0.238) did not come near it. Next: locate that curve and
+  compute the second-order coefficient there; a negative value would be a counterexample to the conjecture for d = 3.

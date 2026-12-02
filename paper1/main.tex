@@ -22,15 +22,15 @@
 
 \begin{abstract}
 Let $\lambda_d(n)$ be the infimum of the $t$ for which the $t$-neighbourhoods of the hyperplanes spanned by some $n$
-points of the unit ball $\ball^d$ cover $\ball^d$. Bang's plank theorem gives $\lambda_d(n)\ge1/\binom nd$. We prove
-$\lambda_d(n)\ge(1+\max(c_d,1/50))/\binom nd$ for $n>d$, where $c_d\sim1/(2\sqrt{2\pi d})$. Clustering the points near a
-$(d-2)$-flat through the centre, with parameters from an $n$-subset of $\Z_N$ whose sums of $d$ distinct elements cover
-$\Z_N$, gives $\lambda_d(n)\le\sin(\pi/(2N))$; the largest such $N$ is $(\sigma_d+o(1))n^d$ for a constant $\sigma_d>0$, and random seeds give
-$\limsup_nn^d\lambda_d(n)\le(\pi+o(1))\,d!\,d\log d$ as $d\to\infty$, and $2\pi$ in place of $\pi$ in every symmetric
-convex body in its own norm. As a by-product, $\Z_m$ has $k$-element bases of order~$2$ with $m\ge(7/18-o(1))k^2$.
-Configurations whose spanned hyperplanes all pass within $o(1)$ of the centre, as ours do, have covering radius at least
-$(\pi/2-o(1))\,d!/n^d$. Finally, $\lambda_2(3)=1/2$, and for $j$-flats spanned by $n$ points of a
-compact set with nonempty interior the optimal order is $n^{-(j+1)/(d-j)}$.
+points of the unit ball $\ball^d$ cover $\ball^d$. Bang's plank theorem gives $\lambda_d(n)\ge1/\binom nd$. We show:
+(i) $\lambda_d(n)\ge(1+\max(c_d,1/50))/\binom nd$ for all $n>d$, where $c_d\sim1/(2\sqrt{2\pi d})$; (ii) clustering
+the points near a $(d-2)$-flat through the centre, with parameters from an $n$-subset of $\Z_N$ whose sums of $d$
+distinct elements cover $\Z_N$, gives $\lambda_d(n)\le\sin(\pi/(2N))$, the largest such $N$ is $(\sigma_d+o(1))n^d$ for
+a constant $\sigma_d>0$, and random seeds give $\limsup_nn^d\lambda_d(n)\le(\pi+o(1))\,d!\,d\log d$ as $d\to\infty$;
+(iii) for $j$-flats spanned by $n$ points of a compact set with nonempty interior the optimal order is
+$n^{-(j+1)/(d-j)}$. Moreover, configurations whose spanned hyperplanes all pass within $o(1)$ of the centre, as ours do,
+cannot beat $(\pi/2-o(1))\,d!/n^d$; the last bound in (ii) holds with $2\pi$ in place of $\pi$ in every symmetric convex body in its own norm;
+$\lambda_2(3)=1/2$; and, as a by-product, $\Z_m$ has $k$-element bases of order~$2$ with $m\ge(7/18-o(1))k^2$.
 \end{abstract}
 
 \noindent\textbf{Keywords.} Plank problem; covering by slabs; spanned hyperplanes; spanned flats; zone conjecture;
@@ -59,8 +59,8 @@ factor $O(d\log d)$.
 
 Part (a) is Proposition~\ref{prop:uniform}; Theorem~A below gives larger gains for small $d$, tending to $0$ as
 $d\to\infty$. Part (b) is Corollary~\ref{cor:dlogd} (Theorem~B with random seeds); with $2\pi$ for $\pi$ it holds in
-every origin-symmetric convex body, in its own norm (Proposition~\ref{prop:bodies}). We do not know whether
-$\lim_nn^d\lambda_d(n)$ exists, nor whether $\limsup_nn^d\lambda_d(n)=O(d!)$.
+every origin-symmetric convex body, in its own norm (Proposition~\ref{prop:bodies}). We do not know whether $\lim_nn^d\lambda_d(n)$ exists, nor whether $\limsup_nn^d\lambda_d(n)=O(d!)$.
+
 
 \paragraph{Notation.} For a finite $P\subset\R^d$ and $1\le j\le d-1$ let $\mathcal F_j(P)$ be the set of $j$-flats through
 $j+1$ affinely independent points of $P$. For a compact $\Omega\subset\R^d$ with nonempty interior let
@@ -77,7 +77,7 @@ $\mathcal H_P=\mathcal F_{d-1}(P)$, the hyperplanes through \emph{independent} $
 write $\Z_N=\Z/N\Z$; logarithms are natural. The \emph{largest gap} of a finite set of directions mod $\pi$ is the largest
 distance between cyclically consecutive elements of $\R/\pi\Z$ ($\pi$ for a single direction).
 
-\paragraph{Planks and additive bases.} Tarski proved in 1932 that planks (slabs between two parallel hyperplanes) covering
+\paragraph{Planks.} Tarski proved in 1932 that planks (slabs between two parallel hyperplanes) covering
 a disc have total width at least its diameter~\cite{Tarski}, and Bang that planks covering a convex body have total width
 at least its minimal width~\cite{Bang50,Bang}; see~\cite{Ball} for relative widths in symmetric bodies, and the
 survey~\cite{Verreault}. So slabs of half-width $\eps$ (closed, like all slabs below) around $k$ hyperplanes cover
@@ -88,6 +88,22 @@ width $2\arcsin\eps$, and zones covering the sphere have total width at least $\
 conjecture~\cite{FT}, proved by Jiang and Polyanskii~\cite[Theorem~1]{JP}; for equal zones see also~\cite{OM,Zhao}).
 Spanned hyperplanes can be nearly central, and then what matters is how evenly their directions are spread; this is
 where additive bases enter.
+
+\paragraph{Two mechanisms.} The asymptotic upper bounds for points in the ball come from one construction: points
+clustered near a flat $E$ through the centre span flats that tend to flats containing $E$
+(Lemma~\ref{lem:B-lemma2-flats}), so the covering radius tends to a quantity that depends only on how evenly the
+limiting directions are spread in the sphere of $E^\perp$. For hyperplanes these directions are angles mod $\pi$; with
+the points on a moment curve and suitable lifts, the angle of each spanned hyperplane is a sum of $d$ parameters, and
+restricted additive bases of $\Z_N$ make the directions equally spaced (Theorem~B). For flats of lower dimension the
+same lemma, with lifts from a grid, gives the right order (Theorem~C(b)). (If the points may lie anywhere, nearly
+parallel hyperplanes whose offsets are sums of integers give a different construction,
+Proposition~\ref{prop:anywhere}.) Most lower bounds refine plank theorems: the spanned hyperplanes share points, which
+limits how much they can tilt (the tilt budget), and test measures on $2$-spheres turn this into a gain (Theorem~A);
+Ball's theorem on thin cylinders gives a gain independent of the dimension (Main Theorem~(a)); the covering theorem
+for spherical segments of Glazyrin, Karasev and Polyanskii shows that near-central configurations, such as ours, cannot
+beat $(\pi/2)\,d!$ (Corollary~\ref{cor:barrier}); and for flats a volume count gives the order (Theorem~C(a)).
+
+\subsection{Upper bounds: clusters and additive bases}\label{sec:intro-upper}
 
 For $n>d$ let $p_d(n)$ be the largest $N$ such that some $n$-subset of $\Z_N$ has every residue as a sum of $d$ distinct
 elements; $n\le p_d(n)\le\binom nd$ (Proposition~\ref{prop:B-blowup}). These are restricted additive bases of order $d$
@@ -138,7 +154,9 @@ compared in Remark~\ref{rem:bases}.
 % bases of Z_m, Jia-Shen 2017 give (1/3)(1-eps)k^2; integer analogues: Mrose/Pikhurko 2/7, Kohonen 85/294). Haanpaa
 % gives exact p_2(k) for k <= 14 (... 56, 61, 72).
 
-\paragraph{The lower bound.} Bang's bound $1/K$ is not attained for $n>d$ (Proposition~\ref{prop:anywhere}(iii)), but
+\subsection{Lower bounds}\label{sec:intro-lower}
+
+Bang's bound $1/K$ is not attained for $n>d$ (Proposition~\ref{prop:anywhere}(iii)), but
 that argument gives no quantitative improvement; Theorem~A does.
 
 \begin{thmA}[Quantitative plank bound]
@@ -155,7 +173,7 @@ on how much the spanned hyperplanes can tilt (the \emph{tilt budget}) and by tes
 \begin{table}[ht]
 \centering
 \caption{Bounds for $\liminf n^d\lambda_d(n)$ and $\limsup n^d\lambda_d(n)$, $d\le5$ ($q_4>0.05885$, $q_5>0.04968$
-by Proposition~\ref{prop:A-qd}). The seeds $(n_0,N_0)$ are listed in Section~\ref{sec:upper}, and
+by Proposition~\ref{prop:A-qd}). The seeds $(n_0,N_0)$ are listed in Section~\ref{sec:pd}, and
 $\sigma_d\ge N_0/n_0^d$ by Proposition~\ref{prop:B-blowup}(c). Only the seeds for $d=3,4,5$ are checked by computer
 (Section~\ref{sec:comp}(i)).}\label{tab:bounds}
 \small
@@ -176,11 +194,11 @@ Near-central constructions such as ours cannot do better than $(\pi/2)\,d!$: if 
 within $o(1)$ of the centre, then $\liminf n^d\rho(P_n)\ge(\pi/2)\,d!$ (Corollary~\ref{cor:barrier}, from the covering
 theorem for spherical segments of Glazyrin, Karasev and Polyanskii~\cite[Corollary~1.15]{GKP}).
 
-\paragraph{Small $n$ and variants.} In the plane, $\lambda_2(3)=1/2$ against Bang's $1/3$
-(Proposition~\ref{prop:three}), and for $n=4$ a square beats every
-near-central sequence of four-point sets (Proposition~\ref{prop:smalln}). Section~\ref{sec:ext} treats variants.
 
-\paragraph{General flats and bodies.} For flats of any dimension the order of magnitude is easy to settle. Let
+
+\subsection{Flats, other bodies and small \texorpdfstring{$n$}{n}}\label{sec:intro-flats}
+
+For flats of any dimension the order of magnitude is easy to settle. Let
 $|\Omega|$ be the volume, $\omega_k$ that of the unit ball of $\R^k$, and $R_j(\Omega)$ the infimum, over
 $o\in\inter\Omega$ and $(j-1)$-dimensional linear subspaces $E$, of $\max_{x\in\Omega}\dist(x,o+E)$; thus
 $R_j(\ball^d)=1$ (Section~\ref{sec:ball-flats}).
@@ -202,7 +220,13 @@ a convex body and $X_1,X_2,\dots$ are i.i.d.\ with a density that vanishes outsi
 then $n^{j+1}\rho_{\Omega,j}(\{X_1,\dots,X_n\})^{d-j}/\log n$ tends almost surely to a constant in $(0,\infty)$
 depending on the density. So for a convex body, choosing the points gains exactly a factor of order $(\log n)^{1/(d-j)}$.
 
-\paragraph{Related work.} For $n\ge3$ let $\gamma_n$ be the infimum, over sets of $n$ distinct points of the plane, of the largest gap of the directions of the lines they span. Clusters shrinking to the centre have covering radius tending at best to
+\paragraph{Small $n$.} In the plane, $\lambda_2(3)=1/2$ against Bang's $1/3$ (Proposition~\ref{prop:three}), and for
+$n=4$ a square beats every near-central sequence of four-point sets (Proposition~\ref{prop:smalln}). We conjecture that
+$\lambda_d(d+1)=\sin(\pi/(2(d+1)))$ for every $d$ (Open problem~\ref{op:simplex}).
+
+\subsection{Related work}\label{sec:related}
+
+For $n\ge3$ let $\gamma_n$ be the infimum, over sets of $n$ distinct points of the plane, of the largest gap of the directions of the lines they span. Clusters shrinking to the centre have covering radius tending at best to
 $\sin(\gamma_n/2)$ (Lemma~\ref{lem:cluster}); this is the planar case of a projection problem of Frankl and
 Maehara~\cite{FM}. We were unable to obtain~\cite{FM}; by its zbMATH review, it proves $\gamma_3=\pi/3$ and
 $\gamma_4=\pi/6$ (in its notation $\rho^{\mathrm{FM}}_2(3)=1/2$, $\rho^{\mathrm{FM}}_2(4)=\sin(\pi/12)$) and gives
@@ -225,13 +249,30 @@ the square of Proposition~\ref{prop:smalln} (not its hexagon or $\gamma_3$, $\ga
 construction based on Lemma~\ref{lem:B-lemma2-flats}), the upper bound of Proposition~\ref{prop:bodies} (its lower
 bound is Ball's theorem), and the questions of Section~\ref{sec:ext} with their upper bounds and
 Proposition~\ref{prop:anywhere}(iv) (its other lower bounds are Bang's and Jiang and Polyanskii's).
+
+
 % Literature search 2026-11-30 (cylinder coverings: BL, AKP, Bezdek's survey arXiv:0903.4637, Kadets; spanned flats,
 % Frankl-Maehara, Heilbronn-type problems): no earlier statement of Theorem C(b) or of covering by spanned flats found.
 
+\subsection{Organisation}\label{sec:organisation}
+
+Section~\ref{sec:upper} proves the upper bounds: the flat-cluster lemma (Lemma~\ref{lem:B-lemma2-flats}),
+Theorem~B and its extension to symmetric bodies, Theorem~C(b), and the properties of $p_d(n)$ (blow-up, products and
+random seeds). Section~\ref{sec:lower} proves the lower bounds: Theorem~A, the uniform bound of Main Theorem~(a), the
+barrier for near-central configurations, Theorem~C(a) and the bounds for flats in the ball. Section~\ref{sec:small}
+treats small $n$ in the plane, Section~\ref{sec:ext} points allowed anywhere and great hyperspheres,
+Section~\ref{sec:open} open problems and Section~\ref{sec:comp} the computations. The appendices contain the estimates
+for $q_d$, the blow-up of seeds and the cost of averaging.
+
 \section{Constructions}\label{sec:upper}
 
-Theorem~B and Theorem~C(b) are read off from the following limit of clusters shrinking towards a flat. In it $1\le
-j\le d-1$ and $m'=d-j+1\ge2$, and for a compact $\Omega\subset\R^d$, $o\in\R^d$ and a linear subspace $E$,
+We prove the common limit lemma (Section~\ref{sec:clusters}) and apply it to hyperplanes
+(Section~\ref{sec:hyperplanes}) and to flats of lower dimension (Section~\ref{sec:flats-constr}); Section~\ref{sec:pd}
+studies the numbers $p_d(n)$.
+
+\subsection{Clusters shrinking towards a flat}\label{sec:clusters}
+
+Throughout Section~\ref{sec:upper}, $1\le j\le d-1$ and $m'=d-j+1\ge2$, and for a compact $\Omega\subset\R^d$, $o\in\R^d$ and a linear subspace $E$,
 $R_{o,E}(\Omega)=\max_{x\in\Omega}\dist(x,o+E)$.
 
 \begin{lemma}[Flat clusters]\label{lem:B-lemma2-flats}
@@ -277,6 +318,8 @@ equality holds at $x=(0,y)$, $y$ a unit vector attaining $\delta(\mathcal W)$. F
 vector $y$ to $\R w_F$ is the distance mod $\pi$ of their directions; its minimum over $F$ is largest, $G/2$, at the
 middle of a largest gap.
 \end{proof}
+
+\subsection{Hyperplanes: moment curves and additive bases}\label{sec:hyperplanes}
 
 For hyperplanes we put the base points on a moment curve and encode the angles $\theta_k$ in the lifts, so that sums of
 angles appear as arguments of the vectors $w_F$.
@@ -423,7 +466,59 @@ Proposition~\ref{prop:B-random}.
 \end{proof}
 % Source: experiments/generalise/NOTES.md, Section 1 (Theorem 1.1, parts 1-3), with the referee's fixes.
 
-\subsection{\texorpdfstring{The numbers $p_d(n)$}{The numbers p\_d(n)}}
+\subsection{Flats: grids}\label{sec:flats-constr}
+
+Here $\Omega\subset\R^d$ is compact with nonempty interior. For $j<d-1$ the
+directions $w_F$ lie in $\Sph^{m'-1}$, which is not a group; instead of additive bases we use lifts from grids, one face
+of a cube per block.
+
+\begin{proposition}\label{prop:flats-constr}
+Let $M\ge2$, $n_M=m'(j+1)M^{m'-1}$ and $\vartheta_M=\sqrt{m'-1}/(M^{j+1}-1)$. Then
+$\lambda^{(j)}_\Omega(n_M)\le R_j(\Omega)\sin\min\{\vartheta_M,\pi/2\}$.
+\end{proposition}
+
+\begin{proof}
+Fix $o\in\inter\Omega$, a $(j-1)$-dimensional subspace $E$, an orthogonal $Q$ with $Q(\R^{j-1}\times\{0\})=E$, and
+$r_0>0$ with $o+r_0\ball^d\subset\Omega$. We find $n_M$-point sets $P_s\subset\Omega$ with
+$\limsup_{s\to0}\rho_{\Omega,j}(P_s)\le R_{o,E}(\Omega)\sin\min\{\vartheta_M,\pi/2\}$.
+
+\emph{The points.} Let $t_l=\eta(l,l^2,\dots,l^{j-1})\in\R^{j-1}$ and $c_l=1/\prod_{k\ne l}(l-k)$ ($0\le l,k\le j$), with
+$\eta>0$ fixed below. The $t_l$ affinely span $\R^{j-1}$ (Vandermonde), and $\sum_lc_l=\sum_lc_lt_l=0$, as
+$\sum_lc_lf(l)$ is the $j$-th divided difference of $f$, which vanishes for polynomials of degree below $j$. Let
+$\mathcal G=\{0,\dots,M-1\}^{m'-1}$, $\nu=(M^{j+1}-1)/2$, $B_0=\{(g-\nu\mathbf 1,\nu):g\in\mathcal G\}$ and
+$B_l=\{(M^lg,0):g\in\mathcal G\}$ ($1\le l\le j$) in $\R^{m'}=\R^{m'-1}\times\R$, and let $Z$ be the cyclic shift of
+coordinates of $\R^{m'}$. The set $P_s$ consists of $m'$ blocks $i=0,\dots,m'-1$ of $j+1$ groups $l=0,\dots,j$; group $l$
+of block $i$ is the set of points $o+Q\bigl(t_l,s(Z^ib/c_l+v_i)\bigr)$, $b\in B_l$, with $v_i\in\R^{m'}$ chosen so that
+all $n_M$ points are distinct (within a block, points of one group differ in $b$, and points of
+different groups differ in $t_l$ if $j\ge2$, and if $j=1$ in the last coordinate of $Z^{-i}(a-v_i)=b/c_l$, $a$ the lift
+(it is $\nu/c_0\ne0$ in group $0$ and $0$ in group $1$); points of different blocks coincide only for finitely many
+values of $v_i-v_{i'}$). Choose $\eta$, then $s_0>0$, so that for $0<s\le s_0$ all points lie in $o+r_0\ball^d$.
+
+\emph{Transversals.} One point from each group of block $i$, with $b_l\in B_l$, gives a transversal $T$ as in
+Lemma~\ref{lem:B-lemma2-flats} (up to $x\mapsto o+Qx$) with $a_l=Z^ib_l/c_l+v_i$, so
+$w_T=Z^i\sum_lb_l$. Now $\sum_lb_l=(g_0+Mg_1+\dots+M^jg_j-\nu\mathbf1,\nu)$; by base-$M$ digits these are exactly
+the $(x,\nu)$ with $x\in X^{m'-1}$, $X=\{k-\nu:0\le k<M^{j+1}\}$. So $w_T\ne0$ and $T$ spans a flat of
+$\mathcal F_j(P_s)$ (Lemma~\ref{lem:B-lemma2-flats}(i)).
+
+\emph{$\delta(\mathcal W)\le\vartheta_M$ for $\mathcal W=\{w_T\}$.} Let $y\in\Sph^{m'-1}$. For some $i$ and sign, $u=\pm Z^{-i}y$ has
+$|u_h|\le u_{m'}$ for $h<m'$, so $u$ is a positive multiple of some $(p,1)$ with $p\in[-1,1]^{m'-1}$. Choose
+$x\in X^{m'-1}$ with $|p_h-x_h/\nu|\le1/(2\nu)$ for all $h$; then $|p-x/\nu|\le\sqrt{m'-1}/(2\nu)=\vartheta_M$. The
+segment from $(p,1)$ to $(x/\nu,1)$ lies in $\{|z|\ge1\}$, on which radial projection to the sphere is $1$-Lipschitz (it
+is the nearest-point map onto $\ball^{m'}$). So it maps the segment to a path on the sphere of length at most
+$|p-x/\nu|\le\vartheta_M$, and hence $\angle(u,(x,\nu))\le\vartheta_M$. Therefore $\angle(y,\R Z^i(x,\nu))\le\vartheta_M$,
+and $Z^i(x,\nu)\in\mathcal W$.
+
+\emph{Covering.} The transversal flats are spanned, so by Lemma~\ref{lem:B-lemma2-flats}(iii)
+$\limsup_{s\to0}\rho_{\Omega,j}(P_s)\le R_{o,E}(\Omega)\sin\delta(\mathcal W)\le R_{o,E}(\Omega)\sin\min\{\vartheta_M,\pi/2\}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~C(b) and of the order]
+For large $n$ let $M=\lfloor(n/(m'(j+1)))^{1/(m'-1)}\rfloor\ge2$, so $n_M\le n$. As $\lambda^{(j)}_\Omega$ is nonincreasing,
+Proposition~\ref{prop:flats-constr} and $\sin x\le x$ give $\lambda^{(j)}_\Omega(n)\le R_j(\Omega)\vartheta_M$. As
+$M\sim(n/(m'(j+1)))^{1/(m'-1)}$, $n^{(j+1)/(m'-1)}\vartheta_M\to\sqrt{m'-1}\,(m'(j+1))^{(j+1)/(m'-1)}=U_{d,j}$. With Theorem~C(a) (Section~\ref{sec:flats-lower}) and $\binom n{j+1}\le n^{j+1}/(j+1)!$ this gives $\lambda^{(j)}_\Omega(n)=\Theta(n^{-(j+1)/(d-j)})$.
+\end{proof}
+
+\subsection{\texorpdfstring{The numbers $p_d(n)$}{The numbers p\_d(n)}}\label{sec:pd}
 
 \begin{proposition}\label{prop:B-blowup}
 \leavevmode
@@ -619,9 +714,13 @@ By Corollary~\ref{cor:main} and Proposition~\ref{prop:B-random}, $\limsup_nn^d\l
 \frac\pi2\,d!\,(2+o(1))\,d\log d$.
 \end{proof}
 
-\section{The lower bound}\label{sec:lower}
+\section{Lower bounds}\label{sec:lower}
 
-Bang's sign argument gives a direction $v$ to
+Sections~\ref{sec:bang}--\ref{sec:proofA} prove Theorem~A, Section~\ref{sec:uniform} the uniform bound of the Main
+Theorem, Section~\ref{sec:barrier} the barrier for near-central configurations and Section~\ref{sec:flats-lower}
+Theorem~C(a).
+
+For Theorem~A, Bang's sign argument gives a direction $v$ to
 which the spanned hyperplanes are, on average, nearly perpendicular. We integrate the squared deviation of the height
 $\ip xv$ from the mean height of the points against a measure on which the height is uniform, and compare the total with
 the masses of the slabs; the tilt budget pays for tilted slabs.
@@ -670,7 +769,7 @@ $|x_\xi|>1$. With $w=x_\xi/|x_\xi|$,
 Let $\eps'\downarrow\eps$.
 \end{proof}
 
-For the rest of this section fix $P$ with $\rho(P)<\infty$ and write $\eps=\rho(P)$, so that the closed $\eps$-slabs
+Until the end of Section~\ref{sec:A-unified}, and in Appendix~\ref{app:avg}, fix $P$ with $\rho(P)<\infty$ and write $\eps=\rho(P)$, so that the closed $\eps$-slabs
 around the hyperplanes of $\mathcal H_P$ cover $\ball^d$. Several $d$-subsets of $P$ may span the same hyperplane, and
 dependent ones span none, so $\mathcal H_P$ has $K'\le K$ elements; for $H\in\mathcal H_P$ let $N_H\ge1$ be the number
 of independent $d$-subsets of $P$ in $H$. We apply Lemma~\ref{lem:bang} to the $K'$ hyperplanes of $\mathcal H_P$, take a
@@ -704,8 +803,7 @@ once we show, for $\eps<1$, that
 \subsection{The test measure}\label{sec:low-d}
 
 Let $\eps<1$ and $\Phi(x)=(t(x)-m_0)^2$. We integrate $\Phi$ over a $2$-sphere through $\pm v$, on which the height is
-uniform on $[-1,1]$ (Figure~\ref{fig:testmeasure}); for $d\ge4$ we average over random such spheres, at a cost bounded
-in Section~\ref{sec:A-unified}. The lemmas of this section hold for every $d\ge2$.
+uniform on $[-1,1]$ (Figure~\ref{fig:testmeasure}); for $d\ge4$ we average over random such spheres, at a cost bounded in Lemma~\ref{lem:Err} (proved in Appendix~\ref{app:avg}). The lemmas of this section hold for every $d\ge2$.
 
 \begin{figure}[t]
 \centering
@@ -836,56 +934,11 @@ and $\frac{d}{d-1}\le A_d$; so by \eqref{eq:tilt},
 $\sum_HQ_H(m_H)\le A_d\bigl(\sum_{F\text{ indep}}\kappa_{H(F)}+\Adep\bigr)\le A_d(K-1/\eps)$.
 \end{proof}
 
-\subsection{The cost of averaging, and the end of the proof}\label{sec:A-unified}
+\subsection{The error term and the end of the proof}\label{sec:A-unified}
 
-For $d\ge4$ the average over $\Pi$ makes $\bar Q_H$ differ from $Q_H$; the next three lemmas show that the difference is
-at most a multiple of the tilt $\kappa_H$, which the tilt budget absorbs.
-
-\begin{lemma}[Averaging costs only tilt]\label{lem:avg}
-Let $d\ge4$. For $|s|<1$, $\bar Q_H(s)\le Q_H(s)+\Errt_H$, where
-\begin{equation*}
-  \Errt_H = (1+|m_0|)^2\,\E\bigl[r^{-1}-1\bigr] + 2(1 + |m_0|)\tfrac{d-3}{d-1}\, b^2
-\end{equation*}
-(finite, as $r^{-1}\le\beta^{-1/2}$ and $\E\beta^{-1/2}=C_d$).
-\end{lemma}
-
-\begin{proof}
-On $\{|s| < r\}$ let $\tilde c = sa/r^2$, $U = \widetilde Q_H(s/r)$ and $\hat a = a/r \in [0, 1]$, so the random variable in
-the definition of $\bar Q_H(s)$ is $r^{-1}U\Aone\{|s|<r\}$. First, $U \le (1+|m_0|)^2$. Indeed $|\tilde c| = (|s|/r)\hat a
-\le \hat a$ and $\beta b^2/r^2 = 1 - \hat a^2$, so, using $1-s^2/r^2\le1$, $U \le (\hat a + |m_0|)^2 + (1 - \hat a^2)/2$,
-which is nondecreasing in $\hat a\in[0,1]$ and equals $(1+|m_0|)^2$ at $\hat a=1$. Second,
-$U \le Q_H(s) + 2(1 + |m_0|)(1 - r^2)$. Indeed $(\tilde c - m_0)^2 - (sa - m_0)^2 = (\tilde c - sa)(\tilde c + sa - 2m_0)$
-with $|\tilde c - sa| = |\tilde c|(1 - r^2) \le 1 - r^2$ and $|\tilde c + sa - 2m_0| \le 2(1 + |m_0|)$; and
-$(1 - s^2/r^2)\beta b^2/(2r^2) \le (1 - s^2)b^2/2$, as $\beta \le r^2 \le 1$. So on $\{|s|<r\}$, as $r\le1$,
-$r^{-1}U=U+(r^{-1}-1)U\le Z:=Q_H(s)+2(1+|m_0|)(1-r^2)+(r^{-1}-1)(1+|m_0|)^2$. Since $Z\ge0$ for $|s|\le1$ (as then
-$Q_H(s)\ge0$), $r^{-1}U\Aone\{|s|<r\}\le Z$ for every $\Pi$, and $\bar Q_H(s)\le\E Z=Q_H(s)+\Errt_H$, using
-$\E(1-r^2)=b^2(1-\E\beta)=b^2\frac{d-3}{d-1}$; in particular $\bar Q_H$ is finite on $(-1,1)$.
-\end{proof}
-
-\begin{lemma}[Cost of averaging over sections]\label{lem:R}
-Let $d\ge4$. Then $\E[r^{-1}]-1\le(C_d-1)\,\kappa_H$.
-\end{lemma}
-
-\begin{proof}
-If $a=1$ both sides vanish; let $a<1$. Substituting $x = (y^2 - a^2)/(1 - a^2)$, i.e.\ $y = r \in (a, 1)$, in the
-density of $\beta$,
-\[
-  \E[r^{-1}] - 1 = \E\Bigl[\frac{1 - r}{r}\Bigr] = \frac{2k_d}{(1 - a^2)^{k_d}}J(a), \qquad J(a) = \int_a^1(1 - y)(1 - y^2)^{k_d-1}dy,
-\]
-so $\varphi(a) := (\E[r^{-1}] - 1)/(1 - a) = 2k_dJ(a)/D(a)$ with $D(a) = (1 - a)(1 - a^2)^{k_d}$. At $a = 0$, with $x = y^2$
-(for $d=4$ the integral for $C_d$ is improper at $1$ but convergent),
-$C_d = \E\beta^{-1/2} = 2k_d\int_0^1(1 - y^2)^{k_d-1}dy$ and $2k_d\int_0^1y(1 - y^2)^{k_d-1}dy = 1$, so $\varphi(0) = C_d - 1$. On
-$[0, 1)$, $J' = -(1 - a)(1 - a^2)^{k_d-1}$ and $D' = -(1 - a^2)^{k_d-1}(1 - a)(1 + (2k_d + 1)a)$, so
-$J'D - JD' = -(1 - a)(1 - a^2)^{k_d-1}W$ with $W = D - (1 + (2k_d+1)a)J$, and $\varphi'=2k_d(J'D-JD')/D^2$. Then
-$W' = -(2k_d + 1)J \le 0$ (the other terms cancel), and $W(a) \to 0$ as $a \to 1$, since $J(a)\to0$ and $D(a)\to0$. As
-$W$ is continuous and nonincreasing on $[0,1)$ with limit $0$, $W \ge 0$, so $\varphi' \le 0$ and
-$\varphi(a) \le \varphi(0) = C_d - 1$.
-\end{proof}
-
-An elementary argument gives a slightly weaker bound: as $1-r^2=(1-\beta)b^2$, $b^2=(1-a)(1+a)$ and
-$r\ge\max(a,\sqrt\beta)$, we have $(1-r)/r=(1-\beta)b^2/(r(1+r))\le(1-a)(\beta^{-1/2}-\beta^{1/2})$, and
-$\E\beta^{1/2}=k_d\,\mathrm B(\frac32,k_d)=C_d/(d-2)$; so $\E[r^{-1}]-1\le C_d\frac{d-3}{d-2}\,\kappa_H$. This exceeds
-$(C_d-1)\kappa_H$ when $\kappa_H>0$, as $C_d\le\sqrt{\pi(d-2)/2}<d-2$ for $d\ge4$ by \eqref{eq:A-Cd}, and would lower $q_d$ (numerically by $4$--$7\%$ for $4\le d\le100$).
+For $d\ge4$ the average over $\Pi$ makes $\bar Q_H$ differ from $Q_H$. The difference is at most a multiple of the tilt
+$\kappa_H$, which the tilt budget absorbs; the proof, by an elementary but careful computation with the law of
+$\beta_e$, is in Appendix~\ref{app:avg}.
 
 \begin{lemma}[The error term]\label{lem:Err}
 Let $d\ge4$. For every $H\in\mathcal H_P$ and $|s|<1$,
@@ -893,12 +946,6 @@ Let $d\ge4$. For every $H\in\mathcal H_P$ and $|s|<1$,
   \bar Q_H(s)\le Q_H(s)+\Err_H,\qquad \Err_H:=\bigl(\Lambda_d(m_0)-A_d\bigr)\kappa_H\ \ge0.
 \]
 \end{lemma}
-
-\begin{proof}
-By Lemma~\ref{lem:avg} it suffices to show $\Errt_H\le\Err_H$. By Lemma~\ref{lem:R},
-$(1+|m_0|)^2\E[r^{-1}-1]\le(1+|m_0|)^2(C_d-1)\kappa_H$, and, as $b^2 \le 2\kappa_H$, the second term of $\Errt_H$ is at
-most $4(1+|m_0|)\frac{d-3}{d-1}\kappa_H$, with sum $\Err_H$.
-\end{proof}
 
 \paragraph{End of the proof of Proposition~\ref{prop:A-quant}.} Let $\Err_H=(\Lambda_d(m_0)-A_d)\kappa_H$. Then
 $\bar Q_H\le Q_H+\Err_H$ on $(-1,1)$, by Lemma~\ref{lem:Err} for $d\ge4$, and as $\bar Q_H=Q_H\Aone_{(-1,1)}$ and
@@ -1031,35 +1078,7 @@ do not claim; the best uniform constant is open (Open problem~\ref{op:dim}).
 % gives sup ~ 0.0358 as d -> oo, at s0 ~ 0.555, r ~ 0.385, h -> 0). Referees 2026-12-01: claim (accept, with the quantifier
 % repair and the sharp lemma used above) and paper text (accept with fixes, applied).
 
-\section{Clusters and small \texorpdfstring{$n$}{n}}\label{sec:small}
-
-\subsection{Clusters and a barrier}
-
-A \emph{cluster shrinking to the centre} is a sequence of $n$-point sets $P_i\subset\ball^d$ with
-$\max_{p\in P_i}|p|\to0$. In the definition of $\gamma_n$ (Section~\ref{sec:intro}) the $n$ points are distinct;
-collinear points span a single line, so their largest gap is $\pi$.
-Frankl and Maehara~\cite{FM} consider (as described in its zbMATH review) $\rho^{\mathrm{FM}}_d(n)$, the infimum over
-$n$-point $X\subset\R^d$ of the supremum over hyperplanes $H$ of $\min_{x\ne y}|p_H(x)-p_H(y)|/|x-y|$, where $p_H$ is the
-orthogonal projection to $H$. As $|p_H(x-y)|/|x-y|$ is the sine of the angle between $x-y$ and the normal of $H$, the
-supremum is the covering radius of the central lines parallel to the spanned lines, so
-$\rho^{\mathrm{FM}}_2(n)=\sin(\gamma_n/2)$ (proof of Lemma~\ref{lem:cluster}).
-
-\begin{lemma}[The cluster bound]\label{lem:cluster}
-If $P\subset\ball^2$, $|P|\ge2$, and all spanned lines of $P$ pass within $\delta$ of the centre and their directions have largest gap $G$,
-then $\sin(G/2)-\delta\le\rho(P)\le\sin(G/2)+\delta$. Hence, for $n\ge3$, every cluster of $n$ points shrinking to the
-centre has $\liminf\rho\ge\sin(\gamma_n/2)$, some such cluster has $\rho\to\sin(\gamma_n/2)$, and
-$\lambda_2(n)\le\sin(\gamma_n/2)$.
-\end{lemma}
-
-\begin{proof}
-Each spanned line $\ell$ is parallel to a line $\ell_0$ through the centre with $|\dist(x,\ell)-\dist(x,\ell_0)|\le\delta$
-for all $x$, and the lines $\ell_0$ have covering radius $\sin(G/2)$ (the distance from $x$ to $\ell_0$ is $|x|$ times the
-sine of their angle, so the maximum is attained on the circle, at the middle of a largest gap); this gives both
-inequalities. For a cluster shrinking to the centre, $\delta\to0$ (each spanned line meets the cluster) and
-$G\ge\gamma_n$. Conversely, maps $x\mapsto tx+b$, $t>0$, keep directions; applied to $n$-point sets with largest gaps
-$G_i\to\gamma_n$, with images $P_i$ in the disc of radius $1/i$ about the centre, they give
-$\lambda_2(n)\le\rho(P_i)\le\sin(G_i/2)+1/i\to\sin(\gamma_n/2)$, and, as the $P_i$ shrink, $\rho(P_i)\to\sin(\gamma_n/2)$.
-\end{proof}
+\subsection{Near-central configurations: a barrier}\label{sec:barrier}
 
 \begin{proposition}[Slabs around near-central hyperplanes]\label{prop:nearcentral}
 Let $d\ge2$, $0\le\delta<1$ and $0\le\eps<1-\delta$. If the closed $\eps$-slabs around $k$ arbitrary hyperplanes in $\R^d$,
@@ -1112,7 +1131,77 @@ Theorem~B are near-central (Lemma~\ref{lem:B-lemma2-flats}(ii)): with $r=r_n\to0
 $1/n$ of the centre, they have $\liminf n^d\rho\ge(\pi/2)\,d!$ by (b), for all bases, consistently with
 $\pi/(2\sigma_d)\ge(\pi/2)\,d!$; for fixed $n$ with $p_d(n)=\binom nd$ they attain (a) as $r\to0$.
 
-\subsection{Small \texorpdfstring{$n$}{n} in the plane}
+\subsection{Flats}\label{sec:flats-lower}
+
+Here $\Omega\subset\R^d$ is compact with nonempty interior and $1\le j\le d-1$.
+
+\begin{proof}[Proof of Theorem~C(a)]
+Let $D=\operatorname{diam}\Omega$; we show $|\Omega|\le\binom n{j+1}\omega_j\omega_{d-j}D^j\rho^{d-j}$ for every
+$n$-point $P\subset\R^d$ with $\rho=\rho_{\Omega,j}(P)<\infty$. For a $j$-flat $F$, the orthogonal projection onto $F$
+is $1$-Lipschitz, so it maps $\Omega$ into a $j$-ball of radius $D$, and by Fubini the closed $\rho$-neighbourhood of $F$
+meets $\Omega$ in volume at most $\omega_jD^j\omega_{d-j}\rho^{d-j}$; these neighbourhoods of the at most
+$\binom n{j+1}$ flats of $\mathcal F_j(P)$ cover $\Omega$; summing over them gives the claim.
+\end{proof}
+
+\paragraph{The ball.}\label{sec:ball-flats}
+
+For every $j$, $R_j(\ball^d)=1$: for $o=0$, $\dist(x,E)\le|x|\le1$, and for any $o$ and $E$ (of dimension
+$j-1\le d-2$) some unit $u\in E^\perp$ has $\ip u{\operatorname{proj}_{E^\perp}o}\le0$, and then
+$\dist(u,o+E)=|u-\operatorname{proj}_{E^\perp}o|\ge1$. For the ball, known bounds for coverings by
+neighbourhoods of arbitrary flats improve Theorem~C(a).
+
+\begin{proposition}[\cite{Bang,BL,AKP}]\label{prop:flats-lower}
+If the closed $\rho$-neighbourhoods of $k$ $j$-flats cover $\ball^d$, then $k\rho^{d-j}\ge\beta_{d,j}$, where
+$\beta_{d,1}=\beta_{d,d-1}=1$ and $\beta_{d,j}=\Gamma(\frac j2)\Gamma(\frac{d-j}2+1)/\Gamma(\frac d2)$ for $2\le j\le d-2$.
+Hence $\binom{n}{j+1}\lambda^{(j)}_{\ball^d}(n)^{d-j}\ge\beta_{d,j}$.
+\end{proposition}
+
+For $j=1$ this is the ellipsoid (``moreover'') part of \cite[Theorem~3.1]{BL}, applied to the ball; for $j=d-1$ it is
+Bang's bound (Lemma~\ref{lem:bang}); and for $2\le j\le d-2$ it is the case of tubes and equal weights
+of~\cite[Theorem~8.2]{AKP} (for $j=2$, \cite[Corollary~8.3]{AKP}, which extends a proof of Moese, see
+\cite[Section~8.1]{AKP}).
+% TODO verify ref: Moese's original argument (cited in [AKP, Section 8.1]) not seen; credit it directly if appropriate.
+% BL numbering checked in arXiv:0903.4842v1, AKP numbering in arXiv:1404.0871v3 (2026-11-30); journal versions not seen.
+As $\beta_{d,2}=1$, $k\rho^{d-j}\ge1$ holds for $j\in\{1,2,d-1\}$. For $3\le j\le d-2$, $\beta_{d,j}<1$ (strict
+log-convexity of $\Gamma$), and $k\rho^{d-j}\ge1$ is the case of equal round tubes of a conjecture of Akopyan, Karasev and
+Petrov~\cite[Conjecture~8.4]{AKP}, which restates a problem of K.~Bezdek (see there).
+% TODO verify ref: K. Bezdek, Tarski's plank problem revisited (2013), Problem 3.5, as restated in [AKP, Conjecture 8.4].
+
+So, by $R_j(\ball^d)=1$, Theorem~C(b) and $\binom n{j+1}\le n^{j+1}/(j+1)!$,
+$((j+1)!\,\beta_{d,j})^{1/(d-j)}\le\liminf n^{(j+1)/(d-j)}\lambda^{(j)}_{\ball^d}(n)\le
+\limsup n^{(j+1)/(d-j)}\lambda^{(j)}_{\ball^d}(n)\le U_{d,j}$.
+
+\section{Small \texorpdfstring{$n$}{n} in the plane}\label{sec:small}
+
+\subsection{Clusters shrinking to the centre}
+
+A \emph{cluster shrinking to the centre} is a sequence of $n$-point sets $P_i\subset\ball^d$ with
+$\max_{p\in P_i}|p|\to0$. In the definition of $\gamma_n$ (Section~\ref{sec:related}) the $n$ points are distinct;
+collinear points span a single line, so their largest gap is $\pi$.
+Frankl and Maehara~\cite{FM} consider (as described in its zbMATH review) $\rho^{\mathrm{FM}}_d(n)$, the infimum over
+$n$-point $X\subset\R^d$ of the supremum over hyperplanes $H$ of $\min_{x\ne y}|p_H(x)-p_H(y)|/|x-y|$, where $p_H$ is the
+orthogonal projection to $H$. As $|p_H(x-y)|/|x-y|$ is the sine of the angle between $x-y$ and the normal of $H$, the
+supremum is the covering radius of the central lines parallel to the spanned lines, so
+$\rho^{\mathrm{FM}}_2(n)=\sin(\gamma_n/2)$ (proof of Lemma~\ref{lem:cluster}).
+
+\begin{lemma}[The cluster bound]\label{lem:cluster}
+If $P\subset\ball^2$, $|P|\ge2$, and all spanned lines of $P$ pass within $\delta$ of the centre and their directions have largest gap $G$,
+then $\sin(G/2)-\delta\le\rho(P)\le\sin(G/2)+\delta$. Hence, for $n\ge3$, every cluster of $n$ points shrinking to the
+centre has $\liminf\rho\ge\sin(\gamma_n/2)$, some such cluster has $\rho\to\sin(\gamma_n/2)$, and
+$\lambda_2(n)\le\sin(\gamma_n/2)$.
+\end{lemma}
+
+\begin{proof}
+Each spanned line $\ell$ is parallel to a line $\ell_0$ through the centre with $|\dist(x,\ell)-\dist(x,\ell_0)|\le\delta$
+for all $x$, and the lines $\ell_0$ have covering radius $\sin(G/2)$ (the distance from $x$ to $\ell_0$ is $|x|$ times the
+sine of their angle, so the maximum is attained on the circle, at the middle of a largest gap); this gives both
+inequalities. For a cluster shrinking to the centre, $\delta\to0$ (each spanned line meets the cluster) and
+$G\ge\gamma_n$. Conversely, maps $x\mapsto tx+b$, $t>0$, keep directions; applied to $n$-point sets with largest gaps
+$G_i\to\gamma_n$, with images $P_i$ in the disc of radius $1/i$ about the centre, they give
+$\lambda_2(n)\le\rho(P_i)\le\sin(G_i/2)+1/i\to\sin(\gamma_n/2)$, and, as the $P_i$ shrink, $\rho(P_i)\to\sin(\gamma_n/2)$.
+\end{proof}
+
+\subsection{Three and four points, and the hexagon}
 
 \begin{proposition}[Small $n$ in the plane]\label{prop:smalln}
 \leavevmode
@@ -1296,94 +1385,6 @@ half-width $\rho$ ($=h$, resp.\ $r/2$) around them; every point of the disc is s
 slabs. In both, $\rho$ is attained, among other points, at $(0,1)$.}\label{fig:square}
 \end{figure}
 
-\section{Flats in general bodies}\label{sec:general}
-
-Throughout, $\Omega\subset\R^d$ is compact with nonempty interior, $1\le j\le d-1$ and $m'=d-j+1$; the upper bound of
-Theorem~C uses lifts from a grid, so that the limiting directions are dense in a sphere.
-
-\begin{proof}[Proof of Theorem~C(a)]
-Let $D=\operatorname{diam}\Omega$; we show $|\Omega|\le\binom n{j+1}\omega_j\omega_{d-j}D^j\rho^{d-j}$ for every
-$n$-point $P\subset\R^d$ with $\rho=\rho_{\Omega,j}(P)<\infty$. For a $j$-flat $F$, the orthogonal projection onto $F$
-is $1$-Lipschitz, so it maps $\Omega$ into a $j$-ball of radius $D$, and by Fubini the closed $\rho$-neighbourhood of $F$
-meets $\Omega$ in volume at most $\omega_jD^j\omega_{d-j}\rho^{d-j}$; these neighbourhoods of the at most
-$\binom n{j+1}$ flats of $\mathcal F_j(P)$ cover $\Omega$; summing over them gives the claim.
-\end{proof}
-
-\begin{proposition}\label{prop:flats-constr}
-Let $M\ge2$, $n_M=m'(j+1)M^{m'-1}$ and $\vartheta_M=\sqrt{m'-1}/(M^{j+1}-1)$. Then
-$\lambda^{(j)}_\Omega(n_M)\le R_j(\Omega)\sin\min\{\vartheta_M,\pi/2\}$.
-\end{proposition}
-
-\begin{proof}
-Fix $o\in\inter\Omega$, a $(j-1)$-dimensional subspace $E$, an orthogonal $Q$ with $Q(\R^{j-1}\times\{0\})=E$, and
-$r_0>0$ with $o+r_0\ball^d\subset\Omega$. We find $n_M$-point sets $P_s\subset\Omega$ with
-$\limsup_{s\to0}\rho_{\Omega,j}(P_s)\le R_{o,E}(\Omega)\sin\min\{\vartheta_M,\pi/2\}$.
-
-\emph{The points.} Let $t_l=\eta(l,l^2,\dots,l^{j-1})\in\R^{j-1}$ and $c_l=1/\prod_{k\ne l}(l-k)$ ($0\le l,k\le j$), with
-$\eta>0$ fixed below. The $t_l$ affinely span $\R^{j-1}$ (Vandermonde), and $\sum_lc_l=\sum_lc_lt_l=0$, as
-$\sum_lc_lf(l)$ is the $j$-th divided difference of $f$, which vanishes for polynomials of degree below $j$. Let
-$\mathcal G=\{0,\dots,M-1\}^{m'-1}$, $\nu=(M^{j+1}-1)/2$, $B_0=\{(g-\nu\mathbf 1,\nu):g\in\mathcal G\}$ and
-$B_l=\{(M^lg,0):g\in\mathcal G\}$ ($1\le l\le j$) in $\R^{m'}=\R^{m'-1}\times\R$, and let $Z$ be the cyclic shift of
-coordinates of $\R^{m'}$. The set $P_s$ consists of $m'$ blocks $i=0,\dots,m'-1$ of $j+1$ groups $l=0,\dots,j$; group $l$
-of block $i$ is the set of points $o+Q\bigl(t_l,s(Z^ib/c_l+v_i)\bigr)$, $b\in B_l$, with $v_i\in\R^{m'}$ chosen so that
-all $n_M$ points are distinct (within a block, points of one group differ in $b$, and points of
-different groups differ in $t_l$ if $j\ge2$, and if $j=1$ in the last coordinate of $Z^{-i}(a-v_i)=b/c_l$, $a$ the lift
-(it is $\nu/c_0\ne0$ in group $0$ and $0$ in group $1$); points of different blocks coincide only for finitely many
-values of $v_i-v_{i'}$). Choose $\eta$, then $s_0>0$, so that for $0<s\le s_0$ all points lie in $o+r_0\ball^d$.
-
-\emph{Transversals.} One point from each group of block $i$, with $b_l\in B_l$, gives a transversal $T$ as in
-Lemma~\ref{lem:B-lemma2-flats} (up to $x\mapsto o+Qx$) with $a_l=Z^ib_l/c_l+v_i$, so
-$w_T=Z^i\sum_lb_l$. Now $\sum_lb_l=(g_0+Mg_1+\dots+M^jg_j-\nu\mathbf1,\nu)$; by base-$M$ digits these are exactly
-the $(x,\nu)$ with $x\in X^{m'-1}$, $X=\{k-\nu:0\le k<M^{j+1}\}$. So $w_T\ne0$ and $T$ spans a flat of
-$\mathcal F_j(P_s)$ (Lemma~\ref{lem:B-lemma2-flats}(i)).
-
-\emph{$\delta(\mathcal W)\le\vartheta_M$ for $\mathcal W=\{w_T\}$.} Let $y\in\Sph^{m'-1}$. For some $i$ and sign, $u=\pm Z^{-i}y$ has
-$|u_h|\le u_{m'}$ for $h<m'$, so $u$ is a positive multiple of some $(p,1)$ with $p\in[-1,1]^{m'-1}$. Choose
-$x\in X^{m'-1}$ with $|p_h-x_h/\nu|\le1/(2\nu)$ for all $h$; then $|p-x/\nu|\le\sqrt{m'-1}/(2\nu)=\vartheta_M$. The
-segment from $(p,1)$ to $(x/\nu,1)$ lies in $\{|z|\ge1\}$, on which radial projection to the sphere is $1$-Lipschitz (it
-is the nearest-point map onto $\ball^{m'}$). So it maps the segment to a path on the sphere of length at most
-$|p-x/\nu|\le\vartheta_M$, and hence $\angle(u,(x,\nu))\le\vartheta_M$. Therefore $\angle(y,\R Z^i(x,\nu))\le\vartheta_M$,
-and $Z^i(x,\nu)\in\mathcal W$.
-
-\emph{Covering.} The transversal flats are spanned, so by Lemma~\ref{lem:B-lemma2-flats}(iii)
-$\limsup_{s\to0}\rho_{\Omega,j}(P_s)\le R_{o,E}(\Omega)\sin\delta(\mathcal W)\le R_{o,E}(\Omega)\sin\min\{\vartheta_M,\pi/2\}$.
-\end{proof}
-
-\begin{proof}[Proof of Theorem~C(b) and of the order]
-For large $n$ let $M=\lfloor(n/(m'(j+1)))^{1/(m'-1)}\rfloor\ge2$, so $n_M\le n$. As $\lambda^{(j)}_\Omega$ is nonincreasing,
-Proposition~\ref{prop:flats-constr} and $\sin x\le x$ give $\lambda^{(j)}_\Omega(n)\le R_j(\Omega)\vartheta_M$. As
-$M\sim(n/(m'(j+1)))^{1/(m'-1)}$, $n^{(j+1)/(m'-1)}\vartheta_M\to\sqrt{m'-1}\,(m'(j+1))^{(j+1)/(m'-1)}=U_{d,j}$. With (a)
-and $\binom n{j+1}\le n^{j+1}/(j+1)!$ this gives $\lambda^{(j)}_\Omega(n)=\Theta(n^{-(j+1)/(d-j)})$.
-\end{proof}
-
-\subsection{The ball}\label{sec:ball-flats}
-
-For every $j$, $R_j(\ball^d)=1$: for $o=0$, $\dist(x,E)\le|x|\le1$, and for any $o$ and $E$ (of dimension
-$j-1\le d-2$) some unit $u\in E^\perp$ has $\ip u{\operatorname{proj}_{E^\perp}o}\le0$, and then
-$\dist(u,o+E)=|u-\operatorname{proj}_{E^\perp}o|\ge1$. For the ball, known bounds for coverings by
-neighbourhoods of arbitrary flats improve Theorem~C(a).
-
-\begin{proposition}[\cite{Bang,BL,AKP}]\label{prop:flats-lower}
-If the closed $\rho$-neighbourhoods of $k$ $j$-flats cover $\ball^d$, then $k\rho^{d-j}\ge\beta_{d,j}$, where
-$\beta_{d,1}=\beta_{d,d-1}=1$ and $\beta_{d,j}=\Gamma(\frac j2)\Gamma(\frac{d-j}2+1)/\Gamma(\frac d2)$ for $2\le j\le d-2$.
-Hence $\binom{n}{j+1}\lambda^{(j)}_{\ball^d}(n)^{d-j}\ge\beta_{d,j}$.
-\end{proposition}
-
-For $j=1$ this is the ellipsoid (``moreover'') part of \cite[Theorem~3.1]{BL}, applied to the ball; for $j=d-1$ it is
-Bang's bound (Lemma~\ref{lem:bang}); and for $2\le j\le d-2$ it is the case of tubes and equal weights
-of~\cite[Theorem~8.2]{AKP} (for $j=2$, \cite[Corollary~8.3]{AKP}, which extends a proof of Moese, see
-\cite[Section~8.1]{AKP}).
-% TODO verify ref: Moese's original argument (cited in [AKP, Section 8.1]) not seen; credit it directly if appropriate.
-% BL numbering checked in arXiv:0903.4842v1, AKP numbering in arXiv:1404.0871v3 (2026-11-30); journal versions not seen.
-As $\beta_{d,2}=1$, $k\rho^{d-j}\ge1$ holds for $j\in\{1,2,d-1\}$. For $3\le j\le d-2$, $\beta_{d,j}<1$ (strict
-log-convexity of $\Gamma$), and $k\rho^{d-j}\ge1$ is the case of equal round tubes of a conjecture of Akopyan, Karasev and
-Petrov~\cite[Conjecture~8.4]{AKP}, which restates a problem of K.~Bezdek (see there).
-% TODO verify ref: K. Bezdek, Tarski's plank problem revisited (2013), Problem 3.5, as restated in [AKP, Conjecture 8.4].
-
-So, by $R_j(\ball^d)=1$, Theorem~C(b) and $\binom n{j+1}\le n^{j+1}/(j+1)!$,
-$((j+1)!\,\beta_{d,j})^{1/(d-j)}\le\liminf n^{(j+1)/(d-j)}\lambda^{(j)}_{\ball^d}(n)\le
-\limsup n^{(j+1)/(d-j)}\lambda^{(j)}_{\ball^d}(n)\le U_{d,j}$.
-
 \section{Variants}\label{sec:ext}
 
 For a convex body $\Omega$ let $\mu_d(n;\Omega)=\inf\{\rho_{\Omega,d-1}(P):P\subset\R^d,\ |P|=n\}$
@@ -1471,28 +1472,6 @@ mod $6$ and $20$).
 \section{Open problems}\label{sec:open}
 
 \begin{enumerate}
-\item\label{op:general} Does $\lim n^{(j+1)/(d-j)}\lambda^{(j)}_\Omega(n)$ exist, and how does it depend on
-$\Omega$? The ratio of (a) and (b) is unbounded over $\Omega$: for
-$\Omega=[0,1]^{d-1}\times[0,h]$, (a) is of order $h^{1/(d-j)}$, while $R_j(\Omega)\ge1/2$, as $E^\perp$ (of dimension
-$d-j+1\ge2$) contains a unit $u\perp e_d$, in whose direction $\Omega$ has width at least $1$. For hyperplanes in a convex
-body of minimal width $W$, is $\limsup n^d\lambda^{(d-1)}_\Omega(n)\le CW$ with $C$ depending only on $d$ (for points
-anywhere, $C=d^d/2$ works by Proposition~\ref{prop:anywhere}(ii)), and is $\liminf n^d\lambda^{(d-1)}_\Omega(n)>d!\,W/2$,
-as for the ball?
-\item\label{op:limit} Does $\lim n^d\lambda_d(n)$ exist? For points anywhere, Proposition~\ref{prop:anywhere}(ii) gives
-$18/5$ for the disc (between the barrier $\pi$ and our $9\pi/7$), with nearly parallel hyperplanes; can this be done inside?
-\item\label{op:small} Is $\lambda_2(4)=1/\sqrt{10+4\sqrt2}\approx0.25272$? Proposition~\ref{prop:A-quant} gives only
-$\lambda_2(4)>0.177$, against Bang's $1/6$: for $n=4$ and $\rho<1$, $6\rho\ge1+g_2(\rho)$ reads
-$30\rho^3+33\rho^2+174\rho\ge32$, whose left side increases in $\rho\ge0$ and is below $32$ at $\rho=0.177$. Is the inscribed equilateral triangle the only
-triangle with $\rho=1/2$?
-\item\label{op:simplex} We conjecture that $\lambda_d(d+1)=\sin(\pi/(2(d+1)))$ for every $d\ge2$. As $p_d(d+1)=d+1$,
-Theorem~B gives the upper bound, with near-central simplices, and
-Corollary~\ref{cor:barrier}(a) shows that simplices whose facet hyperplanes tend to the centre cannot do better; for $d=2$ the conjecture is
-Proposition~\ref{prop:three}. The inscribed regular simplex is not extremal for $d\ge3$: if $a_1,\dots,a_{d+1}$ are its
-vertices, its facet hyperplanes are the $\{\ip x{a_i}=-1/d\}$, and $-a_1$ is at distance $1-1/d$ from one of them and
-$2/d$ from the others, so $\rho\ge2/d>\pi/(2(d+1))>\sin(\pi/(2(d+1)))$. For $d=3$, a floating-point local search (Nelder--Mead from
-$64$ starting configurations) found no tetrahedron with $\rho<\sin(\pi/8)\approx0.38268$; the best value found, about
-$0.3846$, came from a small cluster near the centre. The general lower bounds give only $(1+\max(c_d,\frac1{50}))/(d+1)$.
-% Source: experiments/generalise/NOTES.md, Section 7 (simplex_ball.py, floating point; not in certificates/).
 \item\label{op:sigma} Determine $\sigma_d$. We know $7/18\le\sigma_2\le1/2$, $19/200\le\sigma_3\le1/6$ (by hand $5/54$,
 from the seed $(6,20)$ in the proof of Proposition~\ref{prop:B-product}(c)), and in general
 $(1+o(1))/(2d\log d)\le\sigma_d\,d!\le1$ (Propositions~\ref{prop:B-random} and~\ref{prop:B-blowup}(c)). Is
@@ -1509,6 +1488,29 @@ nothing asymptotically; we know of no asymptotic upper bound below $1/2$ for $\s
 (Proposition~\ref{prop:uniform}); is it at least $\frac\pi2$, the barrier of Corollary~\ref{cor:barrier}(b)? Our $q_d$ is
 of order $d^{-1/2}$ because, under the averaged measure, a central slab of half-width $\eps$
 with normal $\perp v$ has $\Phi$-mass about $C_d(m_0^2+\frac12)\eps$, with $C_d\sim\sqrt{\pi d/2}$.
+\item\label{op:limit} Does $\lim n^d\lambda_d(n)$ exist? For points anywhere, Proposition~\ref{prop:anywhere}(ii) gives
+$18/5$ for the disc (between the barrier $\pi$ and our $9\pi/7$), with nearly parallel hyperplanes; can this be done inside?
+\item\label{op:simplex} We conjecture that $\lambda_d(d+1)=\sin(\pi/(2(d+1)))$ for every $d\ge2$. As $p_d(d+1)=d+1$,
+Theorem~B gives the upper bound, with near-central simplices, and
+Corollary~\ref{cor:barrier}(a) shows that simplices whose facet hyperplanes tend to the centre cannot do better; for $d=2$ the conjecture is
+Proposition~\ref{prop:three}. The inscribed regular simplex is not extremal for $d\ge3$: if $a_1,\dots,a_{d+1}$ are its
+vertices, its facet hyperplanes are the $\{\ip x{a_i}=-1/d\}$, and $-a_1$ is at distance $1-1/d$ from one of them and
+$2/d$ from the others, so $\rho\ge2/d>\pi/(2(d+1))>\sin(\pi/(2(d+1)))$. For $d=3$, a floating-point global search (differential evolution, $64$ runs) found no tetrahedron with
+$\rho<\sin(\pi/8)\approx0.38268$ (best $0.38307$), and all local minima it found below $1.06\sin(\pi/8)$ have their
+vertices within $0.08$ of a line through the centre, as in Theorem~B. The general lower bounds give only $(1+\max(c_d,\frac1{50}))/(d+1)$.
+% Source: experiments/simplex_d3/NOTES.md (search.py, log_d3_seeds0-63.txt; floating point; not in certificates/);
+% earlier local search: experiments/generalise/NOTES.md, Section 7.
+\item\label{op:small} Is $\lambda_2(4)=1/\sqrt{10+4\sqrt2}\approx0.25272$? Proposition~\ref{prop:A-quant} gives only
+$\lambda_2(4)>0.177$, against Bang's $1/6$: for $n=4$ and $\rho<1$, $6\rho\ge1+g_2(\rho)$ reads
+$30\rho^3+33\rho^2+174\rho\ge32$, whose left side increases in $\rho\ge0$ and is below $32$ at $\rho=0.177$. Is the inscribed equilateral triangle the only
+triangle with $\rho=1/2$?
+\item\label{op:general} Does $\lim n^{(j+1)/(d-j)}\lambda^{(j)}_\Omega(n)$ exist, and how does it depend on
+$\Omega$? The ratio of the bounds of Theorem~C(a) and~(b) is unbounded over $\Omega$: for
+$\Omega=[0,1]^{d-1}\times[0,h]$, (a) is of order $h^{1/(d-j)}$, while $R_j(\Omega)\ge1/2$, as $E^\perp$ (of dimension
+$d-j+1\ge2$) contains a unit $u\perp e_d$, in whose direction $\Omega$ has width at least $1$. For hyperplanes in a convex
+body of minimal width $W$, is $\limsup n^d\lambda^{(d-1)}_\Omega(n)\le CW$ with $C$ depending only on $d$ (for points
+anywhere, $C=d^d/2$ works by Proposition~\ref{prop:anywhere}(ii)), and is $\liminf n^d\lambda^{(d-1)}_\Omega(n)>d!\,W/2$,
+as for the ball?
 \item\label{op:anywhere} For points anywhere, does $\lim n^d\mu_d(n;\Omega)$ exist, and is it $d!\,W/2$? For points
 in $R\ball^d$, Proposition~\ref{prop:anywhere}(iv) gives $\binom nd\lambda_d(n;R)>1$ by compactness, without a rate,
 while for $(n,d)=(d+1,d),(4,2),(6,3)$ the left side decreases to $\binom nd\mu_d(n)=1$ as $R\to\infty$ (Remark~\ref{rem:anywhere}). How fast?
@@ -1526,7 +1528,7 @@ them. Programs, data and logs (command, parameters, Python version, base commit,
 are in \nolinkurl{certificates/} of \url{https://github.com/michael-werman/planks}; paths below are relative to it.
 % TODO (author): Zenodo DOI and commit; cite the archived version here and in the Data availability statement.
 
-(i) \emph{Seeds.} The seeds of Section~\ref{sec:upper} for $d=3,4,5$ are checked in integer arithmetic over all $120$,
+(i) \emph{Seeds.} The seeds of Section~\ref{sec:pd} for $d=3,4,5$ are checked in integer arithmetic over all $120$,
 $70$ and $252$ $d$-subsets (\nolinkurl{blowup_bases/seeds.py});
 \nolinkurl{blowup_bases/residue_tables.txt} lists one representation of every residue for the four seeds of
 Table~\ref{tab:bounds} ($d-1$ additions mod $N_0$ each).
@@ -1641,6 +1643,63 @@ so $p_d(n)\ge N_0M\ge N_0\nu^d$ whenever $n\ge d+1$ and $n_0(\nu+C_0)\le n\le N_
 $\nu\equiv1\pmod{W_0}$ with $n_0(\nu+C_0)\le n$; then $\nu\ge n/n_0-C_0-W_0$ and $N_0\nu^d\ge n$, so
 $p_d(n)\ge N_0(n/n_0-C_0-W_0)^d$, and $\liminf p_d(n)/n^d\ge N_0/n_0^d$. (Useless for moderate $n$.)
 
+
+\section{The cost of averaging}\label{app:avg}
+
+Here we prove Lemma~\ref{lem:Err}, in the notation of Sections~\ref{sec:bang} and~\ref{sec:low-d}; let $d\ge4$, $H\in\mathcal H_P$, and
+$a,b,r,\beta$ as in the slab-mass formula.
+
+\begin{lemma}[Averaging costs only tilt]\label{lem:avg}
+Let $d\ge4$. For $|s|<1$, $\bar Q_H(s)\le Q_H(s)+\Errt_H$, where
+\begin{equation*}
+  \Errt_H = (1+|m_0|)^2\,\E\bigl[r^{-1}-1\bigr] + 2(1 + |m_0|)\tfrac{d-3}{d-1}\, b^2
+\end{equation*}
+(finite, as $r^{-1}\le\beta^{-1/2}$ and $\E\beta^{-1/2}=C_d$).
+\end{lemma}
+
+\begin{proof}
+On $\{|s| < r\}$ let $\tilde c = sa/r^2$, $U = \widetilde Q_H(s/r)$ and $\hat a = a/r \in [0, 1]$, so the random variable in
+the definition of $\bar Q_H(s)$ is $r^{-1}U\Aone\{|s|<r\}$. First, $U \le (1+|m_0|)^2$. Indeed $|\tilde c| = (|s|/r)\hat a
+\le \hat a$ and $\beta b^2/r^2 = 1 - \hat a^2$, so, using $1-s^2/r^2\le1$, $U \le (\hat a + |m_0|)^2 + (1 - \hat a^2)/2$,
+which is nondecreasing in $\hat a\in[0,1]$ and equals $(1+|m_0|)^2$ at $\hat a=1$. Second,
+$U \le Q_H(s) + 2(1 + |m_0|)(1 - r^2)$. Indeed $(\tilde c - m_0)^2 - (sa - m_0)^2 = (\tilde c - sa)(\tilde c + sa - 2m_0)$
+with $|\tilde c - sa| = |\tilde c|(1 - r^2) \le 1 - r^2$ and $|\tilde c + sa - 2m_0| \le 2(1 + |m_0|)$; and
+$(1 - s^2/r^2)\beta b^2/(2r^2) \le (1 - s^2)b^2/2$, as $\beta \le r^2 \le 1$. So on $\{|s|<r\}$, as $r\le1$,
+$r^{-1}U=U+(r^{-1}-1)U\le Z:=Q_H(s)+2(1+|m_0|)(1-r^2)+(r^{-1}-1)(1+|m_0|)^2$. Since $Z\ge0$ for $|s|\le1$ (as then
+$Q_H(s)\ge0$), $r^{-1}U\Aone\{|s|<r\}\le Z$ for every $\Pi$, and $\bar Q_H(s)\le\E Z=Q_H(s)+\Errt_H$, using
+$\E(1-r^2)=b^2(1-\E\beta)=b^2\frac{d-3}{d-1}$; in particular $\bar Q_H$ is finite on $(-1,1)$.
+\end{proof}
+
+\begin{lemma}[Cost of averaging over sections]\label{lem:R}
+Let $d\ge4$. Then $\E[r^{-1}]-1\le(C_d-1)\,\kappa_H$.
+\end{lemma}
+
+\begin{proof}
+If $a=1$ both sides vanish; let $a<1$. Substituting $x = (y^2 - a^2)/(1 - a^2)$, i.e.\ $y = r \in (a, 1)$, in the
+density of $\beta$,
+\[
+  \E[r^{-1}] - 1 = \E\Bigl[\frac{1 - r}{r}\Bigr] = \frac{2k_d}{(1 - a^2)^{k_d}}J(a), \qquad J(a) = \int_a^1(1 - y)(1 - y^2)^{k_d-1}dy,
+\]
+so $\varphi(a) := (\E[r^{-1}] - 1)/(1 - a) = 2k_dJ(a)/D(a)$ with $D(a) = (1 - a)(1 - a^2)^{k_d}$. At $a = 0$, with $x = y^2$
+(for $d=4$ the integral for $C_d$ is improper at $1$ but convergent),
+$C_d = \E\beta^{-1/2} = 2k_d\int_0^1(1 - y^2)^{k_d-1}dy$ and $2k_d\int_0^1y(1 - y^2)^{k_d-1}dy = 1$, so $\varphi(0) = C_d - 1$. On
+$[0, 1)$, $J' = -(1 - a)(1 - a^2)^{k_d-1}$ and $D' = -(1 - a^2)^{k_d-1}(1 - a)(1 + (2k_d + 1)a)$, so
+$J'D - JD' = -(1 - a)(1 - a^2)^{k_d-1}W$ with $W = D - (1 + (2k_d+1)a)J$, and $\varphi'=2k_d(J'D-JD')/D^2$. Then
+$W' = -(2k_d + 1)J \le 0$ (the other terms cancel), and $W(a) \to 0$ as $a \to 1$, since $J(a)\to0$ and $D(a)\to0$. As
+$W$ is continuous and nonincreasing on $[0,1)$ with limit $0$, $W \ge 0$, so $\varphi' \le 0$ and
+$\varphi(a) \le \varphi(0) = C_d - 1$.
+\end{proof}
+
+An elementary argument gives a slightly weaker bound: as $1-r^2=(1-\beta)b^2$, $b^2=(1-a)(1+a)$ and
+$r\ge\max(a,\sqrt\beta)$, we have $(1-r)/r=(1-\beta)b^2/(r(1+r))\le(1-a)(\beta^{-1/2}-\beta^{1/2})$, and
+$\E\beta^{1/2}=k_d\,\mathrm B(\frac32,k_d)=C_d/(d-2)$; so $\E[r^{-1}]-1\le C_d\frac{d-3}{d-2}\,\kappa_H$. This exceeds
+$(C_d-1)\kappa_H$ when $\kappa_H>0$, as $C_d\le\sqrt{\pi(d-2)/2}<d-2$ for $d\ge4$ by \eqref{eq:A-Cd}, and would lower $q_d$ (numerically by $4$--$7\%$ for $4\le d\le100$).
+
+\begin{proof}[Proof of Lemma~\ref{lem:Err}]
+By Lemma~\ref{lem:avg} it suffices to show $\Errt_H\le\Err_H$. By Lemma~\ref{lem:R},
+$(1+|m_0|)^2\E[r^{-1}-1]\le(1+|m_0|)^2(C_d-1)\kappa_H$, and, as $b^2 \le 2\kappa_H$, the second term of $\Errt_H$ is at
+most $4(1+|m_0|)\frac{d-3}{d-1}\kappa_H$, with sum $\Err_H$.
+\end{proof}
 
 \section*{A note on the use of AI}
 
