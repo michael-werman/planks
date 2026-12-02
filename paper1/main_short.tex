@@ -2,12 +2,13 @@
 \input{macros}
 \setlength{\emergencystretch}{1em}
 \newtheorem*{thmK}{Construction Theorem}
+\newtheorem{theorem}[lemma]{Theorem}
 \newtheorem*{thmM}{Main Theorem}
 
 % Notation for Section~\ref{sec:lower} (the lower bound).
 \newcommand{\Adep}{D_{\mathrm{dep}}}
 
-\title{Planks through points: covering by neighbourhoods\\ of spanned hyperplanes}
+\title{Planks through points: covering by neighbourhoods\\ of spanned flats}
 \author{Michael Werman\\[2pt]
 \small School of Computer Science and Engineering, The Hebrew University of Jerusalem,\\
 \small Edmond J. Safra Campus, Givat Ram, Jerusalem 9190401, Israel\\
@@ -25,11 +26,11 @@ spanned hyperplanes share points and so cannot tilt much in total. Clustering th
 the centre, with parameters from an $n$-subset of $\Z_N$ whose sums of $d$ distinct elements cover $\Z_N$, gives
 $\lambda_d(n)\le\sin(\pi/(2N))$; the largest such $N$ is $(\sigma_d+o(1))n^d$ for a constant $\sigma_d>0$, and random
 seeds give $\limsup_nn^d\lambda_d(n)\le\pi/(2\sigma_d)\le(\pi+o(1))\,d!\,d\log d$ as $d\to\infty$. Configurations
-whose spanned hyperplanes all pass within $o(1)$ of the centre, as ours do, cannot beat $(\pi/2-o(1))\,d!/n^d$. As a
-by-product, $\Z_m$ has $k$-element bases of order~$2$ with $m\ge(7/18-o(1))k^2$.
+whose spanned hyperplanes all pass within $o(1)$ of the centre, as ours do, cannot beat $(\pi/2-o(1))\,d!/n^d$. For $j$-flats spanned by $n$ points of $\ball^d$ the optimal order is
+$n^{-(j+1)/(d-j)}$. As a by-product, $\Z_m$ has $k$-element bases of order~$2$ with $m\ge(7/18-o(1))k^2$.
 \end{abstract}
 
-\noindent\textbf{Keywords.} Plank problem; covering by slabs; spanned hyperplanes; zone conjecture;
+\noindent\textbf{Keywords.} Plank problem; covering by slabs; spanned hyperplanes; spanned flats; zone conjecture;
 restricted additive bases; moment curve.
 
 \noindent\textbf{Mathematics Subject Classification (2020).} 52C17, 52A40, 52C35, 11B13.
@@ -51,12 +52,14 @@ cyclic groups.
     if $d\ge13$; hence $n^d\lambda_d(n)\ge\frac{801}{800}\,d!$, and $\ge\frac{51}{50}\,d!$ for $d\ge13$.
   \item For every $d\ge2$, $\limsup_{n\to\infty}n^d\lambda_d(n)\le\pi/(2\sigma_d)$, with $\sigma_d$ as in the Construction Theorem below ($\sigma_d\ge(d+1)^{1-d}>0$ by \eqref{eq:sigma-lower}); and $\pi/(2\sigma_d)\le(\pi+o(1))\,d!\,d\log d$ as $d\to\infty$.
   \item If $n_i\to\infty$ and the hyperplanes spanned by $n_i$-point sets $P_i\subset\ball^d$ all pass within $o(1)$ of
-    the centre, then $\liminf_in_i^d\rho(P_i)\ge\frac\pi2\,d!$.
+        the centre, then $\liminf_in_i^d\rho(P_i)\ge\frac\pi2\,d!$.
+  \item For $1\le j\le d-1$, the infimum $\lambda^{(j)}_d(n)$ of the covering radius of the $j$-flats spanned by $n$
+    points of $\ball^d$ is $\Theta(n^{-(j+1)/(d-j)})$ as $n\to\infty$.
 \end{enumerate}
 \end{thmM}
 
 Part (a) is Propositions~\ref{prop:alld} and~\ref{prop:uniform}, (b) is Corollaries~\ref{cor:main}
-and~\ref{cor:dlogd}, and (c) is Corollary~\ref{cor:barrier}(b). The configurations of (b) are near-central, so by (c)
+and~\ref{cor:dlogd}, (c) is Corollary~\ref{cor:barrier}(b), and (d) is Theorem~\ref{thm:flats}, with explicit constants. The configurations of (b) are near-central, so by (c)
 they cannot approach the lower bound of (a). We do not know whether $\lim_nn^d\lambda_d(n)$ exists, nor whether
 $\limsup_nn^d\lambda_d(n)=O(d!)$, nor whether $\liminf_nn^d\lambda_d(n)\ge(\frac\pi2-o(1))\,d!$.
 
@@ -176,13 +179,15 @@ $\lambda_2(n)\le\sin(\pi/(2p_2(n)))$.
 % if it has the planar additive-basis construction, credit it here and in the contributions sentence.
 Directions determined by point sets have been studied since Scott's question~\cite{Scott} (see~\cite{Ungar}, and
 \cite{PPS,PPS2} in $3$-space); here it matters how evenly they spread. Other constrained plank theorems
-include~\cite{Polyanskii,Balitskiy,GKP,GKP2} (see \cite[Section~4]{Verreault}). To our knowledge the following are new:
-the problem, the Main Theorem, the Construction Theorem for $d\ge3$, the existence of $\sigma_d$, Corollary~\ref{cor:bases} and
+include~\cite{Polyanskii,Balitskiy,GKP,GKP2} (see \cite[Section~4]{Verreault}). Lower bounds for coverings by
+neighbourhoods of arbitrary flats (cylinders) are due to Bezdek and Litvak~\cite{BL} and Akopyan, Karasev and
+Petrov~\cite{AKP}; Theorem~\ref{thm:flats}(a) is the elementary volume form of such bounds. To our knowledge the following are new:
+the problem, the Main Theorem, the Construction Theorem for $d\ge3$, the existence of $\sigma_d$, Theorem~\ref{thm:flats}(b), Corollary~\ref{cor:bases} and
 Proposition~\ref{prop:B-random} (a version of S\'andor's random bases~\cite[Theorem~1.2]{Sandor} with distinct summands
 and explicit dependence on $d$).
 
 \paragraph{Organisation.} Section~\ref{sec:upper} proves the upper bounds, Section~\ref{sec:lower} the lower bounds and
-the barrier; Section~\ref{sec:open} lists open problems and Section~\ref{sec:comp} the computations. Appendix~\ref{app:blowup}
+the barrier, and Section~\ref{sec:flats} treats flats of lower dimension; Section~\ref{sec:open} lists open problems and Section~\ref{sec:comp} the computations. Appendix~\ref{app:blowup}
 proves that $\sigma_d$ exists.
 
 \section{Constructions}\label{sec:upper}
@@ -193,29 +198,31 @@ We prove a limit lemma for clusters shrinking towards a flat (Section~\ref{sec:c
 \subsection{Clusters shrinking towards a flat}\label{sec:clusters}
 
 \begin{lemma}[Clusters shrinking towards a flat]\label{lem:B-lemma2-flats}
-Let $d\ge2$ and write $\R^d=\R^{d-2}\times\R^2$ ($\R^0$ is a point). Let $t_1,\dots,t_d\in\R^{d-2}$ affinely span
-$\R^{d-2}$, so that their affine dependencies form a line, spanned by some $c$ with $\sum c_i=0$ and $\sum c_it_i=0$. Let
-$a_1,\dots,a_d\in\R^2$ with $w=\sum c_ia_i\ne0$, and for $s>0$ put $y_i=(t_i,sa_i)$. Then:
+Let $1\le j\le d-1$, $m'=d-j+1$, and write $\R^d=\R^{j-1}\times\R^{m'}$ ($\R^0$ is a point). Let
+$t_0,\dots,t_j\in\R^{j-1}$ affinely span $\R^{j-1}$, so that their affine dependencies form a line, spanned by some $c$
+with $\sum c_i=0$ and $\sum c_it_i=0$. Let $a_0,\dots,a_j\in\R^{m'}$ with $w=\sum c_ia_i\ne0$, and for $s>0$ put
+$y_i=(t_i,sa_i)$. Then:
 \begin{enumerate}[label=(\roman*)]
   \item the $y_i$ are affinely independent;
   \item as $s\to0$, $\dist(\cdot,\mathcal M_s)\to\dist(\cdot,L_w)$ uniformly on bounded sets, where $\mathcal M_s$ is the
-    hyperplane of the $y_i$ and $L_w=(\R^{d-2}\times\{0\})\oplus\R(0,w)$; more precisely, the orthogonal projector onto
+    $j$-flat of the $y_i$ and $L_w=(\R^{j-1}\times\{0\})\oplus\R(0,w)$; more precisely, the orthogonal projector onto
     the direction space of $\mathcal M_s$ tends to that of $L_w$, and $y_i\in\mathcal M_s$ tends to $(t_i,0)\in L_w$;
   \item for $F$ in a finite nonempty set $\mathcal F$ let $t^F_i,c^F,a^F_i$ (independent of $s$) be as above, with
-    $w_F=\sum_ic_i^Fa_i^F\ne0$, and $\mathcal M^F_s$ the hyperplane of the $(t_i^F,sa_i^F)$. Then, as $s\to0$, the
-    covering radius $\max_{x\in\ball^d}\min_F\dist(x,\mathcal M^F_s)$ tends to $\sin(G/2)$, where $G$ is the largest gap
-    of the directions of the $w_F$ mod $\pi$.
+    $w_F=\sum_ic_i^Fa_i^F\ne0$, and $\mathcal M^F_s$ the $j$-flat of the $(t_i^F,sa_i^F)$. Then, as $s\to0$, the
+    covering radius $\max_{x\in\ball^d}\min_F\dist(x,\mathcal M^F_s)$ tends to $\sin\delta$, where
+    $\delta=\max_{y\in\Sph^{m'-1}}\min_F\angle(y,\R w_F)\in[0,\pi/2]$. For $j=d-1$, $\delta=G/2$, where $G$ is the
+    largest gap of the directions of the $w_F$ mod $\pi$.
 \end{enumerate}
 \end{lemma}
 
 \begin{proof}
-(i) An affine dependency of the $y_i$ is one of the $t_i$, hence $\kappa c$; its $\R^2$-part $s\kappa w$ is
+(i) An affine dependency of the $y_i$ is one of the $t_i$, hence $\kappa c$; its $\R^{m'}$-part $s\kappa w$ is
 $0$ only if $\kappa=0$.
 
 (ii) As $\sum c_i=0$, the direction space $D_s$ of $\mathcal M_s$ contains $\sum c_iy_i=(0,sw)$. Pick $i_1$ with
-$c_{i_1}\ne0$ and $i_0\ne i_1$. The vectors $t_i-t_{i_0}$ ($i\ne i_0$) span $\R^{d-2}$, and their linear relations are the
-multiples of $(c_i)_{i\ne i_0}$, whose $i_1$-entry is nonzero; so dropping $i_1$ leaves a basis of $\R^{d-2}$. Hence the
-vectors $y_i-y_{i_0}$ ($i\notin\{i_0,i_1\}$) and $(0,w)$ form a basis of $D_s$, which has dimension $d-1$ by (i). As
+$c_{i_1}\ne0$ and $i_0\ne i_1$. The vectors $t_i-t_{i_0}$ ($i\ne i_0$) span $\R^{j-1}$, and their linear relations are the
+multiples of $(c_i)_{i\ne i_0}$, whose $i_1$-entry is nonzero; so dropping $i_1$ leaves a basis of $\R^{j-1}$. Hence the
+vectors $y_i-y_{i_0}$ ($i\notin\{i_0,i_1\}$) and $(0,w)$ form a basis of $D_s$, which has dimension $j$ by (i). As
 $s\to0$, the matrix $B_s$ with these columns tends to a matrix $B$ of full column rank whose columns span the direction
 space of $L_w$, so the projector $\mathsf P_s=B_s(B_s^{\mathsf T}B_s)^{-1}B_s^{\mathsf T}$ onto $D_s$ tends to the
 projector $\mathsf P$ onto that of $L_w$. As $(t_{i_0},0)\in L_w$ and $\norm{I-\mathsf P}\le1$, for $|x|\le R$,
@@ -224,14 +231,14 @@ $|\dist(x,\mathcal M_s)-\dist(x,L_w)|=\bigl||(I-\mathsf P_s)(x-y_{i_0})|-|(I-\ma
 
 (iii) By (ii), each $\dist(\cdot,\mathcal M^F_s)$ tends uniformly on $\ball^d$ to $f_F(x)=\dist(x,L_{w_F})$. A maximum of
 a minimum of finitely many functions moves by at most their largest uniform change, so the covering radius tends to
-$\max_{x\in\ball^d}\min_Ff_F(x)$. Write $x=(z_1,z_2)\in\R^{d-2}\times\R^2$. If $z_2\ne0$, then
-$f_F(x)=\dist(z_2,\R w_F)=|z_2|\sin\angle(z_2,\R w_F)$, where the angle, in $[0,\pi/2]$, is the distance in $\R/\pi\Z$ between the
-directions of $z_2$ and $w_F$. The direction of $z_2$ lies in the closed arc of some gap, of length at most $G$, so it is
-within $G/2$ of an endpoint, a direction of some $w_F$; and at the middle of a largest gap both endpoints are at distance
-$G/2$, and every other direction of a $w_F$ is farther. As $\sin$ increases on $[0,\pi/2]$, $\min_Ff_F(x)=|z_2|\sin\min_F
-\angle(z_2,\R w_F)\le|z_2|\sin(G/2)$, with equality at the middle of a largest gap; as $|z_2|\le1$ on $\ball^d$, the
-maximum is $\sin(G/2)$,
-attained at $x=(0,y)$ with $y$ such a unit vector (and $\min_Ff_F=0$ if $z_2=0$).
+$\max_{x\in\ball^d}\min_Ff_F(x)$. Write $x=(z_1,z_2)\in\R^{j-1}\times\R^{m'}$. The orthogonal complement of
+$L_{w_F}$ is $\{0\}\times w_F^\perp$, so if $z_2\ne0$, $f_F(x)=\dist(z_2,\R w_F)=|z_2|\sin\angle(z_2,\R w_F)$, the angle
+in $[0,\pi/2]$, where $\sin$ increases; hence $\min_Ff_F(x)=|z_2|\sin\min_F\angle(z_2,\R w_F)\le|z_2|\sin\delta\le\sin\delta$,
+with equality at $x=(0,y)$, $y$ a unit vector attaining $\delta$ (and $\min_Ff_F=0$ if $z_2=0$). For $j=d-1$ the angle
+from $y\in\Sph^1$ to $\R w_F$ is the distance in $\R/\pi\Z$ between their directions. The direction of $y$ lies in the
+closed arc of some gap, of length at most $G$, so it is within $G/2$ of an endpoint, a direction of some $w_F$; and at the
+middle of a largest gap both endpoints are at distance $G/2$, and every other direction of a $w_F$ is farther. So
+$\delta=G/2$.
 \end{proof}
 
 \subsection{Hyperplanes: moment curves and additive bases}\label{sec:hyperplanes}
@@ -252,7 +259,7 @@ $\pi$, then $\rho(P_r)\to\sin(G/2)$ as $r\to0$; in particular $\lambda_d(n)\le\s
 
 \begin{proof}
 The $\tau_k$ are distinct, and as $|1/(\mathrm i-\tau_k)|=\sin\theta_k\le1$, all $y_k(r)$ lie in $\ball^d$ for
-$r^2\le1/2$. We apply Lemma~\ref{lem:B-lemma2-flats} with $s=r$: for a $d$-subset $F$ the base points are the moment-curve
+$r^2\le1/2$. We apply Lemma~\ref{lem:B-lemma2-flats} with $j=d-1$ and $s=r$: for a $d$-subset $F$ the base points are the moment-curve
 points $t^F_k=\eta(\tau_k,\dots,\tau_k^{d-2})$ and the lifts are $a^F_k=a_k=1/(\mathrm i-\tau_k)$, $k\in F$.
 
 \emph{The dependency.} Let $c^F_k=1/\prod_{l\in F,\,l\ne k}(\tau_k-\tau_l)$ for $k\in F$ (the weights of the divided difference at the nodes $\tau_k$, $k\in F$). By partial fractions (the first
@@ -266,7 +273,10 @@ $t^F_k$, which affinely span $\R^{d-2}$ (Vandermonde), so it spans their depende
   w_F=\sum_{k\in F}c^F_ka_k=\frac1{\prod_{k\in F}(\mathrm i-\tau_k)}=\Bigl(\prod_{k\in F}\sin\theta_k\Bigr)\,e^{-\mathrm i\sum_{k\in F}\theta_k}\ne0 .
 \]
 So the moment curve supplies the dependency, the lifts turn it into a product, and the argument of the product is
-$-\sum_{k\in F}\theta_k$, as the factor $\prod\sin\theta_k$ is positive.
+$-\sum_{k\in F}\theta_k$, as the factor $\prod\sin\theta_k$ is positive. The lifts lie on a circle:
+$1/(\mathrm i-\tau_k)=\sin\theta_k\,e^{-\mathrm i\theta_k}=(1-e^{-2\mathrm i\theta_k})/(2\mathrm i)$. As $\sum_kc^F_k=0$,
+the lifts $e^{-2\mathrm i\theta_k}$ give $-2\mathrm i\,w_F$, the same directions turned by $\pi/2$; for $d=2$ these are,
+up to a rotation and a reflection, the points of Figure~\ref{fig:sums}.
 
 \emph{The limit.} By Lemma~\ref{lem:B-lemma2-flats}(i) any $d$ of the $y_k(r)$ are affinely independent (so, as
 $d\ge2$, the $n$ points are distinct); hence $\mathcal H_{P_r}$ is the set of the $\mathcal M^F_r$ (repetitions do not
@@ -545,7 +555,9 @@ $\beta>0.08\cdot0.968\cdot0.3427/(2\cdot1.00125)>0.01325$; and $\xi<0.005/(1.001
 
 For $d\ge13$ two cylinders, one near each pole, give a better constant than Proposition~\ref{prop:alld}. Steep
 hyperplanes are paid for by the tilt budget; shallow ones meeting the upper (lower) cylinder are spanned by points of the
-upper (lower) half, and both halves would need almost all points.
+upper (lower) half, and both halves would need almost all points. The last step needs $\gamma_0>2^{-d}$ (below),
+which forces $d$ to be large; for small $d$, Proposition~\ref{prop:alld} replaces the second cylinder by the
+concentration of the heights.
 
 \begin{proposition}\label{prop:uniform}
 For all $d\ge13$ and $n>d$, $\binom nd\lambda_d(n)\ge1+\frac1{50}$. Hence, as $n^d\ge d!\binom nd$,
@@ -648,6 +660,100 @@ hyperplane of $P_n$ is at distance at least $\sqrt{1-(2c/\pi)^2}-o(1)$ from the 
 $1/n$ of the centre, they have $\liminf n^d\rho\ge(\pi/2)\,d!$ by (b), for all bases, consistently with
 $\pi/(2\sigma_d)\ge(\pi/2)\,d!$; for fixed $n$ with $p_d(n)=\binom nd$ they attain (a) as $r\to0$.
 
+\section{Flats}\label{sec:flats}
+
+For $1\le j\le d-1$ and a finite $P\subset\ball^d$ let $\mathcal F_j(P)$ be the set of $j$-flats ($j$-dimensional affine
+subspaces) through $j+1$ affinely independent points of $P$, let $\rho_j(P)=\max_{x\in\ball^d}\min_{F\in\mathcal F_j(P)}
+\dist(x,F)$ ($=\infty$ if $\mathcal F_j(P)$ is empty), and let $\lambda^{(j)}_d(n)=\inf\{\rho_j(P):P\subset\ball^d,\
+|P|=n\}$ for $n\ge j+1$; so $\lambda^{(d-1)}_d=\lambda_d$. A new point only adds flats, so $\lambda^{(j)}_d$ is
+nonincreasing in $n$. Let $\omega_m$ be the volume of the unit ball of $\R^m$, and $m'=d-j+1$.
+
+\begin{theorem}\label{thm:flats}
+Let $1\le j\le d-1$.
+\begin{enumerate}[label=(\alph*)]
+  \item $\binom n{j+1}\lambda^{(j)}_d(n)^{d-j}\ge\omega_d/(\omega_j\,\omega_{d-j})$ for every $n\ge j+1$.
+  \item $\limsup_{n\to\infty}n^{(j+1)/(d-j)}\lambda^{(j)}_d(n)\le U_{d,j}:=\sqrt{d-j}\,\bigl((d-j+1)(j+1)\bigr)^{(j+1)/(d-j)}$.
+\end{enumerate}
+Hence $\lambda^{(j)}_d(n)=\Theta(n^{-(j+1)/(d-j)})$ as $n\to\infty$.
+\end{theorem}
+
+\begin{proof}[Proof of (a)]
+Let $P$ have $\rho=\rho_j(P)<\infty$. For a $j$-flat $F$, the orthogonal projection onto $F$ is $1$-Lipschitz, so it maps
+$\ball^d$ into a $j$-disc of radius $1$, and by Fubini the closed $\rho$-neighbourhood of $F$ meets $\ball^d$ in volume at
+most $\omega_j\,\omega_{d-j}\rho^{d-j}$. These neighbourhoods of the at most $\binom n{j+1}$ flats of $\mathcal F_j(P)$
+cover $\ball^d$, so $\omega_d\le\binom n{j+1}\omega_j\,\omega_{d-j}\rho^{d-j}$.
+\end{proof}
+
+For $j=d-1$, (a) is weaker than Bang's bound. Known bounds for coverings by neighbourhoods of arbitrary flats give better
+constants:
+
+\begin{proposition}[\cite{Bang,BL,AKP}]\label{prop:flats-lower}
+If the closed $\rho$-neighbourhoods of $k$ $j$-flats cover $\ball^d$, then $k\rho^{d-j}\ge\beta_{d,j}$, where
+$\beta_{d,1}=\beta_{d,d-1}=1$ and $\beta_{d,j}=\Gamma(\frac j2)\Gamma(\frac{d-j}2+1)/\Gamma(\frac d2)$ for $2\le j\le d-2$.
+Hence, as the at most $\binom n{j+1}$ flats of $\mathcal F_j(P)$ have covering radius $\rho_j(P)$,
+$\binom{n}{j+1}\lambda^{(j)}_d(n)^{d-j}\ge\beta_{d,j}$.
+\end{proposition}
+
+For $j=1$ this is the ellipsoid (``moreover'') part of \cite[Theorem~3.1]{BL}, applied to the ball; for $j=d-1$ it is
+Bang's bound (Lemma~\ref{lem:bang}); and for $2\le j\le d-2$ it is the case of tubes and equal weights
+of~\cite[Theorem~8.2]{AKP} (for $j=2$, \cite[Corollary~8.3]{AKP}, which extends a proof of Moese, see
+\cite[Section~8.1]{AKP}).
+% TODO verify ref: Moese's original argument (cited in [AKP, Section 8.1]) not seen; credit it directly if appropriate.
+% BL numbering checked in arXiv:0903.4842v1, AKP numbering in arXiv:1404.0871v3 (2026-11-30); journal versions not seen.
+As $\beta_{d,2}=1$, $k\rho^{d-j}\ge1$ holds for $j\in\{1,2,d-1\}$. For $3\le j\le d-2$, $\beta_{d,j}<1$ (strict
+log-convexity of $\Gamma$), and $k\rho^{d-j}\ge1$ is the case of equal round tubes of a conjecture of Akopyan, Karasev and
+Petrov~\cite[Conjecture~8.4]{AKP}, which restates a problem of K.~Bezdek (see there).
+% TODO verify ref: K. Bezdek, Tarski's plank problem revisited (2013), Problem 3.5, as restated in [AKP, Conjecture 8.4].
+
+For (b), the limiting flats of Lemma~\ref{lem:B-lemma2-flats} are determined by the lines $\R w_F$ in $\R^{m'}$; for
+$j<d-1$ there is no analogue of the additive structure of angles mod $\pi$, so instead of additive bases we use lifts
+from grids, one face of a cube per block.
+
+\begin{proposition}\label{prop:flats-constr}
+Let $M\ge2$, $n_M=m'(j+1)M^{m'-1}$ and $\vartheta_M=\sqrt{m'-1}/(M^{j+1}-1)$. Then
+$\lambda^{(j)}_d(n_M)\le\sin\min\{\vartheta_M,\pi/2\}$.
+\end{proposition}
+
+\begin{proof}
+We find $n_M$-point sets $P_s\subset\ball^d$ with $\limsup_{s\to0}\rho_j(P_s)\le\sin\min\{\vartheta_M,\pi/2\}$.
+
+\emph{The points.} Let $t_l=\eta(l,l^2,\dots,l^{j-1})\in\R^{j-1}$ and $c_l=1/\prod_{k\ne l}(l-k)$ ($0\le l,k\le j$), with
+$\eta>0$ fixed below. The $t_l$ affinely span $\R^{j-1}$ (Vandermonde), and $\sum_lc_l=\sum_lc_lt_l=0$, as
+$\sum_lc_lf(l)$ is the $j$-th divided difference of $f$, which vanishes for polynomials of degree below $j$. Let
+$\mathcal G=\{0,\dots,M-1\}^{m'-1}$, $\nu=(M^{j+1}-1)/2$, $B_0=\{(g-\nu\mathbf 1,\nu):g\in\mathcal G\}$ and
+$B_l=\{(M^lg,0):g\in\mathcal G\}$ ($1\le l\le j$) in $\R^{m'}=\R^{m'-1}\times\R$, and let $Z$ be the cyclic shift of
+coordinates of $\R^{m'}$. The set $P_s$ consists of $m'$ blocks $i=0,\dots,m'-1$ of $j+1$ groups $l=0,\dots,j$; group $l$
+of block $i$ is the set of points $\bigl(t_l,s(Z^ib/c_l+v_i)\bigr)$, $b\in B_l$, with $v_i\in\R^{m'}$ chosen so that
+all $n_M$ points are distinct (within a block, points of one group differ in $b$, and points of
+different groups differ in $t_l$ if $j\ge2$, and if $j=1$ in the last coordinate of $Z^{-i}(a-v_i)=b/c_l$, $a$ the lift
+(it is $\nu/c_0\ne0$ in group $0$ and $0$ in group $1$); points of different blocks coincide only for finitely many
+values of $v_i-v_{i'}$). Choose $\eta$, then $s_0>0$, so that for $0<s\le s_0$ all points lie in $\ball^d$.
+
+\emph{Transversals.} One point from each group of block $i$, with $b_l\in B_l$, gives a transversal $T$ as in Lemma~\ref{lem:B-lemma2-flats} with $a_l=Z^ib_l/c_l+v_i$, so
+$w_T=Z^i\sum_lb_l$. Now $\sum_lb_l=(g_0+Mg_1+\dots+M^jg_j-\nu\mathbf1,\nu)$; by base-$M$ digits these are exactly
+the $(x,\nu)$ with $x\in X^{m'-1}$, $X=\{k-\nu:0\le k<M^{j+1}\}$. So $w_T\ne0$ and $T$ spans a flat of
+$\mathcal F_j(P_s)$ (Lemma~\ref{lem:B-lemma2-flats}(i)).
+
+\emph{$\delta\le\vartheta_M$ for the directions $w_T$.} Let $y\in\Sph^{m'-1}$. For some $i$ and sign, $u=\pm Z^{-i}y$ has
+$|u_h|\le u_{m'}$ for $h<m'$, so $u$ is a positive multiple of some $(p,1)$ with $p\in[-1,1]^{m'-1}$. Choose
+$x\in X^{m'-1}$ with $|p_h-x_h/\nu|\le1/(2\nu)$ for all $h$; then $|p-x/\nu|\le\sqrt{m'-1}/(2\nu)=\vartheta_M$. The
+segment from $(p,1)$ to $(x/\nu,1)$ lies in $\{|z|\ge1\}$, on which radial projection to the sphere is $1$-Lipschitz (it
+is the nearest-point map onto $\ball^{m'}$). So it maps the segment to a path on the sphere of length at most
+$|p-x/\nu|\le\vartheta_M$, and hence $\angle(u,(x,\nu))\le\vartheta_M$. Therefore $\angle(y,\R Z^i(x,\nu))\le\vartheta_M$,
+and $Z^i(x,\nu)$ is one of the $w_T$.
+
+\emph{Covering.} The transversal flats are spanned, so by Lemma~\ref{lem:B-lemma2-flats}(iii)
+$\limsup_{s\to0}\rho_j(P_s)\le\sin\delta\le\sin\min\{\vartheta_M,\pi/2\}$, and $\lambda^{(j)}_d(n_M)\le\rho_j(P_s)$ for every
+$s$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:flats}(b) and of the order]
+For large $n$ let $M=\lfloor(n/(m'(j+1)))^{1/(m'-1)}\rfloor\ge2$, so $n_M\le n$. As $\lambda^{(j)}_d$ is nonincreasing,
+Proposition~\ref{prop:flats-constr} and $\sin x\le x$ give $\lambda^{(j)}_d(n)\le\vartheta_M$. As
+$M\sim(n/(m'(j+1)))^{1/(m'-1)}$ and $m'-1=d-j$, $n^{(j+1)/(d-j)}\vartheta_M\to\sqrt{d-j}\,(m'(j+1))^{(j+1)/(d-j)}=U_{d,j}$.
+With (a) and $\binom n{j+1}\le n^{j+1}/(j+1)!$ this gives $\lambda^{(j)}_d(n)=\Theta(n^{-(j+1)/(d-j)})$.
+\end{proof}
+
 \section{Open problems}\label{sec:open}
 
 \begin{enumerate}
@@ -748,8 +854,8 @@ responsibility for the content. Every proof was also checked line by line by sep
 only the statement, the proof and the definitions it needs) and revised in response. The certificates use exact integer
 and rational arithmetic. References were checked against the sources, not taken from the model's memory, except that we
 were unable to obtain \cite{FM} and know it only from its review in zbMATH; \cite{JS} is known to us only from its abstract and from~\cite{Bajnok};
-\cite{Tarski} was checked through secondary sources; the theorem and problem numbers cited from \cite{Verreault} and~\cite{Bajnok} were
-checked in their arXiv versions; \cite{Janson} was checked in the author's preprint and \cite{Green} in its December
+\cite{Tarski} was checked through secondary sources; the theorem and problem numbers cited from \cite{Verreault}, \cite{BL}, \cite{AKP}
+and~\cite{Bajnok} were checked in their arXiv versions; \cite{Janson} was checked in the author's preprint and \cite{Green} in its December
 2025 version.
 % TODO (author): Propositions B-random, uniform and alld (added 2026-12-01/02)
 % were checked by AI referee sessions; check them
@@ -771,6 +877,9 @@ logs and file hashes) are in the repository \url{https://github.com/michael-werm
 % 2026-11-30 against Crossref, arXiv identifiers against the arXiv API, Zbl numbers against zbMATH Open.
 {\raggedright\small
 \begin{thebibliography}{99}
+\bibitem{AKP} A.~Akopyan, R.~Karasev and F.~Petrov, Bang's problem and symplectic invariants, J. Symplectic Geom. 17
+(2019), no.~6, 1579--1611, \href{https://doi.org/10.4310/JSG.2019.v17.n6.a1}{doi:10.4310/JSG.2019.v17.n6.a1}; arXiv:1404.0871.
+% Checked 2026-11-30: arXiv:1404.0871v3, Section 8.1 (Theorem 8.2, Corollary 8.3, Conjecture 8.4); data from arXiv and Crossref.
 \bibitem{Bajnok} B.~Bajnok, Additive Combinatorics: A Menu of Research Problems, CRC Press, Boca Raton, 2018,
 \href{https://doi.org/10.1201/9781351137621}{doi:10.1201/9781351137621}; arXiv:1705.07444.
 % Checked 2026-11-30 against arXiv:1705.07444v2; book data from the publisher (Zbl 1415.11001); its section numbers not seen.
@@ -783,6 +892,9 @@ logs and file hashes) are in the repository \url{https://github.com/michael-werm
 \href{https://doi.org/10.1090/S0002-9939-1951-0046672-4}{doi:10.1090/S0002-9939-1951-0046672-4}.
 \bibitem{FT} L.~Fejes T\'oth, Exploring a planet, Amer. Math. Monthly 80 (1973), no.~9, 1043--1044,
 \href{https://doi.org/10.1080/00029890.1973.11993441}{doi:10.1080/00029890.1973.11993441}.
+\bibitem{BL} K.~Bezdek and A.~E. Litvak, Covering convex bodies by cylinders and lattice points by flats, J. Geom. Anal.
+19 (2009), no.~2, 233--243, \href{https://doi.org/10.1007/s12220-008-9063-6}{doi:10.1007/s12220-008-9063-6};
+arXiv:0903.4842.
 \bibitem{FM} P.~Frankl and H.~Maehara, Projecting a finite point-set into a hyperplane, Ryukyu Math. J. 8 (1995), 27--35;
 Zbl 0847.51023.
 % Bibliographic data and content as given in the zbMATH review; the paper itself was not available to us.
