@@ -10,7 +10,7 @@
 % Notation for Section~\ref{sec:lower} (the lower bound).
 \newcommand{\Adep}{N_{\mathrm{dep}}}
 
-\title{Planks through points: covering by neighbourhoods\\ of spanned flats}
+\title{Planks through points:\\ covering by spanned hyperplanes}
 \author{Michael Werman\\[2pt]
 \small School of Computer Science and Engineering, The Hebrew University of Jerusalem,\\
 \small Edmond J. Safra Campus, Givat Ram, Jerusalem 9190401, Israel\\
@@ -133,7 +133,7 @@ Let $d\ge2$.
 \end{thmM}
 
 Part (a) is Proposition~\ref{prop:three}, (b) is Proposition~\ref{prop:alld}, (c) is proved at the end of
-Section~\ref{sec:pd}, and (d) is Corollary~\ref{cor:simplex}. For $d\ge12$,
+Section~\ref{sec:pd}, and (d) is Corollary~\ref{cor:simplex}. For $d\ge11$,
 Proposition~\ref{prop:uniform} improves (b) to $\binom nd\lambda_d(n)\ge1+\frac1{50}$. Part (b) shows that Bang's bound
 is never sharp for spanned hyperplanes, by a factor $1+\frac1{600}$ independent of $d$ and $n$ (though far from
 $\frac\pi2$); even for fixed $d$ and $n$ this does not follow from compactness, as the infimum need not be attained.
@@ -149,7 +149,7 @@ $\sigma_d=1/d!$, and we do not know whether other angles in the Construction The
 of these constructions would read $\lim_nn^d\lambda_d(n)=\pi/(2\sigma_d)$; if $\sigma_d=1/d!$ and
 Conjecture~\ref{conj:asymp} both hold, then $\lim_nn^d\lambda_d(n)=\frac\pi2\,d!$. We do not know whether
 $\lim_nn^d\lambda_d(n)$ exists, nor whether $\limsup_nn^d\lambda_d(n)\le C\,d!$ for an absolute constant $C$ and all $d$
-(Open problems~\ref{op:limit} and~\ref{op:sigma}). Table~\ref{tab:bounds} summarises the bounds.
+(Open problems~\ref{op:limit} and~\ref{op:sigma}). Table~\ref{tab:bounds} summarises the bounds for hyperplanes.
 
 \emph{The near-central barrier.} The conjectured bounds hold whenever the spanned hyperplanes are near the centre: by
 the covering theorem of Glazyrin, Karasev and Polyanskii for spherical segments~\cite[Corollary~1.15]{GKP}
@@ -161,6 +161,7 @@ either conjectured bound must have spanned hyperplanes far from the centre.
 \emph{Flats and other bodies.} For $j$-flats spanned by $n$ points of a compact set $\Omega\subset\R^d$ with nonempty
 interior, the covering radius in $\Omega$ has optimal order $n^{-(j+1)/(d-j)}$, and for $j=d-1$ the
 Construction Theorem transfers to $\Omega$, and Bang's bound to convex $\Omega$ (Theorem~\ref{thm:flats}).
+Table~\ref{tab:flats} gives the bounds for the ball.
 
 \begin{table}[t]
 \centering\small
@@ -170,21 +171,36 @@ Construction Theorem transfers to $\Omega$, and Bang's bound to convex $\Omega$ 
 Quantity & \begin{tabular}[t]{@{}l@{}}Lower bound\\ (Bang's in parentheses)\end{tabular} & Upper bound & Conjecture\\
 \midrule
 $n^2\lambda_2(n)$, $n\to\infty$ & $\frac{601}{300}$ \ ($2$) & $\frac{9\pi}7\approx4.04$ & $\ge\pi$\\
-$n^d\lambda_d(n)/d!$, $n\to\infty$ & $\frac{601}{600}$, $\frac{51}{50}$ if $d\ge12$ \ ($1$) &
+$n^d\lambda_d(n)/d!$, $n\to\infty$ & $\frac{601}{600}$, $\frac{51}{50}$ if $d\ge11$ \ ($1$) &
   $\frac\pi{2\sigma_dd!}\le\frac{\pi(d+1)^{d-1}}{2\,d!}$; $(\pi+o(1))\,d\log d$ & $\ge\frac\pi2$\\
 \begin{tabular}[t]{@{}l@{}}$n^d\rho(P_n)/d!$,\\ near-central $P_n$\end{tabular} & $\frac\pi2$ & $\frac\pi{2\sigma_dd!}$ & \\
-$\lambda_d(d+1)$ & \begin{tabular}[t]{@{}l@{}}$\frac{601/600}{d+1}$, $\frac{51/50}{d+1}$ if $d\ge12$;\\ $\frac12$ if $d=2$; $0.27$ if $d=3$ \ ($\frac1{d+1}$)\end{tabular} & $\sin\frac\pi{2(d+1)}$ &
+$\lambda_d(d+1)$ & \begin{tabular}[t]{@{}l@{}}$\frac{601/600}{d+1}$, $\frac{51/50}{d+1}$ if $d\ge11$;\\ $\frac12$ if $d=2$; $0.27$ if $d=3$ \ ($\frac1{d+1}$)\end{tabular} & $\sin\frac\pi{2(d+1)}$ &
   $=\sin\frac\pi{2(d+1)}$\\
+\bottomrule
+\end{tabular}
+\caption{Hyperplanes: what is proved and conjectured about $\lambda_d(n)$ and $\rho(P)$ in $\ball^d$. Each row gives
+bounds for the quantity in the first column: for $n^2\lambda_2(n)$, $n^d\lambda_d(n)/d!$ and $n^d\rho(P_n)/d!$ as
+$n\to\infty$, bounds for $\liminf_n$ (lower) and $\limsup_n$ (upper); for $\lambda_d(d+1)$ (simplices), unnormalised
+bounds. Parenthesised entries are Bang's bounds. ``$(\pi+o(1))\,d\log d$'' is as $d\to\infty$; in the near-central row,
+$P_n$ are sequences whose spanned hyperplanes all tend to the centre; the lower bound holds for every such sequence
+(Corollary~\ref{cor:barrier}), and the upper bound for the sequences of Lemma~\ref{lem:B-moment}.}\label{tab:bounds}
+\end{table}
+
+\begin{table}[t]
+\centering\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Quantity & Lower bound & Upper bound & Sharp constant\\
+\midrule
 $n^{\frac{j+1}{d-j}}\lambda^{(j)}_{\ball^d}(n)$, $n\to\infty$ & $((j+1)!\,\beta_{d,j})^{1/(d-j)}$ & $U_{d,j}$ & ?\\
 \bottomrule
 \end{tabular}
-\caption{What is proved and conjectured; parenthesised entries are Bang's bounds. Asymptotic rows give bounds for
-$\liminf_n$ (lower) and $\limsup_n$ (upper);
-``$(\pi+o(1))\,d\log d$'' is as $d\to\infty$; in the near-central row, $P_n$ are sequences whose spanned hyperplanes all tend
-to the centre; the lower bound holds for every such sequence (Corollary~\ref{cor:barrier}), and the upper bound for the sequences
-of Lemma~\ref{lem:B-moment}; in the last row $1\le j\le d-2$, $\lambda^{(j)}_{\ball^d}(n)$ is the infimum, over
-$n$-point $P\subset\ball^d$, of the covering radius of the $j$-flats spanned by $P$ (Section~\ref{sec:flats}), $\beta_{d,j}$ is as in Proposition~\ref{prop:flats-lower}
-and $U_{d,j}$ as in Theorem~\ref{thm:flats}; the case $j=d-1$ is that of the hyperplane rows.}\label{tab:bounds}
+\caption{Lower-dimensional flats in $\ball^d$, $1\le j\le d-2$: $\lambda^{(j)}_{\ball^d}(n)$ is the infimum, over
+$n$-point $P\subset\ball^d$, of the covering radius of the $j$-flats spanned by $P$ (Section~\ref{sec:flats}). It is
+normalised by $n^{(j+1)/(d-j)}$, the optimal order (Theorem~\ref{thm:flats}); the bounds are for $\liminf_n$ (lower)
+and $\limsup_n$ (upper), $\beta_{d,j}$ is as in Proposition~\ref{prop:flats-lower} and $U_{d,j}$ as in
+Theorem~\ref{thm:flats}. The case $j=d-1$ is that of Table~\ref{tab:bounds}.}\label{tab:flats}
 \end{table}
 
 
@@ -246,7 +262,7 @@ Because the hyperplanes are spanned by only $n$ points, a small tilt budget forc
 concentrate: if $K\eps\le1+\eta_0$, the population variance of the $n$ heights is at most $4\eta_0$
 (Lemma~\ref{lem:heights}), so almost all points lie near one hyperplane. Applied to a small ball near a pole, Bang's
 bound then requires (Lemma~\ref{lem:pole}) more shallow hyperplanes than the few points far from the mean height can span; this
-gives $\frac1{600}$ for every $d$ (Proposition~\ref{prop:alld}). For $d\ge12$, two balls, one near each pole, give
+gives $\frac1{600}$ for every $d$ (Proposition~\ref{prop:alld}). For $d\ge11$, two balls, one near each pole, give
 $\frac1{50}$ by a different count: each ball needs more than $n/2$ points on its side of the centre, which is
 impossible for both (Proposition~\ref{prop:uniform}). For tetrahedra the poles $\pm v$ themselves are useful
 witnesses: any two facet planes share a point of the ball (a vertex), which limits how far apart the planes cross the axis
@@ -322,22 +338,27 @@ variant of S\'andor's random bases~\cite[Theorem~1.2]{Sandor}, which concern fix
 repeated summands; we need distinct summands and explicit dependence on $d$, and it is the blow-up of
 Proposition~\ref{prop:B-blowup}(b) that turns one finite seed into a bound for all large $n$.
 
-\paragraph{Organisation.} Section~\ref{sec:upper} proves the upper bounds, Section~\ref{sec:lower} the lower bounds,
-including the barrier and the two bounds for $d=3$, and Section~\ref{sec:three} the equality $\lambda_2(3)=\frac12$. Section~\ref{sec:flats} treats flats of
-lower dimension and other bodies. Section~\ref{sec:open} lists open problems, and Section~\ref{sec:comp} describes the
-computations. Appendix~\ref{app:blowup} proves the blow-up of seeds, Proposition~\ref{prop:B-blowup}(b), on which the
-existence of $\sigma_d$ rests, and Appendix~\ref{app:flats} gives the grid construction for flats.
+\paragraph{Organisation.} Section~\ref{sec:upper} proves the limit lemma for clusters and the moment-curve
+construction, and Section~\ref{sec:pd} the additive part of the upper bounds: the numbers $p_d(n)$, the blow-up of seeds
+and random seeds, the Construction Theorem and Main Theorem~(c). Section~\ref{sec:lower} proves the lower bounds for all
+$d$, including Main Theorem~(b) and the near-central barrier, and Section~\ref{sec:simplices} treats simplices: the
+equality $\lambda_2(3)=\frac12$ and the two bounds for $d=3$. Section~\ref{sec:flats} treats flats of lower dimension
+and other bodies, and Section~\ref{sec:open} lists open problems and describes the computations. The appendices contain
+the proofs of Proposition~\ref{prop:B-blowup}(b), the blow-up of seeds, on which the existence of $\sigma_d$ rests
+(Appendix~\ref{app:blowup}), of Lemma~\ref{lem:B-random} (Appendix~\ref{app:random}) and of
+Proposition~\ref{prop:d3global} (Appendix~\ref{app:d3global}), and the grid construction for flats
+(Appendix~\ref{app:flats}).
 
-\section{Constructions}\label{sec:upper}
+\section{Geometric constructions}\label{sec:upper}
 
-We prove a limit lemma for clusters shrinking towards a flat (Section~\ref{sec:clusters}), apply it to hyperplanes
-(Section~\ref{sec:hyperplanes}), and study the numbers $p_d(n)$, including random seeds and the proofs of the
-Construction Theorem and of Main Theorem~(c) (Section~\ref{sec:pd}).
+We prove a limit lemma for clusters shrinking towards a flat (Section~\ref{sec:clusters}) and apply it to hyperplanes
+(Section~\ref{sec:hyperplanes}); the additive part of the construction, including the proofs of the Construction
+Theorem and of Main Theorem~(c), is in Section~\ref{sec:pd}.
 
 \subsection{Clusters shrinking towards a flat}\label{sec:clusters}
 
 We state the lemma for flats of any dimension $j$, as needed in Section~\ref{sec:flats}; here only $j=d-1$ is used.
-In Sections~\ref{sec:upper}--\ref{sec:three}, part~(iii) is used only for $\Omega=\ball^d$, $o=0$, $Q=I$.
+In Sections~\ref{sec:upper}--\ref{sec:simplices}, part~(iii) is used only for $\Omega=\ball^d$, $o=0$, $Q=I$.
 
 \begin{lemma}[Clusters shrinking towards a flat]\label{lem:B-lemma2-flats}
 Let $1\le j\le d-1$, $m=d-j+1$, and write $\R^d=\R^{j-1}\times\R^m$ ($\R^0$ is a point). Let
@@ -449,15 +470,17 @@ For small $r$, $P_r$ does not lie in a hyperplane, as then $\rho(P_r)\ge1$; so i
 \includegraphics[width=0.78\textwidth]{figures/fig5_d3_pencil.pdf}
 \caption{Corollary~\ref{cor:simplex} for $d=3$: Lemma~\ref{lem:B-moment} with $\theta_k=(k-\frac12)\pi/4$ and
 $\eta=\frac14$. Left: the four points for $r=0.3$, near the line $E$ through the centre, with their facet planes.
-Right: as $r\to0$, the facet planes tend to the four planes through $E$ whose traces in $E^\perp$ have gaps $\pi/4$.
+Right: as $r\to0$, the facet planes tend to the four planes through $E$, whose traces in $E^\perp$ (same colours)
+are four lines through the centre with gaps $\pi/4$.
 The marked point of the sphere is at distance $\sin(\pi/8)$ from the two nearest planes and $\sin(3\pi/8)$ from the
 other two; no point of the ball is farther from all four, and $\rho(P_r)\to\sin(\pi/8)$. The best
 simplices found by the floating-point search of Section~\ref{sec:comp} are of this type.}\label{fig:d3}
 \end{figure}
 
-\subsection{\texorpdfstring{The numbers $p_d(n)$}{The numbers p\_d(n)}}\label{sec:pd}
+\section{Additive bases}\label{sec:pd}
 
-(Seeds and $p_d$ are as in Section~\ref{sec:intro-upper}.)
+This section studies the numbers $p_d(n)$, with seeds as in Section~\ref{sec:intro-upper}, and proves the
+Construction Theorem and Main Theorem~(c).
 
 \begin{proposition}\label{prop:B-blowup}
 \leavevmode
@@ -527,35 +550,13 @@ Let $d\ge3$ and $0<\vartheta\le\frac14$, and let $n_0,N$ be integers with $\mu:=
 $\mu d^2\le\vartheta(n_0-d+1)$ and $n_0^2\le N$. Then some $n_0$-subset of $\Z_N$ is a seed $(n_0,N)$ (for this $d$).
 \end{lemma}
 
-We use Suen's inequality~\cite{Suen} in Janson's
-form~\cite[Theorem~2]{Janson}: if events $A_i$ have a dependency graph $\Gamma$ (that is, for disjoint index sets $I,I'$ with no edge of $\Gamma$
-between them, the families $(A_i)_{i\in I}$ and $(A_{i'})_{i'\in I'}$ are independent), then $\Pr(\text{no }A_i)\le\exp(-\mu+\Delta_Je^{2\delta_J})$, where $\mu=\sum_i\Pr(A_i)$,
-$\Delta_J$ is the sum of $\Pr(A_i\cap A_{i'})$ over the edges $\{i,i'\}$ of $\Gamma$ (unordered pairs, as
-in~\cite{Janson}), and
-$\delta_J=\max_i\sum_{i'\sim i}\Pr(A_{i'})$.
-
-\begin{proof}
-Let $x_1,\dots,x_{n_0}$ be independent and uniformly distributed in $\Z_N$,
-fix $b\in\Z_N$, and for each $d$-subset $T\subseteq[n_0]$ let
-$A_T$ be the event $\sum_{i\in T}x_i=b$. Then $\Pr(A_T)=1/N$, and for $T\ne T'$, conditioning on $(x_j)_{j\ne i}$ for some
-$i\in T\setminus T'$ gives $\Pr(A_T\cap A_{T'})=1/N^2$. Join $T\ne T'$ by an edge if $T\cap T'\ne\emptyset$. If two disjoint
-families of $d$-sets have no edge between them, the unions of their members are disjoint, so the two families of events are
-independent; so this is a dependency graph in the sense of~\cite{Janson}. We have $n_0\ge2d$ (so that
-$d/(n_0-d+1)\le1$ below and Bernoulli's inequality applies), since $\mu\ge\log2$ and hence
-$n_0-d+1\ge4\log2\cdot d^2\ge d+1$. Each $T$ meets $\binom{n_0}d-\binom{n_0-d}d-1\le\binom{n_0}d d^2/(n_0-d+1)$ other
-$d$-sets, since
-$\binom{n_0-d}d/\binom{n_0}d=\prod_{i<d}\frac{n_0-d-i}{n_0-i}\ge\bigl(1-\frac d{n_0-d+1}\bigr)^d\ge1-\frac{d^2}{n_0-d+1}$.
-Hence $\delta_J=\max_T\sum_{T'\sim T}\Pr(A_{T'})\le\mu d^2/(n_0-d+1)\le\vartheta$, and the sum $\Delta_J$ of
-$\Pr(A_T\cap A_{T'})$ over the edges $\{T,T'\}$ is at most
-$\frac12\binom{n_0}d\cdot\binom{n_0}d\frac{d^2}{n_0-d+1}\cdot\frac1{N^2}\le\frac{\vartheta\mu}2$. Here $\mu=\sum_T\Pr(A_T)=\binom{n_0}d/N$, and Suen's
-inequality gives
-$\Pr(\text{no }A_T)\le\exp(-\mu+\Delta_Je^{2\delta_J})\le\exp(-\mu(1-\frac\vartheta2e^{2\vartheta}))\le\exp(-\log(2N))=\frac1{2N}$,
-since $e^{2\vartheta}\le e^{1/2}<1.65$ gives
-$(1+2\vartheta)(1-\frac\vartheta2e^{2\vartheta})\ge(1+2\vartheta)(1-0.825\vartheta)=1+1.175\vartheta-1.65\vartheta^2\ge1$. By the union
-bound over the $N$ choices of $b$, the probability that some residue is not a sum of $x_i$ over $d$ distinct indices is
-at most $\frac12$, while $\Pr(x_i=x_j\text{ for some }i<j)\le\binom{n_0}2/N<\frac12$. So some outcome has distinct $x_i$
-whose sums of $d$ distinct elements cover $\Z_N$.
-\end{proof}
+\emph{Idea of the proof.} Choose $x_1,\dots,x_{n_0}\in\Z_N$ independently and uniformly at random, fix a residue $b$,
+and for each $d$-subset $T$ of indices let $A_T$ be the event $\sum_{i\in T}x_i=b$; the expected number of these
+events is $\mu$. Suen's inequality~\cite{Suen,Janson} bounds the probability that no $A_T$ occurs by $1/(2N)$: the
+second hypothesis keeps the contribution of pairs of overlapping $d$-sets small, and the first makes $\mu$ large enough.
+By the union bound over $b$, some residue is missed with probability at most $\frac12$. As $n_0^2\le N$, two of the
+$x_i$ coincide with probability at most $\binom{n_0}2/N<\frac12$; so some outcome is a seed $(n_0,N)$. The details are
+in Appendix~\ref{app:random}.
 
 \begin{proposition}\label{prop:B-random}
 $\sigma_d\,d!\ge(1+o(1))/(2d\log d)$ as $d\to\infty$, with $o(1)=O(\log\log d/\log d)$.
@@ -748,29 +749,33 @@ $q=\frac{10000}{48681}<\frac{206}{1000}$, so $q^2<\frac{425}{10000}<\frac{47}{10
 
 \subsection{Larger dimensions}\label{sec:uniform}
 
-For $d\ge12$, a ball near each pole gives a better constant: each needs more than half of the points on its side of the centre.
+For $d\ge11$, a ball near each pole gives a better constant: each needs more than half of the points on its side of the centre.
 
 \begin{proposition}\label{prop:uniform}
-For all $d\ge12$ and $n>d$, $\binom nd\lambda_d(n)\ge1+\frac1{50}$. Hence, as $n^d\ge d!\binom nd$,
-$n^d\lambda_d(n)\ge\frac{51}{50}\,d!$ for all $d\ge12$ and $n>d$.
+For all $d\ge11$ and $n>d$, $\binom nd\lambda_d(n)\ge1+\frac1{50}$. Hence, as $n^d\ge d!\binom nd$,
+$n^d\lambda_d(n)\ge\frac{51}{50}\,d!$ for all $d\ge11$ and $n>d$.
 \end{proposition}
 
 \begin{proof}
-Let $d\ge12$ and $\eta_0=\frac1{50}$, let $P\subset\ball^d$ be an $n$-point set with $\eps=\rho(P)$ and
-$K=\binom nd\ge d+1\ge13$, and suppose $K\eps\le1+\eta_0$; then $\eps\le\frac{51}{650}$. Take $v$ and $t_p$ from
+Let $d\ge11$ and $\eta_0=\frac1{50}$, let $P\subset\ball^d$ be an $n$-point set with $\eps=\rho(P)$ and
+$K=\binom nd\ge d+1\ge12$, and suppose $K\eps\le1+\eta_0$; then $\eps\le\frac{17}{200}$. Take $v$ and $t_p$ from
 Section~\ref{sec:bang}, and $s_0=\frac12$ and $r=\frac3{20}$ in Lemma~\ref{lem:pole}; we check below that $t_*>0$ and
-$\gamma>2^{-12}$. By Lemma~\ref{lem:pole}, $\binom{n_\pm}d\ge\gamma K$,
+$\gamma>2^{-11}$. By Lemma~\ref{lem:pole}, $\binom{n_\pm}d\ge\gamma K$,
 where $n_+=|\{p\in P:t_p>0\}|$ and $n_-=|\{p\in P:t_p<0\}|$ (as $t_*>0$, these sets contain $\{t_p\ge t_*\}$ and
 $\{t_p\le-t_*\}$). As $\binom md/\binom nd\le(m/n)^d$, we get
-$n_\pm\ge\gamma^{1/d}n>n/2$, since $\gamma>2^{-12}\ge2^{-d}$; this contradicts $n_++n_-\le n$. So $K\eps>1+\eta_0$ for
+$n_\pm\ge\gamma^{1/d}n>n/2$, since $\gamma>2^{-11}\ge2^{-d}$; this contradicts $n_++n_-\le n$. So $K\eps>1+\eta_0$ for
 every $P$.
 
 We check the numbers by hand in exact rational arithmetic, using $\frac{433}{500}\le c_0\le\frac{8661}{10000}$, as
 $(\frac{433}{500})^2<\frac34<(\frac{8661}{10000})^2$:
-$t_*\ge\frac{433}{500}\cdot\frac{17}{20}-\frac3{20}-\frac12-\frac{51}{650}=\frac{993}{130000}>0$ and
-$\gamma\ge(\frac3{20}-\frac1{50}\cdot\frac{10000}{1339})\frac{50}{51}=\frac5{8034}>2^{-12}$. These numbers are confirmed by
+$t_*\ge\frac{433}{500}\cdot\frac{17}{20}-\frac3{20}-\frac12-\frac{17}{200}=\frac{11}{10000}>0$ and
+$\gamma\ge(\frac3{20}-\frac1{50}\cdot\frac{10000}{1339})\frac{50}{51}=\frac5{8034}>2^{-11}$. These numbers are confirmed by
 \href{https://github.com/michael-werman/planks/blob/main/certificates/uniform_bang/check_uniform_ball.py}{\nolinkurl{certificates/uniform_bang/check_uniform_ball.py}} (Section~\ref{sec:comp}).
 \end{proof}
+
+The constants $\frac1{600}$ and $\frac1{50}$ and the threshold $d\ge11$ come from the numerical choices in the proofs of
+Propositions~\ref{prop:alld} and~\ref{prop:uniform} (the parameters $s_0$ and $r$ of Lemma~\ref{lem:pole}, the bound
+$\eps\le(1+\eta_0)/(d+1)$ from $K\ge d+1$, and the requirement $\gamma>2^{-d}$) and are not optimised; $d=11$ marks no geometric transition.
 
 % Ball version (2026-12-03) replaces the earlier cylinder and Ball's plank theorem; exact checks check_alld_ball.py,
 % check_uniform_ball.py. The ball method gives 1/600 for all d (the cylinder version gave 1/800). Floating-point
@@ -852,147 +857,13 @@ The exponent $d/2$ comes from the width, at most $2\arcsin\sqrt\eps$, of the par
 from the centre, which is $O(n^{-d/2})$ if $\rho=O(n^{-d})$. For $n=d+1$ the bound of Corollary~\ref{cor:barrier}(a)
 is attained (Corollary~\ref{cor:simplex} and Figure~\ref{fig:d3}).
 
-\subsection{A neighbourhood of the extremal simplices for \texorpdfstring{$d=3$}{d=3}}\label{sec:window}
+\section{Simplices}\label{sec:simplices}
 
-Corollary~\ref{cor:barrier}(a) bounds $\rho$ only in the limit of planes tending to the centre. For $d=3$ the
-conjectured value $\sin(\pi/8)$ is also a lower bound in an explicit neighbourhood of the limit pencil of
-Figure~\ref{fig:d3}, which contains planes up to distance about $0.158$ from the centre. Neither the conditions nor the
-proof use that the planes are spanned by four points.
+This section collects the results on simplices, $n=d+1$: the triangle exactly (Section~\ref{sec:three}), and, with the
+tools of Section~\ref{sec:lower}, the conjectured bound for $d=3$ near the extremal pencil (Section~\ref{sec:window}) and
+a weaker bound for $d=3$ globally (Section~\ref{sec:d3global}).
 
-\begin{proposition}[Near the extremal pencil]\label{prop:window}
-Let $s=\sin(\pi/8)$ and let $H_k=\{y\in\R^3:\ip y{u_k}=m_k\}$, $k=0,1,2,3$, be planes with $|u_k|=1$ and $|m_k|\le M$.
-Suppose that there are signs $\zeta_k\in\{1,-1\}$, orthonormal vectors $e_1,e_2\in\R^3$ and $\alpha\ge0$ such that, with
-$q_k=\cos(k\pi/4)\,e_1+\sin(k\pi/4)\,e_2$,
-\[
-  |\zeta_ku_k-q_k|\le\alpha\quad(k=0,1,2,3)\qquad\text{and}\qquad M+\alpha\le s\tan\frac\pi8=(\sqrt2-1)\,s=0.1585\ldots.
-\]
-Then some $x\in\Sph^2$ has $\dist(x,H_k)\ge s$ for $k=0,1,2,3$. In particular, $\rho(P)\ge\sin(\pi/8)$ for every
-affinely independent $4$-point set $P\subset\ball^3$ whose facet planes, suitably numbered, satisfy these conditions.
-\end{proposition}
-
-At $M=\alpha=0$ the planes form the limit pencil of Figure~\ref{fig:d3}, where $\max_{x\in\Sph^2}\min_k\dist(x,H_k)=s$,
-so the bound is attained.
-
-\begin{proof}
-For $c\in\Sph^2$ and
-$-1<t<1$, let $C(c,t)=\{x\in\Sph^2:\ip xc\ge t\}$, a closed cap of angular radius
-$\arccos t=\frac\pi2-\arcsin t$, and write $\angle(a,b)=\arccos\ip ab$ for $a,b\in\Sph^2$. Index by $k\in\Z_8$: put
-$c_k=\zeta_ku_k$ for $k=0,1,2,3$ and $c_{k+4}=-c_k$, and write $i(k)\in\{0,1,2,3\}$ for the residue of $k$ mod $4$, and put $\zeta_{k+4}=-\zeta_k$,
-so that $c_k=\zeta_ku_{i(k)}$ for all $k$. Let $t_k=s+\zeta_km_{i(k)}$; as $|t_k|\le s+M<1$, the cap $C_k=C(c_k,t_k)$
-is defined, and we write $\beta_k=\arcsin t_k$. If $x\in C_k$, then $\zeta_k(\ip x{u_{i(k)}}-m_{i(k)})\ge s$, so
-$\dist(x,H_{i(k)})\ge s$. The four caps $C_k,\dots,C_{k+3}$ correspond to the four distinct planes $H_{i(k)},\dots,H_{i(k+3)}$, so it suffices to find a common
-point of four consecutive caps.
-
-\emph{Step 1: two opposite caps meet.} Let $\ell_j=\angle(c_j,c_{j+1})$ for $j\in\Z_8$; then $\ell_{j+4}=\ell_j$. The
-caps $C_j$ and $C_{j+5}$ have centres $c_j$ and $c_{j+5}=-c_{j+1}$, at angle $\pi-\ell_j$, and radii adding up to
-$\pi-\beta_j-\beta_{j+5}$. Two closed caps whose centres are at angle $\omega$ at most the sum of their radii meet: the point
-at angle $\min(r,\omega)$ from the first centre, $r$ its radius, on a shortest great-circle arc to the second centre lies in
-both (if $\omega=0$ this is the common centre, and if $\omega=\pi$ any half great circle will do). So $C_j$ and $C_{j+5}$ meet if
-\[
-  \Phi_j:=\ell_j-\beta_j-\beta_{j+5}\ \ge\ 0 .
-\]
-Let $\Delta(t)=\arcsin(s+t)-\arcsin(s-t)$, $e(t)=\arcsin(s+t)+\arcsin(s-t)-2\arcsin s$ and
-$A_i=\arcsin(s+m_i)+\arcsin(s-m_i)$, and put $\tau_k=\beta_k-\beta_{k+4}$. Then $\beta_k+\beta_{k+4}=A_{i(k)}$,
-$\tau_{k+4}=-\tau_k$ and $\tau_k=\Delta(\zeta_km_{i(k)})$, so $|\tau_k|=\Delta(|m_{i(k)}|)$ as $\Delta$ is odd and increasing. Hence
-$\Phi_j+\Phi_{j+4}=2\ell_j-A_{i(j)}-A_{i(j+1)}$ and $\Phi_j-\Phi_{j+4}=\tau_{j+1}-\tau_j$, so
-$\max(\Phi_j,\Phi_{j+4})=\ell_j-\frac12(A_{i(j)}+A_{i(j+1)})+\frac12|\tau_{j+1}-\tau_j|$. Averaging over
-$j=0,1,2,3$,
-\[
-  \max_{j\in\Z_8}\Phi_j\ \ge\ \frac14\Bigl[\Lambda-\sum_{i=0}^3A_i+\frac12\sum_{j=0}^3|\tau_{j+1}-\tau_j|\Bigr],
-  \qquad\Lambda=\ell_0+\ell_1+\ell_2+\ell_3 .
-\]
-Here $\Lambda\ge\pi$, as it is the length of a path from $c_0$ to $c_4=-c_0$; $\sum_iA_i=8\arcsin s+\sum_ie(m_i)=\pi+\sum_ie(m_i)$;
-and the summands $|\tau_{j+1}-\tau_j|$ are $4$-periodic in $j$, so for every $a$ their sum over $j=0,\dots,3$ equals the
-sum over $j=a,\dots,a+3$, which is at least $|\tau_{a+4}-\tau_a|=2|\tau_a|$; choosing $a\in\{0,1,2,3\}$ with $|\tau_a|$ maximal gives
-$\frac12\sum_j|\tau_{j+1}-\tau_j|\ge\max_i\Delta(|m_i|)$. Therefore
-\begin{equation}\label{eq:window-W}
-  \max_{j\in\Z_8}\Phi_j\ \ge\ \frac14\Bigl[\max_i\Delta(|m_i|)-\sum_ie(m_i)\Bigr].
-\end{equation}
-By definition $e$ is even, and as $\arcsin'(y)=(1-y^2)^{-1/2}$ is even and increasing in $|y|$,
-$e'(t)=\arcsin'(s+t)-\arcsin'(s-t)\ge0$ for $0\le t<1-s$. So, with $\mu=\max_i|m_i|\le M$, we have
-$\max_i\Delta(|m_i|)=\Delta(\mu)$ and $\sum_ie(m_i)\le4e(\mu)$, and the right side of~\eqref{eq:window-W} is at least
-$\frac14g(\mu)$, where, as $8\arcsin s=\pi$,
-\[
-  g(t)=\Delta(t)-4e(t)=\pi-3\arcsin(s+t)-5\arcsin(s-t).
-\]
-On $[0,s]$ we have $g''(t)=-3\arcsin''(s+t)-5\arcsin''(s-t)<0$, as $\arcsin''(y)=y(1-y^2)^{-3/2}$; and $g(0)=0$. Let
-$\bar t=(\sqrt2-1)s<s$. Then $s+\bar t=\sqrt2\,s$ and $s-\bar t=(2-\sqrt2)s$, with $(\sqrt2\,s)^2=1-2^{-1/2}$ and
-$((2-\sqrt2)s)^2=5-\frac72\sqrt2$, so $\arcsin y\le y/\sqrt{1-y^2}$ gives
-$3\arcsin(s+\bar t)+5\arcsin(s-\bar t)\le3\sqrt{\sqrt2-1}+5\bigl((5-\frac72\sqrt2)/(\frac72\sqrt2-4)\bigr)^{1/2}
-\le3\cdot0.6436+5\cdot0.2301<3.09<\pi$. So $g(\bar t)>0$, and, $g$ being concave on $[0,\bar t]$, $g\ge0$ there. As
-$\mu\le M\le\bar t$, the right side of~\eqref{eq:window-W} is nonnegative, and $\Phi_j\ge0$ for some $j\in\Z_8$.
-
-\emph{Step 2: the middle caps contain the meeting point.} Take $j$ with $\Phi_j\ge0$ and put $k=j+5$, so that $k+3=j$
-in $\Z_8$, and let $x\in C_k\cap C_{k+3}$ (Step~1). Then $\ip x{c_k}\ge t_k\ge s-M$ and $\ip x{c_{k+3}}\ge s-M$.
-Define $q_k$ as in the statement for all integers $k$; then $q_{k+1}=\sqrt2\,q_k+q_{k+3}$ and
-$q_{k+2}=q_k+\sqrt2\,q_{k+3}$ (check at $k=0$; the rotation by $\pi/4$ in the plane of $e_1,e_2$ maps $q_k$ to $q_{k+1}$).
-As $q_{k+4}=-q_k$ and $c_{k+4}=-c_k$, the hypothesis gives $|c_k-q_k|\le\alpha$ for all $k\in\Z_8$. Hence
-$\nu=c_{k+1}-\sqrt2\,c_k-c_{k+3}=(c_{k+1}-q_{k+1})-\sqrt2(c_k-q_k)-(c_{k+3}-q_{k+3})$ has $|\nu|\le(2+\sqrt2)\alpha$, and
-\[
-  \ip x{c_{k+1}}=\sqrt2\,\ip x{c_k}+\ip x{c_{k+3}}+\ip x\nu\ \ge\ (1+\sqrt2)(s-M)-(2+\sqrt2)\alpha .
-\]
-The right side minus $s+M$ is $\sqrt2\,s-(2+\sqrt2)(M+\alpha)\ge0$, as $\sqrt2\,s/(2+\sqrt2)=(\sqrt2-1)s$. So
-$\ip x{c_{k+1}}\ge s+M\ge t_{k+1}$, that is, $x\in C_{k+1}$. The same computation with $q_{k+2}=q_k+\sqrt2\,q_{k+3}$ gives
-$x\in C_{k+2}$. So $x$ lies in $C_k,\dots,C_{k+3}$, and $\dist(x,H_i)\ge s$ for all $i$. For the last claim, the facet
-planes of $P$ are its spanned planes, and $x\in\Sph^2\subset\ball^3$.
-\end{proof}
-
-Step~1 does not use $\alpha$, only $M\le(\sqrt2-1)s$.
-% Source: experiments/simplex_d3/local_lemma.md (proof refereed 2026-12-03; floating-point check window_check.py;
-% Step 1 for M <= 3/5: addendum there, interval check step1_interval.py).
-
-\subsection{A global lower bound for \texorpdfstring{$d=3$}{d=3}}\label{sec:d3global}
-
-Away from the extremal pencil we have only a weaker bound, but it improves the general $(1+\frac1{600})/4$ of
-Main Theorem~(b) for tetrahedra. It combines Bang's sign argument with the two poles of the direction it produces;
-the only property of spanned planes used is that any two facet planes share a point of the ball (a vertex).
-
-\begin{proposition}[A global bound for $d=3$]\label{prop:d3global}
-Every $4$-point set $P\subset\ball^3$ has $\rho(P)\ge\frac{27}{100}$. Hence $\lambda_3(4)\ge0.27$.
-\end{proposition}
-
-\begin{proof}
-If $P$ is affinely dependent, it spans at most one plane, so $\rho(P)\ge1$ (a plane at distance $|m|$ from the centre
-is at distance $1+|m|$ from a point of $\Sph^2$). So let $P$ be the vertex set of a tetrahedron, let $\eps=\rho(P)$,
-and suppose that $\eps<\frac{27}{100}$. Take $v$, $u_H$, $m_H$, $\psi_H$ and $\kappa_H$ from Section~\ref{sec:bang}
-(here $K=4$ and $\Adep=0$), number the four facet planes $H_1,\dots,H_4$, and write $u_i=u_{H_i}$, $m_i=m_{H_i}$,
-$\psi_i=\psi_{H_i}$, $c_i=\cos\psi_i=\ip{u_i}v$ and $\kappa_i=\kappa_{H_i}=1-c_i$. By~\eqref{eq:tilt},
-$\sum_i\kappa_i\le4-1/\eps<4-\frac{100}{27}=\frac8{27}$, so every $c_i>\frac{19}{27}$.
-
-Let $z_i=m_i/c_i$ and $g_i=(u_i-c_iv)/c_i$; then $g_i\perp v$ and $|g_i|=\tan\psi_i=T(\kappa_i)$, where
-$T(\kappa)=\sqrt{\kappa(2-\kappa)}/(1-\kappa)$. For $x=y+zv$ with $y\perp v$,
-\begin{equation}\label{eq:d3-axis}
-  \ip x{u_i}-m_i=c_i\bigl(z-z_i+\ip y{g_i}\bigr).
-\end{equation}
-For $i\ne j$, the planes $H_i$ and $H_j$ contain a common vertex $w=y+zv\in P$; then $|y|\le|w|\le1$, and by
-\eqref{eq:d3-axis} $z_i-z_j=\ip y{g_i-g_j}$, so $|z_i-z_j|\le T(\kappa_i)+T(\kappa_j)$. By~\eqref{eq:d3-axis},
-$\dist(\pm v,H_i)=c_i|1\mp z_i|\ge c_i(1\mp z_i)$. Choose $a$ minimising $c_i(1-z_i)$ and $b$ minimising
-$c_i(1+z_i)$ over $i$. As $\pm v\in\ball^3$, $\eps\ge\max\{c_a(1-z_a),\,c_b(1+z_b)\}$. Averaging with weights $c_b$ and $c_a$ (if $a=b$ this
-gives $\eps\ge c_a>\frac{19}{27}$, a contradiction; so let $a\ne b$),
-\[
-  \eps\ \ge\ \frac{c_ac_b\bigl(2-(z_a-z_b)\bigr)}{c_a+c_b}\ \ge\
-  \Psi(\kappa_a,\kappa_b):=\frac{c_ac_b\bigl(2-T(\kappa_a)-T(\kappa_b)\bigr)}{c_a+c_b},\qquad c_a=1-\kappa_a,\ c_b=1-\kappa_b,
-\]
-where $\kappa_a,\kappa_b\ge0$ and $\kappa_a+\kappa_b<\frac8{27}$.
-
-It remains to show $\Psi>\frac{27}{100}$ there. The function $T$ is nondecreasing on $[0,1)$, and
-$cc'/(c+c')=(1/c+1/c')^{-1}$ is decreasing in $\kappa=1-c$ and in $\kappa'=1-c'$. Hence, if $0\le e\le E<1$,
-$0\le e'\le E'<1$ and $2-T(E)-T(E')>0$, then $\Psi(e,e')\ge\Psi(E,E')$. As $\Psi$ is symmetric, let $\kappa_a\ge\kappa_b$; then
-$\kappa_b<\frac4{27}$, so $\frac{3-l}{27}\le\kappa_b\le\frac{4-l}{27}$ for some $l\in\{0,1,2,3\}$, and then
-$\kappa_a<\frac8{27}-\kappa_b\le\frac{5+l}{27}$. So $\eps\ge\Psi(\frac{5+l}{27},\frac{4-l}{27})$ if the condition on $T$ holds
-there. For $\kappa=j/27$ we have $c=(27-j)/27$ and $T(\kappa)=\sqrt{j(54-j)}/(27-j)$. The upper bounds $\sqrt{245}\le15.66$,
-$\sqrt{200}\le14.15$, $\sqrt{288}\le16.98$, $\sqrt{153}\le12.37$, $\sqrt{329}\le18.14$, $\sqrt{104}\le10.20$,
-$\sqrt{368}\le19.19$ and $\sqrt{53}\le7.29$ give $2-T-T>0.67$ at the four points $(j_1,j_2)=(5,4),(6,3),(7,2),(8,1)$, and
-$\Psi>0.280$, $0.280$, $0.281$, $0.288$ there. All exceed $\frac{27}{100}$, a contradiction.
-\end{proof}
-
-Floating-point optimisation of the inequalities used above shows that this method cannot give more than about $0.273$,
-or about $0.28$ if all points of the axis $\R v$ and the spherical-segment bound of Proposition~\ref{prop:nearcentral}
-are also used; going further needs witnesses off the axis.
-% Source: experiments/simplex_d3/analytic_bound.md (proof refereed twice, 2026-12-03); limits of the method:
-% analytic_bound.py (floating point).
-
-\section{Three points in the plane}\label{sec:three}
+\subsection{Three points in the plane}\label{sec:three}
 
 The triangle is the case $d=2$ of Conjecture~\ref{conj:simplex}. On each side of each side line, the points of the unit
 circle at distance at least $\frac12$ from the line form an arc, a \emph{cap}, and we find a point in three caps of the
@@ -1008,12 +879,16 @@ inscribed equilateral triangle.
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=0.48\textwidth]{figures/fig6_caps.pdf}
-\caption{The caps in the proof of Proposition~\ref{prop:three}: a triangle (shaded), its three side lines, and, on each
-side of each line, the arc of the unit circle at distance at least $\frac12$ from that line (drawn just outside the
-circle, in the colour of its line), centred at the direction $\psi_j$ of a unit normal (dotted). The marked point $X$
-lies in three caps of three different lines, so it is at distance at least $\frac12$ from all three lines (here about
-$0.60$).}\label{fig:caps}
+\includegraphics[width=0.9\textwidth]{figures/fig6_caps.pdf}
+\caption{The caps in the proof of Proposition~\ref{prop:three}. Left: a triangle (shaded), its three side lines, and,
+on each side of each line, the arc of the unit circle at distance at least $\frac12$ from that line, drawn just outside
+the circle in the colour of its line. These are the caps $C_1,\dots,C_6$, centred at the directions
+$\psi_1<\dots<\psi_6$ of the unit normals (dotted); $C_j$ and $C_{j+3}$ lie on opposite sides of the same line. The
+marked point $X$ lies in the caps $C_4,C_5,C_6$ of the three different lines, so it is at distance at least $\frac12$
+from all three lines (here about $0.60$). Right: the triple $\mathcal T_5$ lifted to the real line in the angle
+coordinate $\theta$. The caps become intervals of radii $R_4,R_5,R_6$ centred at $\psi_4$, $\psi_5=\psi_4+\alpha_4$ and
+$\psi_6=\psi_5+\alpha_5$; by (A), (B) and (C) they meet pairwise, so by the one-dimensional Helly theorem they have a
+common part (shaded), which contains $X$ (dashed).}\label{fig:caps}
 \end{figure}
 
 \begin{proof}
@@ -1192,6 +1067,118 @@ If $x$ is at distance more than $h$ from both, then $x_2>2h$ and $x_1>x_2+\sqrt2
 $\rho(P)\le h$, with equality at $(0,1)$, whose distances to the six lines are $h,h,1-h,1+h,1/\sqrt2,1/\sqrt2$. So $\lambda_2(4)\le h<\sin(\pi/12)$.
 \end{remark}
 
+\subsection{A neighbourhood of the extremal simplices for \texorpdfstring{$d=3$}{d=3}}\label{sec:window}
+
+Corollary~\ref{cor:barrier}(a) bounds $\rho$ only in the limit of planes tending to the centre. For $d=3$ the
+conjectured value $\sin(\pi/8)$ is also a lower bound in an explicit neighbourhood of the limit pencil of
+Figure~\ref{fig:d3}, which contains planes up to distance about $0.158$ from the centre. Neither the conditions nor the
+proof use that the planes are spanned by four points.
+
+\begin{proposition}[Near the extremal pencil]\label{prop:window}
+Let $s=\sin(\pi/8)$ and let $H_k=\{y\in\R^3:\ip y{u_k}=m_k\}$, $k=0,1,2,3$, be planes with $|u_k|=1$ and $|m_k|\le M$.
+Suppose that there are signs $\zeta_k\in\{1,-1\}$, orthonormal vectors $e_1,e_2\in\R^3$ and $\alpha\ge0$ such that, with
+$q_k=\cos(k\pi/4)\,e_1+\sin(k\pi/4)\,e_2$,
+\[
+  |\zeta_ku_k-q_k|\le\alpha\quad(k=0,1,2,3)\qquad\text{and}\qquad M+\alpha\le s\tan\frac\pi8=(\sqrt2-1)\,s=0.1585\ldots.
+\]
+Then some $x\in\Sph^2$ has $\dist(x,H_k)\ge s$ for $k=0,1,2,3$. In particular, $\rho(P)\ge\sin(\pi/8)$ for every
+affinely independent $4$-point set $P\subset\ball^3$ whose facet planes, suitably numbered, satisfy these conditions.
+\end{proposition}
+
+At $M=\alpha=0$ the planes form the limit pencil of Figure~\ref{fig:d3}, where $\max_{x\in\Sph^2}\min_k\dist(x,H_k)=s$,
+so the bound is attained.
+
+\begin{proof}
+For $c\in\Sph^2$ and
+$-1<t<1$, let $C(c,t)=\{x\in\Sph^2:\ip xc\ge t\}$, a closed cap of angular radius
+$\arccos t=\frac\pi2-\arcsin t$, and write $\angle(a,b)=\arccos\ip ab$ for $a,b\in\Sph^2$. Index by $k\in\Z_8$: put
+$c_k=\zeta_ku_k$ for $k=0,1,2,3$ and $c_{k+4}=-c_k$, and write $i(k)\in\{0,1,2,3\}$ for the residue of $k$ mod $4$, and put $\zeta_{k+4}=-\zeta_k$,
+so that $c_k=\zeta_ku_{i(k)}$ for all $k$. Let $t_k=s+\zeta_km_{i(k)}$; as $|t_k|\le s+M<1$, the cap $C_k=C(c_k,t_k)$
+is defined, and we write $\beta_k=\arcsin t_k$. If $x\in C_k$, then $\zeta_k(\ip x{u_{i(k)}}-m_{i(k)})\ge s$, so
+$\dist(x,H_{i(k)})\ge s$. The four caps $C_k,\dots,C_{k+3}$ correspond to the four distinct planes $H_{i(k)},\dots,H_{i(k+3)}$, so it suffices to find a common
+point of four consecutive caps.
+
+\emph{Step 1: two opposite caps meet.} Let $\ell_j=\angle(c_j,c_{j+1})$ for $j\in\Z_8$; then $\ell_{j+4}=\ell_j$. The
+caps $C_j$ and $C_{j+5}$ have centres $c_j$ and $c_{j+5}=-c_{j+1}$, at angle $\pi-\ell_j$, and radii adding up to
+$\pi-\beta_j-\beta_{j+5}$. Two closed caps whose centres are at angle $\omega$ at most the sum of their radii meet: the point
+at angle $\min(r,\omega)$ from the first centre, $r$ its radius, on a shortest great-circle arc to the second centre lies in
+both (if $\omega=0$ this is the common centre, and if $\omega=\pi$ any half great circle will do). So $C_j$ and $C_{j+5}$ meet if
+\[
+  \Phi_j:=\ell_j-\beta_j-\beta_{j+5}\ \ge\ 0 .
+\]
+Let $\Delta(t)=\arcsin(s+t)-\arcsin(s-t)$, $e(t)=\arcsin(s+t)+\arcsin(s-t)-2\arcsin s$ and
+$A_i=\arcsin(s+m_i)+\arcsin(s-m_i)$, and put $\tau_k=\beta_k-\beta_{k+4}$. Then $\beta_k+\beta_{k+4}=A_{i(k)}$,
+$\tau_{k+4}=-\tau_k$ and $\tau_k=\Delta(\zeta_km_{i(k)})$, so $|\tau_k|=\Delta(|m_{i(k)}|)$ as $\Delta$ is odd and increasing. Hence
+$\Phi_j+\Phi_{j+4}=2\ell_j-A_{i(j)}-A_{i(j+1)}$ and $\Phi_j-\Phi_{j+4}=\tau_{j+1}-\tau_j$, so
+$\max(\Phi_j,\Phi_{j+4})=\ell_j-\frac12(A_{i(j)}+A_{i(j+1)})+\frac12|\tau_{j+1}-\tau_j|$. Averaging over
+$j=0,1,2,3$,
+\[
+  \max_{j\in\Z_8}\Phi_j\ \ge\ \frac14\Bigl[\Lambda-\sum_{i=0}^3A_i+\frac12\sum_{j=0}^3|\tau_{j+1}-\tau_j|\Bigr],
+  \qquad\Lambda=\ell_0+\ell_1+\ell_2+\ell_3 .
+\]
+Here $\Lambda\ge\pi$, as it is the length of a path from $c_0$ to $c_4=-c_0$; $\sum_iA_i=8\arcsin s+\sum_ie(m_i)=\pi+\sum_ie(m_i)$;
+and the summands $|\tau_{j+1}-\tau_j|$ are $4$-periodic in $j$, so for every $a$ their sum over $j=0,\dots,3$ equals the
+sum over $j=a,\dots,a+3$, which is at least $|\tau_{a+4}-\tau_a|=2|\tau_a|$; choosing $a\in\{0,1,2,3\}$ with $|\tau_a|$ maximal gives
+$\frac12\sum_j|\tau_{j+1}-\tau_j|\ge\max_i\Delta(|m_i|)$. Therefore
+\begin{equation}\label{eq:window-W}
+  \max_{j\in\Z_8}\Phi_j\ \ge\ \frac14\Bigl[\max_i\Delta(|m_i|)-\sum_ie(m_i)\Bigr].
+\end{equation}
+By definition $e$ is even, and as $\arcsin'(y)=(1-y^2)^{-1/2}$ is even and increasing in $|y|$,
+$e'(t)=\arcsin'(s+t)-\arcsin'(s-t)\ge0$ for $0\le t<1-s$. So, with $\mu=\max_i|m_i|\le M$, we have
+$\max_i\Delta(|m_i|)=\Delta(\mu)$ and $\sum_ie(m_i)\le4e(\mu)$, and the right side of~\eqref{eq:window-W} is at least
+$\frac14g(\mu)$, where, as $8\arcsin s=\pi$,
+\[
+  g(t)=\Delta(t)-4e(t)=\pi-3\arcsin(s+t)-5\arcsin(s-t).
+\]
+On $[0,s]$ we have $g''(t)=-3\arcsin''(s+t)-5\arcsin''(s-t)<0$, as $\arcsin''(y)=y(1-y^2)^{-3/2}$; and $g(0)=0$. Let
+$\bar t=(\sqrt2-1)s<s$. Then $s+\bar t=\sqrt2\,s$ and $s-\bar t=(2-\sqrt2)s$, with $(\sqrt2\,s)^2=1-2^{-1/2}$ and
+$((2-\sqrt2)s)^2=5-\frac72\sqrt2$, so $\arcsin y\le y/\sqrt{1-y^2}$ gives
+$3\arcsin(s+\bar t)+5\arcsin(s-\bar t)\le3\sqrt{\sqrt2-1}+5\bigl((5-\frac72\sqrt2)/(\frac72\sqrt2-4)\bigr)^{1/2}
+\le3\cdot0.6436+5\cdot0.2301<3.09<\pi$. So $g(\bar t)>0$, and, $g$ being concave on $[0,\bar t]$, $g\ge0$ there. As
+$\mu\le M\le\bar t$, the right side of~\eqref{eq:window-W} is nonnegative, and $\Phi_j\ge0$ for some $j\in\Z_8$.
+
+\emph{Step 2: the middle caps contain the meeting point.} Take $j$ with $\Phi_j\ge0$ and put $k=j+5$, so that $k+3=j$
+in $\Z_8$, and let $x\in C_k\cap C_{k+3}$ (Step~1). Then $\ip x{c_k}\ge t_k\ge s-M$ and $\ip x{c_{k+3}}\ge s-M$.
+Define $q_k$ as in the statement for all integers $k$; then $q_{k+1}=\sqrt2\,q_k+q_{k+3}$ and
+$q_{k+2}=q_k+\sqrt2\,q_{k+3}$ (check at $k=0$; the rotation by $\pi/4$ in the plane of $e_1,e_2$ maps $q_k$ to $q_{k+1}$).
+As $q_{k+4}=-q_k$ and $c_{k+4}=-c_k$, the hypothesis gives $|c_k-q_k|\le\alpha$ for all $k\in\Z_8$. Hence
+$\nu=c_{k+1}-\sqrt2\,c_k-c_{k+3}=(c_{k+1}-q_{k+1})-\sqrt2(c_k-q_k)-(c_{k+3}-q_{k+3})$ has $|\nu|\le(2+\sqrt2)\alpha$, and
+\[
+  \ip x{c_{k+1}}=\sqrt2\,\ip x{c_k}+\ip x{c_{k+3}}+\ip x\nu\ \ge\ (1+\sqrt2)(s-M)-(2+\sqrt2)\alpha .
+\]
+The right side minus $s+M$ is $\sqrt2\,s-(2+\sqrt2)(M+\alpha)\ge0$, as $\sqrt2\,s/(2+\sqrt2)=(\sqrt2-1)s$. So
+$\ip x{c_{k+1}}\ge s+M\ge t_{k+1}$, that is, $x\in C_{k+1}$. The same computation with $q_{k+2}=q_k+\sqrt2\,q_{k+3}$ gives
+$x\in C_{k+2}$. So $x$ lies in $C_k,\dots,C_{k+3}$, and $\dist(x,H_i)\ge s$ for all $i$. For the last claim, the facet
+planes of $P$ are its spanned planes, and $x\in\Sph^2\subset\ball^3$.
+\end{proof}
+
+Step~1 does not use $\alpha$, only $M\le(\sqrt2-1)s$.
+% Source: experiments/simplex_d3/local_lemma.md (proof refereed 2026-12-03; floating-point check window_check.py;
+% Step 1 for M <= 3/5: addendum there, interval check step1_interval.py).
+
+\subsection{A global lower bound for \texorpdfstring{$d=3$}{d=3}}\label{sec:d3global}
+
+Away from the extremal pencil we have only a weaker bound, but it improves the general $(1+\frac1{600})/4$ of
+Main Theorem~(b) for tetrahedra. It combines Bang's sign argument with the two poles of the direction it produces;
+the only property of spanned planes used is that any two facet planes share a point of the ball (a vertex).
+
+\begin{proposition}[A global bound for $d=3$]\label{prop:d3global}
+Every $4$-point set $P\subset\ball^3$ has $\rho(P)\ge\frac{27}{100}$. Hence $\lambda_3(4)\ge0.27$.
+\end{proposition}
+
+\emph{Idea of the proof.} If $\rho(P)<\frac{27}{100}$, Bang's sign argument for the four facet planes
+(Lemma~\ref{lem:tilt}) gives a unit vector $v$ such that their tilts with respect to $v$ sum to less than
+$\frac8{27}$. The poles $\pm v$ are then witnesses: each is within $\rho(P)$ of a facet plane, and, as any two facet
+planes share a vertex in the ball, they cross the axis $\R v$ at points whose distance is bounded in terms of their
+tilts. This bounds $\rho(P)$ below by an explicit function of two tilts, which a check on four cells of a grid shows to
+exceed $\frac{27}{100}$. The proof is in Appendix~\ref{app:d3global}.
+
+Floating-point optimisation of the inequalities used in the proof shows that this method cannot give more than about $0.273$,
+or about $0.28$ if all points of the axis $\R v$ and the spherical-segment bound of Proposition~\ref{prop:nearcentral}
+are also used; going further needs witnesses off the axis.
+% Source: experiments/simplex_d3/analytic_bound.md (proof refereed twice, 2026-12-03); limits of the method:
+% analytic_bound.py (floating point).
+
 \section{Lower-dimensional flats and other bodies}\label{sec:flats}
 
 Throughout, $\Omega\subset\R^d$ is compact with nonempty interior and $1\le j\le d-1$. For a finite $P\subset\R^d$ let
@@ -1284,7 +1271,7 @@ As $\beta_{d,2}=1$, $k\rho^{d-j}\ge1$ holds for $j\in\{1,2,d-1\}$. For $3\le j\l
 log-convexity of $\Gamma$), and $k\rho^{d-j}\ge1$ is the case of equal round tubes in a conjecture of Akopyan, Karasev and
 Petrov~\cite[Conjecture~8.4]{AKP}, which restates a problem of Bezdek~\cite{Bezdek}.
 
-\section{Open problems}\label{sec:open}
+\section{Open problems and numerical evidence}\label{sec:open}
 
 \begin{enumerate}
 \item\label{op:sigma} Determine $\sigma_d$. We know $\sigma_2\ge7/18$ (Lemma~\ref{lem:B-seed}) and
@@ -1301,7 +1288,7 @@ of no asymptotic upper bound below $1/2$ for $\sigma_2$.
 % unrestricted (Bajnok's book: "no progress"; B. Green's open problems list, Problem 33); integer bounds (Yu 0.4585,
 % Klotz 0.4802) do not transfer.
 \item\label{op:dim} Conjecture~\ref{conj:asymp}. Our lower bound for $\liminf_nn^d\lambda_d(n)/d!$ is $\frac{601}{600}$
-($\frac{51}{50}$ for $d\ge12$; Main Theorem~(b) and Proposition~\ref{prop:uniform}), against the conjectured $\frac\pi2$ of the near-central barrier (Corollary~\ref{cor:barrier}).
+($\frac{51}{50}$ for $d\ge11$; Main Theorem~(b) and Proposition~\ref{prop:uniform}), against the conjectured $\frac\pi2$ of the near-central barrier (Corollary~\ref{cor:barrier}).
 Even $\liminf_nn^2\lambda_2(n)>2\cdot\frac{601}{600}$ would be progress; in the plane one might try the cap calculus of
 Section~\ref{sec:three} and the covering of the circle by the arcs of the slabs.
 \item\label{op:limit} Does $\lim_n n^d\lambda_d(n)$ exist?
@@ -1322,7 +1309,7 @@ The bounds $((j+1)!\,\beta_{d,j})^{1/(d-j)}$ and $U_{d,j}$ after Proposition~\re
 flats.
 \end{enumerate}
 
-\section{Computations}\label{sec:comp}
+\subsection{Computations}\label{sec:comp}
 
 \begin{sloppypar}
 No proof depends on a computer: all proofs, including their numerical steps, are done by hand. The following
@@ -1404,6 +1391,79 @@ $\nu\equiv1\pmod{W_0}$ with $n_0(\nu+C_0)\le n$; then $\nu\ge1$ and $\nu\ge n/n_
 $p_d(n)\ge n$ by Proposition~\ref{prop:B-blowup}(a) otherwise). So $p_d(n)/n^d\ge N_0(1/n_0-(C_0+W_0)/n)^d$ for
 $n\ge n_0(C_0+W_0)$, and $\liminf p_d(n)/n^d\ge N_0/n_0^d$.
 
+
+
+\section{Proof of Lemma~\ref{lem:B-random}}\label{app:random}
+
+We use Suen's inequality~\cite{Suen} in Janson's
+form~\cite[Theorem~2]{Janson}: if events $A_i$ have a dependency graph $\Gamma$ (that is, for disjoint index sets $I,I'$ with no edge of $\Gamma$
+between them, the families $(A_i)_{i\in I}$ and $(A_{i'})_{i'\in I'}$ are independent), then $\Pr(\text{no }A_i)\le\exp(-\mu+\Delta_Je^{2\delta_J})$, where $\mu=\sum_i\Pr(A_i)$,
+$\Delta_J$ is the sum of $\Pr(A_i\cap A_{i'})$ over the edges $\{i,i'\}$ of $\Gamma$ (unordered pairs, as
+in~\cite{Janson}), and
+$\delta_J=\max_i\sum_{i'\sim i}\Pr(A_{i'})$.
+
+\begin{proof}[Proof of Lemma~\ref{lem:B-random}]
+Let $x_1,\dots,x_{n_0}$ be independent and uniformly distributed in $\Z_N$,
+fix $b\in\Z_N$, and for each $d$-subset $T\subseteq[n_0]$ let
+$A_T$ be the event $\sum_{i\in T}x_i=b$. Then $\Pr(A_T)=1/N$, and for $T\ne T'$, conditioning on $(x_j)_{j\ne i}$ for some
+$i\in T\setminus T'$ gives $\Pr(A_T\cap A_{T'})=1/N^2$. Join $T\ne T'$ by an edge if $T\cap T'\ne\emptyset$. If two disjoint
+families of $d$-sets have no edge between them, the unions of their members are disjoint, so the two families of events are
+independent; so this is a dependency graph in the sense of~\cite{Janson}. We have $n_0\ge2d$ (so that
+$d/(n_0-d+1)\le1$ below and Bernoulli's inequality applies), since $\mu\ge\log2$ and hence
+$n_0-d+1\ge4\log2\cdot d^2\ge d+1$. Each $T$ meets $\binom{n_0}d-\binom{n_0-d}d-1\le\binom{n_0}d d^2/(n_0-d+1)$ other
+$d$-sets, since
+$\binom{n_0-d}d/\binom{n_0}d=\prod_{i<d}\frac{n_0-d-i}{n_0-i}\ge\bigl(1-\frac d{n_0-d+1}\bigr)^d\ge1-\frac{d^2}{n_0-d+1}$.
+Hence $\delta_J=\max_T\sum_{T'\sim T}\Pr(A_{T'})\le\mu d^2/(n_0-d+1)\le\vartheta$, and the sum $\Delta_J$ of
+$\Pr(A_T\cap A_{T'})$ over the edges $\{T,T'\}$ is at most
+$\frac12\binom{n_0}d\cdot\binom{n_0}d\frac{d^2}{n_0-d+1}\cdot\frac1{N^2}\le\frac{\vartheta\mu}2$. Here $\mu=\sum_T\Pr(A_T)=\binom{n_0}d/N$, and Suen's
+inequality gives
+$\Pr(\text{no }A_T)\le\exp(-\mu+\Delta_Je^{2\delta_J})\le\exp(-\mu(1-\frac\vartheta2e^{2\vartheta}))\le\exp(-\log(2N))=\frac1{2N}$,
+since $e^{2\vartheta}\le e^{1/2}<1.65$ gives
+$(1+2\vartheta)(1-\frac\vartheta2e^{2\vartheta})\ge(1+2\vartheta)(1-0.825\vartheta)=1+1.175\vartheta-1.65\vartheta^2\ge1$. By the union
+bound over the $N$ choices of $b$, the probability that some residue is not a sum of $x_i$ over $d$ distinct indices is
+at most $\frac12$, while $\Pr(x_i=x_j\text{ for some }i<j)\le\binom{n_0}2/N<\frac12$. So some outcome has distinct $x_i$
+whose sums of $d$ distinct elements cover $\Z_N$.
+\end{proof}
+
+
+\section{Proof of Proposition~\ref{prop:d3global}}\label{app:d3global}
+
+\begin{proof}[Proof of Proposition~\ref{prop:d3global}]
+If $P$ is affinely dependent, it spans at most one plane, so $\rho(P)\ge1$ (a plane at distance $|m|$ from the centre
+is at distance $1+|m|$ from a point of $\Sph^2$). So let $P$ be the vertex set of a tetrahedron, let $\eps=\rho(P)$,
+and suppose that $\eps<\frac{27}{100}$. Take $v$, $u_H$, $m_H$, $\psi_H$ and $\kappa_H$ from Section~\ref{sec:bang}
+(here $K=4$ and $\Adep=0$), number the four facet planes $H_1,\dots,H_4$, and write $u_i=u_{H_i}$, $m_i=m_{H_i}$,
+$\psi_i=\psi_{H_i}$, $c_i=\cos\psi_i=\ip{u_i}v$ and $\kappa_i=\kappa_{H_i}=1-c_i$. By~\eqref{eq:tilt},
+$\sum_i\kappa_i\le4-1/\eps<4-\frac{100}{27}=\frac8{27}$, so every $c_i>\frac{19}{27}$.
+
+Let $z_i=m_i/c_i$ and $g_i=(u_i-c_iv)/c_i$; then $g_i\perp v$ and $|g_i|=\tan\psi_i=T(\kappa_i)$, where
+$T(\kappa)=\sqrt{\kappa(2-\kappa)}/(1-\kappa)$. For $x=y+zv$ with $y\perp v$,
+\begin{equation}\label{eq:d3-axis}
+  \ip x{u_i}-m_i=c_i\bigl(z-z_i+\ip y{g_i}\bigr).
+\end{equation}
+For $i\ne j$, the planes $H_i$ and $H_j$ contain a common vertex $w=y+zv\in P$; then $|y|\le|w|\le1$, and by
+\eqref{eq:d3-axis} $z_i-z_j=\ip y{g_i-g_j}$, so $|z_i-z_j|\le T(\kappa_i)+T(\kappa_j)$. By~\eqref{eq:d3-axis},
+$\dist(\pm v,H_i)=c_i|1\mp z_i|\ge c_i(1\mp z_i)$. Choose $a$ minimising $c_i(1-z_i)$ and $b$ minimising
+$c_i(1+z_i)$ over $i$. As $\pm v\in\ball^3$, $\eps\ge\max\{c_a(1-z_a),\,c_b(1+z_b)\}$. Averaging with weights $c_b$ and $c_a$ (if $a=b$ this
+gives $\eps\ge c_a>\frac{19}{27}$, a contradiction; so let $a\ne b$),
+\[
+  \eps\ \ge\ \frac{c_ac_b\bigl(2-(z_a-z_b)\bigr)}{c_a+c_b}\ \ge\
+  \Psi(\kappa_a,\kappa_b):=\frac{c_ac_b\bigl(2-T(\kappa_a)-T(\kappa_b)\bigr)}{c_a+c_b},\qquad c_a=1-\kappa_a,\ c_b=1-\kappa_b,
+\]
+where $\kappa_a,\kappa_b\ge0$ and $\kappa_a+\kappa_b<\frac8{27}$.
+
+It remains to show $\Psi>\frac{27}{100}$ there. The function $T$ is nondecreasing on $[0,1)$, and
+$cc'/(c+c')=(1/c+1/c')^{-1}$ is decreasing in $\kappa=1-c$ and in $\kappa'=1-c'$. Hence, if $0\le e\le E<1$,
+$0\le e'\le E'<1$ and $2-T(E)-T(E')>0$, then $\Psi(e,e')\ge\Psi(E,E')$. As $\Psi$ is symmetric, let $\kappa_a\ge\kappa_b$; then
+$\kappa_b<\frac4{27}$, so $\frac{3-l}{27}\le\kappa_b\le\frac{4-l}{27}$ for some $l\in\{0,1,2,3\}$, and then
+$\kappa_a<\frac8{27}-\kappa_b\le\frac{5+l}{27}$. So $\eps\ge\Psi(\frac{5+l}{27},\frac{4-l}{27})$ if the condition on $T$ holds
+there. For $\kappa=j/27$ we have $c=(27-j)/27$ and $T(\kappa)=\sqrt{j(54-j)}/(27-j)$. The upper bounds $\sqrt{245}\le15.66$,
+$\sqrt{200}\le14.15$, $\sqrt{288}\le16.98$, $\sqrt{153}\le12.37$, $\sqrt{329}\le18.14$, $\sqrt{104}\le10.20$,
+$\sqrt{368}\le19.19$ and $\sqrt{53}\le7.29$ give $2-T-T>0.67$ at the four points $(j_1,j_2)=(5,4),(6,3),(7,2),(8,1)$, and
+$\Psi>0.280$, $0.280$, $0.281$, $0.288$ there. All exceed $\frac{27}{100}$, a contradiction.
+\end{proof}
+% Source: experiments/simplex_d3/analytic_bound.md (proof refereed twice, 2026-12-03); moved here from
+% Section sec:d3global (2026-12-03 reorganisation).
 
 
 \section{The grid construction for flats}\label{app:flats}

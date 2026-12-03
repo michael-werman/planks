@@ -22,8 +22,10 @@ counted with Bang's lemma, instead of a cylinder and Ball's plank theorem. Exact
   > 47/1000; q = (4 eta/(1+eta))(50/9)^2 = 10000/48681 < 0.206 and q^2 < 0.0425 < 0.047 < gamma. (The ball version
   improves the constant 1/800 of the cylinder version to 1/600.)
   Log: `check_alld_ball.log.txt`.
-- `check_uniform_ball.py` (prop:uniform, eta = 1/50, d >= 12, s0 = 1/2, r = 3/20, 433/500 <= c0 = sqrt(3)/2 <= 8661/10000):
-  t_* >= 993/130000 > 0 at eps <= 51/650; gamma >= 5/8034 > 2^{-12}. Log: `check_uniform_ball.log.txt`.
+- `check_uniform_ball.py` (prop:uniform, eta = 1/50, d >= 11, s0 = 1/2, r = 3/20, 433/500 <= c0 = sqrt(3)/2 <= 8661/10000):
+  t_* >= 11/10000 > 0 at eps <= 17/200; gamma >= 5/8034 > 2^{-11}. Log: `check_uniform_ball.log.txt`.
+  (Until 2026-12-03 the threshold was d >= 12, with t_* >= 993/130000 at eps <= 51/650; same parameters. With eta = 1/50,
+  a floating-point search over (s0, r), experiments/uniform_threshold/explore_params.py, finds no choice for d0 <= 10.)
 - Command: `python3 ../run_logged.py --log LOG --params TEXT SCRIPT.py` from this folder; exit status 0 means all
   checks passed. Runtime well under a second each (see the logs).
 

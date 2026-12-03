@@ -3,10 +3,14 @@
 E = first coordinate axis; points y_k(r) = (eta*tau_k, r/(i - tau_k)), theta_k = (k - 1/2) pi/4, tau_k = -cot theta_k.
 Left: the simplex for a moderate r with its four facet planes (discs of radius 1 about the foot of the centre);
 right: the limit r -> 0 seen along E: four planes containing E, normals spaced pi/4, rho -> sin(pi/8).
-Plotting only (floating point); no result depends on it."""
+Plotting only (floating point); no result depends on it.  Outputs: fig5_d3_pencil.pdf (vector), fig5_d3_pencil.png.
+Sized for inclusion at 0.78\\textwidth (about 5.1 in) or wider."""
 import numpy as np, matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
+
+plt.rcParams.update({'font.family': 'serif', 'font.serif': ['cmr10', 'DejaVu Serif'], 'mathtext.fontset': 'cm',
+                     'axes.formatter.use_mathtext': True, 'font.size': 12})
 
 th = (np.arange(1, 5) - 0.5) * np.pi / 4
 tau = -1 / np.tan(th)
@@ -23,39 +27,72 @@ def facets(P):
         out.append((u, u @ Q[0]))
     return out
 
-fig = plt.figure(figsize=(10, 4.6))
-gs = fig.add_gridspec(1, 2, width_ratios=[1.35, 1])
+cols = ['tab:red', 'tab:blue', 'tab:green', 'tab:orange']
+fig = plt.figure(figsize=(7.2, 3.6))
+gs = fig.add_gridspec(1, 2, width_ratios=[1, 1.1], wspace=0.02)
+
+# ---- left: the simplex for r = 0.3 in the unit ball -------------------------------------------------------------
 ax = fig.add_subplot(gs[0], projection='3d')
 P = pts(0.3)
-uu, vv = np.mgrid[0:2 * np.pi:40j, 0:np.pi:20j]
-ax.plot_wireframe(np.cos(uu) * np.sin(vv), np.sin(uu) * np.sin(vv), np.cos(vv), color='0.85', lw=0.4)
-ax.plot([-1, 1], [0, 0], [0, 0], color='k', lw=1.5); ax.text(0.8, 0, -0.08, '$E$', fontsize=12)
-cols = ['tab:red', 'tab:blue', 'tab:green', 'tab:orange']
+# the unit sphere: outline only (a few faint meridians and parallels)
+for v0 in np.linspace(0, np.pi, 7)[1:-1]:
+    t = np.linspace(0, 2 * np.pi, 200)
+    ax.plot(np.cos(t) * np.sin(v0), np.sin(t) * np.sin(v0), np.cos(v0) + 0 * t, color='0.85', lw=0.5)
+for u0 in np.linspace(0, np.pi, 6)[:-1]:
+    t = np.linspace(0, 2 * np.pi, 200)
+    ax.plot(np.cos(u0) * np.sin(t), np.sin(u0) * np.sin(t), np.cos(t), color='0.85', lw=0.5)
 for l, (u, m) in enumerate(facets(P)):
     a = np.cross(u, [0, 0, 1.0]);  a = a / np.linalg.norm(a) if np.linalg.norm(a) > 1e-9 else np.array([1.0, 0, 0])
     b = np.cross(u, a); c0 = m * u; R = np.sqrt(max(0.0, 1 - m * m))
-    s, t = np.meshgrid(np.linspace(0, R, 8), np.linspace(0, 2 * np.pi, 40))
+    s, t = np.meshgrid(np.linspace(0, R, 8), np.linspace(0, 2 * np.pi, 60))
     X = c0[:, None, None] + a[:, None, None] * (s * np.cos(t)) + b[:, None, None] * (s * np.sin(t))
-    ax.plot_surface(X[0], X[1], X[2], color=cols[l], alpha=0.18, linewidth=0)
+    ax.plot_surface(X[0], X[1], X[2], color=cols[l], alpha=0.09, linewidth=0, shade=False)
+    t = np.linspace(0, 2 * np.pi, 200)                                   # boundary circle of the facet disc
+    ax.plot(*(c0[:, None] + R * (np.outer(a, np.cos(t)) + np.outer(b, np.sin(t)))), color=cols[l], lw=0.9, alpha=0.8)
+ax.plot([-1.2, 1.2], [0, 0], [0, 0], color='k', lw=1.8)                 # the central line E
+ax.text(1.12, 0, 0.1, '$E$', fontsize=16, ha='center', va='bottom')
 for i in range(4):
     for j in range(i + 1, 4):
-        ax.plot(*zip(P[i], P[j]), color='k', lw=1)
-ax.scatter(P[:, 0], P[:, 1], P[:, 2], color='k', s=30, depthshade=False)
-for k in range(4): ax.text(*(P[k] + np.array([0, 0.04, 0.07])), '$p_%d$' % (k + 1), fontsize=10)
-ax.set_box_aspect((1, 1, 1)); ax.set_axis_off(); ax.view_init(elev=22, azim=-70)
-ax.set_xlim(-0.75, 0.75); ax.set_ylim(-0.75, 0.75); ax.set_zlim(-0.75, 0.75)
-ax.set_title('$d=3$: four points near a central line $E$', fontsize=10)
+        ax.plot(*zip(P[i], P[j]), color='k', lw=1.1)
+ax.scatter(P[:, 0], P[:, 1], P[:, 2], color='k', s=22, depthshade=False)
+offs = [(-0.02, 0, 0.11), (-0.07, 0, 0.09), (0.0, 0, -0.17), (0.04, 0, 0.11)]
+for k in range(4):
+    ax.text(*(P[k] + np.array(offs[k])), '$p_%d$' % (k + 1), fontsize=13, ha='center')
+ax.set_box_aspect((1, 1, 1), zoom=1.38); ax.set_axis_off(); ax.view_init(elev=22, azim=-70)
+ax.set_xlim(-1, 1); ax.set_ylim(-1, 1); ax.set_zlim(-1, 1)
+fig.text(0.25, 0.95, '$r=0.3$: four points near the line $E$', fontsize=13, ha='center')
 
+# ---- right: the limit r -> 0 in the plane E^perp ------------------------------------------------------------------
 ax2 = fig.add_subplot(gs[1])
 t = np.linspace(0, 2 * np.pi, 400); ax2.plot(np.cos(t), np.sin(t), color='0.5', lw=1)
-for l, (u, m) in enumerate(facets(pts(1e-6))):
+lim = facets(pts(1e-6))
+for l, (u, m) in enumerate(lim):
     v = u[1:] / np.linalg.norm(u[1:]); d = np.array([-v[1], v[0]])
     ax2.plot([-d[0], d[0]], [-d[1], d[1]], color=cols[l], lw=2)
-ang = np.sort(np.mod([np.arctan2(*facets(pts(1e-6))[l][0][1:][::-1]) + np.pi / 2 for l in range(4)], np.pi))
+ang = np.sort(np.mod([np.arctan2(*lim[l][0][1:][::-1]) + np.pi / 2 for l in range(4)], np.pi))
+# the gaps between consecutive traces, over a half-turn (the other half is the same, by symmetry through the centre)
+ends = list(ang) + [ang[0] + np.pi]
+for i in range(4):
+    a0, a1 = ends[i], ends[i + 1]; am = 0.5 * (a0 + a1)
+    rr = 0.3
+    s = np.linspace(a0, a1, 50); ax2.plot(rr * np.cos(s), rr * np.sin(s), color='0.2', lw=0.9)
+    ax2.text(0.47 * np.cos(am), 0.47 * np.sin(am), r'$\pi/4$', fontsize=13, ha='center', va='center')
 mid = ang[0] + np.pi / 8
-p = np.array([np.cos(mid), np.sin(mid)]); ax2.plot(*p, 'ko', ms=4)
-ax2.annotate(r'distance $\sin(\pi/8)$', p, xytext=(p[0] + 0.05, p[1] + 0.12), fontsize=9)
+p = np.array([np.cos(mid), np.sin(mid)])
+for a_ in (ang[0], ang[1]):                                               # perpendiculars to the two nearest traces
+    d = np.array([np.cos(a_), np.sin(a_)]); f = (p @ d) * d
+    ax2.plot(*np.array([p, f]).T, color='k', lw=1, ls='--')
+ax2.plot(*p, 'ko', ms=6, zorder=5)
+f0 = (p @ np.array([np.cos(ang[0]), np.sin(ang[0])])) * np.array([np.cos(ang[0]), np.sin(ang[0])])
+ax2.annotate(r'$\sin(\pi/8)$', 0.5 * (p + f0), xytext=(0.5 * (p + f0)) + np.array([0.3, -0.1]), fontsize=14,
+             ha='left', va='center', arrowprops=dict(arrowstyle='-', color='0.3', lw=0.7, shrinkA=1, shrinkB=2))
 ax2.set_aspect('equal'); ax2.set_axis_off()
-ax2.set_title(r'limit $r\to0$, seen along $E$: gaps $\pi/4$', fontsize=10)
-plt.tight_layout(); plt.savefig('fig5_d3_pencil.png', dpi=200); plt.savefig('fig5_d3_pencil.pdf')
+ax2.set_xlim(-1.06, 1.5); ax2.set_ylim(-1.06, 1.06)
+fig.text(0.71, 0.95, r'limit $r\to0$, seen along $E$', fontsize=13, ha='center')
+fig.subplots_adjust(left=0.0, right=1.0, top=0.93, bottom=0.02)
+plt.savefig('fig5_d3_pencil.png', dpi=200, bbox_inches='tight', pad_inches=0.03)
+plt.savefig('fig5_d3_pencil.pdf', bbox_inches='tight', pad_inches=0.03)
 print('angles of the limit traces mod pi (deg):', np.round(np.degrees(ang), 3))
+print('gaps (deg):', np.round(np.degrees(np.diff(ends)), 3), ' distance of the marked point to the nearest trace:',
+      round(float(np.min([abs(np.cos(a_) * p[1] - np.sin(a_) * p[0]) for a_ in ang])), 6), ' sin(pi/8) =',
+      round(np.sin(np.pi / 8), 6))
