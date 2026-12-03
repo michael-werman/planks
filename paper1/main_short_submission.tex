@@ -13,7 +13,8 @@
 \author{Michael Werman\\[2pt]
 \small School of Computer Science and Engineering, The Hebrew University of Jerusalem,\\
 \small Edmond J. Safra Campus, Givat Ram, Jerusalem 9190401, Israel\\
-\small Email address: \texttt{michael.werman@mail.huji.ac.il}}
+\small Email address: \texttt{michael.werman@mail.huji.ac.il}\\
+\small ORCID: \href{https://orcid.org/0000-0002-0665-967X}{0000-0002-0665-967X}}
 \date{}
 
 \begin{document}
@@ -114,7 +115,7 @@ hyperplanes may be unable to approach. The stronger statement that the additive-
 asymptotically optimal would read $\lim_nn^d\lambda_d(n)=\pi/(2\sigma_d)$.
 
 \emph{Status and evidence.} Conjecture~\ref{conj:asymp} is open even for $d=2$, where it reads
-$\liminf n^2\lambda_2(n)\ge\pi$. Conjecture~\ref{conj:simplex} is proved for $d=2$ (Main Theorem~(a) below). For every
+$\liminf_nn^2\lambda_2(n)\ge\pi$. Conjecture~\ref{conj:simplex} is proved for $d=2$ (Main Theorem~(a) below). For every
 $d$, its upper bound holds (Main Theorem~(c)), and so does its lower bound for simplices whose facet hyperplanes tend
 to the centre (the near-central barrier below). No other case of either conjecture is known; in general we have only
 the weaker bound of Main Theorem~(b). For $d=2$ and $n=4$, configurations with spanned lines away from the centre do
@@ -972,10 +973,10 @@ Let the three vertices be non-collinear points of $\ball^2$, and write $e(\theta
 side lines are pairwise non-parallel, so we may choose their unit normals $u_j=e(\psi_j)$ and label them so that
 $\psi_1<\psi_2<\psi_3<\psi_1+\pi$. Put
 $\alpha_1=\psi_2-\psi_1$, $\alpha_2=\psi_3-\psi_2$, $\alpha_3=\psi_1+\pi-\psi_3$; then $\alpha_i>0$ and $\sum\alpha_i=\pi$.
-Write $L_j=\{\ip x{u_j}=p_j\}$. As $L_j$ contains two distinct points of $\ball^2$, it contains their midpoint, which
-lies in the open disc; so $|p_j|<1$, and we put $p_j=-\sin\tau_j$ with
-$\tau_j\in(-\pi/2,\pi/2)$. Extend the indices to all $j\in\Z$ by $\psi_{j+3}=\psi_j+\pi$, $u_{j+3}=-u_j$, $p_{j+3}=-p_j$,
-$\tau_{j+3}=-\tau_j$, $\alpha_{j+3}=\alpha_j$. Then $u_j,p_j,\tau_j$ depend only on $j\bmod6$, $L_{j+3}=L_j$,
+Write $L_j=\{\ip x{u_j}=m_j\}$. As $L_j$ contains two distinct points of $\ball^2$, it contains their midpoint, which
+lies in the open disc; so $|m_j|<1$, and we put $m_j=-\sin\tau_j$ with
+$\tau_j\in(-\pi/2,\pi/2)$. Extend the indices to all $j\in\Z$ by $\psi_{j+3}=\psi_j+\pi$, $u_{j+3}=-u_j$, $m_{j+3}=-m_j$,
+$\tau_{j+3}=-\tau_j$, $\alpha_{j+3}=\alpha_j$. Then $u_j,m_j,\tau_j$ depend only on $j\bmod6$, $L_{j+3}=L_j$,
 $\psi_{j+1}-\psi_j=\alpha_j$ and $\alpha_j+\alpha_{j+1}+\alpha_{j+2}=\pi$ for all $j$. The indices $j$ and $j+3$
 describe the same line, seen from opposite sides.
 
@@ -986,12 +987,12 @@ describe the same line, seen from opposite sides.
 Indeed, the distinct sides $L_j$ and $L_{j+1}$ meet at a vertex $V$ with $|V|\le1$. The function
 $h(\theta)=\arccos\ip V{e(\theta)}$ is $1$-Lipschitz (if $V=r\,e(\varphi)$ with $r<1$,
 $|h'|=r|\sin(\theta-\varphi)|/\sqrt{1-r^2\cos^2(\theta-\varphi)}\le1$; if $r=1$, $h$ is an angular distance). Moreover,
-$h(\psi_j)=\pi/2+\tau_j$, as $\ip V{u_j}=p_j=\cos(\pi/2+\tau_j)$. Likewise $h(\psi_{j+1})=\pi/2+\tau_{j+1}$, because
-$V\in L_{j+1}$ and, by the extension of indices, $L_{j+1}=\{\ip x{u_{j+1}}=p_{j+1}\}$ also when $j=3$. Hence $|\tau_{j+1}-\tau_j|\le\psi_{j+1}-\psi_j=\alpha_j$.
+$h(\psi_j)=\pi/2+\tau_j$, as $\ip V{u_j}=m_j=\cos(\pi/2+\tau_j)$. Likewise $h(\psi_{j+1})=\pi/2+\tau_{j+1}$, because
+$V\in L_{j+1}$ and, by the extension of indices, $L_{j+1}=\{\ip x{u_{j+1}}=m_{j+1}\}$ also when $j=3$. Hence $|\tau_{j+1}-\tau_j|\le\psi_{j+1}-\psi_j=\alpha_j$.
 
-\emph{Caps.} For $X=e(\theta)$ we have $\ip X{u_j}-p_j=\cos(\theta-\psi_j)+\sin\tau_j$. Let
+\emph{Caps.} For $X=e(\theta)$ we have $\ip X{u_j}-m_j=\cos(\theta-\psi_j)+\sin\tau_j$. Let
 $R(t)=\arccos(\frac12-\sin t)$ for $t\in[-\pi/6,\pi/2]$. If $\tau_j\ge-\pi/6$ and $\theta$ lies within angular distance
-$R(\tau_j)$ of $\psi_j$, then $\ip X{u_j}-p_j$ is at least $1/2$, and hence $\dist(X,L_j)\ge1/2$. For
+$R(\tau_j)$ of $\psi_j$, then $\ip X{u_j}-m_j$ is at least $1/2$, and hence $\dist(X,L_j)\ge1/2$. For
 $\tau_j\ge-\pi/6$ we call the arc $C_j=\{e(\theta):|\theta-\psi_j|\le R(\tau_j)\}$ the \emph{cap} of index $j$ (a single
 point if $\tau_j=-\pi/6$); it is defined exactly when $\tau_j\ge-\pi/6$, and every point of $C_j$ is at distance at least
 $\frac12$ from $L_j$.
@@ -1043,8 +1044,12 @@ the conditions (A) and (B) throughout. We distinguish five cases, each assuming 
 I: $b>\frac\pi6$; II: $c<-\frac\pi6$; III: $b<-\frac\pi6$; IV: $c>\frac\pi6$; V: $b,c\in[-\frac\pi6,\frac\pi6]$. The
 reflected data of Case II lie in Case I, and those of Case IV lie in Case III (with $b'=-c<-\frac\pi6\le-b=c'$); so it
 suffices to treat Cases I, III and V.
-The cases are summarised below; each assumes that the earlier ones do not apply, and $S_1,S_2,S_6$ are
-defined in Case V.
+When $|b|,|c|\le\frac\pi6$ (Case V below), all radii in these conditions are defined, and we put
+\[
+  S_6=R(a)+R(-b)+\alpha_1-\pi,\qquad S_1=R(b)+R(-c)+\alpha_2-\pi,\qquad S_2=R(a)+R(c)+\alpha_3-\pi,
+\]
+so that (C) for $\mathcal T_k$ reads $S_k\ge0$.
+The cases are summarised below; each assumes that the earlier ones do not apply.
 \begin{center}\small
 \begin{tabular}{@{}llll@{}}
 \toprule
@@ -1068,11 +1073,7 @@ satisfies (C). With that choice the remaining conditions follow; the hardest is 
 Appendix~\ref{app:three}. In Case I, $\mathcal T_2$ passes if $c\ge0$ and $\mathcal T_1$ if $c<0$; in Case III,
 $\mathcal T_6$ passes.
 
-\emph{Case V: $|b|,|c|\le\frac\pi6$.} Caps $1,2,3,5,6$ are defined, as $\tau_j\ge-\frac\pi6$ for these $j$. Put
-\[
-  S_6=R(a)+R(-b)+\alpha_1-\pi,\qquad S_1=R(b)+R(-c)+\alpha_2-\pi,\qquad S_2=R(a)+R(c)+\alpha_3-\pi,
-\]
-so that (C) for $\mathcal T_k$ reads $S_k\ge0$. Then $S_6+S_1+S_2=2R(a)+g(b)+g(c)-2\pi\ge0$ (the angles $\alpha_i$
+\emph{Case V: $|b|,|c|\le\frac\pi6$.} Caps $1,2,3,5,6$ are defined, as $\tau_j\ge-\frac\pi6$ for these $j$. Then $S_6+S_1+S_2=2R(a)+g(b)+g(c)-2\pi\ge0$ (the angles $\alpha_i$
 drop out). Indeed, with $m=\max(|b|,|c|)\le\min(a,\frac\pi6)$, (R2), (R4) and (R5) give
 $2R(a)+g(b)+g(c)\ge2(2R(m)+R(-m))\ge2\pi$.
 
