@@ -11,3 +11,20 @@ Exact rational arithmetic (Python `fractions.Fraction`); no floating point enter
 - Log: `check_uniform_bang.log.txt`, written by `python3 ../run_logged.py --log ... check_uniform_bang.py` (header with
   command, parameters, date, Python version, base commit, script status, sha256, wall time, exit status).
 The constants were chosen with the floating-point exploration in `experiments/lower_bound/`.
+
+## Ball version (2026-12-03; used in the current paper1/main_short.tex)
+
+The proofs of Propositions prop:alld and prop:uniform now use a small ball D = {|x - (1-r)v| <= r} near a pole,
+counted with Bang's lemma, instead of a cylinder and Ball's plank theorem. Exact rational arithmetic (Fractions).
+
+- `check_alld_ball.py` (prop:alld, eta = 1/600, s0 = 1/4, r = 1/10, t_min = 9/50, 968/1000 < c0 = sqrt(15)/4 < 9683/10000):
+  t_* = c0(1-r) - r - s0 - eps >= 8429/45000 > 9/50 at eps <= 601/1800; gamma = (r - eta/(1-c0))/(1+eta) >= 9020/190517
+  > 47/1000; q = (4 eta/(1+eta))(50/9)^2 = 10000/48681 < 0.206 and q^2 < 0.0425 < 0.047 < gamma. (The ball version
+  improves the constant 1/800 of the cylinder version to 1/600.)
+  Log: `check_alld_ball.log.txt`.
+- `check_uniform_ball.py` (prop:uniform, eta = 1/50, d >= 12, s0 = 1/2, r = 3/20, 433/500 <= c0 = sqrt(3)/2 <= 8661/10000):
+  t_* >= 993/130000 > 0 at eps <= 51/650; gamma >= 5/8034 > 2^{-12}. Log: `check_uniform_ball.log.txt`.
+- Command: `python3 ../run_logged.py --log LOG --params TEXT SCRIPT.py` from this folder; exit status 0 means all
+  checks passed. Runtime well under a second each (see the logs).
+
+`check_alld.py` and `check_uniform_bang.py` above certify the earlier cylinder version and are kept for the record.
