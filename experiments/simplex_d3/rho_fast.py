@@ -30,30 +30,40 @@ def facets(P):
     return U, m
 
 _PLAN = {}
-def _plan(d):
-    if d in _PLAN: return _PLAN[d]
+def _plan(d, full=False):
+    """KKT plan; first sign fixed to +1 (sigma -> -sigma symmetry) unless full (needed with a shift)."""
+    if (d, full) in _PLAN: return _PLAN[(d, full)]
     n = d + 1
+    first = [(1.0,), (-1.0,)] if full else [(1.0,)]
     groups = []
     for k in range(1, d + 1):
         idx, sg = [], []
         for A in itertools.combinations(range(n), k):
             for s in itertools.product([1.0, -1.0], repeat=k - 1):
-                idx.append(A); sg.append((1.0,) + s)
+                for f in first: idx.append(A); sg.append(f + s)
         groups.append((k, np.array(idx), np.array(sg)))
-    sig_int = np.array([(1.0,) + s for s in itertools.product([1.0, -1.0], repeat=d)])
-    _PLAN[d] = (groups, sig_int)
-    return _PLAN[d]
+    sig_int = np.array([f + s for f in first for s in itertools.product([1.0, -1.0], repeat=d)])
+    _PLAN[(d, full)] = (groups, sig_int)
+    return _PLAN[(d, full)]
 
 def rho(P, return_x=False, sphere_only=False):
     P = np.asarray(P, float)
-    n, d = P.shape
     U, m = facets(P)
     if U is None:
         return (math.inf, None) if return_x else math.inf
-    groups, sig_int = _plan(d)
+    return rho_planes(U, m, return_x, sphere_only)
+
+def rho_planes(U, m, return_x=False, sphere_only=False, shift=None):
+    """The same quantity for any d+1 hyperplanes <x,u_i> = m_i (unit u_i), e.g. concurrent ones.
+    With shift = r (r_i >= 0): max over x of min_i (|<x,u_i> - m_i| - r_i) instead (same KKT enumeration with the
+    equalised constraints sigma_i (<x,u_i> - m_i) - r_i = t)."""
+    U = np.asarray(U, float); m = np.asarray(m, float)
+    sh = np.zeros(len(m)) if shift is None else np.asarray(shift, float)
+    n, d = U.shape
+    groups, sig_int = _plan(d, full=shift is not None)
     cands = []
     # interior candidates
-    M = np.zeros((len(sig_int), n, n)); rhs = sig_int * m[None, :]
+    M = np.zeros((len(sig_int), n, n)); rhs = sig_int * m[None, :] + sh[None, :]
     M[:, :, :d] = sig_int[:, :, None] * U[None, :, :]; M[:, :, d] = -1.0
     ok = np.abs(np.linalg.det(M)) > 1e-12
     if ok.any() and not sphere_only:
@@ -65,7 +75,7 @@ def rho(P, return_x=False, sphere_only=False):
         G = UA @ np.transpose(UA, (0, 2, 1))         # (B, k, k)
         good = np.abs(np.linalg.det(G)) > 1e-12
         if not good.any(): continue
-        UA, G, sgk, mA = UA[good], G[good], sg[good], m[idx[good]]
+        UA, G, sgk, mA = UA[good], G[good], sg[good], m[idx[good]] + sg[good] * sh[idx[good]]
         a = np.linalg.solve(G, sgk[..., None])[..., 0]
         b = np.linalg.solve(G, mA[..., None])[..., 0]
         Ga = np.einsum('bij,bj->bi', G, a); Gb = np.einsum('bij,bj->bi', G, b)
@@ -80,7 +90,7 @@ def rho(P, return_x=False, sphere_only=False):
             cands.append(np.einsum('bi,bij->bj', y, UA[r]))
     X = np.concatenate(cands, axis=0)
     X = X[np.einsum('bi,bi->b', X, X) <= 1 + 1e-10]
-    vals = np.min(np.abs(X @ U.T - m[None, :]), axis=1)
+    vals = np.min(np.abs(X @ U.T - m[None, :]) - sh[None, :], axis=1)
     j = int(np.argmax(vals))
     return (float(vals[j]), X[j]) if return_x else float(vals[j])
 

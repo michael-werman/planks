@@ -139,7 +139,7 @@ $d$, its upper bound holds (Main Theorem~(d)), and so does its lower bound for s
 to the centre (the near-central barrier below). For $d=3$ it also holds for all simplices whose facet planes lie in an
 explicit neighbourhood of the limit pencil of these extremal configurations, which includes planes away from the
 centre (Proposition~\ref{prop:window}). No other case of either conjecture is known; in general we have only
-the weaker bound of Main Theorem~(b). For $d=2$ and $n=4$, configurations with spanned lines away from the centre do
+the weaker bound of Main Theorem~(b), and for $d=3$ the bound $\lambda_3(4)\ge0.27$ (Proposition~\ref{prop:d3global}). For $d=2$ and $n=4$, configurations with spanned lines away from the centre do
 better: the centred square of Remark~\ref{rem:square}, two of whose spanned lines are at distance $h\approx0.253$ from
 the centre, has covering radius below the limit bound $\sin(\pi/12)$ for near-central configurations. It has $n^2\rho\approx4.04>\pi$, and
 we do not know whether such configurations can stay below it as $n\to\infty$. For $d=3$ and $d=4$, a floating-point search over
@@ -205,7 +205,7 @@ $n^2\lambda_2(n)$, $n\to\infty$ & $\frac{801}{400}$ \ ($2$) & $\frac{9\pi}7\appr
 $n^d\lambda_d(n)/d!$, $n\to\infty$ & $\frac{801}{800}$, $\frac{51}{50}$ if $d\ge12$ \ ($1$) &
   $\frac\pi{2\sigma_dd!}\le\frac{\pi(d+1)^{d-1}}{2\,d!}$; $(\pi+o(1))\,d\log d$ & $\ge\frac\pi2$\\
 \begin{tabular}[t]{@{}l@{}}$n^d\rho(P_n)/d!$,\\ near-central $P_n$\end{tabular} & $\frac\pi2$ & $\frac\pi{2\sigma_dd!}$ & \\
-$\lambda_d(d+1)$ & \begin{tabular}[t]{@{}l@{}}$\frac{801/800}{d+1}$, $\frac{51/50}{d+1}$ if $d\ge12$;\\ $\frac12$ if $d=2$ \ ($\frac1{d+1}$)\end{tabular} & $\sin\frac\pi{2(d+1)}$ &
+$\lambda_d(d+1)$ & \begin{tabular}[t]{@{}l@{}}$\frac{801/800}{d+1}$, $\frac{51/50}{d+1}$ if $d\ge12$;\\ $\frac12$ if $d=2$; $0.27$ if $d=3$ \ ($\frac1{d+1}$)\end{tabular} & $\sin\frac\pi{2(d+1)}$ &
   $=\sin\frac\pi{2(d+1)}$\\
 $n^{\frac{j+1}{d-j}}\lambda^{(j)}_{\ball^d}(n)$, $n\to\infty$ & $((j+1)!\,\beta_{d,j})^{1/(d-j)}$ & $U_{d,j}$ & ?\\
 \bottomrule
@@ -285,7 +285,9 @@ concentrate: if $K\eps\le1+\xi$, the population variance of the $n$ heights is a
 plank theorem~\cite{Ball} then requires more hyperplanes than the few points far from the mean height can span; this
 gives $\frac1{800}$ for every $d$ (Proposition~\ref{prop:alld}). For $d\ge12$, two cylinders, one near each pole, give
 $\frac1{50}$ by a different count: each cylinder needs more than $n/2$ points on its side of the centre, which is
-impossible for both (Proposition~\ref{prop:uniform}).
+impossible for both (Proposition~\ref{prop:uniform}). For tetrahedra the poles $\pm v$ themselves are useful
+witnesses: two facet planes meet in an edge inside the ball, which limits how far apart the planes cross the axis
+$\R v$, and this gives $\lambda_3(4)\ge0.27$ (Proposition~\ref{prop:d3global}).
 The proof of $\lambda_2(3)=\frac12$ (Section~\ref{sec:three}) is of a different kind. On the unit circle, on each side of each side
 line of a triangle there is an arc (possibly empty) at distance at least $\frac12$ from that line, and the vertices,
 which lie in the disc, couple the sizes of these arcs to the angles between the lines. A case analysis using the
@@ -351,7 +353,8 @@ which reduces upper bounds to restricted additive bases of cyclic groups, and wi
 Main Theorem~(c) and~(d) for $d\ge3$; the blow-up lemma for such bases, which gives the existence of $\sigma_d$; and random
 seeds giving $1/(\sigma_dd!)\le(2+o(1))\,d\log d$. The uniform improvement of Bang's bound (Main Theorem~(b)
 and Proposition~\ref{prop:uniform}). The value $\lambda_2(3)=\frac12$ for triangles anywhere in the disc (Main Theorem~(a); its cluster case is
-in~\cite{FM}). The lower bound $\sin(\pi/8)$ for $d=3$ near the extremal pencil (Proposition~\ref{prop:window}).
+in~\cite{FM}). The lower bound $\sin(\pi/8)$ for $d=3$ near the extremal pencil (Proposition~\ref{prop:window}), and
+$\lambda_3(4)\ge0.27$ (Proposition~\ref{prop:d3global}).
 Theorem~\ref{thm:flats}(b) (for $j=1$, subject to what~\cite{FM} contains) and the upper bound of
 Theorem~\ref{thm:flats}(c). The near-central barrier (Proposition~\ref{prop:nearcentral} and
 Corollary~\ref{cor:barrier}) is a short consequence of~\cite[Corollary~1.15]{GKP}, and Proposition~\ref{prop:B-random} is a
@@ -657,7 +660,8 @@ By Corollary~\ref{cor:main} and Proposition~\ref{prop:B-random}, $\limsup_nn^d\l
 
 Throughout, $K=\binom nd$. Section~\ref{sec:bang} sets up Bang's sign argument and the tilt budget, Section~\ref{sec:alld}
 proves Main Theorem~(b), Section~\ref{sec:uniform} improves it for $d\ge12$, Section~\ref{sec:barrier} establishes the
-barrier, and Section~\ref{sec:window} proves the bound for $d=3$ near the extremal pencil.
+barrier, Section~\ref{sec:window} proves the bound for $d=3$ near the extremal pencil, and
+Section~\ref{sec:d3global} proves $\lambda_3(4)\ge0.27$.
 
 \subsection{Bang's sign argument and the tilt budget}\label{sec:bang}
 
@@ -1086,6 +1090,61 @@ then strictly decreasing on $[0,\frac35]$, zero at $0$ and positive at $\frac35$
 % Source: experiments/simplex_d3/local_lemma.md (proof refereed 2026-12-03; floating-point check window_check.py;
 % Step 1 for M <= 3/5: addendum there, interval check step1_interval.py).
 
+\subsection{A global lower bound for \texorpdfstring{$d=3$}{d=3}}\label{sec:d3global}
+
+Away from the extremal pencil we have only a weaker bound, but it improves the general $(1+\frac1{800})/4$ of
+Main Theorem~(b) for tetrahedra. It combines Bang's sign argument with the two poles of the direction it produces;
+the only property of spanned planes used is that two facet planes of a tetrahedron meet in an edge inside the ball.
+
+\begin{proposition}[A global bound for $d=3$]\label{prop:d3global}
+Every $4$-point set $P\subset\ball^3$ has $\rho(P)\ge\frac{27}{100}$. Hence $\lambda_3(4)\ge0.27$.
+\end{proposition}
+
+\begin{proof}
+If $P$ is affinely dependent, it spans at most one plane, so $\rho(P)\ge1$ (a plane at distance $|m|$ from the centre
+is at distance $1+|m|$ from a point of $\Sph^2$). So let $P$ be the vertex set of a tetrahedron with facet planes
+$H_i=\{\ip x{u_i}=m_i\}$, $|u_i|=1$, $i=1,\dots,4$, let $\eps=\rho(P)$ (positive, as four planes do not cover
+$\ball^3$), and suppose that $\eps<\frac{27}{100}$. The
+closed $\eps$-slabs around the $H_i$ cover $\ball^3$, so Lemma~\ref{lem:bang} gives a unit vector $v$ with
+$\sum_i|\ip{u_i}v|\ge1/\eps>\frac{100}{27}$. Changing the signs of $(u_i,m_i)$ where needed, $c_i:=\ip{u_i}v\ge0$. With
+$\delta_i=1-c_i\in[0,1]$ we get $\sum_i\delta_i<4-\frac{100}{27}=\frac8{27}=:K$, so every $c_i>\frac{19}{27}$.
+
+Let $z_i=m_i/c_i$ and $g_i=(u_i-c_iv)/c_i$; then $g_i\perp v$ and $|g_i|=\sqrt{1-c_i^2}/c_i=f(\delta_i)$, where
+$f(\delta)=\sqrt{\delta(2-\delta)}/(1-\delta)$. For $x=y+zv$ with $y\perp v$,
+\begin{equation}\label{eq:d3-axis}
+  \ip x{u_i}-m_i=c_i\bigl(z-z_i+\ip y{g_i}\bigr).
+\end{equation}
+For $i\ne j$, the planes $H_i$ and $H_j$ contain a common vertex $w=y+zv\in P$; then $|y|\le|w|\le1$, and by
+\eqref{eq:d3-axis} $z_i-z_j=\ip y{g_i-g_j}$, so $|z_i-z_j|\le f(\delta_i)+f(\delta_j)$. By~\eqref{eq:d3-axis},
+$\dist(\pm v,H_i)=c_i|1\mp z_i|\ge c_i(1\mp z_i)$. Choose $a$ minimising $c_i(1-z_i)$ and $b$ minimising
+$c_i(1+z_i)$ over $i$. As $\pm v\in\ball^3$, $\eps\ge\max\{c_a(1-z_a),\,c_b(1+z_b)\}$. If $a=b$, the maximum is at least the average $c_a>\frac{19}{27}$, a
+contradiction. Otherwise, averaging with weights $c_b$ and $c_a$,
+\[
+  \eps\ \ge\ \frac{c_ac_b\bigl(2-(z_a-z_b)\bigr)}{c_a+c_b}\ \ge\
+  \Phi(\delta_a,\delta_b):=\frac{c_ac_b\bigl(2-f(\delta_a)-f(\delta_b)\bigr)}{c_a+c_b},\qquad c=1-\delta,
+\]
+where $\delta_a,\delta_b\ge0$ and $\delta_a+\delta_b<K$.
+
+It remains to show $\Phi>\frac{27}{100}$ there. The function $f$ is nondecreasing on $[0,1)$, and
+$cc'/(c+c')=(1/c+1/c')^{-1}$ is decreasing in $\delta=1-c$ and in $\delta'=1-c'$. Hence, if $0\le e\le E<1$,
+$0\le e'\le E'<1$ and $2-f(E)-f(E')>0$, then $\Phi(e,e')\ge\Phi(E,E')$. As $\Phi$ is symmetric, let $\delta_a\ge\delta_b$; then
+$\delta_b<K/2=\frac4{27}$, so $\frac{3-l}{27}\le\delta_b\le\frac{4-l}{27}$ for some $l\in\{0,1,2,3\}$, and then
+$\delta_a<K-\delta_b\le\frac{5+l}{27}$. So $\eps\ge\Phi(\frac{5+l}{27},\frac{4-l}{27})$ if the condition on $f$ holds
+there. For $\delta=j/27$ we have $c=(27-j)/27$ and $f(\delta)=\sqrt{j(54-j)}/(27-j)$. The upper bounds $\sqrt{245}\le15.66$,
+$\sqrt{200}\le14.15$, $\sqrt{288}\le16.98$, $\sqrt{153}\le12.37$, $\sqrt{329}\le18.14$, $\sqrt{104}\le10.20$,
+$\sqrt{368}\le19.19$ and $\sqrt{53}\le7.29$ give $2-f-f>0.67$ at the four points $(j_1,j_2)=(5,4),(6,3),(7,2),(8,1)$, and
+$\Phi>0.280$, $0.280$, $0.281$, $0.288$ there. All exceed $\frac{27}{100}$, a contradiction.
+\end{proof}
+
+Bang's bound alone is sharp at the extremal pencil: there the normals are four unit vectors in a plane with gaps
+$\pi/4$, $\max_v\sum_i|\ip{u_i}v|=2\sqrt2\cos(\pi/8)$, and $1/(2\sqrt2\cos(\pi/8))=\sin(\pi/8)$. It loses only when the
+normals cluster around $\pm v$, that is, for flat tetrahedra, and the poles $\pm v$ handle these only partly.
+Floating-point optimisation of the inequalities used above shows that this method cannot give more than about $0.273$,
+or about $0.28$ if all points of the axis $\R v$ and the spherical-segment bound of Proposition~\ref{prop:nearcentral}
+are also used; going further needs witnesses off the axis.
+% Source: experiments/simplex_d3/analytic_bound.md (proof refereed twice, 2026-12-03); limits of the method:
+% analytic_bound.py (floating point).
+
 \section{Three points in the plane}\label{sec:three}
 
 The triangle is the case $d=2$ of Conjecture~\ref{conj:simplex}. The proof works on the unit circle. On each side of each
@@ -1436,7 +1495,8 @@ Proposition~\ref{prop:three}, and for $d=3$ the lower bound holds near the extre
 (Proposition~\ref{prop:window}). The inscribed regular simplex is not extremal
 for $d\ge3$: if $a_1,\dots,a_{d+1}$ are its vertices, its facet hyperplanes are the $\{\ip x{a_i}=-1/d\}$, and $-a_1$ is
 at distance $1-1/d$ from one of them and at distance $2/d$ from the others, so $\rho\ge2/d>\pi/(2(d+1))>\sin(\pi/(2(d+1)))$. The
-general lower bounds give only $(1+\frac1{800})/(d+1)$, and $(1+\frac1{50})/(d+1)$ for $d\ge12$. For $d=3$ a
+general lower bounds give only $(1+\frac1{800})/(d+1)$, and $(1+\frac1{50})/(d+1)$ for $d\ge12$; for $d=3$,
+Proposition~\ref{prop:d3global} gives $0.27$. For $d=3$ a
 floating-point search (Section~\ref{sec:comp}), which did not reach $\sin(\pi/8)$, found near-extremal simplices of a single type (in the plane
 there are at least three regimes): four points near a line through the centre, whose facet planes nearly contain that
 line and have normals with gaps $45^\circ\pm1.5^\circ$ around it. Near the degenerate limits of these simplices, a floating-point expansion in the size $r$ of the

@@ -312,3 +312,148 @@ the four triple margins; R2 max min pair margin; R3 max sum of pair margins; R4 
   G4 farthest from the vertices, G5 farthest from the six edge lines. ALL FAIL already on random samples
   (failure rates 0.6-20%, worst margins -0.21 to -0.37, i.e. the picked face is thin). Best: G5 (6-15 failures/1000).
   Points from a 4000-point grid; a few failures could be grid effects at face boundaries, not -0.3 margins.
+
+## Degenerate limits: feasibility study for a branch and bound, part 1 (2026-12-03; FLOATING POINT; at commit 0f981cd)
+Script `degenerate.py` (new function `rho_planes(U, m)` in `rho_fast.py`, same KKT enumeration; `rho` now calls it,
+self-test unchanged: agrees with the old code to 1.1e-15).
+
+**Compactification in plane space (derivation by hand, NOT refereed).** Work with the facet planes (u_i, m_i) instead of the
+vertices. Then the domain is compact: F = closure of the facet-plane quadruples of tetrahedra with vertices in B^3 =
+{four planes, every three of which have a common point in B^3}. A limit quadruple is either a genuine tetrahedron
+or has all four planes through ONE common point p in B^3 (stratum D0):
+- two vertices merging: v_1 = v_2 lies on all four planes;
+- three planes sharing a line l (three vertices merge at H_1 cap l, the fourth vertex anywhere on l): all four pass through
+  H_1 cap l;
+- two planes coincident: forces collinear vertices or a merge, both inside D0 (distinct parallel planes are excluded:
+  that triple would have no common point);
+- needles (all vertices near a line) give pencils, a special case of D0.
+So the only degenerate regime is D0, with rho = max_{x in B} min_i |<x - p, u_i>| (attained on the sphere by
+homogeneity about p). The window lemma is stated in plane coordinates, so it covers a neighbourhood of the equality set in
+F, degenerate points included. In plane coordinates the parameter space is compact, so no separate analysis of tiny or
+needle tetrahedra is needed.
+
+**Results.**
+- **Concurrent planes, G(r) = min rho over 4 planes through p, |p| = r** (`degenerate.py G 4 200`, 96 s,
+  `log_degenerate_G.txt`).
+  - Nothing is below sin(pi/8) for r = 0, 0.25, 0.5, 0.75, 0.9, 1.
+  - Every best run tends to the central-line pencil (planes containing the line 0p, gaps 45 deg, window distance -> 0),
+    which gives exactly sin(pi/8) for every r.
+  - The search is weak for r > 0 (best rho - s between 3e-3 and 1.7e-2, not reaching s).
+- **Pencils, h(delta) = min rho over four planes through a common line at distance delta from 0** (= four lines through a
+  point at distance delta in the unit disc; `degenerate.py H 4 300`, 47 s, `log_degenerate_H.txt`, all 4 seeds agree).
+  - h = 0.38268, 0.40451, 0.42367, 0.43982, 0.45241, 0.46049, 0.46231, 0.45437, 0.43356, 0.41503, 0.40000 for
+    delta = 0, 0.1, ..., 1.
+  - So only delta = 0 attains sin(pi/8). There is a second local minimum at delta = 1 (line tangent to the sphere):
+    h(1) = 0.400000000002 after polishing, apparently exactly 2/5.
+  - At delta = 1 the normals make angles with the radius to the boundary point whose cosines are 0.6, 0.2, -0.2, -0.6
+    (evenly spaced).
+  - Local 3-D searches around this tangent pencil (normals tilted, planes still through the boundary point) found nothing
+    below 0.40025. This is the "boundary family" limit ~0.4025 noted above.
+- **Outside the window neighbourhood**: min rho over D0 subject to window distance >= eta (`degenerate.py W 4 300`,
+  312 s, `log_degenerate_W.txt`).
+  - Window distance as in prop:window: max_k |eps_k R u_k - q_k| + max|m_k|, with R from Procrustes, an upper bound for
+    the true distance, so conservative.
+  - Best rho = 0.39441 (eta = 0.16), 0.41113 (0.25), 0.44374 (0.40), i.e. rho - s = 0.0117, 0.0284, 0.0611.
+  - The minimisers are central (r <= 0.04) with the normals tilted out of a common plane (smallest singular value of the
+    normal matrix 0.2-0.5).
+  - Growth is quadratic: (rho - s)/eta^2 = 0.46, 0.45, 0.38. This is consistent with the first-order term vanishing for
+    central planes (Section "Explicit first-order formula": D = 0 iff all mu = 0).
+  - These searches missed the tangent pencil (window distance about 1.1, rho = 0.4), so the true minimum outside
+    eta = 0.4 is <= 0.4000.
+
+**Consequences for Strategy 3.**
+1. In plane coordinates there is no non-compactness and, numerically, a single equality orbit (the central-line pencil).
+   The window lemma covers it, including its degenerate members.
+2. The worst margin outside the window is about 0.0117, at the window's edge, among central configurations with tilted
+   normals. The next-worst family is the tangent pencil, margin 0.0173 (2/5 - sin(pi/8)).
+3. With a witness-point certificate (each |<x,u_i> - m_i| is 1-Lipschitz in (u_i, m_i)), these margins need cells of
+   size about 0.005-0.01 near the window's edge, in a 9-dimensional space after rotations. Part 2 (a dry run on a slice)
+   should measure how fast the cell size grows away from there before anything is coded for real.
+4. The window lemma's neighbourhood (0.1585) is where the quadratic margin is smallest; enlarging it would help the cell
+   count roughly as the square of the radius.
+5. Cells must also be discarded when infeasible (some triple has no common point in B^3 throughout the cell); the earlier
+   relaxation (P) without this constraint is far too loose.
+
+## Branch and bound dry run, part 2 (2026-12-03; FLOATING POINT, NOT a certificate; at commit 0f981cd)
+Script `bnb_dryrun.py` (description of the cell tests in its docstring).
+- Plane coordinates, gauge u_1 = e3, u_2 in the xz half-plane, with sign and reflection symmetries used. This leaves
+  5 angles + 4 offsets = 9 parameters.
+- A cell is closed by one of three tests:
+  - a witness point (x = maximiser of rho at the cell centre; per-plane Lipschitz radius |du| + |dm|);
+  - lying inside the window neighbourhood of prop:window (Procrustes upper bound);
+  - infeasibility (some triple has no common point in B^3 on the whole cell; a lower bound via A^{-1}).
+- Otherwise the cell is bisected on its widest Lipschitz-weighted side.
+- Slices are obtained by fixing some offsets at 0.
+- Sampling mode: split the domain in two along every dimension and solve a random sample of sub-boxes. Checked on the
+  central slice: estimate 1.21e6 against the true 1.02e6.
+
+| slice (free parameters)       | dim | evaluations           | leaves (CERT / WIN / INF)  | wall, 4 cores | log |
+|-------------------------------|-----|-----------------------|----------------------------|---------------|-----|
+| central: all m = 0 (`central 1e-3`) | 5 | 1.02e6, complete    | 490 843 / 37 950 / 0       | 464 s         | `log_bnb_central.txt` |
+| + m_1 (`m1 1e-3 8 1 400000`)  | 6   | ~2.5e6 (8 of 64 boxes)  | 146 718 / 5 701 / 11 115 in the sample | 250 s | `log_bnb_m1.txt` |
+| + m_1, m_2 (`m12 1e-3 8 1 400000`) | 7 | >= 2.0e7 (8 of 128; one box capped at 4e5) | 614 063 / 17 669 / 30 666 in the sample | 612 s | `log_bnb_m12.txt` |
+
+- No cell was unresolved at width 1e-3 in any run: every cell either got a witness, lay inside the window, or was
+  infeasible.
+- Maximum depth: 36, 39, 49.
+- Most of the work sits at the edge of the window neighbourhood, as predicted by part 1 (margin about 0.012 there,
+  quadratic in the distance).
+
+**Extrapolation (crude).**
+- The growth factors per added offset are 2.5 and >= 8. Assuming a factor of 8-10 for each of the last two offsets,
+  the full 9-parameter run needs ~1e9-2e9 evaluations.
+- The tangent-pencil family (margin 0.017) only appears when all four offsets are free, so it is not represented in
+  these slices.
+- In this Python code (about 1.2 ms per cell including the window test) that is about a week on 4 cores.
+- Compiled code is needed. With interval or exact arithmetic at, say, 50 us per cell, the run is ~1e5 core-seconds
+  (about a day on one core).
+
+**Easy reductions not yet used.**
+1. Plane permutations: any plane can play "plane 1", so each configuration is covered up to ~24 times. Ordering the
+   planes, e.g. plane 1 with the largest |m|, should save a factor of several.
+2. A witness optimised for the cell: maximise min_i (|<x,u_i> - m_i| - r_i) rather than taking the rho-maximiser.
+3. Second-order (Taylor) cell bounds near the window edge. There the margin is quadratic but the Lipschitz loss is
+   linear.
+4. A larger window neighbourhood (Step 1 is valid up to mu <= 3/5; Step 2 is what limits it).
+
+### Reductions 1 and 2 (2026-12-03; FLOATING POINT; same sample seed 1, 8 sub-boxes, cap 4e5 evals/box)
+New options in `bnb_dryrun.py` (see its docstring):
+- `--witness`: the cell-optimised witness, max_x min_i (|<x,u_i^0> - m_i^0| - r_i). It is computed by
+  `rho_planes(U, m, shift=r)` in `rho_fast.py`, the same KKT enumeration with all sign vectors (the shift breaks the
+  sigma -> -sigma symmetry; with the half set, sampling exceeded the value). Checked against 400 000 sample points on
+  200 random cases. Median gain over the rho-maximiser 0.009 for r ~ U(0, 0.05).
+- `--order`: planes labelled by decreasing |m|.
+- `--phi3half`: phi_3 in [0, pi] also when m_1 is free (the mirror y -> -y fixes e3, u_2 and all offsets; the earlier
+  [0, 2 pi) was over-conservative).
+
+| slice | baseline | --order --phi3half | all three | log |
+|-------|----------|--------------------|-----------|-----|
+| central (5), complete runs | 1.02e6 (464 s) | n/a | 1.35e5 (63 s), x7.5 | `log_bnb_central_w.txt` |
+| m1 (6), sample | ~2.5e6 | n/a | ~2.8e5, x8.8 | `log_bnb_m1_wop.txt` |
+| m12 (7), sample | >= 2.0e7 (one box capped) | ~8.4e6 (319 s) | ~2.1e6 (73 s), >= x9.5 | `log_bnb_m12_op.txt`, `log_bnb_m12_wop.txt` |
+
+- No cell was unresolved in any run.
+- With all options the growth per added offset is x2.1, then x7.6.
+- In the 7-parameter slice the witness alone gives x3.9 on top of order + phi_3.
+- Plane ordering only gains x2 in this slice (two free offsets). With all four offsets free the ordering has 4! = 24
+  labellings to remove, not yet measured.
+
+**Revised extrapolation (crude).**
+- Assuming x8-10 for each of the last two offsets: ~1.5e8-2e8 evaluations before the extra gain from full ordering,
+  perhaps a few 1e7 after it.
+- The Python dry run costs ~1.9 ms per evaluation per core (window test included). So the full floating-point dry run
+  is roughly a day on 4 cores, and feasible as is.
+- An exact or interval version in compiled code is comfortably feasible.
+- Caveat: the 9-parameter space contains the tangent-pencil family (margin 0.017) and the boundary family, which these
+  slices do not.
+
+## Analytic lower bound lambda_3(4) >= 0.27 (2026-12-03; proof refereed twice, CORRECT after fixes)
+In the paper as prop:d3global (Section sec:d3global). Its LaTeX proof was refereed again: CORRECT, cosmetic fixes
+applied.
+See `analytic_bound.md`. The proof uses Bang's lemma (direction v), the fact that two facet planes share a vertex in B
+(|z_i - z_j| <= tan psi_i + tan psi_j for the heights where they cross the axis R v), and the poles +-v as witnesses.
+The final step is four hand-checkable corner evaluations. The previous lower bound was (1 + 1/800)/4 = 0.2503.
+- Limits of the method (FLOATING POINT, `analytic_bound.py`): Bang + poles + edges 0.2732; with the whole axis 0.2735;
+  with the spherical-segment bound (GKP, prop:nearcentral) as well 0.2799.
+- Scripts: `bang_tradeoff.py` (min rho given Bang's bound), `analytic_witness.py` (central-section witnesses: these
+  fail on flat tetrahedra).
