@@ -452,7 +452,8 @@ In the paper as prop:d3global (Section sec:d3global). Its LaTeX proof was refere
 applied.
 See `analytic_bound.md`. The proof uses Bang's lemma (direction v), the fact that two facet planes share a vertex in B
 (|z_i - z_j| <= tan psi_i + tan psi_j for the heights where they cross the axis R v), and the poles +-v as witnesses.
-The final step is four hand-checkable corner evaluations. The previous lower bound was (1 + 1/800)/4 = 0.2503.
+The final step is four hand-checkable corner evaluations. The previous lower bound was (1 + 1/800)/4 = 0.2503 (now (1 + 1/600)/4 = 0.2504, from the ball argument in the paper,
+2026-12-03; still well below 0.27).
 - Limits of the method (FLOATING POINT, `analytic_bound.py`): Bang + poles + edges 0.2732; with the whole axis 0.2735;
   with the spherical-segment bound (GKP, prop:nearcentral) as well 0.2799.
 - Scripts: `bang_tradeoff.py` (min rho given Bang's bound), `analytic_witness.py` (central-section witnesses: these

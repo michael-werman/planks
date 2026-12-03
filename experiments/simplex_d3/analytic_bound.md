@@ -1,6 +1,7 @@
 # An analytic lower bound for lambda_3(4) (2026-12-03; refereed twice: FIXABLE, then CORRECT after fixes; cosmetic fixes applied)
 
-Previous best lower bound: (1 + 1/800)/4 = 0.2503 (Main Theorem (b)). Conjecture: sin(pi/8) = 0.3827.
+Previous best lower bound: (1 + 1/800)/4 = 0.2503 (Main Theorem (b) at the time; since 2026-12-03 the paper's ball
+argument gives (1 + 1/600)/4 = 0.2504). Conjecture: sin(pi/8) = 0.3827.
 
 ## Setting
 - B = closed unit ball of R^3.
