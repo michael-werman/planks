@@ -2,7 +2,7 @@
 
 Status: proof by hand (2026-12-03), sanity-checked numerically (`window_check.py`, FLOATING POINT); refereed
 2026-12-03 (referee subagent, statement + proof + definitions only): correct, minor fixes applied (see end).
-Not used in the paper.
+Used in the paper: Proposition prop:window (paper1/main_short.tex, Section sec:window); the paper version was refereed again 2026-12-03 (correct with fixes, applied: M as a bound reduced to M = max|m_k|, non-strict constants at M = 0, closing remark stated with mu = max|m_i|).
 
 ## Definitions
 - s = sin(pi/8). For x in S^2 and a plane H = {y : <y,u> = m} with |u| = 1, dist(x,H) = |<x,u> - m|.

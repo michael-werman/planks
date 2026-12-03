@@ -30,7 +30,8 @@ moment curve with suitable lifts, reduces upper bounds to restricted additive ba
 give $\limsup_nn^d\lambda_d(n)\le(\pi+o(1))\,d!\,d\log d$ as $d\to\infty$. We prove $\lambda_2(3)=\frac12$ and conjecture that,
 asymptotically and for simplices, spanned hyperplanes do no better than central ones, whose optimum is given by the zone
 theorem; via a theorem of Glazyrin, Karasev and Polyanskii, this holds in the limit for configurations whose spanned
-hyperplanes tend to the centre. We also determine the order of magnitude for lower-dimensional flats.
+hyperplanes tend to the centre, and for $d=3$ the conjectured bound also holds in an explicit neighbourhood of the
+extremal configurations. We also determine the order of magnitude for lower-dimensional flats.
 \end{abstract}
 
 \noindent\textbf{Keywords.} Plank problem; covering by slabs; spanned hyperplanes; zone conjecture; restricted additive bases;
@@ -128,7 +129,9 @@ asymptotically optimal would read $\lim_nn^d\lambda_d(n)=\pi/(2\sigma_d)$.
 \emph{Status and evidence.} Conjecture~\ref{conj:asymp} is open even for $d=2$, where it reads
 $\liminf_nn^2\lambda_2(n)\ge\pi$. Conjecture~\ref{conj:simplex} is proved for $d=2$ (Main Theorem~(a) below). For every
 $d$, its upper bound holds (Main Theorem~(d)), and so does its lower bound for simplices whose facet hyperplanes tend
-to the centre (the near-central barrier below). No other case of either conjecture is known; in general we have only
+to the centre (the near-central barrier below). For $d=3$ it also holds for all simplices whose facet planes lie in an
+explicit neighbourhood of the limit pencil of these extremal configurations, which contains planes up to distance about
+$0.158$ from the centre (Proposition~\ref{prop:window}). No other case of either conjecture is known; in general we have only
 the weaker bounds of Main Theorem~(b) and~(c). For $d=2$ and $n=4$, configurations with spanned lines away from the centre do
 better: the centred square of Remark~\ref{rem:square}, two of whose spanned lines are at distance $h\approx0.253$ from
 the centre, has covering radius below the limit bound $\sin(\pi/12)$ for near-central configurations. It has $n^2\rho\approx4.04>\pi$, and
@@ -136,8 +139,9 @@ we do not know whether such configurations can stay below it as $n\to\infty$. Fo
 simplices (Section~\ref{sec:comp}) found nothing below $\sin(\pi/(2(d+1)))$; its best values, $0.3831$ and $0.3117$
 against $0.3827$ and $0.3090$, come from simplices near a central line or $2$-plane, as in our construction. This
 evidence is weak, as for $d\ge3$ the only simplices known to approach the conjectured value degenerate
-(Corollary~\ref{cor:simplex}). For $d=3$, a floating-point expansion around these degenerate simplices suggests
-that every small perturbation increases $\rho$ (Open problem~\ref{op:simplex}).
+(Corollary~\ref{cor:simplex}). For $d=3$, Proposition~\ref{prop:window} shows that simplices whose facet planes are
+close to the limit pencil do no better, and a floating-point expansion suggests that they all do strictly worse
+(Open problem~\ref{op:simplex}).
 
 \begin{thmM}
 Let $d\ge2$.
@@ -184,7 +188,8 @@ Construction Theorem and Bang's bound transfer to $\Omega$ (Theorem~\ref{thm:fla
 \paragraph{Contributions.} New here are the moment-curve construction for hyperplanes in all dimensions
 (Lemma~\ref{lem:B-moment}), which reduces upper bounds to restricted additive bases of cyclic groups; a blow-up lemma
 for such bases, giving the existence of $\sigma_d$, and random seeds giving $1/(\sigma_dd!)\le(2+o(1))\,d\log d$; the
-value $\lambda_2(3)=\frac12$ for triangles anywhere in the disc; and the uniform improvement of Bang's bound. The methods
+value $\lambda_2(3)=\frac12$ for triangles anywhere in the disc; the lower bound $\sin(\pi/8)$ for $d=3$ near the
+extremal pencil (Proposition~\ref{prop:window}); and the uniform improvement of Bang's bound. The methods
 are outlined in Sections~\ref{sec:intro-upper} and~\ref{sec:intro-lower}. For what the paper~\cite{FM} of Frankl and
 Maehara on the cluster version for spanned lines may already contain, see Section~\ref{sec:related}.
 
@@ -990,6 +995,94 @@ other two; no point of the ball is farther from all four, and $\rho(P_r)\to\sin(
 simplices found by the floating-point search of Section~\ref{sec:comp} are of this type.}\label{fig:d3}
 \end{figure}
 
+\subsection{A neighbourhood of the extremal simplices for \texorpdfstring{$d=3$}{d=3}}\label{sec:window}
+
+Corollary~\ref{cor:barrier}(a) bounds $\rho$ only in the limit of planes tending to the centre. For $d=3$ the
+conjectured value $\sin(\pi/8)$ is also a lower bound in an explicit neighbourhood of the limit pencil of
+Figure~\ref{fig:d3}, which contains planes up to distance about $0.158$ from the centre. Neither the conditions nor the
+proof use that the planes are spanned by four points.
+
+\begin{proposition}[Near the extremal pencil]\label{prop:window}
+Let $s=\sin(\pi/8)$ and let $H_k=\{y\in\R^3:\ip y{u_k}=m_k\}$, $k=0,1,2,3$, be planes with $|u_k|=1$ and $|m_k|\le M$.
+Suppose that there are signs $\eps_k\in\{1,-1\}$, orthonormal vectors $e_1,e_2\in\R^3$ and $\alpha\ge0$ such that, with
+$q_k=\cos(k\pi/4)\,e_1+\sin(k\pi/4)\,e_2$,
+\[
+  |\eps_ku_k-q_k|\le\alpha\quad(k=0,1,2,3)\qquad\text{and}\qquad M+\alpha\le s\tan\frac\pi8=(\sqrt2-1)\,s=0.1585\ldots.
+\]
+Then some $x\in\Sph^2$ has $\dist(x,H_k)\ge s$ for $k=0,1,2,3$. In particular, $\rho(P)\ge\sin(\pi/8)$ for every
+affinely independent $4$-point set $P\subset\ball^3$ whose facet planes, suitably numbered, satisfy these conditions.
+\end{proposition}
+
+At $M=\alpha=0$ the planes form the limit pencil of Figure~\ref{fig:d3}, where $\max_{x\in\Sph^2}\min_k\dist(x,H_k)=s$,
+so the bound is attained.
+
+\begin{proof}
+Replacing $M$ by $\max_k|m_k|$ preserves the hypotheses, so we may assume $M=\max_k|m_k|$. For $c\in\Sph^2$ and
+$-1<t<1$, let $K(c,t)=\{x\in\Sph^2:\ip xc\ge t\}$, a closed cap of angular radius
+$\arccos t=\frac\pi2-\arcsin t$, and write $\angle(a,b)=\arccos\ip ab$ for $a,b\in\Sph^2$. Index by $k\in\Z_8$: put
+$c_k=\eps_ku_k$ for $k=0,1,2,3$ and $c_{k+4}=-c_k$, and write $i(k)\in\{0,1,2,3\}$ for the residue of $k$ mod $4$, and put $\eps_{k+4}=-\eps_k$,
+so that $c_k=\eps_ku_{i(k)}$ for all $k$. Let $t_k=s+\eps_km_{i(k)}$; as $|t_k|\le s+M<1$, the cap $K_k=K(c_k,t_k)$
+is defined, and we write $\beta_k=\arcsin t_k$. If $x\in K_k$, then $\eps_k(\ip x{u_{i(k)}}-m_{i(k)})\ge s$, so
+$\dist(x,H_{i(k)})\ge s$. The four caps $K_k,\dots,K_{k+3}$ correspond to the four distinct planes $H_{i(k)},\dots,H_{i(k+3)}$, so it suffices to find a common
+point of four consecutive caps.
+
+\emph{Step 1: two opposite caps meet.} Let $\ell_j=\angle(c_j,c_{j+1})$ for $j\in\Z_8$; then $\ell_{j+4}=\ell_j$. The
+caps $K_j$ and $K_{j+5}$ have centres $c_j$ and $c_{j+5}=-c_{j+1}$, at angle $\pi-\ell_j$, and radii adding up to
+$\pi-\beta_j-\beta_{j+5}$. Two closed caps whose centres are at angle $D$ at most the sum of their radii meet: the point
+at angle $\min(r,D)$ from the first centre, $r$ its radius, on a shortest great-circle arc to the second centre lies in
+both (if $D=0$ this is the common centre, and if $D=\pi$ any half great circle will do). So $K_j$ and $K_{j+5}$ meet if
+\[
+  \Phi_j:=\ell_j-\beta_j-\beta_{j+5}\ \ge\ 0 .
+\]
+Let $\Delta(t)=\arcsin(s+t)-\arcsin(s-t)$, $e(t)=\arcsin(s+t)+\arcsin(s-t)-2\arcsin s$ and
+$A_i=\arcsin(s+m_i)+\arcsin(s-m_i)$, and put $\tau_k=\beta_k-\beta_{k+4}$. Then $\beta_k+\beta_{k+4}=A_{i(k)}$,
+$\tau_{k+4}=-\tau_k$ and $\tau_k=\Delta(\eps_km_{i(k)})$, so $|\tau_k|=\Delta(|m_{i(k)}|)$ as $\Delta$ is odd and increasing. Hence
+$\Phi_j+\Phi_{j+4}=2\ell_j-A_{i(j)}-A_{i(j+1)}$ and $\Phi_j-\Phi_{j+4}=\tau_{j+1}-\tau_j$, so
+$\max(\Phi_j,\Phi_{j+4})=\ell_j-\frac12(A_{i(j)}+A_{i(j+1)})+\frac12|\tau_{j+1}-\tau_j|$. Averaging over
+$j=0,1,2,3$,
+\[
+  \max_{j\in\Z_8}\Phi_j\ \ge\ \frac14\Bigl[\Lambda-\sum_{i=0}^3A_i+\frac12\sum_{j=0}^3|\tau_{j+1}-\tau_j|\Bigr],
+  \qquad\Lambda=\ell_0+\ell_1+\ell_2+\ell_3 .
+\]
+Here $\Lambda\ge\pi$, as it is the length of a path from $c_0$ to $c_4=-c_0$; $\sum_iA_i=8\arcsin s+\sum_ie(m_i)=\pi+\sum_ie(m_i)$;
+and the summands $|\tau_{j+1}-\tau_j|$ are $4$-periodic in $j$, so for every $a$ their sum over $j=0,\dots,3$ equals the
+sum over $j=a,\dots,a+3$, which is at least $|\tau_{a+4}-\tau_a|=2|\tau_a|$; choosing $a\in\{0,1,2,3\}$ with $|\tau_a|$ maximal gives
+$\frac12\sum_j|\tau_{j+1}-\tau_j|\ge\max_i\Delta(|m_i|)$. Therefore
+\begin{equation}\label{eq:window-W}
+  \max_{j\in\Z_8}\Phi_j\ \ge\ \frac14\Bigl[\max_i\Delta(|m_i|)-\sum_ie(m_i)\Bigr].
+\end{equation}
+Let $f(y)=(1-y^2)^{-1/2}$; $f$ is even, and $f'(y)=y(1-y^2)^{-3/2}$ is increasing on $[0,1)$. For $0\le t\le M$ we have
+$\Delta(t)=\int_{s-t}^{s+t}f\ge2t$ and, as $s-u\ge0$ for $u\le t$ (note $M<s$),
+\[
+  e(t)=\int_0^t\bigl(f(s+u)-f(s-u)\bigr)\,du\ \le\ \int_0^t2u\,f'(s+u)\,du\ \le\ t^2f'(s+t).
+\]
+As $s+t\le s(1+\tan\frac\pi8)=\sqrt2\,s$ and $1-2s^2=\cos\frac\pi4=2^{-1/2}$, we get
+$f'(s+t)\le f'(\sqrt2\,s)=2^{5/4}s<0.911$. Since $e$ is even and $e'(t)=f(s+t)-f(s-t)\ge0$ for $0\le t<1-s$, it follows
+that $\sum_ie(m_i)\le4e(M)\le3.65M^2\le3.65\,s\tan(\pi/8)\,M\le0.579M$, while $\max_i\Delta(|m_i|)=\Delta(M)\ge2M$. So the
+right side of~\eqref{eq:window-W} is nonnegative, and $\Phi_j\ge0$ for some $j\in\Z_8$.
+
+\emph{Step 2: the middle caps contain the meeting point.} Take $j$ with $\Phi_j\ge0$ and put $k=j+5$, so that $k+3=j$
+in $\Z_8$, and let $x\in K_k\cap K_{k+3}$ (Step~1). Then $\ip x{c_k}\ge t_k\ge s-M$ and $\ip x{c_{k+3}}\ge s-M$.
+Define $q_k$ as in the statement for all integers $k$; then $q_{k+1}=\sqrt2\,q_k+q_{k+3}$ and
+$q_{k+2}=q_k+\sqrt2\,q_{k+3}$ (check at $k=0$; the rotation by $\pi/4$ in the plane of $e_1,e_2$ maps $q_k$ to $q_{k+1}$).
+As $q_{k+4}=-q_k$ and $c_{k+4}=-c_k$, the hypothesis gives $|c_k-q_k|\le\alpha$ for all $k\in\Z_8$. Hence
+$n=c_{k+1}-\sqrt2\,c_k-c_{k+3}=(c_{k+1}-q_{k+1})-\sqrt2(c_k-q_k)-(c_{k+3}-q_{k+3})$ has $|n|\le(2+\sqrt2)\alpha$, and
+\[
+  \ip x{c_{k+1}}=\sqrt2\,\ip x{c_k}+\ip x{c_{k+3}}+\ip xn\ \ge\ (1+\sqrt2)(s-M)-(2+\sqrt2)\alpha .
+\]
+The right side minus $s+M$ is $\sqrt2\,s-(2+\sqrt2)(M+\alpha)\ge0$, as $\sqrt2\,s/(2+\sqrt2)=(\sqrt2-1)s$. So
+$\ip x{c_{k+1}}\ge s+M\ge t_{k+1}$, that is, $x\in K_{k+1}$. The same computation with $q_{k+2}=q_k+\sqrt2\,q_{k+3}$ gives
+$x\in K_{k+2}$. So $x$ lies in $K_k,\dots,K_{k+3}$, and $\dist(x,H_i)\ge s$ for all $i$. For the last claim, the facet
+planes of $P$ are its spanned planes, and $x\in\Sph^2\subset\ball^3$.
+\end{proof}
+
+Step~1 needs neither the bound on $\alpha$ nor $M\le s\tan(\pi/8)$: inequality~\eqref{eq:window-W} holds for any four
+planes with $M<1-s$, and its right side is at least $\frac14(\Delta(\mu)-4e(\mu))$ with $\mu=\max_i|m_i|$, which is positive whenever
+$0<\mu\le\frac35$ (one checks that $\Delta(\mu)-4e(\mu)=\pi-3\arcsin(s+\mu)-5\arcsin(s-\mu)$ is strictly increasing and
+then strictly decreasing on $[0,\frac35]$, zero at $0$ and positive at $\frac35$). The obstacle to a global proof is Step~2.
+% Source: experiments/simplex_d3/local_lemma.md (proof refereed 2026-12-03; floating-point check window_check.py;
+% Step 1 for M <= 3/5: addendum there, interval check step1_interval.py).
+
 \section{Three points in the plane}\label{sec:three}
 
 The triangle is the case $d=2$ of Conjecture~\ref{conj:simplex}. The proof works on the unit circle: on each side of each side
@@ -1338,8 +1431,9 @@ in our constructions? This would be a structural counterpart of Conjecture~\ref{
 the square of Remark~\ref{rem:square} does better than every near-central configuration. Lemma~\ref{lem:heights}
 is a statement of this kind near Bang's bound: there, almost all points lie near one hyperplane.
 \item\label{op:simplex} Conjecture~\ref{conj:simplex} for $d\ge3$. The upper bound is
-Corollary~\ref{cor:simplex}, the near-central case is Corollary~\ref{cor:barrier}(a), and the case $d=2$ is
-Proposition~\ref{prop:three}. The inscribed regular simplex is not extremal
+Corollary~\ref{cor:simplex}, the near-central case is Corollary~\ref{cor:barrier}(a), the case $d=2$ is
+Proposition~\ref{prop:three}, and for $d=3$ the lower bound holds near the extremal pencil
+(Proposition~\ref{prop:window}). The inscribed regular simplex is not extremal
 for $d\ge3$: if $a_1,\dots,a_{d+1}$ are its vertices, its facet hyperplanes are the $\{\ip x{a_i}=-1/d\}$, and $-a_1$ is
 at distance $1-1/d$ from one of them and at distance $2/d$ from the others, so $\rho\ge2/d>\pi/(2(d+1))>\sin(\pi/(2(d+1)))$. The
 general lower bounds give only $(1+\frac1{800})/(d+1)$, and $(1+\frac1{50})/(d+1)$ for $d\ge12$. For $d=3$ a
@@ -1347,7 +1441,8 @@ floating-point search (Section~\ref{sec:comp}), which did not reach $\sin(\pi/8)
 there are at least three regimes): four points near a line through the centre, whose facet planes nearly contain that
 line and have normals with gaps $45^\circ\pm1.5^\circ$ around it. Near the degenerate limits of these simplices, a floating-point expansion in the size $r$ of the
 perturbation (not refereed; \href{https://github.com/michael-werman/planks/tree/main/experiments/simplex_d3}{\nolinkurl{experiments/simplex_d3/}}) suggests $\rho\ge\sin(\pi/8)+c\,r$ with $c>0$ for every
-perturbation: the first-order coefficient could vanish only if the four facet planes of a tetrahedron were concurrent.
+perturbation (Proposition~\ref{prop:window} proves $\rho\ge\sin(\pi/8)$ whenever the facet planes are close enough to
+the limit pencil): the first-order coefficient could vanish only if the four facet planes of a tetrahedron were concurrent.
 The expansion is not uniform near further degenerations (three vertices merging, or all vertices tending to the
 centre), so this is local evidence only; it says nothing about simplices whose facet planes stay away from the centre. The planar proof uses the cyclic order of the side lines and the one-dimensional Helly theorem,
 neither of which is available for $d\ge3$.
