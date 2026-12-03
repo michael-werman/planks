@@ -50,6 +50,15 @@ For instance, any $d-1$ of the points lie on up to $n-d+1$ of the spanned hyperp
 $(d-2)$-flat through these $d-1$ points. The question is how well such coupled hyperplanes can imitate the best free
 ones.
 
+\paragraph{In brief.} Three ideas run through the paper. First, Bang's bound is never sharp for spanned hyperplanes:
+as they are spanned by only $n$ points, a covering close to Bang's bound forces the heights of almost all points to
+concentrate near one hyperplane, and then too few spanned hyperplanes pass near a pole to cover it (Main Theorem~(b),~(c);
+Section~\ref{sec:lower}). Second, for upper bounds we put the points near a $(d-2)$-flat through the centre, on a moment
+curve with small lifts; the directions of the spanned hyperplanes are then sums of $d$ of $n$ prescribed angles, so the
+best constructions of this kind are governed by restricted additive bases of cyclic groups (Section~\ref{sec:upper}).
+Third, if the spanned hyperplanes tend to the centre, the covering theorem for spherical segments gives the zone-theorem
+constants, which are the values in both conjectures (Section~\ref{sec:barrier}).
+
 \paragraph{Notation.} For a finite $P\subset\R^d$, let $\mathcal H_P$ be the set of hyperplanes through the
 \emph{independent} (that is, affinely independent) $d$-subsets of $P$; the other $d$-subsets are \emph{dependent}.
 For $P\subset\ball^d$ let
@@ -116,9 +125,9 @@ asymptotically optimal would read $\lim_nn^d\lambda_d(n)=\pi/(2\sigma_d)$.
 
 \emph{Status and evidence.} Conjecture~\ref{conj:asymp} is open even for $d=2$, where it reads
 $\liminf_nn^2\lambda_2(n)\ge\pi$. Conjecture~\ref{conj:simplex} is proved for $d=2$ (Main Theorem~(a) below). For every
-$d$, its upper bound holds (Main Theorem~(c)), and so does its lower bound for simplices whose facet hyperplanes tend
+$d$, its upper bound holds (Main Theorem~(d)), and so does its lower bound for simplices whose facet hyperplanes tend
 to the centre (the near-central barrier below). No other case of either conjecture is known; in general we have only
-the weaker bound of Main Theorem~(b). For $d=2$ and $n=4$, configurations with spanned lines away from the centre do
+the weaker bounds of Main Theorem~(b) and~(c). For $d=2$ and $n=4$, configurations with spanned lines away from the centre do
 better: the centred square of Remark~\ref{rem:square}, two of whose spanned lines are at distance $h\approx0.253$ from
 the centre, has covering radius below the limit bound $\sin(\pi/12)$ for near-central configurations. It has $n^2\rho\approx4.04>\pi$, and
 we do not know whether such configurations can stay below it as $n\to\infty$. For $d=3$ and $d=4$, a floating-point search over
@@ -132,8 +141,8 @@ that every small perturbation increases $\rho$ (Open problem~\ref{op:simplex}).
 Let $d\ge2$.
 \begin{enumerate}[label=(\alph*)]
   \item $\lambda_2(3)=\frac12$; that is, Conjecture~\ref{conj:simplex} holds for $d=2$.
-  \item For all $n>d$, $\binom nd\lambda_d(n)\ge1+\frac1{800}$, and $\binom nd\lambda_d(n)\ge1+\frac1{50}$
-    if $d\ge12$; hence $n^d\lambda_d(n)\ge\frac{801}{800}\,d!$, and $\ge\frac{51}{50}\,d!$ for $d\ge12$.
+  \item For all $n>d$, $\binom nd\lambda_d(n)\ge1+\frac1{800}$; hence $n^d\lambda_d(n)\ge\frac{801}{800}\,d!$.
+  \item If $d\ge12$, then $\binom nd\lambda_d(n)\ge1+\frac1{50}$ for all $n>d$; hence $n^d\lambda_d(n)\ge\frac{51}{50}\,d!$.
   \item $\limsup_{n\to\infty}n^d\lambda_d(n)\le\pi/(2\sigma_d)$, with $\sigma_d$ as above
     ($\sigma_d\ge p_d(d+1)/(d+1)^d=(d+1)^{1-d}$); and
     $\pi/(2\sigma_d)\le(\pi+o(1))\,d!\,d\log d$ as $d\to\infty$. Moreover,
@@ -141,15 +150,15 @@ Let $d\ge2$.
 \end{enumerate}
 \end{thmM}
 
-Part (a) is Proposition~\ref{prop:three}, (b) is Propositions~\ref{prop:alld} and~\ref{prop:uniform}, and (c) is
+Part (a) is Proposition~\ref{prop:three}, (b) is Proposition~\ref{prop:alld}, (c) is Proposition~\ref{prop:uniform}, and (d) is
 Corollaries~\ref{cor:main}, \ref{cor:dlogd} and~\ref{cor:simplex}. For $d=2$ and $n=3$, the extremal configurations are
 not all near-central: $\rho=\frac12$ is also attained by the inscribed equilateral triangle, whose side lines are at
 distance $\frac12$ from the centre, and it is approached by tiny triangles at a boundary point
-(Remark~\ref{rem:boundary}); the proof of (a) handles all of them at once. Part (b) shows that Bang's bound is never
+(Remark~\ref{rem:boundary}); the proof of (a) handles all of them at once. Parts (b) and (c) show that Bang's bound is never
 sharp for spanned hyperplanes, by a factor independent of $d$ and $n$. Even for fixed $d$ and $n$ this does not follow
 from compactness: the infimum need not be attained, and along a minimising sequence points may merge, so that spanned
 hyperplanes disappear in the limit. The factor $1+\frac1{800}$ is, however, far from $\frac\pi2$.
-As $\sigma_d\le1/d!$, the bound in (c) is at least $\frac\pi2\,d!$, with equality if and only if $\sigma_d=1/d!$. If
+As $\sigma_d\le1/d!$, the bound in (d) is at least $\frac\pi2\,d!$, with equality if and only if $\sigma_d=1/d!$. If
 that and Conjecture~\ref{conj:asymp} both hold, then $\lim_nn^d\lambda_d(n)=\frac\pi2\,d!$. We do not know whether
 $\lim_nn^d\lambda_d(n)$ exists, nor whether $\limsup_nn^d\lambda_d(n)\le C\,d!$ for an absolute constant $C$ and all $d$
 (Open problems~\ref{op:limit} and~\ref{op:sigma}). Table~\ref{tab:bounds} summarises the bounds.
@@ -321,7 +330,7 @@ known~\cite[Problem~40]{Green}.
 \emph{What is new.} To our knowledge, the
 following are new: the problem of covering by the hyperplanes spanned by the points
 themselves (apart from the cluster case for lines in~\cite{FM}), Conjectures~\ref{conj:asymp} and~\ref{conj:simplex},
-Main Theorem~(a) (apart from its cluster case) and~(b), the Construction Theorem for $d\ge3$ and hence (c) for $d\ge3$,
+Main Theorem~(a) (apart from its cluster case), (b) and~(c), the Construction Theorem for $d\ge3$ and hence (d) for $d\ge3$,
 the existence of $\sigma_d$,
 Theorem~\ref{thm:flats}(b) (for $j=1$, subject to what~\cite{FM} contains) and the upper bound of
 Theorem~\ref{thm:flats}(c). The near-central barrier (Proposition~\ref{prop:nearcentral} and
@@ -605,8 +614,9 @@ By Corollary~\ref{cor:main} and Proposition~\ref{prop:B-random}, $\limsup_nn^d\l
 
 \section{Lower bounds}\label{sec:lower}
 
-Section~\ref{sec:bang} sets up Bang's sign argument and the tilt budget, Section~\ref{sec:alld} proves the bound for
-all $d$, Section~\ref{sec:uniform} proves the bound for $d\ge12$, and Section~\ref{sec:barrier} establishes the barrier.
+Throughout, $K=\binom nd$. Section~\ref{sec:bang} sets up Bang's sign argument and the tilt budget, Section~\ref{sec:alld}
+proves Main Theorem~(b), Section~\ref{sec:uniform} proves Main Theorem~(c), and Section~\ref{sec:barrier} establishes the
+barrier.
 
 \subsection{Bang's sign argument and the tilt budget}\label{sec:bang}
 
@@ -777,7 +787,7 @@ $\psi_H$, $\kappa_H$, $t_p$ and $m_0$ from Section~\ref{sec:bang}. Replacing $v$
 Lemma~\ref{lem:heights} with $\xi=\eta_0$, $Q_P=\sum_{p\in P}(t_p-m_0)^2\le4\eta_0n/(1+\eta_0)$.
 
 \emph{A cylinder near the pole.} Take $s_0=\frac14$, $c_0=\frac{\sqrt{15}}4$, $r_1=\frac6{25}$, $w_0=\frac2{25}$,
-$h_0=\frac{89}{100}$ (so $(h_0+w_0)^2+r_1^2=0.9985\le1$) and $Z=Z(h_0,w_0,r_1)$. As $K\eps\le1+\eta_0$,
+$h_0=\frac{89}{100}$ (Table~\ref{tab:params}; so $(h_0+w_0)^2+r_1^2=0.9985\le1$) and $Z=Z(h_0,w_0,r_1)$. As $K\eps\le1+\eta_0$,
 \eqref{eq:cyl-count} gives $1\le f_B\eta_0+2(1+\eta_0)N_Z/(Kw_0c_0)$. We check below that
 $t_*=c_0h_0-s_0(1+r_1)-\eps\ge t_{\min}:=0.2177$. A point with $t_p\ge t_*$ has $t_p-m_0\ge t_{\min}$, as $m_0\le0$; so,
 by \eqref{eq:cyl-points}, $N_Z\le\binom{n_+}d$ with $n_+=|P_+|$, $P_+=\{p\in P:t_p-m_0\ge t_{\min}\}$, and, by
@@ -788,7 +798,7 @@ $q\le1$ and $d\ge2$; the left side is $0$ if $n_+<d$), and $q^2<\gamma_0$: a con
 for every $n$-point $P\subset\ball^d$, and the claim follows by taking the infimum.
 
 We now check the numbers by hand in exact rational arithmetic (they are confirmed by
-\nolinkurl{certificates/uniform_bang/check_alld.py}, Section~\ref{sec:comp}). With
+\href{https://github.com/michael-werman/planks/blob/main/certificates/uniform_bang/check_alld.py}{\nolinkurl{certificates/uniform_bang/check_alld.py}}, Section~\ref{sec:comp}). With
 $\frac{968}{1000}<c_0<\frac{9683}{10000}$ (as $(\frac{968}{1000})^2<\frac{15}{16}<(\frac{9683}{10000})^2$) and
 $\eps\le\frac{801}{2400}$, we have $t_*\ge\frac{968}{1000}\cdot\frac{89}{100}-\frac{31}{100}-\frac{801}{2400}=\frac{21777}{100000}>t_{\min}$;
 $f_B<1/(\frac6{100}\cdot\frac{317}{10000})=\frac{500000}{951}$, so $f_B\eta_0<\frac{625}{951}$ and
@@ -814,7 +824,7 @@ $n^d\lambda_d(n)\ge\frac{51}{50}\,d!$ for all $n>d$.
 Let $d\ge12$ and $\eta_0=1/50$, let $P\subset\ball^d$ be an $n$-point set with $\eps=\rho(P)$ and
 $K=\binom nd\ge d+1\ge13$, and suppose $K\eps\le1+\eta_0$; then $\eps\le(1+\eta_0)/13<1$. Take $v$, $\psi_H$, $\kappa_H$,
 $t(x)$ and $x_\perp$ from Section~\ref{sec:bang}, and put $h_0=\frac9{10}$, $w_0=\frac1{100}$, $r_1=\frac25$,
-$s_0=\frac12$, so $c_0=\frac{\sqrt3}2$. Let $Z=Z(h_0,w_0,r_1)$. As $\eps\le(1+\eta_0)/13<c_0h_0-s_0(1+r_1)$, we have $t_*>0$, so \eqref{eq:cyl-count} and
+$s_0=\frac12$, so $c_0=\frac{\sqrt3}2$ (Table~\ref{tab:params}). Let $Z=Z(h_0,w_0,r_1)$. As $\eps\le(1+\eta_0)/13<c_0h_0-s_0(1+r_1)$, we have $t_*>0$, so \eqref{eq:cyl-count} and
 \eqref{eq:cyl-points}, for $Z$ and for $-Z$, give $1\le f_B\eta_0+2(1+\eta_0)\binom{n_\pm}d/(Kw_0c_0)$, where
 $n_+=|\{p\in P:t(p)>0\}|$ and $n_-=|\{p\in P:t(p)<0\}|$. Hence $\binom{n_\pm}d\ge\gamma_0K$ with
 $\gamma_0=w_0c_0(1-\eta_0f_B)/(2(1+\eta_0))$. As $n_++n_-\le n$ and
@@ -825,7 +835,7 @@ We check the numbers by hand in exact rational arithmetic, using
 $433/500\le c_0\le8661/10000$, as $(433/500)^2<3/4<(8661/10000)^2$: $(h_0+w_0)^2+r_1^2=0.9881\le1$;
 $c_0h_0-s_0(1+r_1)\ge397/5000>51/650=(1+\eta_0)/13$; $f_B=5/(1-c_0)\le50000/1339$, so $\eta_0f_B\le1000/1339<1$; and
 $\gamma_0\ge\frac{433}{50000}\cdot\frac{339}{1339}\cdot\frac{25}{51}=\frac{48929}{45526000}>2^{-12}$. These numbers are
-confirmed by \nolinkurl{certificates/uniform_bang/check_uniform_bang.py} (Section~\ref{sec:comp}).
+confirmed by \href{https://github.com/michael-werman/planks/blob/main/certificates/uniform_bang/check_uniform_bang.py}{\nolinkurl{certificates/uniform_bang/check_uniform_bang.py}} (Section~\ref{sec:comp}).
 \end{proof}
 
 The best constant is open (Open problem~\ref{op:dim}).
@@ -1232,7 +1242,7 @@ add up to at least $\omega_{d-m}$), which restates a problem of Bezdek (Problem~
 of~\cite{Bezdek}; cited as Problem~3.5 in~\cite{AKP}) on $k$-codimensional cylinders, $1<k<d-1$, covering an ellipsoid.
 
 For $j=d-1$, Theorem~\ref{thm:flats}(b) is much weaker than the Construction Theorem: $U_{d,d-1}=(2d)^d$, compared with
-$\pi/(2\sigma_d)\le\frac\pi2(d+1)^{d-1}$ (Corollary~\ref{cor:main}). Part (c) transfers the Construction Theorem to
+$\pi/(2\sigma_d)\le\frac\pi2(d+1)^{d-1}$ (Corollary~\ref{cor:main}). Theorem~\ref{thm:flats}(c) transfers the Construction Theorem to
 $\Omega$; only its lower bound uses convexity.
 
 \begin{proof}[Proof of Theorem~\ref{thm:flats}(c)]
@@ -1287,7 +1297,7 @@ general lower bounds give only $(1+\frac1{800})/(d+1)$, and $(1+\frac1{50})/(d+1
 floating-point search (Section~\ref{sec:comp}), which did not reach $\sin(\pi/8)$, found near-extremal simplices of a single type (in the plane
 there are at least three regimes): four points near a line through the centre, whose facet planes nearly contain that
 line and have normals with gaps $45^\circ\pm1.5^\circ$ around it. Near the degenerate limits of these simplices, a floating-point expansion in the size $r$ of the
-perturbation (not refereed; \nolinkurl{experiments/simplex_d3/}) suggests $\rho\ge\sin(\pi/8)+c\,r$ with $c>0$ for every
+perturbation (not refereed; \href{https://github.com/michael-werman/planks/tree/main/experiments/simplex_d3}{\nolinkurl{experiments/simplex_d3/}}) suggests $\rho\ge\sin(\pi/8)+c\,r$ with $c>0$ for every
 perturbation: the first-order coefficient could vanish only if the four facet planes of a tetrahedron were concurrent.
 The expansion is not uniform near further degenerations (three vertices merging, or all vertices tending to the
 centre), so this is local evidence only; it says nothing about simplices whose facet planes stay away from the centre. The planar proof uses the cyclic order of the side lines and the one-dimensional Helly theorem,
@@ -1302,24 +1312,24 @@ flats.
 \begin{sloppypar}
 No proof depends on a computer: all proofs, including their numerical steps, are done by hand. The following
 scripts use exact rational arithmetic and only confirm the arithmetic of hand proofs:
-\nolinkurl{certificates/uniform_bang/check_alld.py},
-\nolinkurl{certificates/uniform_bang/check_uniform_bang.py} and
-\nolinkurl{certificates/blowup_bases/check_seed56.py}, for Propositions~\ref{prop:alld} and~\ref{prop:uniform} and Lemma~\ref{lem:B-seed}. Paths are relative to the root of
+\href{https://github.com/michael-werman/planks/blob/main/certificates/uniform_bang/check_alld.py}{\nolinkurl{certificates/uniform_bang/check_alld.py}},
+\href{https://github.com/michael-werman/planks/blob/main/certificates/uniform_bang/check_uniform_bang.py}{\nolinkurl{certificates/uniform_bang/check_uniform_bang.py}} and
+\href{https://github.com/michael-werman/planks/blob/main/certificates/blowup_bases/check_seed56.py}{\nolinkurl{certificates/blowup_bases/check_seed56.py}}, for Propositions~\ref{prop:alld} and~\ref{prop:uniform} and Lemma~\ref{lem:B-seed}. Paths are relative to the root of
 the repository \url{https://github.com/michael-werman/planks}; programs and logs (command, parameters, Python version,
-base commit, script SHA-256, runtime, exit status) are in \nolinkurl{certificates/}, and floating-point experiments are in
-\nolinkurl{experiments/}.
+base commit, script SHA-256, runtime, exit status) are in \href{https://github.com/michael-werman/planks/tree/main/certificates}{\nolinkurl{certificates/}}, and floating-point experiments are in
+\href{https://github.com/michael-werman/planks/tree/main/experiments}{\nolinkurl{experiments/}}.
 \end{sloppypar}
 
 \emph{Three points.} An independent exact-arithmetic check of Proposition~\ref{prop:three} away from the equality
-cases, not used in the proof, is in \nolinkurl{certificates/lambda2_three/} and
-\nolinkurl{certificates/lambda2_three_independent/}.
+cases, not used in the proof, is in \href{https://github.com/michael-werman/planks/tree/main/certificates/lambda2_three}{\nolinkurl{certificates/lambda2_three/}} and
+\href{https://github.com/michael-werman/planks/tree/main/certificates/lambda2_three_independent}{\nolinkurl{certificates/lambda2_three_independent/}}.
 
 \emph{Simplices (floating point; evidence only).} For Conjecture~\ref{conj:simplex} with $d=3,4$ we computed $\rho$ of a
 simplex in floating point, by enumerating the Karush--Kuhn--Tucker candidates (interior points equidistant from
 all $d+1$ facet hyperplanes, and, for each active subset $A$ of at most $d$ hyperplanes, the points of the sphere
 equidistant from the hyperplanes in $A$ at which $x$ lies in the span of their normals), and minimised it by differential
 evolution followed by Nelder--Mead ($64$ runs for $d=3$, $40$ for $d=4$, and $4$ for $d=2$ as a test;
-\nolinkurl{experiments/simplex_d3/}, with logs). For $d=2$ every run found $\frac12$. For $d=3$ the best value is $0.38307$,
+\href{https://github.com/michael-werman/planks/tree/main/experiments/simplex_d3}{\nolinkurl{experiments/simplex_d3/}}, with logs). For $d=2$ every run found $\frac12$. For $d=3$ the best value is $0.38307$,
 compared with $\sin(\pi/8)=0.38268\ldots$ (ratio $1.0010$), and for $d=4$ it is $0.31170$, compared with $\sin(\pi/10)=0.30902\ldots$
 (ratio $1.0087$); nothing below the conjectured values was found. In both cases, the best simplices have all their vertices
 within $0.08$ of a line (for $d=3$) or a $2$-plane (for $d=4$) through the centre, as in Corollary~\ref{cor:simplex}; for $d=3$ the next-best
