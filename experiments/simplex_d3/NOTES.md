@@ -141,3 +141,135 @@ using sum g_j = pi: max_j (sin(g_j/2) + r|w_j|) >= sin(pi/8) + (r/4) sum_j |w_j|
 inequality min over (g, alpha) of sum_j |w_j| >= c |e0|_2 near the curve (a quantitative non-concurrency of the facet
 planes of Q; one-parameter in psi, LP in (g, alpha), suitable for exact arithmetic); (4) separate arguments for the
 regimes psi -> 0 and lambda -> 0, where K is not uniform.
+
+## Pairwise relaxation (2026-12-03; FLOATING POINT; derivation by hand, NOT refereed)
+`relaxed.py` (started 2026-12-03T10:08:55Z at commit d7b125b; `python3 relaxed.py search 0 32 4 400`, 1494 s,
+`log_relaxed_seeds0-31.txt`, `results_relaxed_seeds0-31.json`; self-test `python3 relaxed.py selftest`).
+
+Relaxation. Facet planes {<x,u_i> = m_i}, theta_i = arccos m_i. Any two facets of a tetrahedron share a vertex V,
+|V| <= 1, and arccos<V,.> is 1-Lipschitz on S^2, so for all i != j, with A_ij = angle(u_i,u_j),
+  (P)  |theta_i - theta_j| <= A_ij  and  |theta_i + theta_j - pi| <= pi - A_ij
+(for d = 2 these are the constraints (V) of Proposition prop:three). Forget the tetrahedron and minimise
+F = max_{x in S^2 (or B^3)} min_i |<x,u_i> - m_i| over all (u, theta) satisfying (P).
+- Self-test: agrees exactly with rho_fast.rho (ball and sphere) on 300 random tetrahedra; actual tetrahedra never violate
+  (P); central pencil (4 planes through a line, normals 45 deg apart) gives sin(pi/8) exactly.
+- (P) does real work: without it, four planes with regular-tetrahedron normals at offset 2/3 (slabs = caps) give
+  F = 1/3 < sin(pi/8); they violate (P).
+- Search (differential evolution + Nelder-Mead, penalty 5 * violation, final points projected exactly onto (P) by
+  scaling theta - pi/2; the projection was never needed, lam = 1 in all runs): 32 runs on the sphere, 32 on the ball.
+  **Best 0.3826896 (sphere and ball), ratio 1.0000; nothing below sin(pi/8).** Every run ended at or near the central
+  pencil: offsets |m_i| <= 0.04, pairwise angles {45, 90, 135} (coplanar normals 45 deg apart); the value grows with
+  the offsets (|m| ~ 0.005 -> +0.0015, |m| ~ 0.025 -> +0.006). No other local minimum was found.
+
+Consequences.
+- Numerically, the relaxed statement holds and is sharp, and its minimum is ATTAINED (by the central pencil, which
+  satisfies (P)), unlike for tetrahedra, where sin(pi/8) is only approached by degenerating simplices. So a proof of
+  Conjecture 2 for d = 3 may go through the relaxed statement and never see the degeneration:
+  (R) if four planes satisfy (P), some point of S^2 is at distance >= sin(pi/8) from all of them.
+- (R) at m = 0 is the covering of S^2 by four equal central zones; (R) says that off-centre zones under (P) do not help.
+  The data suggest (R) is stable: F >= sin(pi/8) + c max|m_i| near the pencil (to be checked).
+
+### Stability profile of the relaxation (2026-12-03; FLOATING POINT)
+`python3 relaxed.py profile 6 4 300 0.002 0.005 0.01 0.02 0.05 0.1 0.2 0.3 0.5 0.7 0.9` (started 10:5xZ, 869 s,
+`log_relaxed_profile.txt`, `results_relaxed_profile.json`): g(delta) = inf F over (P) with m_1 >= delta (some plane at
+distance >= delta from the centre), sphere only, 6 runs per delta; `python3 polish_family2.py` polishes family 2.
+
+First-order prediction (by hand, not refereed). At the central pencil the maximisers are the 8 equator midpoints; offsets
+delta mu_i change the value at the midpoint between consecutive planes a, b by +-(mu_b - mu_a)/2 (sign flips at the
+antipodal midpoint; mu_4 + mu_1 at the wrap); in-plane rotations shift the gaps (changes summing to 0), which can only
+average the four pair terms; tilts are second order. So the coefficient is mean_j |w_j|, w = (mu2-mu1, mu3-mu2, mu4-mu3,
+mu4+mu1)/2, and the cycle mu_1 -> ... -> mu_4 -> -mu_1 gives mean_j |w_j| >= max|mu|/4: g(delta) = s + delta/4 + O(delta^2).
+
+| delta | best F (family 1) | (F - s)/max|m| |
+|-------|-------------------|----------------|
+| 0.002 | 0.3831829 | 0.2497 |
+| 0.005 | 0.3839298 | 0.2493 |
+| 0.01  | 0.3851660 | 0.2480 |
+| 0.02  | 0.3876207 | 0.2469 |
+| 0.05  | 0.3946585 | 0.2395 |
+| 0.1   | 0.4055269 | 0.2283 |
+| 0.2   | 0.4229409 | 0.2013 |
+| 0.3   | 0.4342729 | 0.1720 |
+
+- Family 1 (near the central pencil): the coefficient 1/4 is confirmed (0.2497 at delta = 0.002), with a concave
+  correction; F - s >= 0.2 max|m| up to max|m| = 0.2.
+- Family 2 (a second local minimum): F = 0.40000 at offsets (3/5, -3/5, -1/5, -1/5) up to labels and signs (polish:
+  0.4000033, m = 0.599998, 0.199995), with one constraint of (P) active for every pair (all shared "vertices" on the
+  sphere?); pairwise angles 25.33, 48.41, 73.74, 106.26, 131.59, 154.67, 156.93 deg (cos 73.74 = 0.2800). The exact
+  value 2/5 is suggested, not established. It is found from delta = 0.3 (1 run) and delta = 0.5 (5 of 6 runs), so the
+  delta = 0.2, 0.3 rows are not the infimum: the true g(delta) is min(family 1, 0.4000) for delta <= 0.6. Relative to
+  tetrahedra it looks like the relaxation of the boundary family (offsets ~0.19 and ~0.59, value -> 0.4025).
+- delta = 0.7: 0.4251; delta = 0.9: 0.4753 (one plane nearly tangent, the other three central at 120 deg).
+
+So, numerically: F >= s + min(0.2 max|m|, 0.0173) whenever max|m| <= 0.6, and F >= 0.425 beyond (sparse). A proof of (R)
+would split into |m| <= delta_0 (first-order argument above, with an explicit O(delta^2) bound; the margin is ~delta/4)
+and |m| >= delta_0 (margin >= ~0.0173, the family-2 value, i.e. 4.5%; certifiable by branch and bound if no hand proof).
+
+## Global replacement for Step 2 of the window lemma (2026-12-03; FLOATING POINT; no proof)
+Goal: replace Step 2 of `local_lemma.md` (which needs the pencil frame) by something valid for all configurations.
+Step 1 (inequality (W)) already holds for every labeling (cyclic order + signs of the 8 cap centres).
+
+1. Window rules (`global_window.py`; random 3000 + 3000 configurations, M = 0 and 0.15; DE adversarial, short runs,
+   logs `log_global_window_*.txt`). A = shortest antipodal tour, window argmax Phi_j: FAILS (one random central
+   configuration, margin -0.008 while F - s > 0). B = shortest tour, best window among Phi_j >= 0: equal to the truth F - s
+   in every test (but as a statement it is equivalent to F >= s, so it is not a proof route by itself). Central case
+   reformulation: a window has a common point iff its 4 centres (4 consecutive tour points) lie in a cap of radius 3 pi/8.
+2. Triple route (`triple_route.py`, `triple_adversarial*.py`, logs `log_triple_adversarial*.txt`): solve for 3 planes,
+   then move toward the 4th cap; E = min_T [R_T + d_j(x_T)] <= 0 certifies. Holds at the pencil (E = 0) and in all
+   random/near-pencil tests, but FAILS far from the pencil (E up to 0.058 at M = 0, 0.043 at M = 0.15), where the truth has
+   large margin (F - s = 0.11-0.17). Not a global route.
+3. Generalised Step 2 (G2') (`g2prime.py`): for window k and mid in {k+1, k+2}, some a, b >= 0 with
+   a t_k + b t_{k+3} - |c_mid - a c_k - b c_{k+3}| >= t_mid (then every point of K_k cap K_{k+3} is in K_mid). If some
+   labeling satisfies (G2') in all 8 windows, Step 1 + (G2') prove the configuration (M <= s tan(pi/8)). (G2') is
+   checkable per configuration and robust (it is a strict inequality away from boundary cases), so it is suitable for a
+   certificate over cells. Where it fails, the true margin is large in every test:
+   - one-parameter scans from the pencil: one tilted normal: (G2') holds to t ~ 0.47 (F - s = 0.045 there); alternate
+     tilts: to t ~ 0.2 (F - s = 0.041); squeezing one gap: holds to t = 0.6 at least; tilt + offset 0.1: to t ~ 0.35
+     (F - s = 0.077);
+   - random perturbations of the pencil (size 0.05, 0.15, 0.3; |m| <= 0.1; 60 each): where (G2') fails, F - s >= 0.10.
+   So the hard (equality) region is covered by Step 1 + (G2'), and the rest has margin >= ~0.04 (one-parameter scans; no
+   adversarial search yet, as slack() is slow, ~0.7 s per configuration).
+
+Proof architecture suggested (not done): (a) Step 1 for all labelings [proved for M <= s tan(pi/8); (W) itself extends
+to larger M with a sharper bound on sum e(m_i)]; (b) (G2') verified in exact arithmetic over cells near the pencil;
+(c) the rest (margin >= ~0.04, and the large-offset regime with margin >= ~0.017 under (P)) by an exact branch and
+bound with explicit witness points.
+
+### Adversarial search outside the (G2') region (2026-12-03; FLOATING POINT)
+`g2fast.py`: closed-form (G2') slack, vectorised over 48 labelings x 8 windows x 2 middle caps; agrees with
+`g2prime.slack` to 1.8e-15 on 80 configurations (`python3 g2fast.py check 80`), 0.8 ms vs 1 s per configuration.
+`g2_adversarial.py` (started 12:11Z, 14 min; `log_g2_adversarial.txt`, `g2adv_M*_s*.json`): minimise F - s subject to
+(G2') failing for every labeling (penalty 10 max(0, slack + 1e-4)), |m_i| <= Mmax, Mmax in {0, 0.08, 0.1585}; 4 DE runs
+(popsize 20, maxiter 250) + 2 Nelder-Mead runs from the scan boundary points per Mmax, each polished by Nelder-Mead.
+- **Smallest margin found: F - s = 0.02843 (7.4% of s), at zero offsets**, found by all six Mmax = 0 runs (same
+  configuration): four lines, four consecutive angles 48.55 deg, the opposite pairs at 90.0 and 82.9 deg (a pencil
+  folded by alternating tilts). Offsets only increase it: best 0.02851 (Mmax = 0.08), 0.02880 (Mmax = 0.1585).
+- It sits on the (G2') boundary (slack -1e-4), not at a local minimum of F: a stronger Step 2 would raise it.
+So: Step 1 + (G2') cover everything with F - s < 0.0284 (for M <= s tan(pi/8)); everything else has margin >= 0.0284.
+
+Feasibility of an exact branch and bound for the rest (rough): F changes by at most max_i (|du_i| + |dm_i|) under a
+perturbation, so a cell of half-width h needs margin >~ 1.5 h; with margin 0.028, h ~ 0.019. The parameter space is 9-dim
+(normals modulo rotations: 5; offsets: 4); a uniform grid would need ~1e14 cells, and even an adaptive grid concentrated
+near the codimension-1 (G2') boundary looks like >= 1e8 cells. Not feasible as is; the remaining region must first be
+shrunk analytically (stronger Step 2, e.g. using the excess in Phi_j, or a second lemma around the folded pencil).
+
+### Option 1: weaker Step 2 conditions (2026-12-03; FLOATING POINT)
+`g3.py` (scans: `python3 g3.py scans`; adversarial 12:29Z, 13 min, `log_g3_adversarial.txt`, `g3adv_*.json`).
+Per window k (end caps k, k+3; D = d(c_k, c_{k+3}); r = arccos t): the arc J_k = {gamma(t): max(0, D - r_{k+3}) <= t <=
+min(r_k, D)} of the geodesic c_k -> c_{k+3} lies in both end caps and is nonempty iff Phi_k >= 0. Each of the following,
+holding in all 8 windows of some labeling, finishes the proof together with Step 1 (M <= s tan(pi/8)):
+  V2: J_k lies in both middle caps (closed form: min of A cos t + B sin t - t_mid over an interval);
+  V3: the midpoint of J_k lies in both middle caps (windows with Phi_k >= 0 only);  V3 slack >= V2 slack.
+  (V1 = (G2'): the whole lens; V4 = the window has a common point at all: the ceiling of "Step 1 + any Step 2".)
+Scans: the worst (G2')-failing configuration (F - s = 0.028) has V2 slack +0.26; one tilted normal: V2 holds to t = 0.8
+(F - s = 0.12); alternate tilts: V2 fails at t ~ 0.35 (F - s ~ 0.10).
+Adversarial minimum of F - s where the condition fails for every labeling (4 runs per variant and Mmax):
+| variant | Mmax = 0      | Mmax = 0.1585 |
+|---------|---------------|---------------|
+| V1      | 0.0284        | 0.0288        |
+| V2      | 0.0572        | 0.0490        |
+| V3      | 0.0608        | 0.0542        |
+Worst V2 configurations: zero offsets: lines at 52.2 deg (four consecutive), 90 and 75.6 deg (a folded pencil again);
+with offsets ~0.156 the minimum drops to 0.049. So the leftover margin roughly doubles (0.028 -> 0.049 with V2,
+0.054 with V3). Cell half-width for a certificate ~ margin/1.5 ~ 0.033 (V2) instead of 0.019: about (1.7)^8 ~ 70 times
+fewer cells near a codimension-1 boundary; still large (rough estimate >= 1e6-1e7 adaptive cells).
