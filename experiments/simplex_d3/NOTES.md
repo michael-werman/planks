@@ -273,3 +273,42 @@ Worst V2 configurations: zero offsets: lines at 52.2 deg (four consecutive), 90 
 with offsets ~0.156 the minimum drops to 0.049. So the leftover margin roughly doubles (0.028 -> 0.049 with V2,
 0.054 with V3). Cell half-width for a certificate ~ margin/1.5 ~ 0.033 (V2) instead of 0.019: about (1.7)^8 ~ 70 times
 fewer cells near a codimension-1 boundary; still large (rough estimate >= 1e6-1e7 adaptive cells).
+
+## Helly reduction and face selection (FLOATING POINT; started 2026-12-03T13:35Z at commit 37a99d3)
+
+Helly reduction (not refereed): caps K_i = {<x,c_i> >= t_i}, i = 1..4, all t_i > 0, centres not positively
+dependent: common point iff every three caps meet (Helly in R^3 for the unit ball and the four half-spaces + Farkas).
+Without the hemisphere condition it fails (regular tetrahedron, radius 85 deg). The 2 excluded sign patterns are the
+2 empty faces of the arrangement. `helly_check.py 2000 0.38 0` and `2000 0.1 1`: 64000 sign patterns, Helly test
+and direct 4-cap margin agree in all.
+
+Which face (sign pattern) to pick? `helly_rules.py` (log_helly_screen.txt, log_helly_adv.txt). Rules: R1 max sum of
+the four triple margins; R2 max min pair margin; R3 max sum of pair margins; R4 max min triple margin (Helly oracle,
+= truth); R5 face of the centre (eps_i = -sign m_i).
+- Random (P)-feasible: R2 fails (worst -0.029 at M <= 0.6, -0.009 at M = 0), R5 fails ~40-70%; R1, R3 never fail.
+- Best face has all t_i > 0 in only 48% of configs at M <= 0.6 (clipping needed). In the best face min tau = wm
+  (median ratio 1.000): one triple is always binding; which one varies.
+- Adversarial (DE, maxiter 150, 2 seeds each, M = 0 and M <= 0.6 with (P) by projection):
+  R3 FAILS (picked face margin -0.0269, -0.0449 at M <= 0.6; +0.006, +0.011 at M = 0).
+  R1 not broken: 0.0192, 0.0145 (M = 0), 0.0102, 0.0099 (M <= 0.6), while F - s there is 0.02-0.22, i.e. R1 picks a
+  face far from the best one with margin ~0.01. Short searches; R1 is fragile, not established.
+- t <= 0 extension. `helly_neg.py` (log_helly_neg.txt): DE search for a counterexample with 1, 2, 3 caps t < 0,
+  centres in an open hemisphere, 4 seeds each, maxiter 300: none (sup of the violation measure = 0^-). A new proof
+  (KKT on the ball + conic Caratheodory) with no sign condition on t was refereed CORRECT; see local_lemma.md.
+- R1 long search (log_helly_adv_R1long.txt; started 13:58Z, 48 min; DE maxiter 1000, seeds 2-5, M <= 0.6 with (P)):
+  R1 FAILS in all 4 seeds (picked face margin -0.014, -0.024, -0.044, -0.032 while F - s = 0.21-0.24). In every
+  failure R1 picks the centre face eps_i = -sign(m_i) (= R5): its caps with t = s - |m_i| <= 0 are large and inflate
+  the triple-margin sum. No tested rule (R1, R2, R3, R5) survives; only R4 (= truth) does.
+- Structure of the failures (`helly_structure.py`, log_helly_structure.txt, log_tadv.txt). (P) is a loose relaxation:
+  the tetrahedron bounded by the four planes may have vertices far outside B^3 (random (P): median max |vertex| 2.0,
+  max 600; R1/R3 failures: median 12). For GENUINE tetrahedra (vertices in B^3): random 3000 - R1, R3 never fail;
+  best face is beyond an edge (k=2) ~60%, beyond a facet (k=1) ~40%, never beyond a vertex when vertices are on S^2;
+  edge rules (largest dihedral / farthest / nearest edge) fail. Adversarial over genuine tetrahedra (started
+  16:57Z, 18 min, DE maxiter 300, seeds 0-1): R1 min picked margin 0.073, 0.067; R3 0.013, 0.023; max-dihedral edge
+  rule fails (-0.383). These searches did not approach the near-central pencil limit (F - s >= 0.23 at their optima).
+- Geometric rules from the vertices (`helly_geom.py 1000 3`, log_helly_geom.txt; genuine tetrahedra, 1000 each with
+  vertices on S^2 / in B^3 / small near-central): take the face containing a point x0 chosen from the vertices.
+  G1 largest empty cap of the vertex directions, G2 farthest from the tetrahedron, G3 antipode of the centroid,
+  G4 farthest from the vertices, G5 farthest from the six edge lines. ALL FAIL already on random samples
+  (failure rates 0.6-20%, worst margins -0.21 to -0.37, i.e. the picked face is thin). Best: G5 (6-15 failures/1000).
+  Points from a 4000-point grid; a few failures could be grid effects at face boundaries, not -0.3 margins.

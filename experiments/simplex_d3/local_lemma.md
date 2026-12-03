@@ -115,3 +115,87 @@ over the m_i, which is attained when all |m_i| = M, is negative. The value of M_
 Referee (2026-12-03, statement + proof + definitions only): correct; cosmetic fixes applied (range-free derivative
 formulas for delta and e stated in the addendum; wording of the remark on the root). Independent checks: mpmath 60
 digits, sympy, interval arithmetic, sign scan of h' on 20000 points, and a floating-point test of (W) (min slack +0.0042).
+
+---
+
+## Helly reduction (refereed 2026-12-03: CORRECT; cosmetic fixes 1-4 and the note of item 5 applied)
+
+Definitions: S^2 unit sphere, B closed unit ball in R^3; K(c,t) = {x in S^2 : <x,c> >= t} for a unit vector c;
+c_1..c_k are *positively dependent* if sum lambda_i c_i = 0 for some lambda >= 0, lambda != 0.
+Gordan's alternative: for a matrix A exactly one holds: Az > 0 for some z, or A^T y = 0 for some y >= 0, y != 0.
+
+**Lemma (Helly reduction).** Let c_1..c_4 be unit vectors in R^3, t_1..t_4 > 0, K_i = K(c_i, t_i), and suppose
+c_1..c_4 are not positively dependent. Then K_1 ∩ ... ∩ K_4 != ∅ iff ∩_{j != i} K_j != ∅ for every i.
+
+*Proof.* "Only if" is clear. Let H_i = {x : <x,c_i> >= t_i}. By Helly's theorem in R^3 it suffices that every four
+of the five convex sets B, H_1..H_4 meet. (a) {B} ∪ {H_j : j != i}: a point of ∩_{j != i} K_j lies in S^2 ⊂ B and in
+each H_j. (b) {H_1..H_4}: by Gordan (A with rows c_i) there is z with <z,c_i> > 0 for all i, and N z with
+N >= max_i t_i / <z,c_i> lies in all H_i. So some x lies in B ∩ H_1 ∩ ... ∩ H_4; <x,c_1> >= t_1 > 0 gives x != 0, and
+|x| <= 1. Then y = x/|x| in S^2 has <y,c_i> = <x,c_i>/|x| >= t_i/|x| >= t_i. ∎
+
+*The hypothesis cannot be dropped.* c_i the vertices of a regular tetrahedron (sum 0, pairwise products -1/3),
+t_i = cos 85°: every three caps meet (-c_l is at angle arccos(1/3) ≈ 70.5° from the other three), all four do not
+(sum <x,c_i> = 0). This is the excluded case of the Corollary (m = 0, eps = sign(a), a = (1,1,1,1)).
+
+**Remark.** Let u_1..u_4 in R^3 with every three linearly independent. The kernel of [u_1..u_4] is spanned by some a
+with all a_i != 0, and eps_1 u_1, .., eps_4 u_4 (eps in {+-1}^4) are positively dependent iff eps = ±sign(a).
+*Proof.* Rank 3, so the kernel is one-dimensional; a_i = 0 would make the other three dependent. If lambda >= 0,
+lambda != 0, sum lambda_i eps_i u_i = 0, then lambda_i eps_i = kappa a_i with kappa != 0, so all lambda_i > 0 and
+eps = sign(kappa) sign(a). Conversely, if eps = sigma sign(a), sigma = ±1, then lambda_i = |a_i| works:
+sum |a_i| eps_i u_i = sigma sum a_i u_i = 0. ∎ By Gordan, the two patterns ±sign(a) (distinct, as all a_i != 0) are
+exactly those realised by no open region {x : eps_i <x,u_i> > 0 for all i}; the other 14 are the 14 regions of
+the arrangement of the four central planes.
+
+**Corollary (four planes).** Planes P_i = {<x,u_i> = m_i}, |u_i| = 1, every three u_i linearly independent; s > 0.
+(i) If eps != ±sign(a) and s + eps_i m_i > 0 for all i: some x in S^2 has eps_i(<x,u_i> - m_i) >= s for all four i
+iff for each i some x_i in S^2 does so for the three j != i. (Lemma with c_i = eps_i u_i, t_i = s + eps_i m_i.)
+(ii) If eps = ±sign(a) and all s + eps_i m_i > 0, no such x exists (take lambda > 0 from the Remark:
+sum lambda_i <x,c_i> = 0, so some <x,c_i> <= 0 < t_i).
+Since dist(x, P_i) = |<x,u_i> - m_i|, (R) holds iff for some eps the four caps K(eps_i u_i, s + eps_i m_i) meet.
+
+*Not covered by this proof* (referee, item 6): sign patterns with some s + eps_i m_i <= 0. Superseded: the Lemma
+below (refereed) has no sign condition on t, so Corollary (i) holds without "s + eps_i m_i > 0".
+
+---
+
+## Helly reduction for caps, any t (refereed 2026-12-03: CORRECT; fixes 1-6 applied)
+
+Definitions as above; t_i are arbitrary reals (K(c,t) = ∅ if t > 1, = S^2 if t <= -1).
+
+**Lemma.** Let c_1..c_4 be unit vectors in R^3, not positively dependent, and t_1..t_4 real. If for every i the
+three caps K(c_j,t_j), j != i, have a common point, then the four caps have a common point.
+*Stronger form (referee, item 6).* If the four caps do not meet, then some subfamily indexed by A', |A'| <= 3, with
+linearly independent centres, does not meet.
+
+*Proof.* Let phi(x) = min_i (<x,c_i> - t_i) (concave, continuous) and x^ a maximiser of phi over the unit ball B,
+v = phi(x^), A = {i : <x^,c_i> - t_i = v} != ∅.
+Step 1 (optimality, normal-cone form; only necessity is used). Since -phi is finite and continuous on R^3, x^
+maximises phi on B only if some g in the superdifferential of phi at x^, which is conv{c_i : i in A}, lies in the
+normal cone N_B(x^) (= {mu x^ : mu >= 0} if |x^| = 1, {0} if |x^| < 1). [Sum rule for subdifferentials and the
+max rule for a minimum of affine functions: TODO verify ref, e.g. Rockafellar, Convex Analysis, Thm 23.8, 27.4.]
+So sum_{A} lambda_i c_i = mu x^ with lambda_i >= 0, sum lambda_i = 1, mu >= 0. If mu = 0, extending lambda by zeros
+makes c_1..c_4 positively dependent, a contradiction. So mu > 0, |x^| = 1 (an interior maximiser is impossible),
+and x^ lies in the cone generated by {c_i : i in A}.
+Step 2. If v >= 0, x^ in S^2 lies in every cap. Suppose v < 0.
+Step 3 (conic Caratheodory). x^ = sum_{i in A'} kappa_i c_i with A' ⊆ A, {c_i : i in A'} linearly independent,
+|A'| <= 3, kappa_i > 0; A' != ∅ since x^ != 0. As |A'| <= 3 < 4, A' lies in a triple T; let y in S^2 satisfy
+<y,c_i> >= t_i for i in T.
+Step 4. Every i in A' is active, so 1 = <x^,x^> = sum_{A'} kappa_i (t_i + v). Hence
+<y,x^> = sum_{A'} kappa_i <y,c_i> >= sum kappa_i t_i = 1 - v sum kappa_i > 1, contradicting |<y,x^>| <= 1. ∎
+(Only the caps indexed by A' were used, which gives the stronger form.)
+
+Remarks (referee).
+(a) The sign of t_i is not used. If all t_i <= 0 the conclusion is trivial: by Gordan some u has <u,c_i> > 0 for all
+    i, and u/|u| lies in every cap. The new content is mixed signs (and a shorter proof for all t_i > 0).
+(b) In S^{d-1} ⊂ R^d: caps K(c_i,t_i), i = 1..n, n >= d, centres not positively dependent, meet iff every d of them
+    meet (same proof, conic Caratheodory in R^d). For n < d the statement must read "every min(n,d)"; as stated with
+    "every d" it is vacuous and false (n = 1, t_1 = 2). Referee's floating-point test at d = 4, n = 5, 6: no violation.
+    Such a Helly-type statement for caps is probably classical: TODO verify ref.
+(c) The hemisphere hypothesis cannot be dropped: regular-tetrahedron centres (sum 0, products -1/3) and any
+    t in (0, 1/3]: every three caps meet (the triple without i contains -c_i), the four do not (sum <x,c_i> = 0).
+
+Consequence for (R) (with the Remark above): for four planes with every three normals linearly independent, if for
+one of the 14 admissible sign patterns eps (eps != ±sign(a)) every three of the four caps K(eps_i u_i, s + eps_i m_i)
+meet, then some x in S^2 has distance >= s from all four planes. No condition on the offsets. This direction is all
+a proof of (R) needs. The converse holds when the two excluded patterns cannot work, e.g. by Corollary (ii) when
+their t_i are all > 0; with some t_i <= 0 an excluded pattern may meet, and then the converse is not claimed.
