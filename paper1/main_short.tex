@@ -656,9 +656,20 @@ $\gamma=\frac{r-\eta_0/(1-c_0)}{1+\eta_0}$. If $K\eps\le1+\eta_0$ and $t_*>0$, t
 \]
 \end{lemma}
 
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.46\textwidth]{figures/fig7_pole.pdf}
+\caption{Lemma~\ref{lem:pole}, schematically (a planar section, not to scale). Most heights $t_p=\ip pv$ are close to
+their mean $m_0$ (shaded band; Lemma~\ref{lem:heights}). The slabs that meet the ball $D$ at the pole cover it, so
+there are at least $r/\eps$ of them, and by the tilt budget few of them are around steep hyperplanes (dotted). The
+slab of a shallow hyperplane $H$ meets $D$ only if $H$ is high: all its points in the ball, in particular the points
+spanning it, have height at least $t_*$. A shallow hyperplane through points of the band (dash-dotted) misses $D$.}%
+\label{fig:pole}
+\end{figure}
+
 \begin{proof}
-Let $\Sigma_H$ be the closed $\eps$-slab around $H\in\mathcal H_P$, and let $D=\{x:|x-(1-r)v|\le r\}$, a ball contained
-in $\ball^d$. Call $H$ \emph{steep} if $\sin\psi_H>s_0$ and \emph{shallow} otherwise. A steep $H$ has
+See Figure~\ref{fig:pole}. Let $\Sigma_H$ be the closed $\eps$-slab around $H\in\mathcal H_P$, and let
+$D=\{x:|x-(1-r)v|\le r\}$, a ball contained in $\ball^d$. Call $H$ \emph{steep} if $\sin\psi_H>s_0$ and \emph{shallow} otherwise. A steep $H$ has
 $\kappa_H>1-c_0$, so by Lemma~\ref{lem:tilt} there are at most $(K-1/\eps)/(1-c_0)$ steep $H$. The $\Sigma_H$ that meet
 $D$ cover $D$, and the map $x\mapsto(x-(1-r)v)/r$ takes $D$ onto $\ball^d$ and them to slabs of half-width $\eps/r$;
 so, by Lemma~\ref{lem:bang}, at least $r/\eps$ of them meet $D$. Hence the number $N_D$ of shallow $H$ with
@@ -1376,6 +1387,14 @@ $b_J=(\varsigma_{J,1},\dots,\varsigma_{J,d})$, $T=1+\max_{J,k}T_{J,k}$ and $B_T=
 $b_J+B_T$ meets every coset of $\Theta_J\Z^d$, hence every coset of $\ker\chi_J$. So $\chi_J(b_J+B_T)=\Z_M$ and, translating, $\chi_J(B_T)=\Z_M$. That is, with
 $X_j=\{i\,g_j:0\le i<T\}\subset\Z_M$, $X_{j_1}+\dots+X_{j_d}=\Z_M$ for every $J\in\mathcal J$. Also $T\le\nu+C_0$ with
 $C_0=1+W_0\max_{J,k}\sum_s\abs{(V_J^{-1}\Delta V_J)_{ks}}$ independent of $\nu$.
+
+\emph{Example ($d=2$, $J=\{1,2\}$).} Here $u_1=(1,1)$ and $u_2=(1,2)$, so $g_1=1$, $g_2\equiv1\pmod{a_1}$,
+$g_2\equiv2\pmod{a_2}$, and $\chi_J(z)\equiv(z_1+z_2,\,z_1+2z_2)$ in $\Z_{a_1}\times\Z_{a_2}$. Also
+$\Theta_J=\bigl(\begin{smallmatrix}\nu-W_0&-2W_0\\W_0&\nu+2W_0\end{smallmatrix}\bigr)$, of determinant
+$\nu(\nu+W_0)=M$, and $\chi_J$ kills its columns, whose images are $(\nu,\nu+W_0)$ and $(\nu,2\nu+2W_0)$. The box
+argument then gives $\{i+i'g_2:0\le i,i'\le\nu+3W_0\}=\Z_M$: an interval and a progression, each of length about
+$\nu\approx\sqrt M$, add up to all of $\Z_M$.
+% Checked exactly (integers) for W0 <= 12, nu <= 61: experiments/appA_example/check_d2.py.
 
 \emph{Lift.} As $\gcd(N_0,M)=1$, $\Z_{N_0}\times\Z_M\cong\Z_{N_0M}$. Let $S=\{(l_j,x):1\le j\le n_0,\ x\in X_j\}$, so
 $\abs S\le n_0T$. Given $(r,w)$, write $w=x_1+\dots+x_d$ with $x_s\in X_{j_s}$, where $J_r=\{j_1<\dots<j_d\}$; then
