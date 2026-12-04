@@ -5,6 +5,7 @@
 \newtheorem*{thmK}{Construction Theorem}
 \newtheorem{theorem}[lemma]{Theorem}
 \newtheorem*{thmM}{Main Theorem}
+\newtheorem*{thmNC}{Barrier Theorem}
 \newtheorem{conjecture}{Conjecture}
 
 % Notation for Section~\ref{sec:lower} (the lower bound).
@@ -22,18 +23,17 @@
 \maketitle
 
 \begin{abstract}
-How thin can equal planks be if they must cover the unit ball $\ball^d$ and be centred on the hyperplanes spanned by $n$
-points of $\ball^d$? Let $\lambda_d(n)$ be the infimum of their half-width. Bang's plank theorem gives
-$\binom nd\lambda_d(n)\ge1$. We prove $\binom nd\lambda_d(n)\ge1+\frac1{600}$ for all $n>d\ge2$, so Bang's bound is
-never sharp. We conjecture that, both as $n\to\infty$ and for simplices ($n=d+1$), spanned hyperplanes do no better than equally
-many hyperplanes through the centre, whose optimum is given by the zone theorem. For simplices this conjectured value,
-$\sin(\pi/(2(d+1)))$, is an upper bound in every dimension, and it is exact for triangles: $\lambda_2(3)=\frac12$. By a theorem of Glazyrin,
-Karasev and Polyanskii, both conjectures hold in the limit for configurations whose spanned hyperplanes tend to the
-centre. For $d=3$, the conjectured bound for simplices also holds in an explicit neighbourhood of the regular pencil of
-four planes through a central line. For general $n$, points near a $(d-2)$-flat through the centre, with projections on
-a moment curve and suitable lifts, reduce upper bounds to restricted additive bases of cyclic groups; random bases then
-give $\limsup_nn^d\lambda_d(n)\le(\pi+o(1))\,d!\,d\log d$ as $d\to\infty$. We also determine the order of magnitude for
-lower-dimensional flats and for other bodies.
+We study coverings of the unit ball $\ball^d$ by equal planks centred on the hyperplanes spanned by $d$-subsets of $n$
+points of $\ball^d$. Let $\lambda_d(n)$ be the infimum of their half-width. Bang's plank theorem gives
+$\binom nd\lambda_d(n)\ge1$; we prove $\binom nd\lambda_d(n)\ge1+\frac1{600}$ for all $n>d\ge2$, so Bang's bound is
+never sharp. We conjecture that, as $n\to\infty$ and for simplices ($n=d+1$), spanned hyperplanes do no better than
+equally many hyperplanes through the centre, whose optimum is given by the zone theorem. For simplices this value,
+$\sin(\pi/(2(d+1)))$, is an upper bound in every dimension, and it is exact in the plane: $\lambda_2(3)=\frac12$. By a
+theorem of Glazyrin, Karasev and Polyanskii, both conjectured bounds hold for configurations whose spanned hyperplanes
+approach the centre, so any improvement must use hyperplanes far from the centre. A moment-curve construction reduces
+the asymptotic upper bounds to restricted additive bases of cyclic groups, and random bases give
+$\limsup_nn^d\lambda_d(n)\le(\pi+o(1))\,d!\,d\log d$ as $d\to\infty$. We also determine the optimal order of magnitude
+for spanned lower-dimensional flats and for other bodies.
 \end{abstract}
 
 \noindent\textbf{Keywords.} Plank problem; covering by slabs; spanned hyperplanes; zone conjecture; restricted additive bases;
@@ -156,14 +156,26 @@ and~\ref{op:sigma}). For general angles the largest gap of the $\binom nd$ sums 
 with no group structure; angles from additive bases turn it into a covering problem in $\Z_N$.
 Table~\ref{tab:bounds} summarises the bounds for hyperplanes.
 
-\emph{The near-central barrier.} By the covering theorem of Glazyrin, Karasev and Polyanskii for spherical
-segments (parts of the sphere between two parallel hyperplanes)~\cite[Corollary~1.15]{GKP}
-(Proposition~\ref{prop:nearcentral}), both conjectured bounds hold in the limit for sequences of configurations whose
-spanned hyperplanes all tend to the centre. The asymptotic one also holds when, for each $\delta>0$, only
-$o(n^{d/2})$ spanned hyperplanes, or only $o(\sqrt n)$ points, are farther than $\delta$ from the centre
-(Corollary~\ref{cor:barrier}(b), letting $\delta\to0$; a far hyperplane is spanned by far points); the exponent $d/2$ comes from the width of the part of the sphere that a slab far from
-the centre can cover (Section~\ref{sec:intro-lower}). So a configuration below
-either conjectured bound must have spanned hyperplanes far from the centre.
+\emph{The near-central barrier.} The conjectured bounds do hold for configurations that stay near the centre.
+
+\begin{thmNC}
+Let $d\ge2$.
+\begin{enumerate}[label=(\alph*)]
+  \item If $n>d$ and $P_i\subset\ball^d$ are $n$-point sets whose spanned hyperplanes all pass within $\delta_i$ of the
+    centre, with $\delta_i\to0$, then $\liminf_i\rho(P_i)\ge\sin(\pi/(2\binom nd))$.
+  \item If $n_i\to\infty$ and $P_i\subset\ball^d$ are $n_i$-point sets such that, for each $\delta>0$, at most
+    $o(n_i^{d/2})$ of their spanned hyperplanes, or at most $o(\sqrt{n_i})$ of their points, are farther than $\delta$
+    from the centre, then $\liminf_in_i^d\rho(P_i)\ge\frac\pi2\,d!$.
+\end{enumerate}
+\end{thmNC}
+
+The Barrier Theorem is Corollary~\ref{cor:barrier}, letting $\delta\to0$ in~(b) (a far hyperplane is spanned by far
+points). It rests on the covering theorem of Glazyrin, Karasev and Polyanskii for spherical segments (parts of the
+sphere between two parallel hyperplanes)~\cite[Corollary~1.15]{GKP}, through Proposition~\ref{prop:nearcentral}, which
+is quantitative: for every $\delta$ it gives an explicit inequality between $\rho$ and the number of spanned hyperplanes
+farther than $\delta$ from the centre. The exponent $d/2$ comes from the width of the part of the sphere that a slab far
+from the centre can cover (Section~\ref{sec:intro-lower}). So a configuration below either conjectured bound must have
+spanned hyperplanes far from the centre.
 
 \emph{Status and evidence.} Conjecture~\ref{conj:asymp} is open even for $d=2$, where it reads
 $\liminf_nn^2\lambda_2(n)\ge\pi$. We do not know whether, for large $n$, spanned hyperplanes far from the centre can
@@ -198,6 +210,8 @@ Construction Theorem (Section~\ref{sec:intro-upper}) transfers to $\Omega$, and 
 \toprule
 Quantity & \begin{tabular}[t]{@{}l@{}}Lower bound\\ (Bang's in parentheses)\end{tabular} & Upper bound & Conjecture\\
 \midrule
+\multicolumn{4}{@{}l}{\emph{Large $n$} (bounds for $\liminf_n$ and $\limsup_n$)}\\
+\addlinespace
 $n^2\lambda_2(n)$, $n\to\infty$ & $\frac{601}{300}$ \ ($2$) & $\frac{9\pi}7\approx4.04$ & $\ge\pi$\\
 \addlinespace
 $n^d\lambda_d(n)/d!$, $n\to\infty$ & \begin{tabular}[t]{@{}l@{}}$\frac{601}{600}$ (all $d$)\\ $\frac{301}{300}$ if $d\ge3$\\
@@ -206,18 +220,18 @@ $n^d\lambda_d(n)/d!$, $n\to\infty$ & \begin{tabular}[t]{@{}l@{}}$\frac{601}{600}
   $\ge\frac\pi2$\\
 \addlinespace
 \begin{tabular}[t]{@{}l@{}}$n^d\rho(P_n)/d!$,\\ near-central $P_n$\end{tabular} & $\frac\pi2$ \ ($1$) & $\frac\pi{2\sigma_dd!}$ & ---\\
+\midrule
+\multicolumn{4}{@{}l}{\emph{Simplices}, $n=d+1$ (unnormalised)}\\
 \addlinespace
 $\lambda_d(d+1)$ & \begin{tabular}[t]{@{}l@{}}$\frac12$ if $d=2$\\ $0.27$ if $d=3$\\ $\frac{301/300}{d+1}$ if $4\le d\le10$\\
   $\frac{51/50}{d+1}$ if $d\ge11$\\ ($\frac1{d+1}$)\end{tabular} & $\sin\frac\pi{2(d+1)}$ &
   $=\sin\frac\pi{2(d+1)}$\\
 \bottomrule
 \end{tabular}
-\caption{Hyperplanes: what is proved and conjectured about $\lambda_d(n)$ and $\rho(P)$ in $\ball^d$. Each row gives
-bounds for the quantity in the first column: for $n^2\lambda_2(n)$, $n^d\lambda_d(n)/d!$ and $n^d\rho(P_n)/d!$ as
-$n\to\infty$, bounds for $\liminf_n$ (lower) and $\limsup_n$ (upper); for $\lambda_d(d+1)$ (simplices), unnormalised
-bounds. Row~1 is the case $d=2$ of row~2, multiplied by $2!$. ``$(\pi+o(1))\,d\log d$'' is as $d\to\infty$; in the near-central row,
+\caption{Hyperplanes: what is proved and conjectured about $\lambda_d(n)$ and $\rho(P)$ in $\ball^d$, for large $n$
+(top) and for simplices (bottom). Row~1 is the case $d=2$ of row~2, multiplied by $2!$. ``$(\pi+o(1))\,d\log d$'' is as $d\to\infty$; in the near-central row,
 $P_n$ are sequences whose spanned hyperplanes all tend to the centre; the lower bound holds for every such sequence
-(Corollary~\ref{cor:barrier}), and the upper bound for suitable sequences built by the construction of
+(the Barrier Theorem), and the upper bound for suitable sequences built by the construction of
 Section~\ref{sec:intro-upper}. The lower bounds for $\lambda_d(d+1)$ are Propositions~\ref{prop:three} ($d=2$),
 \ref{prop:d3global} ($d=3$) and~\ref{prop:uniform} with $n=d+1$ ($d\ge4$).}\label{tab:bounds}
 \end{table}
@@ -226,7 +240,7 @@ Section~\ref{sec:intro-upper}. The lower bounds for $\lambda_d(d+1)$ are Proposi
 
 \subsection{Upper bounds: clusters and additive bases}\label{sec:intro-upper}
 
-\emph{Why additive bases.} If the points lie close to a $(d-2)$-flat $E$ through the centre, at a distance that is
+\emph{The role of additive bases.} If the points lie close to a $(d-2)$-flat $E$ through the centre, at a distance that is
 small compared with the spacing of their orthogonal projections onto $E$ (which are in general position in $E$), or
 for $d=2$ simply near the centre, then every spanned hyperplane is close to a hyperplane containing $E$; we call such
 point sets \emph{clusters} near $E$ (Figure~\ref{fig:d3} shows four points near a line $E$ in $\R^3$). Such a hyperplane is determined by the direction of its normal in the plane
@@ -445,7 +459,7 @@ $y_i=(t_i,sa_i)$. Then:
     Then, as $s\to0$, the covering radius $\max_{x\in\Omega}\min_F\dist(x,o+Q\mathcal M^F_s)$ tends to a limit
     that is at most $R_{o,E}(\Omega)\sin\phi_*$ and equals $\sin\phi_*$ for $\Omega=\ball^d$, $o=0$, $Q=I$; here
     $\phi_*=\max_{y\in\Sph^{m-1}}\min_F\angle(y,\R w_F)\in[0,\pi/2]$. For $j=d-1$, $\phi_*=G/2$, where $G$ is the
-    largest gap of the directions of the $w_F$ mod $\pi$.
+    largest gap of the directions of the $w_F$ mod $\pi$ ($G=\pi$ if the $w_F$ are all parallel).
 \end{enumerate}
 \end{lemma}
 
@@ -522,8 +536,12 @@ affect $\rho$), and $\rho(P_r)$ is the covering radius of Lemma~\ref{lem:B-lemma
 \end{proof}
 
 \begin{proof}[Proof of the Construction Theorem]
-The first statement is Lemma~\ref{lem:B-moment}. For the second, let $n>d$, $N=p_d(n)$ (well defined by
-Proposition~\ref{prop:B-blowup}(a)), and let $b_1,\dots,b_n$ be distinct elements of $\Z_N$, with
+The first statement is Lemma~\ref{lem:B-moment}. For the second, let $n>d$ and $N=p_d(n)$. This is well defined, as the admissible $N$ form a nonempty finite set:
+each is at most $\binom nd$, since the map from $d$-subsets to sums is onto $\Z_N$, and $N=n$ is admissible with the
+set $\{0,\dots,n-1\}$. Indeed, replacing one element $x$ of a $d$-subset by $x+1$ raises the sum by $1$, and such
+steps lead from $\{0,\dots,d-1\}$ to $\{n-d,\dots,n-1\}$; so the sums of $d$ distinct elements fill all
+$d(n-d)+1\ge n$ integers from $\binom d2$ to $d(n-1)-\binom d2$ (as $d(n-d)+1-n=(d-1)(n-d-1)\ge0$), and hence every
+residue mod $n$. Let $b_1,\dots,b_n$ be distinct elements of $\Z_N$, with
 representatives $0\le b_k<N$, such that every residue is a sum of $d$ distinct $b_k$. Put $\theta_k=\pi b_k/N+\theta_0$ with
 $0<\theta_0<\pi/N$. These are distinct points of $(0,\pi)$, and their sums
 $\sum_{k\in F}\theta_k=d\theta_0+(\pi/N)\sum_{k\in F}b_k$ are, mod $\pi$, the $N$ equally spaced directions
@@ -643,7 +661,8 @@ $\binom{n_0}d d!/n_0^d=\prod_{i<d}(1-i/n_0)\ge1-d^2/(2n_0)$ give
 $\sigma_d\,d!\ge N\,d!/n_0^d=\binom{n_0}d\frac{d!}{n_0^d}\big/\mu\ge\bigl(1-\frac{d^2}{2n_0}\bigr)\big/\mu\ge(1+o(1))/(2d\log d)$.
 The relative error comes from the factors $1+2\delta=1+2/\log d$ and $1+\frac1N\le1+d^{-6}$ in the bound for $\mu$, from
 $\log\frac{en_0}d=2\log d\,\bigl(1+O(\frac{\log\log d}{\log d})\bigr)$, and from $1-\frac{d^2}{2n_0}=1-O(d^{-1}(\log d)^{-3})$. The
-logarithm dominates, so the $o(1)$ term is $O(\log\log d/\log d)$.
+logarithm dominates, so the $o(1)$ term is $O(\log\log d/\log d)$. The bound is purely asymptotic: the choices above
+meet the hypotheses of Lemma~\ref{lem:B-random} only for large $d$, and the relative error decays slowly.
 \end{proof}
 
 
@@ -653,7 +672,7 @@ logarithm dominates, so the $o(1)$ term is $O(\log\log d/\log d)$.
 % N d!/m^d * 2 d log d = 0.44 (d = 100), 0.54 (d = 2000). Random sets with mu = 2 log N covered Z_N in all exact tests
 % (e.g. d = 3, m = 1147, N = 7893667). Details: experiments/random_seeds/NOTES.md.
 
-\emph{Where the factor $2$ comes from.} The factor $2$ in Proposition~\ref{prop:B-random}, which gives $\pi$ in
+\emph{Origin of the factor $2$.} The factor $2$ in Proposition~\ref{prop:B-random}, which gives $\pi$ in
 place of $\frac\pi2$ in Main Theorem~(b), arises as follows. As $\mu\gtrsim\log N\approx d\log(n_0/d)$, the second
 hypothesis of Lemma~\ref{lem:B-random} forces $n_0\ge d^{3+o(1)}$; with $n_0=d^{3+o(1)}$ we get $\mu\approx2d\log d$,
 while $\sigma_dd!\gtrsim\binom{n_0}d\frac{d!}{n_0^d}/\mu\approx e^{-d^2/(2n_0)}/\mu$ (as in the proof above).
@@ -689,7 +708,7 @@ This is Bang's argument \cite{Bang}: the signs come from Bang's weighted sign le
 \cite[Lemma~2.5]{Verreault}, numbered as in arXiv:2203.05540v2). We include the short proof.
 % Verreault, arXiv:2203.05540v2 (final version, 22 Oct 2025), Lemma 2.5 = Bang's lemma (signs eps_i with x = sum eps_j w_j u_j
 % satisfying |<x,u_i>-m_i| >= w_i); checked 2026-11-30. In v1 it is Lemma 2.6. Published numbering not seen (403).
-For $\eps'>\eps$ choose, among the finitely many sign vectors, signs $\xi_i=\pm1$ maximising
+For $\eps'>\eps$ (note $\eps>0$, as hyperplanes alone do not cover $\ball^d$) choose, among the finitely many sign vectors, signs $\xi_i=\pm1$ maximising
 $|x_\xi|^2-2\eps'\sum_i\xi_im_i$, where $x_\xi=\eps'\sum_i\xi_iu_i$. Flipping $\xi_l$ changes this quantity by
 $-4\eps'[\xi_l(\ip{x_\xi}{u_l}-m_l)-\eps']$, which is $\le0$ by maximality. So
 $\dist(x_\xi,H_l)=|\ip{x_\xi}{u_l}-m_l|\ge\eps'>\eps$ for every $l$; thus $x_\xi$ lies in no closed $\eps$-slab, and
@@ -724,6 +743,9 @@ $H\in\mathcal H_P$ is $H(F)$ for some $F$, and $\kappa_H\ge0$, which gives the s
 The last claim holds as $|\ip u{-v}|=|\ip uv|$.
 \end{proof}
 
+A dependent $d$-subset spans no hyperplane, so it costs a full unit in~\eqref{eq:tilt}, as a hyperplane of tilt $1$
+would: neither contributes to Bang's sum $\sum\cos\psi_{H(F)}$.
+
 Up to the end of Section~\ref{sec:uniform}, $v$ is as in Lemma~\ref{lem:tilt}, and $\pm v$ are the \emph{poles}. The \emph{height} of $x$ is $t(x)=\ip{x}{v}$. For $p\in P$ write $t_p=t(p)$.
 
 The next lemma is the main tool (Figure~\ref{fig:pole}). By Bang's bound, many slabs meet a small ball $D$ touching
@@ -740,6 +762,7 @@ $\gamma=\frac{r-\eta_0/(1-c_0)}{1+\eta_0}$. If $K\eps\le1+\eta_0$ and $t_*>0$, t
   \binom{|\{p\in P:t_p\ge t_*\}|}d\ge\gamma K\qquad\text{and}\qquad\binom{|\{p\in P:t_p\le-t_*\}|}d\ge\gamma K.
 \]
 \end{lemma}
+\noindent The bound is vacuous when $\gamma\le0$; Propositions~\ref{prop:alld} and~\ref{prop:uniform} use it with $\gamma>0$.
 
 \begin{proof}
 See Figure~\ref{fig:pole}. Let $\Sigma_H$ be the closed $\eps$-slab around $H\in\mathcal H_P$, and let
@@ -765,7 +788,7 @@ $t_*$ and $\gamma$ unchanged, so the first bound for $-v$ is the second bound fo
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=0.46\textwidth]{figures/fig7_pole.pdf}
+\includegraphics[width=0.6\textwidth]{figures/fig7_pole.pdf}
 \caption{Lemma~\ref{lem:pole}, schematically (a planar section, not to scale; the arrow from the centre is $v$). The $\eps$-slabs that
 meet the ball $D$, which touches the sphere at the pole $v$, cover $D$, so there are at least $r/\eps$ of them, and by
 the tilt budget at most $(K-1/\eps)/(1-c_0)$ of them are around steep hyperplanes (dotted; normal at angle more than $\arcsin s_0$ from
@@ -1400,9 +1423,7 @@ case $j=d-1$ is that of Table~\ref{tab:bounds}.
 
 \section{Open problems and numerical evidence}\label{sec:open}
 
-The first two problems are the conjectures; the others concern the structure of near-optimal configurations, the
-existence of the limit, the constant $\sigma_d$ behind our upper bounds, and flats.
-
+\paragraph{The conjectures.}
 \begin{enumerate}
 \item\label{op:dim} Conjecture~\ref{conj:asymp}. Our lower bound for $\liminf_nn^d\lambda_d(n)/d!$ is $\frac{601}{600}$
 ($\frac{301}{300}$ for $d\ge3$ and $\frac{51}{50}$ for $d\ge11$; Main Theorem~(a) and Proposition~\ref{prop:uniform}), against the conjectured $\frac\pi2$, which Corollary~\ref{cor:barrier} proves in the limit for configurations whose spanned hyperplanes tend to the
@@ -1414,11 +1435,17 @@ inscribed regular simplex is not extremal for $d\ge3$ (Section~\ref{sec:intro-re
 the side lines and the one-dimensional Helly theorem, neither of which is available for $d\ge3$.
 % Source: experiments/simplex_d3/NOTES.md (search.py, log_d3_seeds0-63.txt, log_d4_seeds0-39.txt; floating point;
 % not in certificates/); earlier local search: experiments/generalise/NOTES.md, Section 7.
+\end{enumerate}
+\paragraph{Structure of near-optimal configurations.}
+\begin{enumerate}[resume]
 \item\label{op:stability} Stability. Let $P_n\subset\ball^d$ be $n$-point sets with $n^d\rho(P_n)-n^d\lambda_d(n)\to0$. Must the spanned
 hyperplanes, apart from a vanishing fraction, tend (after rotations) to a pencil around a $(d-2)$-flat through the centre, as
 in our constructions? This would be a structural counterpart of Conjecture~\ref{conj:asymp}. Lemma~\ref{lem:heights}
 is a statement of this kind near Bang's bound: there, almost all points lie near one hyperplane.
 \item\label{op:limit} Does $\lim_n n^d\lambda_d(n)$ exist?
+\end{enumerate}
+\paragraph{Additive combinatorics.}
+\begin{enumerate}[resume]
 \item\label{op:sigma} Determine $\sigma_d$. We know $\sigma_2\ge7/18$ (Lemma~\ref{lem:B-seed}) and
 $(1+o(1))/(2d\log d)\le\sigma_d\,d!\le1$ (Propositions~\ref{prop:B-random} and~\ref{prop:B-blowup}(c)). Is $\sigma_d\,d!$
 bounded away from $0$? If so, then, with Bang's bound, $\limsup_nn^d\lambda_d(n)=\Theta(d!)$ as $d\to\infty$. The
@@ -1432,6 +1459,9 @@ of no asymptotic upper bound below $1/2$ for $\sigma_2$.
 % Literature search 2026-11-30: no upper bound N <= c k^2 with c < 1/2 is known for 2-bases of Z_N, restricted or
 % unrestricted (Bajnok's book: "no progress"; B. Green's open problems list, Problem 33); integer bounds (Yu 0.4585,
 % Klotz 0.4802) do not transfer.
+\end{enumerate}
+\paragraph{Flats.}
+\begin{enumerate}[resume]
 \item\label{op:flats} For $1\le j\le d-2$, does $\lim_nn^{(j+1)/(d-j)}\lambda^{(j)}_{\ball^d}(n)$ exist, and what is it?
 The bounds $((j+1)!\,\beta_{d,j})^{1/(d-j)}$ and $U_{d,j}$ of~\eqref{eq:flats-bounds} are far apart, and the grid construction uses only a small fraction of the spanned
 flats. Even the covering inequality of Proposition~\ref{prop:flats-lower} is not known with constant $1$ for all $j$: it gives
@@ -1486,7 +1516,7 @@ indices (one per residue $r$), these generators form a Vandermonde system that i
 \begin{proof}[Proof of Proposition~\ref{prop:B-blowup}(b)]
 \emph{Set-up.} For each $r\in\Z_{N_0}$ fix a $d$-subset $J_r\subset\{1,\dots,n_0\}$ with $\sum_{j\in J_r}l_j=r$, and let
 $\mathcal J=\{J_r\}$. Put $t_j=j$ and $u_j=(1,t_j,\dots,t_j^{d-1})$ ($1\le j\le n_0$), and for
-$J=\{j_1<\dots<j_d\}$ let $V_J$ be the $d\times d$ matrix with columns $u_{j_1},\dots,u_{j_d}$, i.e.\ $(V_J)_{ks}=t_{j_s}^{k-1}$; let $D_J=\abs{\det V_J}\ge1$
+$J=\{j_1<\dots<j_d\}$ let $V_J$ be the $d\times d$ matrix with columns $u_{j_1},\dots,u_{j_d}$, i.e.\ $(V_J)_{ks}=t_{j_s}^{k-1}$; let $D_J=\abs{\det V_J}$, a positive integer (a Vandermonde determinant in distinct integers),
 and $W_0=\lcm(N_0,(d-1)!,D_J:J\in\mathcal J)$. The seed, the sets $J_r$ and $W_0$ (and $C_0$
 below) are fixed from now on; only $\nu$ varies.
 
@@ -1529,7 +1559,7 @@ $(r,w)=\sum_s(l_{j_s},x_s)$, and the summands are distinct because their first c
 so $p_d(n)\ge N_0M\ge N_0\nu^d$ whenever $n\ge d+1$ and $n_0(\nu+C_0)\le n\le N_0M$. For $n\ge\max\{d+1,n_0(1+C_0)\}$ take the largest
 $\nu\equiv1\pmod{W_0}$ with $n_0(\nu+C_0)\le n$; then $\nu\ge1$ and $\nu\ge n/n_0-C_0-W_0$, and $p_d(n)\ge N_0M\ge N_0\nu^d$ (by the above if $n\le N_0M$, and as
 $p_d(n)\ge n$ by Proposition~\ref{prop:B-blowup}(a) otherwise). So $p_d(n)/n^d\ge N_0(1/n_0-(C_0+W_0)/n)^d$ for
-$n\ge n_0(C_0+W_0)$, and $\liminf p_d(n)/n^d\ge N_0/n_0^d$.
+$n\ge n_0(C_0+W_0)$ (which implies $n\ge\max\{d+1,n_0(1+C_0)\}$, as $C_0,W_0\ge1$ and $n_0\ge d\ge1$), and $\liminf p_d(n)/n^d\ge N_0/n_0^d$.
 \end{proof}
 
 
