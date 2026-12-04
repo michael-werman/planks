@@ -10,7 +10,9 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from matplotlib.patches import Circle, Polygon, Rectangle
 import matplotlib.transforms as mtransforms
-plt.rcParams.update({'font.family': 'serif', 'mathtext.fontset': 'cm'})
+plt.rcParams.update({'font.family': 'serif', 'font.serif': ['cmr10', 'DejaVu Serif'], 'mathtext.fontset': 'cm',
+                     'axes.formatter.use_mathtext': True})
+BLUE, RED, GREEN = '#0072B2', '#D55E00', '#009E73'   # Okabe-Ito (colour-blind safe)
 
 r, eps, m0, w, tstar = 0.2, 0.05, -0.15, 0.1, 0.45
 
@@ -38,13 +40,13 @@ ax.plot([-xt, xt], [tstar, tstar], color='0.3', lw=0.8, ls=(0, (4, 3)))
 ax.text(xt - 0.02, tstar - 0.12, r'$t=t_*$', fontsize=13, ha='right')
 
 # ball D near the pole
-ax.add_patch(Circle((0, 1 - r), r, facecolor='tab:blue', alpha=0.18, edgecolor='tab:blue', lw=1))
-ax.text(0.22, 1 - r + 0.02, '$D$', fontsize=15, color='tab:blue')
+ax.add_patch(Circle((0, 1 - r), r, facecolor=BLUE, alpha=0.18, edgecolor=BLUE, lw=1))
+ax.text(0.22, 1 - r + 0.02, '$D$', fontsize=15, color=BLUE)
 
 # axis and v
 ax.annotate('', xy=(0, 1), xytext=(0, 0), arrowprops=dict(arrowstyle='->', lw=1.2))
 ax.plot(0, 0, 'k.', ms=4)
-ax.text(-0.09, 0.9, '$v$', fontsize=15)
+ax.text(0.05, 0.9, '$v$', fontsize=15)
 
 # points
 rng = np.random.default_rng(3)
@@ -57,23 +59,23 @@ high = np.array([[-0.55, 0.55], [0.45, 0.72]])
 a, b = clip_line(high[0], high[1])
 disc = Circle((0, 0), 1, transform=ax.transData)
 ang = np.degrees(np.arctan2(*(high[1] - high[0])[::-1]))
-slab = Rectangle((-3, -eps), 6, 2 * eps, color='tab:red', alpha=0.15, lw=0,
+slab = Rectangle((-3, -eps), 6, 2 * eps, color=RED, alpha=0.15, lw=0,
                  transform=mtransforms.Affine2D().rotate_deg(ang).translate(*high[0]) + ax.transData)
 ax.add_patch(slab); slab.set_clip_path(disc)
-ax.plot([a[0], b[0]], [a[1], b[1]], color='tab:red', lw=1.6)
-ax.text(-0.99, 0.63, 'shallow $H$', fontsize=13, color='tab:red')
+ax.plot([a[0], b[0]], [a[1], b[1]], color=RED, lw=1.6)
+ax.text(-0.99, 0.63, 'shallow $H$', fontsize=13, color=RED)
 
 # steep line through two low points
 a, b = clip_line(low[0], low[1])
-ax.plot([a[0], b[0]], [a[1], b[1]], color='tab:green', lw=1.3, ls=':')
-ax.text(0.12, 0.26, 'steep:\nfew', fontsize=12.5, color='tab:green')
+ax.plot([a[0], b[0]], [a[1], b[1]], color=GREEN, lw=1.4, ls=':')
+ax.text(0.12, 0.26, 'steep:\nfew', fontsize=12.5, color=GREEN)
 
 # shallow line through low points: misses D
 a, b = clip_line(low[2], low[3])
 ax.plot([a[0], b[0]], [a[1], b[1]], color='0.45', lw=1.1, ls='-.')
 
 ax.scatter(low[:, 0], low[:, 1], s=12, color='k', zorder=5)
-ax.scatter(high[:, 0], high[:, 1], s=16, color='tab:red', zorder=5, edgecolors='k', linewidths=0.5)
+ax.scatter(high[:, 0], high[:, 1], s=16, color=RED, zorder=5, edgecolors='k', linewidths=0.5)
 
 ax.set_aspect('equal'); ax.set_xlim(-1.05, 1.05); ax.set_ylim(-1.05, 1.05); ax.set_axis_off()
 plt.tight_layout(); plt.savefig('fig7_pole.png', dpi=200); plt.savefig('fig7_pole.pdf')

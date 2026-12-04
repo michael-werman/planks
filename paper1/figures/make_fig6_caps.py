@@ -16,7 +16,8 @@ plt.rcParams.update({'font.family': 'serif', 'font.serif': ['cmr10', 'DejaVu Ser
                      'axes.formatter.use_mathtext': True, 'font.size': 12})
 
 V = np.array([[-0.16, -0.06], [0.14, -0.12], [0.03, 0.16]])           # vertices in the disc
-cols = ['#2a6fb0', '#c0392b', '#2e8b57']
+cols = ['#0072B2', '#D55E00', '#009E73']   # Okabe-Ito (colour-blind safe)
+lss = ['-', '--', '-.']                     # side lines also differ in style (greyscale)
 lines = []
 for a, b in [(0, 1), (1, 2), (2, 0)]:
     d = V[b] - V[a]; u = np.array([-d[1], d[0]]) / np.linalg.norm(d)
@@ -60,7 +61,7 @@ ax.plot(np.cos(th), np.sin(th), color='0.55', lw=0.8)
 for l, (psi, p, (a, b)) in enumerate(lines):
     u = np.array([np.cos(psi), np.sin(psi)]); t = np.array([-u[1], u[0]])
     P0 = p * u; s = np.sqrt(max(0, 1 - p * p))
-    ax.plot(*np.array([P0 - s * t, P0 + s * t]).T, color=cols[l], lw=1.2)
+    ax.plot(*np.array([P0 - s * t, P0 + s * t]).T, color=cols[l], lw=1.3, ls=lss[l])
 for j, c in caps.items():
     if c['R'] is None:
         continue

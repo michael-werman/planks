@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Figure 5 of the short version: the construction of Lemma lem:B-moment / Corollary cor:simplex for d = 3.
+"""Figure fig:d3 of the short version: the construction of Lemma lem:B-moment / Corollary cor:simplex for d = 3.
 E = first coordinate axis; points y_k(r) = (eta*tau_k, r/(i - tau_k)), theta_k = (k - 1/2) pi/4, tau_k = -cot theta_k.
 Left: the simplex for a moderate r with its four facet planes (discs of radius 1 about the foot of the centre);
 right: the limit r -> 0 seen along E: four planes containing E, normals spaced pi/4, rho -> sin(pi/8).
@@ -27,7 +27,8 @@ def facets(P):
         out.append((u, u @ Q[0]))
     return out
 
-cols = ['tab:red', 'tab:blue', 'tab:green', 'tab:orange']
+cols = ['#D55E00', '#0072B2', '#009E73', '#E69F00']          # Okabe-Ito (colour-blind safe)
+lss = ['-', '--', '-.', ':']                                  # and distinct line styles, the same in both panels
 fig = plt.figure(figsize=(7.2, 3.6))
 gs = fig.add_gridspec(1, 2, width_ratios=[1, 1.1], wspace=0.02)
 
@@ -37,18 +38,18 @@ P = pts(0.3)
 # the unit sphere: outline only (a few faint meridians and parallels)
 for v0 in np.linspace(0, np.pi, 7)[1:-1]:
     t = np.linspace(0, 2 * np.pi, 200)
-    ax.plot(np.cos(t) * np.sin(v0), np.sin(t) * np.sin(v0), np.cos(v0) + 0 * t, color='0.85', lw=0.5)
+    ax.plot(np.cos(t) * np.sin(v0), np.sin(t) * np.sin(v0), np.cos(v0) + 0 * t, color='0.92', lw=0.5)
 for u0 in np.linspace(0, np.pi, 6)[:-1]:
     t = np.linspace(0, 2 * np.pi, 200)
-    ax.plot(np.cos(u0) * np.sin(t), np.sin(u0) * np.sin(t), np.cos(t), color='0.85', lw=0.5)
+    ax.plot(np.cos(u0) * np.sin(t), np.sin(u0) * np.sin(t), np.cos(t), color='0.92', lw=0.5)
 for l, (u, m) in enumerate(facets(P)):
     a = np.cross(u, [0, 0, 1.0]);  a = a / np.linalg.norm(a) if np.linalg.norm(a) > 1e-9 else np.array([1.0, 0, 0])
     b = np.cross(u, a); c0 = m * u; R = np.sqrt(max(0.0, 1 - m * m))
     s, t = np.meshgrid(np.linspace(0, R, 8), np.linspace(0, 2 * np.pi, 60))
     X = c0[:, None, None] + a[:, None, None] * (s * np.cos(t)) + b[:, None, None] * (s * np.sin(t))
-    ax.plot_surface(X[0], X[1], X[2], color=cols[l], alpha=0.09, linewidth=0, shade=False)
+    ax.plot_surface(X[0], X[1], X[2], color=cols[l], alpha=0.13, linewidth=0, shade=False)
     t = np.linspace(0, 2 * np.pi, 200)                                   # boundary circle of the facet disc
-    ax.plot(*(c0[:, None] + R * (np.outer(a, np.cos(t)) + np.outer(b, np.sin(t)))), color=cols[l], lw=0.9, alpha=0.8)
+    ax.plot(*(c0[:, None] + R * (np.outer(a, np.cos(t)) + np.outer(b, np.sin(t)))), color=cols[l], lw=1.1, ls=lss[l], alpha=0.9)
 ax.plot([-1.2, 1.2], [0, 0], [0, 0], color='k', lw=1.8)                 # the central line E
 ax.text(1.12, 0, 0.1, '$E$', fontsize=16, ha='center', va='bottom')
 for i in range(4):
@@ -68,7 +69,7 @@ t = np.linspace(0, 2 * np.pi, 400); ax2.plot(np.cos(t), np.sin(t), color='0.5', 
 lim = facets(pts(1e-6))
 for l, (u, m) in enumerate(lim):
     v = u[1:] / np.linalg.norm(u[1:]); d = np.array([-v[1], v[0]])
-    ax2.plot([-d[0], d[0]], [-d[1], d[1]], color=cols[l], lw=2)
+    ax2.plot([-d[0], d[0]], [-d[1], d[1]], color=cols[l], lw=2, ls=lss[l])
 ang = np.sort(np.mod([np.arctan2(*lim[l][0][1:][::-1]) + np.pi / 2 for l in range(4)], np.pi))
 # the gaps between consecutive traces, over a half-turn (the other half is the same, by symmetry through the centre)
 ends = list(ang) + [ang[0] + np.pi]
@@ -86,6 +87,8 @@ ax2.plot(*p, 'ko', ms=6, zorder=5)
 f0 = (p @ np.array([np.cos(ang[0]), np.sin(ang[0])])) * np.array([np.cos(ang[0]), np.sin(ang[0])])
 ax2.annotate(r'$\sin(\pi/8)$', 0.5 * (p + f0), xytext=(0.5 * (p + f0)) + np.array([0.3, -0.1]), fontsize=14,
              ha='left', va='center', arrowprops=dict(arrowstyle='-', color='0.3', lw=0.7, shrinkA=1, shrinkB=2))
+ax2.plot(0, 0, 'k.', ms=7, zorder=6)                                    # the trace of E
+ax2.text(0.0, -0.1, '$E$', fontsize=14, ha='center', va='top')
 ax2.set_aspect('equal'); ax2.set_axis_off()
 ax2.set_xlim(-1.06, 1.5); ax2.set_ylim(-1.06, 1.06)
 fig.text(0.71, 0.95, r'limit $r\to0$, seen along $E$', fontsize=13, ha='center')
