@@ -1,6 +1,6 @@
 # Certificate: lambda_2(3) = 1/2 (Paper I)
 
-Computer part of the proof that every triangle with vertices in the closed unit disc has a point of the unit circle at
+Independent computer check (not used in the proof; the paper's proof of Proposition prop:three is by hand) that every triangle with vertices in the closed unit disc has a point of the unit circle at
 distance >= 1/2 from its three side lines. The mathematics (set-up, Lemmas 1-3, Proposition P, Lemmas BC, EQ, CEN) is in
 `experiments/lambda2_three/NOTES.md`, Sections 2-6; floating-point explorations are in that folder too.
 Refereed (accept with fixes, fixes applied): `experiments/lambda2_three/referee_report.md`.

@@ -194,3 +194,6 @@ each region contains a counterexample.
   with the certified table: L(0), L(1) and L(3) are one grid unit below 2, 3 and 4.
 - **Scope.** Points with |t_i| > 3 or a_i < 0 are inadmissible and are handled as such. The pass
   condition uses R only on [-1, 3].
+
+2026-12-04: `run_main.log` and `run_main_noaudit.log` re-run at a commit containing the script (same SHA-256); the earlier
+logs are kept as `run_main.log.old` and `run_main_noaudit.log.old`.

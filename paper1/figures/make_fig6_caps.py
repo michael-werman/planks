@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Figure for Section 4 (three points): a triangle in the disc, its three side lines, and on the unit circle the caps
+"""Figure for Section 5.1 (three points): a triangle in the disc, its three side lines, and on the unit circle the caps
 C_j = {e(theta): |theta - psi_j| <= R(tau_j)}, R(t) = arccos(1/2 - sin t), at distance >= 1/2 from line L_j, one on each
 side of each line (indices j and j+3).  A point X of the circle in three caps of three different lines is marked.
 Right panel: the passing triple (C_{k-1}, C_k, C_{k+1}) containing X, lifted to the real line in the angle coordinate:

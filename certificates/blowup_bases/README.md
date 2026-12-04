@@ -39,3 +39,6 @@ Built by a variant of the blow-up in `blowup.py` (moduli a_k differing by 6, not
 
 
 Since 2026-11-30 `residue_tables.py` uses the d=5 seed (10,222) {7,20,25,33,59,61,98,102,171,211} in place of (10,210); log regenerated with `../run_logged.py` (header: command, parameters, Python version, base commit, sha256, wall time, exit status).
+
+2026-12-04: `check_seed56.log.txt` re-run at a commit containing the script (same SHA-256); the earlier log is
+`check_seed56.log.old.txt`.
