@@ -53,7 +53,7 @@ So an upper bound `G_j(ψ) <= (1+o(1)) γ_j(ψ)/m_j^2`, uniform in `ψ`, gives
 matching lower bound when the gaps in every small window are comparable (a long one in each window).
 
 *Cover form.* Given a closed cover `B = A_1 ∪ A_2` with reach functions
-`ℓ_j(ψ) = max{|x - c_j| : x ∈ A_j, x = c_j or dir(x - c_j) = ψ}` (upper semicontinuous), the profiles
+`ℓ_j(ψ) = max{|x - c_j| : x ∈ A_j, x = c_j or dir(x - c_j) = ψ}` (with `max ∅ = 0`; upper semicontinuous), the profiles
 `γ_j = T/ℓ_j` give `min_j |x - c_j|γ_j <= T` on `B` and budget `∫ℓ_j/T`. With budget `β` for both clusters:
 `T = max_j ∫ℓ_j / β`, value `2T = 2 max_j ∫ ℓ_j/β`. (F3 of `../two_clusters/NOTES.md` states this with
 `g = γ/m^2`-type normalisation; there `B_j` is the budget.) Conversely, for any profiles, the sets
@@ -71,11 +71,11 @@ Hence
 
 The direction profile of a circle cluster is the (reflected) gap profile of a restricted sumset on the circle group.
 
-**Proposition M (affine images; PROVED (unrefereed)).** Let `L ∈ GL_2(R)` and `P` any finite set. The spanned
+**Proposition M (affine images; PROVED (refereed 2026-12-04: accept with cosmetic fixes, applied)).** Let `L ∈ GL_2(R)` and `P` any finite set. The spanned
 directions of `L(P)` are `μ_L(D(P))`, where `μ_L : R/πZ -> R/πZ` sends the direction of `v` to that of `Lv` (a real
 Möbius map of the projective line). If `L = diag(1, λ)` (`λ > 0`), `tan μ(ψ) = λ tan ψ` and
 `μ'(ψ) = λ cos^2 μ(ψ) + λ^{-1} sin^2 μ(ψ)`. So the affine image of the additive cluster (directions `πk/N`) has
-consecutive gaps `(π/N) μ'(ξ)` (`ξ` in the preimage gap), i.e. the normalised profile
+consecutive gaps `(π/N) μ'(ξ)` (`ξ` in the preimage gap), i.e. (with `N = (1+o(1)) m^2/4` for the additive cluster) the normalised profile
 `γ(ψ) = 4π (λ cos^2(ψ - ψ_0) + λ^{-1} sin^2(ψ - ψ_0)) (1 + o(1))` after a rotation, with budget exactly that of the
 additive cluster (`N` is unchanged; `∫_0^π dψ/(λ cos^2 + λ^{-1} sin^2) = π`). Affine images of a cluster in `D(c, r)`
 lie in `D(Lc, ||L|| r)`, so tiny clusters stay tiny.
@@ -83,7 +83,8 @@ lie in `D(Lc, ||L|| r)`, so tiny clusters stay tiny.
 *Proof.* `L` maps lines to lines and parallel lines to parallel lines; `μ_L` is induced by the linear action on
 directions. For the derivative, `ψ' = arctan(λ tan ψ)` gives `dψ'/dψ = λ/(cos^2ψ + λ^2 sin^2ψ)`, and with
 `tan ψ' = λ tan ψ` one checks `1/(cos^2ψ + λ^2 sin^2ψ) = cos^2ψ' + λ^{-2} sin^2ψ'`. All gaps of `D(L(P))` in a window
-of length `w -> 0` around `ψ'` are `(π/N)(μ'(ψ') + O(w))`, so C' applies with `g = μ'` (continuous, positive). ∎
+of length `w -> 0` around `ψ'` are `(π/N)(μ'(ψ') + O(w))`, so C' applies with `g = μ' ∘ μ^{-1}`, i.e. `g(ψ') = λ cos^2 ψ' + λ^{-1} sin^2 ψ'` as a function of the image direction
+(continuous, positive; the error is `O(w + 1/N)`, and windows need `w_n N -> ∞`; referee fixes). ∎
 
 So the affine family gives a 2-parameter family (`λ`, `ψ_0`) of exactly realisable profiles at budget 1/4 — the
 push-forwards of the uniform measure under Möbius maps. Best mirror-symmetric pair at `±0.5e_1`
@@ -175,7 +176,8 @@ the excess is concentrated in sets of measure `O(1/m)` and does not help the lar
 
 ## 4. Two clusters
 
-**Corollary T (PROVED (unrefereed)).** Fix `c_1 ≠ c_2 ∈ B` and let `A_1, A_2` be closed with `A_1 ∪ A_2 = B`. Then there
+**Corollary T (PROVED (refereed 2026-12-04: accept with fixes, applied)).** Fix `c_1 ≠ c_2` in the open disc (referee fix: on
+`S^1` the circle cluster can leave `B`) and let `A_1, A_2` be closed with `A_1 ∪ A_2 = B`. Then there
 are point sets `P_n` (`P_n = Q_{n,1} ⊔ Q_{n,2}`, circle clusters of `⌊n/2⌋` and `⌈n/2⌉` points of radius `r_n = o(n^{-2})`
 about `c_1, c_2`) with
 
@@ -189,7 +191,7 @@ sequence of continuous functions; monotone convergence). Put `T = 4 max_j ∫ℓ
 then `|x - c_j| <= ℓ_j(dir(x-c_j)) <= ℓ'_j(dir(x - c_j))` (trivial if `x = c_j`), and by (1.1)
 `dist(x, spanned lines) <= |x-c_j| G_j/2 + τ <= (1+o(1)) T/(2m_j^2) + τ`. With `m_j = n/2 + O(1)` and `τ = O(r_n) =
 o(n^{-2})` (`d = |c_1 - c_2|` fixed): `limsup n^2 rho <= 2T = 8 max_j ∫ℓ'_j <= 8 max_j ∫ℓ_j + 16πε`. Diagonalise
-in `ε`. ∎
+in `ε` (with `r_n` chosen independently of `ε`, e.g. `r_n = n^{-3}`). ∎
 
 *Value at `±0.5e_1`, Voronoi cover* (`A_1 = B ∩ {x_1 <= 0}`). From `c_1 = (-0.5, 0)`: for `|tan ψ| <= 2` the reach is
 attained on the bisector, `ℓ_1 = 0.5/|cos ψ|`; for `|tan ψ| > 2` on the unit circle along the ray with `cos > 0`,
@@ -198,9 +200,8 @@ attained on the bisector, `ℓ_1 = 0.5/|cos ψ|`; for `|tan ψ| > 2` on the unit
     ∫_0^π ℓ_1 = ln(2 + √5) + 1 - 2/√5 + ∫_{arctan 2}^{π/2} (3 + cos^2 ψ)^{1/2} dψ = 2.3613654 (FLOATING POINT quadrature),
 
 and `limsup n^2 rho <= 8 × 2.3613654 = 18.8909`, against `8πR_2 = 28.0993` for the additive clusters (C4): ratio
-`0.67229`, the F3 shaping ratio, now realised by point sets. The extremal points of the shaped configuration are
-`(0, ±1)` and the whole bisector-and-circle boundary of `A_j` (the Voronoi-shaped profile equalises `|x - c_j|γ_j` on
-it). The profile `γ_1 = T/ℓ_1` varies by the factor `max ℓ_1/min ℓ_1 = R_2/0.5 = 2.236`.
+`0.67229`, the F3 shaping ratio, now realised by point sets. On `A_1`, `|x - c_1|γ_1 = T` holds exactly on the bisector, on the arc of `S^1` with `-0.5 <= x_1 <= 0`, and at `(-1, 0)`
+(referee fix: not on the whole boundary; e.g. ratio `0.724` at `x_1 = -0.707`, FLOATING POINT). The profile `γ_1 = T/ℓ_1` varies by the factor `max ℓ_1/min ℓ_1 = R_2/0.5 = 2.236`.
 
 *Better covers (EVIDENCE, FLOATING POINT; `cover.py iterate`, `iterate_asym`).* Over weighted-Voronoi partitions
 `A_1 = {|x - c_1| w_1(dir_1) <= |x - c_2| w_2(dir_2)}` (720 direction bins, grid of `B` with spacing `1/250` plus 12000
