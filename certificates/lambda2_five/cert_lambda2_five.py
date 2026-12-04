@@ -31,7 +31,8 @@ D = 10 ** 12
 Z = [(0, 0), (1000000, 0), (686808, 111689), (134167, -477248), (619207, -873598)]
 MAXDEPTH = int(sys.argv[1]) if len(sys.argv) > 1 else 40
 EPS = Fr(sys.argv[2]) if len(sys.argv) > 2 else Fr(341, 2000)   # Fraction('a/b') parses exactly
-assert EPS > 0
+if not EPS > 0:
+    sys.exit('eps must be positive')
 
 
 def main():
@@ -40,17 +41,26 @@ def main():
     print(f'P = {{z/D}}, D = {D}, z = {Z}')
     print(f'eps = {EPS}, maxdepth = {MAXDEPTH}')
     # P in B and points distinct (exact)
+    # explicit checks (not assert, so that python3 -O cannot switch them off)
     for (x, y) in Z:
-        assert x * x + y * y <= D * D, 'point outside the disc'
-    assert len(set(Z)) == 5, 'points not distinct'
-    print('P in closed unit disc (x^2+y^2 <= D^2 checked exactly): True; points distinct: True')
+        if not x * x + y * y <= D * D:
+            sys.exit('point outside the disc')
+    if len(set(Z)) != 5:
+        sys.exit('points not distinct')
+    for (x1, y1), (x2, y2), (x3, y3) in combinations(Z, 3):
+        if (x2 - x1) * (y3 - y1) - (y2 - y1) * (x3 - x1) == 0:
+            sys.exit('three collinear points')
+    print('P in closed unit disc (x^2+y^2 <= D^2 checked exactly): True; points distinct: True; '
+          'no three collinear (so 10 distinct lines): True')
     # lines a X + b Y + c = 0 (actual coordinates X = x/D), integer coefficients
     L = []
     for (xi, yi), (xj, yj) in combinations(Z, 2):
         a, b, c = D * (yj - yi), D * (xi - xj), xj * yi - xi * yj
-        assert (a, b) != (0, 0)
+        if (a, b) == (0, 0):
+            sys.exit('degenerate line')
         # sanity: both points satisfy the equation exactly (a x/D + b y/D + c = 0  <=>  a x + b y + c D = 0)
-        assert a * xi + b * yi + c * D == 0 and a * xj + b * yj + c * D == 0
+        if not (a * xi + b * yi + c * D == 0 and a * xj + b * yj + c * D == 0):
+            sys.exit('line equation check failed')
         L.append((a, b, c))
     p, q = EPS.numerator, EPS.denominator
     # corner (u/2^k, v/2^k) in slab of (a,b,c):  q^2 (a u + b v + c 2^k)^2 <= p^2 (a^2+b^2) 4^k

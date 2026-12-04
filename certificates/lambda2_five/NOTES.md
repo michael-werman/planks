@@ -10,7 +10,17 @@ contained in the closed unit disc B, every point of B lies within distance 341/2
 two points of P. So **rho(P) <= 341/2000 for this explicit P, hence lambda_2(5) <= 0.1705 < sin(pi/18) = 0.173648...**
 (sin(pi/18) being the bound from additive bases with p_2(5) = 9).
 
-The same script also certifies the sharper value rho(P) <= 68177/400000 = 0.1704425 (second log). Not refereed.
+The same script also certifies the sharper value rho(P) <= 68177/400000 = 0.1704425 (second log).
+
+**Refereed 2026-12-04: ACCEPT.** An independent referee read the script line by line, re-ran it, and wrote its own
+exact checker with a different method (`cert_lambda2_five_indep.py`: one root box, ternary subdivision, a box is
+discarded if its centre c has |c|^2 > (1+R)^2 and accepted if dist(c, L) <= eps - R for some line, where
+R = side*99/140 > side/sqrt(2) bounds the half-diagonal; also checks exactly that no three points are collinear, so the
+10 lines are distinct). It verifies both eps = 341/2000 and eps = 68177/400000 (logs `cert_lambda2_five_indep*.log.txt`).
+The referee's cosmetic points were applied: the safety checks in `cert_lambda2_five.py` are explicit `sys.exit` checks
+instead of `assert` (so `python3 -O` cannot switch them off), the script now also checks that no three points are
+collinear, and all logs were re-run. p_2(5) = 9: the sums of two distinct elements of {0,1,2,4,7} cover Z_9, and
+p_2(5) <= binom(5,2) - 1 = 9 by [GS, Theorem 5] as cited in the paper (checked there 2026-11-30).
 
 ## Method (`cert_lambda2_five.py`; Python ints/Fractions only, no floats)
 
@@ -22,7 +32,7 @@ undecided. Also checked exactly: the five points lie in B and are distinct, and 
 its points.
 
 Result for eps = 341/2000: 1940 boxes processed (1212 accepted, 244 discarded as missing the disc, 484 split), deepest
-level 14 (box side 2^-14), runtime about 0.01 s (wall time with the interpreter 0.025 s).
+level 14 (box side 2^-14), runtime about 0.005 s (wall time with the interpreter about 0.025 s).
 For eps = 68177/400000: 3016 boxes, deepest level 21.
 
 ## Floating-point estimate of rho(P) (FLOATING POINT; `rho_float_check.py`)
@@ -62,7 +72,9 @@ found there: 0.18293). So no non-cluster configuration did better; the certifica
     python3 ../run_logged.py --log cert_lambda2_five.log.txt --params "maxdepth=40; eps=341/2000; P=z/10^12 as in the docstring" cert_lambda2_five.py 40 341/2000
     python3 ../run_logged.py --log cert_lambda2_five_sharp.log.txt --params "maxdepth=40; eps=68177/400000 (=0.1704425); same P" cert_lambda2_five.py 40 68177/400000
     python3 ../run_logged.py --log cert_lambda2_five_below.log.txt --params "maxdepth=40; eps=170442/1000000, BELOW the float value of rho(P): expected to FAIL (sanity check, not a certificate)" cert_lambda2_five.py 40 170442/1000000
+    python3 ../run_logged.py --log cert_lambda2_five_indep.log.txt --params "independent checker (referee, 2026-12-04): ternary subdivision, centre + rational half-diagonal bound; eps=341/2000; maxdepth=25" cert_lambda2_five_indep.py 341/2000 25
+    python3 ../run_logged.py --log cert_lambda2_five_indep_sharp.log.txt --params "independent checker; eps=68177/400000; maxdepth=25" cert_lambda2_five_indep.py 68177/400000 25
     python3 ../run_logged.py --log rho_float_check.log.txt --params "FLOATING POINT; circle grid 2e6+1 points, square grid h=1e-3" rho_float_check.py
 
-Logs of 2026-12-04: Python 3.13.18, on top of commit 917daf4, scripts not yet committed (identify them by the sha256 in
+Logs of 2026-12-04: Python 3.13.18. The certificate logs were re-run on top of commit c4013d7 after the referee's changes (rho_float_check.log.txt is from the first run, on top of 917daf4) (identify them by the sha256 in
 the log headers).

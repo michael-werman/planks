@@ -23,16 +23,20 @@ $D(U)=0$ iff the lines $\mathbb Ru_i$ form a regular $K$-pencil.
 | # | Statement | Status |
 |---|---|---|
 | A1 | $d=2$: $K$ central lines with covering radius $\le(1+\eta)s_K$ have all gaps in $[\pi-(K-1)G_\eta,G_\eta]$ (sharp), directions within $\frac{K-1}2\Delta_\eta\le\frac\pi2\eta(1+o(1))$ of a regular pencil (sharp), discrepancy $\le\eta''/(1+\eta'')+1/K$ | REFEREED w/ fixes (proof changed) |
-| A2 | all $d$: $\mathrm{cov}(U)\ge s_K$, $=$ iff pencil; $\mathrm{cov}(U)\le(1+\eta_0)s_K\Rightarrow D(U)\le\alpha$ (qualitative, $\eta_0=\eta_0(d,K,\alpha)$) | from [JP, Thm 1 equality case] ($d\ge3$), elementary ($d=2$); REFEREED w/ fixes (proof changed) |
+| A2 | all $d$: $\mathrm{cov}(U)\ge s_K$, $=$ iff pencil; $\mathrm{cov}(U)\le(1+\eta_0)s_K\Rightarrow D(U)\le\alpha$ (qualitative, $\eta_0=\eta_0(d,K,\alpha)$) | from [JP, Thm 1 equality case] ($d\ge3$), elementary ($d=2$); REFEREED round 10 (2026-12-04): accept w/ fixes, applied (proof changed: $d\ge3$ equality step, repeated zones); REFEREED round 11 (2026-12-04): accept (cosmetic), applied |
 | A3 | all $d$: normals within $\beta$ of a 2-plane and $\mathrm{cov}\le(1+\eta)s_K$ $\Rightarrow$ A1 for the traces with $(1+\eta)/\cos\beta$ | REFEREED w/ fixes (cosmetic) |
-| A4 | $d=3$: rate in A2 is $\mathrm{cov}\ge s_K(1+c_K\lambda_{\min})$, $c_3\approx1.50$, $c_4\approx2.41$, $c_5\lesssim2.98$ | FLOATING POINT only |
+| A4 | $d=3$: rate in A2 is $\mathrm{cov}\ge s_K(1+c_K\lambda_{\min})$, $c_3\approx1.50$, $c_4\approx2.41$, $c_5\lesssim2.98$ | FLOATING POINT only; locally (central planes, $d=3$, near the pencil) proved for every $c<c_K=\mu_K/s_K$, and $c_K$ is the supremum, not itself admissible (FLOATING POINT); Claim after E3, REFEREED round 11 |
 | B1 | $d=2$, lines within $\delta$ of the centre, $k\varepsilon\le\frac\pi2(1+\eta)$: the $2k$ strip arcs on the circle are nearly equally spaced; directions have discrepancy $\le2\eta+O(\delta)+1/k+O(1/k^2)$ | REFEREED w/ fixes (proof changed) |
-| B2 | fixed $n$, all $d$: spanned hyperplanes $\to$ centre and $\rho\to s_K$ $\Rightarrow$ limit is a regular $K$-pencil around a $(d-2)$-subspace $E$, all points $\to E$; compactness version; first-order structure = the clusters of Lemma lem:B-lemma2-flats | from [JP] and Cor. cor:barrier; REFEREED w/ fixes (proof changed) |
+| B2 | fixed $n$, all $d$: spanned hyperplanes $\to$ centre and $\rho\to s_K$ $\Rightarrow$ limit is a regular $K$-pencil around a $(d-2)$-subspace $E$, all points $\to E$; compactness version; first-order structure = the clusters of Lemma lem:B-lemma2-flats | from [JP] and Cor. cor:barrier; REFEREED round 10 (2026-12-04): accept (cosmetic), applied (no proof changed in substance) |
 | B3 | $d=2$: near-central value is $\sin(G^*_n/2)$, $G^*_n=\inf_Q$ (largest gap of the directions of $Q$); Cor. cor:barrier(a) is sharp iff some $n$-set has $\binom n2$ equally spaced directions (in the limit) | REFEREED w/ fixes (proof changed) |
 | B4 | $d=2$, $n=5,6,7$: no such set found; best $KG/\pi\approx1.0904,\,1.1236,\,1.1340$; non-concyclic clusters beat concyclic (additive-basis) ones | FLOATING POINT only |
 | B5 | $d=2$: concurrent lines through a point at distance $a$ from the centre have $\liminf_K K\,\mathrm{cov}\ge\frac12J(a)\ge\frac\pi2+(2-\frac\pi2)a$, $a<1$ fixed ("translated pencils lose") | REFEREED w/ fixes (proof changed) |
 | C1 | barrier: $o(n^d)$ hyperplanes beyond $\delta$ (every $\delta$) and $o(n^{d/2})$ beyond $1-c$ suffice for $\liminf n^d\rho\ge\frac\pi2d!$ | from [GKP, Cor 1.15]; REFEREED (accept), cosmetic fixes |
 | D1 | heights: fraction of points at height $\ge c+\tau$ above a median $c$ is $\le\theta/(d(1-\theta))$, $\theta=\eta/((1+\eta)(1-2^{1-d})(1-\sqrt{1-\tau^2/4}))$; (comparison with Chebyshev depends on $\tau$) | REFEREED w/ fixes (proof changed) |
+| E1 | near a regular pencil, with offsets: $R=\max_{k\in\mathbb Z_{2K}}F_k$ (explicit two-plane formula); central case $\mathrm{cov}=\sin(\frac12\max\omega_k)$, $\sum\omega_k\ge\pi$ | REFEREED round 10 (2026-12-04): E0, E1, E1′ accept (cosmetic), applied (no proof changed in substance) |
+| E2–E3 | expansion $R=s+\max_k(\ell_k+q_k)+O(|p|^3)$; local rigidity $R-s\ge c(|B|+|C|+|A|^2)$ in the slice; sharp tilt constant $\mu_K=\cos\frac\pi{2K}\sin\frac{2\pi}K$ ($c_K=\sin\frac{2\pi}K\cot\frac\pi{2K}$, explains A4 locally) | REFEREED round 10 (2026-12-04): slice lemma accept, E2 accept, E3 accept w/ fixes, applied; REFEREED round 11 (2026-12-04): E3 steps 3 and 4(b) accept (smallness conditions made explicit), Claim ($\min\mathrm{cov}$ at fixed $\lambda_{\min}$) accept w/ fixes, applied (set made precise, overclaim removed) |
+| E4–E5 | prop:window for all $K\ge3$ ($M+\alpha\le\frac{s_K}2(1-\tan^2\frac\pi{2K})$), with an explicit quantitative lower bound | REFEREED round 10 (2026-12-04): E4 accept, E5 accept w/ fixes, applied (K=4 constants re-rounded; FP check redone on the sphere; no proof changed in substance) |
+| E6 | tetrahedra near the extremal pencil: explicit bound (E5), mixed rigidity; needles attain $\mathrm{dist}^2$, fixed-base clusters are linear | REFEREED round 10 (2026-12-04): accept w/ fixes, applied; REFEREED round 11 (2026-12-04): new parts (dist, (D1), (D2), $\mathrm{dist}\asymp t$ for needles, 3(b) with exact script) accept / accept w/ fixes, applied |
 | D2 | for the regular pencil, Lemma lem:bang's inequality is an equality for every admissible $v$; the tilt-budget slack $\to0$ along sequences approaching it | REFEREED w/ fixes (proof changed) |
 
 **Literature (looked up 2026-12-04, not from memory).**
@@ -41,7 +45,8 @@ $D(U)=0$ iff the lines $\mathbb Ru_i$ form a regular $K$-pencil.
   covering the unit $d$-sphere is at least $\pi$. For all $i$, let $2\alpha_i$ be the width of $P_i$, and let $\ell_i$
   be the line through the origin perpendicular to the central hyperplane of $P_i$. Equality holds if and only if after
   reordering the zones, $\ell_1,\dots,\ell_n$ are coplanar lines in clockwise order such that the angle between $\ell_i$
-  and $\ell_{i+1}$ equals $\alpha_i+\alpha_{i+1}$ for all $i$ [cyclically]." The equality part is proved in
+  and $\ell_{i+1}$ equals to $\alpha_i+\alpha_{i+1}$ for all $i\in[n]$ under the convention that $\ell_{n+1}=\ell_1$ and
+  $\alpha_{n+1}=\alpha_1$." (Quotation corrected in round 10: earlier versions had my insertion "[cyclically]".) The equality part is proved in
   Section 2 of v2 (via their Lemma 5). For $K$ equal zones of width $\pi/K$ this says: **equality iff the normals
   form a regular $K$-pencil.** (Published version: GAFA 27 (2017); theorem numbering there TODO verify ref.)
   This answers the question "are the equality cases of the zone theorem only regular pencils?" — yes, and it is in
@@ -163,40 +168,63 @@ $K\eta''$ is of order 1, a single gap can be anywhere in $[0,\pi/K]$: individual
 $K$, but directions are (2) and their distribution is (3). (ii) Applied to the limits of near-central configurations
 (Theorem B2), (1)–(3) hold for the limit directions with $\eta$ the excess of $\lim\rho$.
 
-### 2.2 Zone stability in all dimensions, qualitative (A2). REFEREED (accept with fixes, 2026-12-04), fixes applied
+### 2.2 Zone stability in all dimensions, qualitative (A2). REFEREED round 11 (2026-12-04): accept (cosmetic), fixes applied
 
-*Fixes applied (referee report A2):* $d=2$ done by an elementary argument instead of [JP] (issue 1); the step from
-JP's unoriented angles to a regular pencil written out (oriented gaps, choice of $e_1,e_2$; issue 2); the converse
-replaced by a direct computation (issue 3); $\mathrm{cov}\ge s_K$ stated (issue 4). **Proof changed** (goes back to
-the referee): the $d=2$ case, the equality-to-pencil step, the converse.
+*Round-11 fixes (referee11/verdicts/A2.md, all cosmetic; no proof changed in substance):* C1: $\mathrm{cov}(U)>0$ stated.
+C2: why distinct zones correspond to distinct lines (as $\mathrm{cov}<1$). C3: relabelling in $d=2$ justified by the
+permutation invariance of $\mathrm{cov}$ and $D$. C4: the convention $S^{d'}\subset\mathbb R^{d'+1}$, $d'\ge2$, marked as taken
+from the quotation (TODO verify ref).
+*Round 10:* accept with fixes, fixes applied (below).
+*Round-10 fixes (referee10/verdicts/A2.md):* F1: from the equality case of [JP] only **coplanarity** is used, and the
+rest is reduced to the planar case; the quotation of [JP] now uses the source's own cyclic convention instead of my
+"[cyclically]". F2: repeated zones and $\mathrm{cov}=1$ handled. C1: range of the index and the use of "$D=0$ iff
+regular pencil" made explicit. C2: spherical distance to a great sphere stated. C3: A2 does not depend on A1 or on
+lem:B-lemma2-flats. **Proof changed in substance:** the equality step for $d\ge3$ (now: coplanarity + planar case;
+the oriented-gap argument of round 9 is gone) and the repeated-zones line.
+*Round-9 fixes (still in force):* $d=2$ elementary; converse by direct computation; $\mathrm{cov}\ge s_K$ stated.
 
 **Theorem A2.** Let $d\ge2$, $K\ge2$. (i) Every $U=(u_1,\dots,u_K)\in(S^{d-1})^K$ has $\mathrm{cov}(U)\ge s_K$, with
 equality iff $D(U)=0$. (ii) For every $\alpha>0$ there is $\eta_0=\eta_0(d,K,\alpha)>0$ such that every $U$ with
 $\mathrm{cov}(U)\le(1+\eta_0)s_K$ has $D(U)\le\alpha$.
 
+(A2 uses only [JP, Thm 1] and the Notation; it does not depend on Theorem A1 or on Lemma lem:B-lemma2-flats.)
+
 *Proof.* Continuity: $|\,|\langle x,u\rangle|-|\langle x,u'\rangle|\,|\le|u-u'|$ for $|x|\le1$, and max/min of uniformly
 close functions are close, so $\mathrm{cov}$ is 1-Lipschitz in $\max_i|u_i-u_i'|$.
 
-(i), $d=2$. Let $\theta_i\in\mathbb R/\pi\mathbb Z$ be the direction of the line $u_i^\perp$, sorted, with cyclic gaps
-$g_1,\dots,g_K$ summing to $\pi$, and $G=\max g_j$. For $x=e^{\mathrm i\psi}$, $|\langle x,u_i\rangle|=\sin d(\psi,\theta_i)$
-($d$ the distance in $\mathbb R/\pi\mathbb Z$), so $\mathrm{cov}(U)=\max_\psi\sin d(\psi,\{\theta_i\})=\sin(G/2)$ (the
-maximum is at the midpoint of a largest gap). As $G\ge\pi/K$, $\mathrm{cov}(U)\ge s_K$, with equality iff $G=\pi/K$,
-iff all $K$ gaps equal $\pi/K$, iff (rotating by $\pi/2$) the directions of the $u_i$ are $\theta_1+\pi/2+j\pi/K$,
-which is $D(U)=0$ (take $e_1$ at angle $\theta_1+\pi/2-\pi/K$, $e_2=\mathrm ie_1$, $\sigma$ the sorting permutation).
+(i), $d=2$. Let $\theta_1\le\dots\le\theta_K$ in $[\theta_1,\theta_1+\pi)$ be the directions of the lines $u_i^\perp$
+(relabel the $u_i$ in this order, which changes neither $\mathrm{cov}$ nor $D$, as $D$ includes the minimum over
+labellings $\sigma$; repetitions allowed), with cyclic gaps $g_1,\dots,g_K$ summing to $\pi$, and
+$G=\max g_j$. For $x=e^{\mathrm i\psi}$, $|\langle x,u_i\rangle|=\sin d(\psi,\theta_i)$ ($d$ the distance in
+$\mathbb R/\pi\mathbb Z$), so $\mathrm{cov}(U)=\max_\psi\sin d(\psi,\{\theta_i\})=\sin(G/2)$ (the maximum is at the midpoint
+of a largest gap). As $G\ge\pi/K$, $\mathrm{cov}(U)\ge s_K$, with equality iff $G=\pi/K$, iff all $K$ gaps equal $\pi/K$,
+i.e. $\theta_i=\theta_1+(i-1)\pi/K$ for $i=1,\dots,K$, iff the lines $\mathbb Ru_i$ (directions $\theta_i+\pi/2$) are
+equally spaced mod $\pi$, which by the Notation fact "$D(U)=0$ iff the lines $\mathbb Ru_i$ form a regular pencil" is
+$D(U)=0$ (explicitly: $e_1$ at angle $\theta_1+\pi/2-\pi/K$, $e_2$ the rotation of $e_1$ by $\pi/2$, $\sigma=\mathrm{id}$:
+then $\mathbb Ru_i=\mathbb Rq_i$).
 
-(i), $d\ge3$. The closed zones $Z_i=\{x\in S^{d-1}:|\langle x,u_i\rangle|\le\mathrm{cov}(U)\}$ (the
-$\arcsin\mathrm{cov}(U)$-neighbourhood of the great sphere $u_i^\perp\cap S^{d-1}$, width $2\arcsin\mathrm{cov}(U)$)
-cover $S^{d-1}$ by the definition of $\mathrm{cov}$. [JP, Thm 1] is stated for the unit sphere $S^{d'}\subset\mathbb R^{d'+1}$;
-we use it with $d'=d-1\ge2$. It gives $2K\arcsin\mathrm{cov}(U)\ge\pi$, i.e. $\mathrm{cov}(U)\ge s_K$. If
-$\mathrm{cov}(U)=s_K$ the total width is exactly $\pi$ with all half-widths $\alpha_i=\pi/(2K)$, and the equality part
-of [JP, Thm 1] says: after reordering, the lines $\mathbb Ru_i$ lie in a common 2-plane $\Pi$, in clockwise order, with
-the angle between consecutive lines $\ell_i,\ell_{i+1}$ (cyclically) equal to $\alpha_i+\alpha_{i+1}=\pi/K$. To get a
-regular pencil, let $\phi_1\le\dots\le\phi_K$ in $[\phi_1,\phi_1+\pi)$ be the directions of these lines in $\Pi$ in that
-order, with oriented cyclic gaps $\gamma_i\ge0$ summing to $\pi$. The (unoriented) angle between consecutive lines is
-$\min(\gamma_i,\pi-\gamma_i)=\pi/K$, so $\gamma_i\in\{\pi/K,\pi-\pi/K\}$. For $K=2$ both values are $\pi/2$. For
-$K\ge3$, if some $\gamma_i=\pi-\pi/K$ the other $K-1\ge2$ gaps sum to $\pi/K$ while each is $\ge\pi/K$: impossible.
-So all oriented gaps are $\pi/K$; choosing $e_1\in\Pi$ at angle $\phi_1-\pi/K$ and $e_2\in\Pi$ orthogonal to it (in the
-orientation of the $\phi$'s), $\mathbb Ru_{\sigma(j)}=\mathbb Rq_j$ for the ordering permutation $\sigma$, i.e. $D(U)=0$.
+(i), $d\ge3$. For $x\in S^{d-1}$ and a unit $u$, the spherical distance from $x$ to the great sphere $u^\perp\cap S^{d-1}$ is
+$\arcsin|\langle x,u\rangle|$. So the closed sets $Z_i=\{x\in S^{d-1}:|\langle x,u_i\rangle|\le\mathrm{cov}(U)\}$ are zones in
+the sense of [JP] (the $\arcsin\mathrm{cov}(U)$-neighbourhood of a great sphere, width $2\arcsin\mathrm{cov}(U)$), and they
+cover $S^{d-1}$ by the definition of $\mathrm{cov}$. Also $\mathrm{cov}(U)>0$, since finitely many great spheres have measure
+zero and cannot cover $S^{d-1}$; so the zones have positive width. [JP, Thm 1] is stated for the unit sphere
+$S^{d'}\subset\mathbb R^{d'+1}$ and covers $d'\ge2$; we use it with $d'=d-1\ge2$. (This convention and range are taken from
+the quotation in Section 0, not re-read from the source: TODO verify ref, together with the GAFA numbering.)
+*Repeated zones and the degenerate case.* If $\mathrm{cov}(U)=1$ then $\mathrm{cov}(U)>s_K$ (as $K\ge2$) and there is nothing
+to prove; so let $\mathrm{cov}(U)<1$, so every zone is a proper zone of width $<\pi$. Zones of $u_i=\pm u_j$ coincide; let
+$K'\le K$ be the number of distinct zones (equivalently, of distinct lines $\mathbb Ru_i$: as $\mathrm{cov}<1$, the complement
+of $Z_i$ is the pair of open caps around $\pm u_i$, so $Z_i$ determines $\mathbb Ru_i$). [JP, Thm 1] applied to these
+$K'$ distinct zones gives $2K'\arcsin\mathrm{cov}(U)\ge\pi$, so $\mathrm{cov}(U)\ge s_{K'}\ge s_K$. (Whether [JP]'s statement
+itself allows indexed families with repeats is TODO verify ref; it is not needed.)
+*Equality.* If $\mathrm{cov}(U)=s_K$, then $s_{K'}\le s_K$ forces $K'=K$ (as $s_{K'}>s_K$ for $K'<K$): the $K$ lines
+$\mathbb Ru_i$ are distinct, and the $K$ zones have total width exactly $\pi$. The equality part of [JP, Thm 1] (source,
+arXiv v2: "after reordering the zones, $\ell_1,\dots,\ell_n$ are coplanar lines in clockwise order such that the angle
+between $\ell_i$ and $\ell_{i+1}$ equals to $\alpha_i+\alpha_{i+1}$ for all $i\in[n]$ under the convention that
+$\ell_{n+1}=\ell_1$ and $\alpha_{n+1}=\alpha_1$") gives in particular that the lines $\mathbb Ru_i$ lie in a common 2-plane
+$\Pi$; **only this coplanarity is used**. Identify $\Pi$ with $\mathbb R^2$ by an orthonormal basis. For
+$x\in\Pi\cap S^{d-1}$, $\min_i|\langle x,u_i\rangle|\le\mathrm{cov}(U)=s_K$, so the planar family $(u_1,\dots,u_K)$ in $\Pi$
+has covering radius $\le s_K$, hence $=s_K$ by the $d=2$ case. By the $d=2$ equality case the lines $\mathbb Ru_i$ are a
+regular $K$-pencil in $\Pi$, with $e_1,e_2\in\Pi$; as a configuration in $\mathbb R^d$ this is $D(U)=0$.
 
 Converse ($D(U)=0\Rightarrow\mathrm{cov}(U)=s_K$, all $d$). Let the $u_i$ be $\pm q_j$, $q_j=\cos(j\pi/K)e_1+\sin(j\pi/K)e_2$,
 and for $x\in S^{d-1}$ let $z$ be its orthogonal projection to $\Pi=\mathrm{span}(e_1,e_2)$. Then
@@ -234,7 +262,7 @@ $\eta=0$), and let $\mathrm{cov}(U)\le(1+\eta)s_K$ with $\eta\le\eta_0(d,K,\alph
 $u_i$ is within angle $\alpha$ of the plane $\Pi=\mathrm{span}(e_1,e_2)$ of a regular pencil, and (A3 with
 $\beta=\alpha$) the traces in $\Pi$ satisfy A1 with the exact excess $\eta'=(1+\eta)/\cos\alpha-1$. (Note
 $\eta'\ge\eta+\alpha^2/2$: the familiar approximation is a lower bound, so the exact expression must be used in upper
-bounds.) Only the out-of-plane rate ($\alpha$ as a function of $\eta$) is not explicit here; see Sections 2.13–2.15.
+bounds.) Only the out-of-plane rate ($\alpha$ as a function of $\eta$) is not explicit here; Section 2.13 (Theorem E3) gives it locally.
 
 ### 2.4 Out-of-plane rate, $d=3$ (A4). FLOATING POINT
 
@@ -254,7 +282,7 @@ the corresponding critical points). Results (logs `log_zone_d3_K*.txt`):
 The ratio is constant as $\delta\to0$ and grows roughly linearly in $K$ ($c_3\approx1.50$, $c_4\approx2.41$, $c_5\lesssim2.98$): **excess $\approx c_K\,\lambda_{\min}$, linear in $\lambda_{\min}$, i.e. quadratic in
 the out-of-plane angles.** Nothing below $s_K$ was found away from the pencil (consistent with [JP]). For
 $\delta\ge0.1$ the minimum is a fixed non-planar configuration ($\mathrm{cov}=1/\sqrt3$ for $K=3$, i.e. orthonormal
-normals; $0.44721=1/\sqrt5$ for $K=4$). If $c_K$ grows linearly in $K$ (HEURISTIC extrapolation from three values), then $\lambda_{\min}\lesssim\eta/(0.6K)$, i.e. r.m.s. tilts $\lesssim\sqrt{\eta/K}$, which would make zone stability uniform in $K$ in the r.m.s. sense. Heuristic (not a proof): tilting one normal of the regular pencil out of the
+normals; $0.44721=1/\sqrt5$ for $K=4$). ~~If $c_K$ grows linearly in $K$ (HEURISTIC extrapolation from three values), then $\lambda_{\min}\lesssim\eta/(0.6K)$~~ — **superseded:** Theorem E3 and the Claim after it (Section 2.13, REFEREED round 11) show that for $d=3$, central planes, in a $K$-dependent neighbourhood of the pencil, the admissible constants are exactly those $<c_K$ (supremum, not attained) with $c_K=\sin\frac{2\pi}K\cot\frac\pi{2K}$ ($1.5$, $2.41421$, $2.92705$, …, increasing to $4$); so a bound with $c_K$ growing linearly in $K$ fails for small $\lambda_{\min}$ and large $K$ (see there for exactly what is refuted). Heuristic (not a proof): tilting one normal of the regular pencil out of the
 plane by $\alpha$ keeps the equator values but raises the value near the equator midpoints adjacent to it at
 latitude $\approx\alpha/s_K$; balancing gives an increase of order $\alpha^2(1-s_K^2)/(4s_K)$, quadratic, as observed.
 
@@ -328,8 +356,15 @@ holds for every $k$. It controls the *discrepancy* of the directions (not the pe
 $k$ is not the right measure, A1 Remark (i)), and only for families in which *all* lines are within $\delta$ of the
 centre; it is a $d=2$ partial answer to Open problem op:stability inside that regime.
 
-### 2.6 Fixed $n$, near-central, all $d$ (B2). REFEREED (accept with fixes, 2026-12-04), fixes applied
+### 2.6 Fixed $n$, near-central, all $d$ (B2). REFEREED round 10 (2026-12-04): accept (cosmetic), fixes applied
 
+*Round-10 fixes (referee10/verdicts/B2.md, all cosmetic):* (1) in the converse of (e), WLOG $E=\mathbb R^{d-2}\times\{0\}$
+by rotation invariance; (2) the converse sets satisfy the hypotheses of B2 (distinct points, near-central
+hyperplanes); (3) A2 is used with $K-1\ge2$, and "from [JP]" now reads "[JP] for $d\ge3$"; (4) "$s_i>0$ for large $i$";
+(5) "along every subsequence" dropped in (d); (6) the sequence index in Remark (i) no longer clashes with the
+imaginary unit. **No proof changed in substance.**
+
+*Round-9 fixes:*
 *Fixes applied (referee report B2):* Remark (iii) replaced (it was false; issue 1); the converse in (e) now rescales the
 base points into $B^d$ (issue 2); subsequence with a constant independence pattern (issue 3); the zone bound for
 $K-1$ hyperplanes now quoted from A2(i), which covers $d=2$ elementarily (issue 4); the bound in (c) simplified
@@ -350,14 +385,19 @@ spanned hyperplanes all pass within $\delta_i$ of the centre, $\delta_i\to0$, wi
   $\rho(P)\le(1+\eta_0)s_K$, then the $K$ spanned hyperplanes are distinct, their normals have $D\le\alpha$, and all
   points of $P$ lie within $\alpha$ of some $(d-2)$-subspace;
 - (e) (first-order structure, converse of Lemma lem:B-lemma2-flats) in the setting of (b), write
-  $p^i_k=t^i_k+s_ia^i_k$ with $t^i_k\in E$, $a^i_k\in E^\perp$, $s_i=\max_k|p^i_k-t^i_k|$ (so $\max_k|a^i_k|=1$,
-  $s_i>0$, $s_i\to0$), pass to a subsequence with $a^i_k\to a_k$, and suppose for every $F$ that (H1) the limit points
+  $p^i_k=t^i_k+s_ia^i_k$ with $t^i_k\in E$, $a^i_k\in E^\perp$, $s_i=\max_k|p^i_k-t^i_k|$ (so $s_i\to0$; $s_i>0$ for large
+  $i$, see the proof; then $\max_k|a^i_k|=1$), pass to a subsequence with $a^i_k\to a_k$, and suppose for every $F$ that (H1) the limit points
   $p_k$, $k\in F$, affinely span $E$, with (unique up to scale) affine dependency $c^F$, and (H2)
   $w_F:=\sum_{k\in F}c^F_ka_k\ne0$. Then $L_F=E\oplus\mathbb Rw_F$, and the directions of the $w_F$ in the plane
   $E^\perp$ have all gaps exactly $\pi/K$ mod $\pi$. Conversely, any data $t_k\in E\cap B^d$, $a_k\in E^\perp$ satisfying
   (H1), (H2) and the regularity of the $w_F$-directions give sequences with $\rho\to s_K$: replace $t_k$ by $\lambda t_k$
   for a fixed $\lambda\in(0,1)$ (this changes neither the dependencies $c^F$ nor the $w_F$) and apply
-  Lemma lem:B-lemma2-flats(iii) to the points $\lambda t_k+sa_k\in B^d$ ($s$ small).
+  Lemma lem:B-lemma2-flats(iii) to the points $\lambda t_k+sa_k\in B^d$ ($s$ small); as $\rho$ and $B^d$ are rotation
+  invariant we may assume $E=\mathbb R^{d-2}\times\{0\}$, the setting ($Q=I$) in which the lemma states its value. These
+  sets satisfy the hypotheses of B2: by part (i) of the lemma the points of each $F$ are affinely independent, and as
+  $d\ge2$ every pair of indices lies in some $F$, so the $n$ points are distinct (directly: $t_k=t_l$, $a_k=a_l$ would
+  force $c^F\propto e_k-e_l$ for $F\supseteq\{k,l\}$ by (H1), so $w_F=0$, contrary to (H2)); and by part (ii) the spanned
+  hyperplanes tend to the centre.
 
 *Proof.* (a), (b). Orient $H^i_F=\{\langle x,u^i_F\rangle=m^i_F\}$ with $0\le m^i_F\le\delta_i$. There are finitely many
 patterns (which $d$-subsets are independent); pass to a subsequence on which the pattern is constant. Along a further
@@ -366,10 +406,11 @@ uniformly on $B^d$ (error $\le|u^i_F-u_F|+\delta_i$); so $\rho(P_i)$ converges t
 family $\{L_F\}$ (max over $B^d$ of min over finitely many uniformly convergent functions), which is therefore $s_K$.
 If (a) failed for infinitely many $i$, then along those $i$ the family $\mathcal H_{P_i}$ has at most $K-1$ members;
 labelling them by $K-1$ slots (repeating if fewer) and passing to a convergent subsequence, the limit is a family of
-$\le K-1$ central hyperplanes with covering radius $s_K<s_{K-1}$, contradicting A2(i) (every family of $K-1$ central hyperplanes has covering radius
-$\ge s_{K-1}$; for $d\ge3$ this is [JP, Thm 1], for $d=2$ the elementary argument in A2). Likewise, if two limits $L_F=L_{F'}$ coincided, the limit family would have $\le K-1$
+$\le K-1$ central hyperplanes with covering radius $s_K<s_{K-1}$, contradicting A2(i) (A2 holds for every number
+$\ge2$ of hyperplanes, and $K-1\ge d\ge2$ as $K=\binom nd\ge d+1$; so every family of $K-1$ central hyperplanes has
+covering radius $\ge s_{K-1}$; for $d\ge3$ this rests on [JP, Thm 1], for $d=2$ on the elementary argument in A2). Likewise, if two limits $L_F=L_{F'}$ coincided, the limit family would have $\le K-1$
 distinct members with covering radius $s_K$: same contradiction. So the $L_F$ are $K$ distinct central hyperplanes with
-covering radius $s_K$, and by Theorem A2 (equality part, from [JP]) they form a regular pencil; its hyperplanes contain
+covering radius $s_K$, and by Theorem A2 (equality part; [JP] for $d\ge3$) they form a regular pencil; its hyperplanes contain
 the common $(d-2)$-subspace $E$.
 (c) $p^i_k\in H^i_F$ for $F\ni k$, i.e. $\langle p^i_k,u^i_F\rangle=m^i_F$, so
 $\mathrm{dist}(p_k,L_F)=|\langle p_k,u_F\rangle|\le|p_k-p^i_k|+|\langle p^i_k,u_F-u^i_F\rangle|+m^i_F\le|p_k-p^i_k|+|u_F-u^i_F|+\delta_i\to0$:
@@ -379,7 +420,7 @@ distinct members of the pencil; two distinct hyperplanes containing $E$ meet exa
 in the limit).
 (d) If not, for some $\alpha$ there are $P_i$ with $\delta_0=\eta_0=1/i$ violating the conclusion. Corollary
 cor:barrier(a) gives $\liminf\rho(P_i)\ge s_K$, and $\rho(P_i)\le(1+1/i)s_K$, so $\rho(P_i)\to s_K$; by (a)–(c) the
-conclusion holds for large $i$ along every subsequence, a contradiction.
+conclusion holds for all large $i$, a contradiction.
 (e) For large $i$ the $t^i_k$ ($k\in F$) still affinely span $E$ (an open condition), so their affine dependencies
 form a line, spanned by a unit $c^{F,i}$; every limit of $c^{F,i}$ is a unit dependency of the $p_k$ ($k\in F$), hence
 $\pm c^F/|c^F|$; normalise $|c^F|=1$ and choose signs so that $c^{F,i}\to c^F$. Since $\sum_kc^{F,i}_k=0$ and
@@ -393,7 +434,8 @@ $E$, a $(d-2)$-subspace, every $d$-subset would be dependent, contradicting (a).
 *Remarks.* (i) (e) says: **near-central configurations approaching the barrier value are, to first order, exactly the
 clusters of Lemma lem:B-lemma2-flats** (base points in $E$, small lifts in $E^\perp$), and the barrier is reached iff
 the $K$ vectors $w_F=\sum c^F_ka_k$ have regular directions. The moment-curve construction (Lemma lem:B-moment) is the
-case $t_k=\eta(x_k,\dots,x_k^{d-2})$, $a_k=1/(\mathrm i-x_k)$, $w_F\propto e^{-\mathrm i\sum_F\theta_k}$, where
+case $t_k=\eta(x_k,\dots,x_k^{d-2})$, $a_k=1/(\sqrt{-1}-x_k)$ (as a vector of $E^\perp\cong\mathbb C$),
+$w_F\propto\exp(-\sqrt{-1}\sum_{k\in F}\theta_k)$ (index $k$, not the sequence index $i$), where
 regularity becomes "the $d$-fold sums form a perfect restricted basis" (possible for $n=d+1$: the $d$-fold sums are
 $S-\theta_k$; for $d=2$ the paper cites [GS, Thm 5] for impossibility when $n\ge5$: TODO verify ref. The B3 referee
 confirmed by exact brute force that no perfect restricted 2-basis exists for $n=5,\dots,10$). (ii) (H1)–(H2) can fail (points collapsing at several scales); then
@@ -683,6 +725,8 @@ structure. Stability at the conjectured value must come from the zone theorem / 
 
 ### 2.12 What I could not prove (open)
 1. A quantitative out-of-plane rate in A2 for $d\ge3$ (conjecture Z$_q$: tilts $O(\sqrt\eta)$; FLOATING POINT A4).
+   **Update:** proved *locally* (in a neighbourhood of size $\lesssim s_K^3$, $d=3$, central planes) for every constant
+   $c<c_K$, $c_K$ the sharp supremum, Theorem E3 and the Claim after it in Section 2.13; a non-local or $K$-uniform version remains open.
    Possible route: a quantitative version of [JP, Lemma 5] in their equality argument, or a stability form of the
    one-dimensional lemma behind [GKP, Thm 1.3] (if a trigonometric polynomial of degree $n$ with $|T|\le T(0)$ has a
    zero within $(1+\eta)\pi/(2n)$ of $0$, then $T$ is close to $T(0)\cos nt$).
@@ -692,6 +736,582 @@ structure. Stability at the conjectured value must come from the zone theorem / 
 4. Non-existence of $n$-point planar sets with equally spaced directions for $n\ge5$ (B3/B4).
 5. Anything in the regime of Open problem op:stability with far hyperplanes, beyond C1 and B5.
 
+### 2.13 The regular pencil with offsets: exact local formula, local rigidity, tetrahedra (E0–E6). REFEREED round 10 (2026-12-04): E0/E1/E1′ accept (cosmetic), slice lemma accept, E2 accept, E3 accept with fixes, E4 accept, E5 accept with fixes, E6 accept with fixes; fixes applied. REFEREED round 11 (2026-12-04): E3 steps 3 and 4(b) accept, Claim (Relation to A4) accept with fixes, E6 new parts accept / accept with fixes; fixes applied
+
+*Round-11 fixes (referee11/verdicts/E3.md, E6.md).*
+- **E3 (accept).** Cosmetic item 5: smallness conditions made explicit ($\varepsilon_1\le c_0/(8c_1)$ in step 3;
+  $0<|A|<(c_0/(2c_1))^2$ in step 4(b) case 1; $|p|\le|A|$ in case 2).
+- **Claim in "Relation to A4" (accept with fixes).** 1: the minimised set $\mathcal U(\varepsilon_1)$ is defined precisely
+  (rotations, sign changes and relabellings of slice configurations with $|p|\le\varepsilon_1$), with the slice lemma cited to
+  cover all central configurations near the pencil; the slice dependence of the $\lambda_{\min}$ formula is stated.
+  2: **overclaim removed**: $c_K$ is the supremum of the admissible $c$, not itself admissible (referee's FLOATING POINT
+  deficit $\approx-0.56\lambda^2$ for $K=3$); (Z$_q$) is proved locally for every $c<c_K$ only; the same correction is made in
+  Sections 0, 2.4, 2.12 and 3. 3: lower bound written as a contradiction argument (uniform $o(\lambda)$), $A\ne0$ noted,
+  attainment of the minimum proved (compactness). 4: $B=t^2B_0$ stated, so the IVT applies. The displayed asymptotic and
+  its proof are unchanged in substance.
+- **E6 (new parts accept / accept with fixes).** 1: attainment of the minimum in $\mathrm{dist}$ stated. 2: E6.3(a) now has its
+  own Schur-complement bound $\lambda_{\min}\ge\frac{t^2}2-O(t^4)$ and no longer depends on the "Relation to A4" computation.
+  3: `fixed_base_exact.py` now asserts that $n/(bL)$ is a polynomial in $L$, $n(0)\ne0$, every vertex lies on its facet
+  plane, $C_F(0)=0$ and $C_F(L)=c_F^0L+O(L^2)$, the determinant and the regular pencil; the docstring sentence about the
+  sign is corrected. 4: the script is labelled "EXACT (sympy, symbolic), not a certificate" (not placed in
+  `certificates/`), and its command is given in the proof. 5: $|B|+|C|+|A|^2\ge|p|^2$ (the $/3$ dropped); $b<\sqrt2-1$ in 3(b).
+- No proof changed in substance in round 11 (E6.3(a)'s lower bound is a short self-contained replacement of a citation,
+  by the referee's own computation).
+
+*Round-10 fixes (referee10/verdicts/E01.md, E23.md, E45.md, E6.md).*
+- **E0, E1, E1′ (cosmetic; no proof changed in substance).** C1: E1's hypothesis $\varepsilon\le s/2$ dropped as redundant
+  (implied, $\varepsilon\le s^3\le s/4$). C2: "$\varepsilon$ small" deleted in the Notation estimate. C3:
+  $\omega_k:=\arccos\langle U_{k-1},U_k\rangle\in[0,\pi]$. C4: the step "$\ge\sin3a$" spelled out. C5: the separations
+  $2s,2\gamma>2\varepsilon$ stated. C6: E0's $V\ne0\ne W$ reworded. C7: E1′'s equality step written out (identity
+  $d(y,-x)=\pi-d(x,y)$, well-defined great circle, induction via minor arcs); same argument, more detail. C8: scope
+  sentence below corrected; the "(A2 converse)" remark about the $X_k$ justified in one line and marked as not used.
+- **Slice lemma / count (cosmetic).** "minus 3 (rotations)" now reads "minus $\dim\mathfrak m$".
+- **E2 (accept).** FLOATING POINT remark: the scales beyond E1's guaranteed range are flagged (E23 I6).
+- **E3 (accept with fixes; proof changed in substance in two steps).** I2: step 3 now derives $L\ge c_0(|B|+|C|)$ from item 1
+  via $|B|_\infty\le\mathrm{osc}(B)$ (slice condition $\sum B_j=0$), with $c_0=\frac12\min(\frac1K,\frac\gamma{2(K-1)})$. I1: the
+  liminf chain in step 4(b), case $P\ge|A|^{3/2}$, was false as written and is reordered. I3: $-K<m\le K$.
+- **"Relation to A4" (rewritten; new UNCHECKED Claim).** I4: $\lambda_{\min}=\overline{|A|^2}(1+O(|p|^2))$ proved (off-diagonal
+  entries $O(|A||p|)$), and the Claim $\min\{\mathrm{cov}:\lambda_{\min}=\lambda\}=s_K+\mu_K\lambda+o(\lambda)$ (central planes, near
+  the pencil) proved via E3.3 and E3.4(b); the overclaim "cov $\approx s_K(1+c_K\lambda_{\min})$" removed. I5: the
+  Section 2.4 heuristic and (Z$_q$) quoted; what is refuted/proved stated precisely (local, central, $d=3$).
+- **E4, E5 (E4 accept; E5 accept with fixes; no proof changed in substance).** I1: $\kappa_4=1.918852\ldots$, now rounded up to
+  $1.9189$, and $7.676$ in place of $7.675$ (and in E6.1). I2: "E4 is E5 with $h=0$" replaced by "E4 follows from the proof of E5
+  at $h=0$ with $\kappa_0$". I3: `local_pencil.py 8` redone with $\rho_S$ maximised over the **sphere** (it compared with the
+  ball maximum before). I4: symbols renamed ($\theta_j$, $\mu_{\rm off}$, $\lambda_i,\lambda'_i$, $r_i$, $\Delta_k$, $\Sigma_i$,
+  $\mathcal C_k$, $\rho_S$). I5: $\tau_K/s_K\to\frac12$. I6: $\theta_j-\pi/K=\Delta B_{j+1}+O(|p|^2)$. I7: Dictionary labelled
+  HEURISTIC, the $M\le3/5$ source located, and Step 1's offset requirement stated.
+- **E6 (accept with fixes; proofs changed in substance).** 1: constants $7.676$, $1.9189$. 2: $\mathrm{dist}$ defined (on
+  planes, min over labellings, signs, rotations), with facts (D1) Lipschitz and (D2) tilt bound. 3: **new proof** of
+  $\mathrm{dist}\ge t/2$ for needles (via (D2) and $\lambda_{\min}$). 4: **new proof** of 3(b) (fixed-base clusters linear) from E6.2,
+  (D1) and an EXACT sympy computation (`fixed_base_exact.py`), replacing the FLOATING POINT support. 5: sign $-t^4$ of the
+  $4\times4$ determinant; $\det M_F=tD_F+O(t^3)$. 6: "rescaled" ($\overline{|A|^2}=t^2/2$). 7: "which $\Phi$" stated as local,
+  "modulo rotations (tilting the axis)". 8: Section (5) reworded (relabelled/rotated pencils only; strict inequality for
+  tetrahedra; $d=2$ via E3.1 and case (I) of E3.3; "Bang's bound" marked TODO verify ref; rem:boundary not checked by the
+  referee). 9: E6.1 points to E5's $\Lambda,G,\mu_{\rm off}$ and notes $\rho_S\le\rho(P)$ and the trivial negative case.
+- New in round 10, then REFEREED in round 11 (see above): the Claim in "Relation to A4", (D1)–(D2), the $\mathrm{dist}\asymp t$
+  argument in E6.3(a), and the proof of E6.3(b).
+
+Added 2026-12-04 at the author's request: the local expansion of the covering radius at the extremal pencil, including
+offsets (worked out for general $d\ge2$ and $K\ge3$, with $d=3$, $K=4$ as the main example); the generalisation of
+Proposition prop:window; local rigidity for tetrahedra. E0, E1, E1′, E2, E3, E4, E5, E6 have full proofs below. E1 is
+about a given family of $K$ planes; for $\rho(P)$ of a point set the planes are those spanned by $P$, and E6 makes this
+transfer for tetrahedra. Computations are FLOATING POINT, in `local_pencil.py` (Section 6), except
+`fixed_base_exact.py` (exact, sympy).
+
+**Notation.** $d\ge2$, $K\ge2$, $a:=\pi/(2K)$, $s:=s_K=\sin a$, $\gamma:=\cos a$. $\Pi=\mathrm{span}(e_1,e_2)$,
+$Q_j=\cos(2ja)e_1+\sin(2ja)e_2$ for $j\in\mathbb Z$ (so $Q_{j+K}=-Q_j$), $Q_j^\perp=-\sin(2ja)e_1+\cos(2ja)e_2$. A
+*configuration* is $K$ unit normals $U_0,\dots,U_{K-1}$ and offsets $C_0,\dots,C_{K-1}$, planes
+$H_j=\{\langle x,U_j\rangle=C_j\}$, extended to $k\in\mathbb Z_{2K}$ by $U_{k+K}=-U_k$, $C_{k+K}=-C_k$ (the same planes).
+$$R:=\max_{|x|\le1}\min_j|\langle x,U_j\rangle-C_j|,\qquad g_k(x):=\langle x,U_k\rangle-C_k\ (g_{k+K}=-g_k),\qquad
+\varepsilon:=\max_j\bigl(|U_j-Q_j|+|C_j|\bigr).$$
+For every configuration, $|g_j(x)-\langle x,Q_j\rangle|\le|x||U_j-Q_j|+|C_j|\le\varepsilon$ on $B^d$. Put
+$X_k:=(Q_k-Q_{k-1})/(2s)$, a unit vector of $\Pi$ at angle $\psi_k:=2ka-a+\pi/2$ (as
+$e(b)-e(c)=2\sin\frac{b-c}2\,e(\frac{b+c}2+\frac\pi2)$). At the pencil ($\varepsilon=0$) the $2K$ points $X_k$ are the
+maximisers of $\min_j|\langle x,Q_j\rangle|$ (for $\varepsilon=0$ the objective depends only on the projection to $\Pi$
+and is maximised on the unit circle of $\Pi$; not used in the proofs below), and at $X_k$ exactly the two planes $Q_k^\perp$ and $Q_{k-1}^\perp$
+are active, with $\langle X_k,Q_k\rangle=\langle X_k,-Q_{k-1}\rangle=s$.
+
+**Lemma E0 (two planes).** Let $U,U'$ be unit vectors with $U\ne\pm U'$, $C,C'\in\mathbb R$, and put $V=\frac{U+U'}2$,
+$W=U-U'$, $\delta=C-C'$, $\sigma=\frac{C+C'}2$. If $|\delta|\le|W|^2/2$, then
+$$\Phi(U,U';C,C'):=\max_{|x|\le1}\min\bigl(\langle x,U\rangle-C,\ \langle x,U'\rangle-C'\bigr)=|V|\sqrt{1-\delta^2/|W|^2}-\sigma,$$
+and the maximum is attained at a unit vector $x^*$ at which the two functions are equal.
+
+*Proof.* For $|x|\le1$ and $\lambda\in[0,1]$, $\min(\cdot,\cdot)\le\lambda(\langle x,U\rangle-C)+(1-\lambda)(\langle x,U'\rangle-C')\le
+\varphi(\lambda):=|\lambda U+(1-\lambda)U'|-\lambda C-(1-\lambda)C'$. Write $\lambda=\frac12+\mu$: then
+$\lambda U+(1-\lambda)U'=V+\mu W$, and $\langle V,W\rangle=\frac12(|U|^2-|U'|^2)=0$, so
+$\varphi=\sqrt{|V|^2+\mu^2|W|^2}-\sigma-\mu\delta$. $U\ne-U'$ gives $V\ne0$ and $U\ne U'$ gives $W\ne0$; then
+$|V|^2+|W|^2/4=1$ gives $|W|<2$, and
+$|\delta|\le|W|^2/2<|W|$. Take $\mu^*=\delta|V|/(|W|\sqrt{|W|^2-\delta^2})$. Then $|\mu^*|\le\frac12$
+$\iff4\delta^2|V|^2\le|W|^2(|W|^2-\delta^2)\iff\delta^2(4|V|^2+|W|^2)\le|W|^4\iff4\delta^2\le|W|^4$, true. With
+$Y=V+\mu^*W$, $|Y|^2=|V|^2|W|^2/(|W|^2-\delta^2)$, and
+$\varphi(\lambda^*)=|Y|-\sigma-\mu^*\delta=|V|\sqrt{|W|^2-\delta^2}/|W|-\sigma$. So $\Phi\le$ the claimed value. For
+$x^*=Y/|Y|$: the difference of the two functions is $\langle x^*,W\rangle-\delta=\mu^*|W|^2/|Y|-\delta=0$ (insert $\mu^*$,
+$|Y|$), and their $\lambda^*$-combination is $\langle x^*,Y\rangle-\sigma-\mu^*\delta=\varphi(\lambda^*)$; so both equal
+$\varphi(\lambda^*)$ at $x^*$, and $\Phi\ge\varphi(\lambda^*)$. $\square$
+
+**Theorem E1 (exact local formula).** Let $K\ge3$ and suppose
+$2\sqrt{\varepsilon/s}+2\varepsilon\le2\cos(2a)\,s$ ($=\sin3a-\sin a$). (This implies $\varepsilon\le s^3\le s/4$, see the proof; the
+earlier extra hypothesis $\varepsilon\le s/2$ is redundant.) Then
+$$R=\max_{k\in\mathbb Z_{2K}}F_k,\qquad F_k:=\Phi(U_k,U_{k+K-1};C_k,C_{k+K-1})=|V_k|\sqrt{1-\delta_k^2/|W_k|^2}-\sigma_k,$$
+with $V_k=\frac{U_k-U_{k-1}}2$, $W_k=U_k+U_{k-1}$, $\delta_k=C_k+C_{k-1}$, $\sigma_k=\frac{C_k-C_{k-1}}2$ (note
+$U_{k+K-1}=-U_{k-1}$, $C_{k+K-1}=-C_{k-1}$). For $K=4$ the condition holds e.g. for $\varepsilon\le0.02$.
+
+*Proof.* Hypothesis of E0: $|\delta_k|\le2\varepsilon$ and $|W_k|\ge|Q_k+Q_{k-1}|-2\varepsilon=2\gamma-2\varepsilon$; the second
+condition gives $\varepsilon\le s^3\cos^2(2a)\le s^3\le\frac18$ and $\gamma\ge\cos\frac\pi6$, so
+$|W_k|^2/2\ge2(\gamma-\varepsilon)^2\ge1\ge2\varepsilon$; also $\varepsilon\le s^3\le s/4$ as $s\le\frac12$. Also $U_k\ne\pm U_{k+K-1}=\mp U_{k-1}$:
+$U_k$, $U_{k-1}$ are within $\varepsilon$ of $Q_k$, $Q_{k-1}$ respectively, and $|Q_k-Q_{k-1}|=2s>2\varepsilon$,
+$|Q_k+Q_{k-1}|=2\gamma>2\varepsilon$.
+*$F_k\ge s-\varepsilon$:* at $X_k$, $g_k(X_k)\ge\langle X_k,Q_k\rangle-\varepsilon=s-\varepsilon$ and likewise
+$g_{k+K-1}(X_k)\ge s-\varepsilon$.
+*$R\le\max_kF_k$.* Let $|x|\le1$ and $z$ its projection to $\Pi$. If $z=0$, $|g_j(x)|\le\varepsilon$ for all $j$. Otherwise
+let $\psi$ be the angle of $z$ and choose $k\in\mathbb Z_{2K}$ with $|\psi-\psi_k|\le a$ (the $2K$ arcs of length $2a$
+cover the circle). Then $\psi-2ka\in[\frac\pi2-2a,\frac\pi2]$ and $\psi-(2(k-1)a+\pi)\in[-\frac\pi2,-\frac\pi2+2a]$, so
+$\langle z,Q_k\rangle\ge0$ and $\langle z,-Q_{k-1}\rangle\ge0$; hence $g_k(x)\ge-\varepsilon$ and
+$g_{k+K-1}(x)\ge-\varepsilon$. The planes of $g_k$, $g_{k+K-1}$ are among the $H_j$, so
+$\min_j|g_j(x)|\le\min(|g_k(x)|,|g_{k+K-1}(x)|)$, which is $\le\min(g_k,g_{k+K-1})(x)\le F_k$ if both are $\ge0$, and
+$\le\varepsilon$ otherwise. As $\varepsilon\le s/4\le s-\varepsilon\le F_k$, $R\le\max_kF_k$.
+*$R\ge F_k$ for each $k$.* Let $x^*$ be the point of E0 for $F_k$: $|x^*|=1$, $g_k(x^*)=g_{k+K-1}(x^*)=F_k\ge s-\varepsilon$.
+Then $\langle x^*,Q_k\rangle\ge s-2\varepsilon$ and $\langle x^*,-Q_{k-1}\rangle\ge s-2\varepsilon$; adding,
+$2s\langle x^*,X_k\rangle\ge2s-4\varepsilon$, so $|x^*-X_k|^2=2-2\langle x^*,X_k\rangle\le4\varepsilon/s$. For
+$j\not\equiv k,k-1\pmod K$: the angle between $X_k$ and $Q_j$ gives $|\langle X_k,Q_j\rangle|=|\sin((2(k-j)-1)a)|$, an odd
+multiple $ma$ ($m=2(k-j)-1$) with $m\not\equiv\pm1\pmod{2K}$. As $|\sin(ma)|$ has period $2K$ in $m$ and
+$\sin((2K-m)a)=\sin(ma)$, we may reduce $m$ to an odd number in $\{3,\dots,2K-3\}$, and then
+$\sin(ma)\ge\min(\sin3a,\sin((2K-3)a))=\sin3a$, using $3a\le\pi/2$ ($K\ge3$). Hence
+$|g_j(x^*)|\ge\sin3a-2\sqrt{\varepsilon/s}-\varepsilon$. And $F_k=\frac12(g_k+g_{k+K-1})(x^*)\le\langle x^*,X_k\rangle s+\varepsilon\le
+s+\varepsilon$. The hypothesis gives $\sin3a-2\sqrt{\varepsilon/s}-\varepsilon\ge s+\varepsilon\ge F_k$, so
+$\min_j|g_j(x^*)|=F_k$ and $R\ge F_k$. $K=4$: $2\sqrt{0.02/0.3827}+0.04=0.497\le\sqrt2\,s=0.541$. $\square$
+
+**Corollary E1′ (central planes: a local "largest gap" formula and a local zone theorem).** If all $C_j=0$ and the
+hypotheses of E1 hold, then with $\omega_k:=\arccos\langle U_{k-1},U_k\rangle\in[0,\pi]$ (angle between vectors, not
+lines) for $k=1,\dots,K$ ($U_K=-U_0$):
+$$\mathrm{cov}(U)=\sin\bigl(\tfrac12\max_k\omega_k\bigr),\qquad\sum_{k=1}^K\omega_k\ge\pi,$$
+so $\mathrm{cov}(U)\ge s_K$, with equality iff all $\omega_k=\pi/K$ and $U_0,\dots,U_K$ lie in this order on a great
+semicircle (a regular pencil).
+
+*Proof.* With $C=0$, $\delta_k=\sigma_k=0$ and $F_k=|U_k-U_{k-1}|/2=\sin(\omega_k/2)$; $F_{k+K}=F_k$. The polygon
+$U_0,U_1,\dots,U_K=-U_0$ joins antipodal points, so its length $\Lambda=\sum\omega_k$ is $\ge\pi$ (triangle inequality for
+the spherical distance $d$). If $\max\omega_k=\pi/K$ then all $\omega_k=\pi/K$ and $\Lambda=\pi$. For $1\le j<K$ the
+identity $d(U_0,U_j)+d(U_j,-U_0)=\pi$ (as $d(y,-x)=\pi-d(x,y)$) and the triangle inequality along the polygon give
+$\pi=d(U_0,U_j)+d(U_j,-U_0)\le\sum_{i\le j}\omega_i+\sum_{i>j}\omega_i=\pi$, so both partial bounds are equalities and
+$d(U_0,U_j)=j\pi/K$. The great circle $\Gamma$ through $U_0,U_1$ is well defined, as $d(U_0,U_1)=\pi/K\in(0,\pi)$.
+Induction on $j$: suppose $U_0,\dots,U_j$ lie on $\Gamma$ at angles $0,\pi/K,\dots,j\pi/K$ from $U_0$ in one
+direction ($1\le j\le K-1$). Then $d(U_0,U_{j+1})=(j+1)\pi/K=d(U_0,U_j)+d(U_j,U_{j+1})$; for $j+1<K$ this is $<\pi$, so by the
+equality case of the spherical triangle inequality $U_j$ lies on the (unique) minor arc from $U_0$ to $U_{j+1}$; as
+$U_j\ne\pm U_0$, that arc lies on the great circle through $U_0,U_j$, which is $\Gamma$, and $U_{j+1}$ is its point at angle
+$(j+1)\pi/K$ beyond $U_j$, in the same direction. For $j+1=K$, $U_K=-U_0\in\Gamma$ by definition. So
+$U_0,\dots,U_K$ lie in this order on a great semicircle of $\Gamma$, at angles $j\pi/K$. $\square$
+
+(E1′ is the $d\ge3$ analogue of $r=\sin(G/2)$ in A1: near the pencil, the "gaps" are the angles between consecutive
+normals, and the zone theorem is the triangle inequality. It is the mechanism of Step 1 of prop:window.)
+
+#### (1) Quotient and perturbation directions
+
+Parametrise $U_j=(Q_j+A_j+B_jQ_j^\perp)/N_j$ with $A_j\in\Pi^\perp$, $B_j\in\mathbb R$, $N_j=\sqrt{1+|A_j|^2+B_j^2}$, and
+offsets $C_j$; extend by $A_{j+K}=-A_j$, $B_{j+K}=B_j$, $C_{j+K}=-C_j$ (consistent with $U_{j+K}=-U_j$, as
+$Q_{j+K}^\perp=-Q_j^\perp$). Write $p=(A,B,C)$, $|p|$ the max norm. Antiperiodic sequences ($A$, $C$) contain only odd
+Fourier modes $e^{\mathrm i m\pi k/K}$, $m$ odd; periodic ones ($B$) only even modes.
+
+*Symmetries.* Rotations of $\mathbb R^d$ act; sign changes and relabelling are discrete. Infinitesimally a rotation $X\in
+\mathfrak{so}(d)$ changes $Q_j$ by $XQ_j$: its $\Pi\to\Pi$ part ($\omega$ times the rotation by $\pi/2$) gives $B_j\equiv\omega$
+(constant $B$); its $\Pi\to\Pi^\perp$ part, an arbitrary linear map $L$, gives $A_j=LQ_j=\cos(2ja)Le_1+\sin(2ja)Le_2$,
+i.e. exactly the **mode $m=\pm1$** of $A$; rotations of $\Pi^\perp$ fix the pencil. Offsets are rotation invariant
+(rotations fix the centre); translations are **not** symmetries. The *slice* $\mathcal S$: $A$ without mode $\pm1$
+($\sum_jA_j\cos(2ja)=\sum_jA_j\sin(2ja)=0$), $\sum_jB_j=0$, $C$ arbitrary.
+
+*Lemma (slice).* Every configuration with $\varepsilon$ small enough is the image under a rotation $g$ (close to the
+identity) of a configuration with parameters in $\mathcal S$, $|p|\le c_{d,K}\varepsilon$; $R$ is unchanged.
+*Proof.* Let $\mathfrak m\subset\mathfrak{so}(d)$ be the span of the rotation of $\Pi$ and the maps mixing $\Pi$ and
+$\Pi^\perp$ (dimension $1+2(d-2)$). The map $(Y,p)\mapsto\exp(Y)\cdot\mathrm{config}(p)$ from $\mathfrak m\times\mathcal S$ to
+configurations (normals on $(S^{d-1})^K$, offsets in $\mathbb R^K$) has, at $(0,0)$, differential
+$(Y,p)\mapsto(\text{the }(A,B,C)\text{ of }Y)+p$, which is a linear isomorphism onto the full parameter space (by the
+description above, $\mathfrak m$ contributes exactly constant $B$ and mode-1 $A$, the complement of $\mathcal S$). The
+inverse function theorem gives the claim; $R$ is rotation invariant. $\square$
+
+*Count for $d=3$, $K=4$.* $12$ parameters ($4\times2$ for normals, $4$ offsets) minus $\dim\mathfrak m=1+2(d-2)=3$ $=9$:
+- out-of-plane tilts: $A\in\mathrm{span}\{\cos3\theta_j,\sin3\theta_j\}$ (mode 3): **2**;
+- in-plane: $B\in\mathrm{span}\{\cos2\theta_j,\sin2\theta_j,(-1)^j\}$: **3** (changing the gaps; constant $B$ = rotation
+  about the axis);
+- offsets: $C\in\mathrm{span}\{\cos\theta_j,\sin\theta_j\}$ (= translation of the pencil inside $\Pi$, i.e. moving the
+  axis off the centre; translation along the axis changes nothing) and $\mathrm{span}\{\cos3\theta_j,\sin3\theta_j\}$: **4**;
+
+($\theta_j=j\pi/4$.) In general: $(K-2)(d-2)$ tilt, $K-1$ in-plane and $K$ offset directions (tilts: $K(d-2)$ minus the
+$2(d-2)$ of mode 1).
+
+#### (2)–(3) Expansion and local rigidity
+
+**Theorem E2 (expansion).** For $K\ge3$, $d\ge2$, as $p\to0$:
+$F_k=s+\ell_k+q_k+O(|p|^3)$ for every $k\in\mathbb Z_{2K}$, uniformly in $k$, with
+$$\ell_k=\tfrac\gamma2(B_k-B_{k-1})-\tfrac12(C_k-C_{k-1}),$$
+$$q_k=\frac{|A_k-A_{k-1}|^2}{8s}-\frac s4\bigl(|A_k|^2+|A_{k-1}|^2\bigr)-\frac s8(B_k-B_{k-1})^2-\frac{s}{8\gamma^2}(C_k+C_{k-1})^2 .$$
+Hence $R=s+\max_k(\ell_k+q_k)+O(|p|^3)$, and in particular $R=s+\max_k\ell_k+O(|p|^2)$: **tilts do not enter to first
+order.**
+
+*Proof.* $F_k$ is a real-analytic function of $p$ near $0$ (E0 formula: $V_k\ne0$, $W_k\ne0$, $\delta_k^2<|W_k|^2$), so
+Taylor's theorem gives $O(|p|^3)$ once the 1-jet and 2-jet are identified. Let $T_k$ be $X_k$ rotated by $\pi/2$ in $\Pi$.
+Angles: $\langle Q_k,X_k\rangle=s$, $\langle Q_{k-1},X_k\rangle=-s$, $\langle Q_k^\perp,X_k\rangle=\langle Q_{k-1}^\perp,X_k\rangle=\gamma$,
+$\langle Q_k,T_k\rangle=\langle Q_{k-1},T_k\rangle=-\gamma$, $\langle Q_k^\perp,T_k\rangle=s$, $\langle Q_{k-1}^\perp,T_k\rangle=-s$
+(each is the cosine of an explicit angle difference, e.g. $Q_k^\perp$ at angle $2ka+\frac\pi2$, $X_k$ at $2ka-a+\frac\pi2$).
+So, with $1/N=1-\frac12(|A|^2+B^2)+O(3)$:
+$\langle V_k,X_k\rangle=s-\frac s4(|A_k|^2+B_k^2+|A_{k-1}|^2+B_{k-1}^2)+\frac\gamma2(B_k-B_{k-1})+O(3)$,
+$\langle V_k,T_k\rangle=\frac s2(B_k+B_{k-1})+O(2)$ (the $Q$-parts cancel up to second order),
+$\pi_{\Pi^\perp}V_k=\frac12(A_k-A_{k-1})+O(3)$. Then
+$|V_k|=\langle V_k,X_k\rangle+\frac{\langle V_k,T_k\rangle^2+|\pi_{\Pi^\perp}V_k|^2}{2s}+O(3)$, which gives
+$|V_k|=s+\frac\gamma2(B_k-B_{k-1})-\frac s8(B_k-B_{k-1})^2+\frac{|A_k-A_{k-1}|^2}{8s}-\frac s4(|A_k|^2+|A_{k-1}|^2)+O(3)$
+(using $\frac s4(B_k^2+B_{k-1}^2)-\frac s8(B_k+B_{k-1})^2=\frac s8(B_k-B_{k-1})^2$). Finally $|W_k|^2=4\gamma^2+O(|p|)$,
+$\sqrt{1-\delta_k^2/|W_k|^2}=1-\delta_k^2/(8\gamma^2)+O(3)$, and $F_k=|V_k|\sqrt{\cdot}-\sigma_k$. The last claims follow from
+E1 (its hypotheses hold for small $p$). $\square$
+
+FLOATING POINT check (`local_pencil.py 1`): the formula of E1 agrees with a brute-force computation of $R$ (all sign
+patterns, concave program each) to $\le4\cdot10^{-10}$ on 40 random perturbations each for $K=3,4,5$ ($d=3$, scales
+$2\cdot10^{-3}$ to $3\cdot10^{-2}$). The larger scales are outside the range where E1's hypothesis is guaranteed (for
+$K=5$ it needs $\varepsilon\lesssim0.017$, and $\varepsilon$, a sum of norms, can be several times the scale); agreement
+there is extra evidence, not covered by E1.
+
+**Theorem E3 (local rigidity, mixed form).** Let $d\ge3$, $K\ge3$, parameters in the slice $\mathcal S$.
+1. *(first order)* $\sum_{k\in\mathbb Z_{2K}}\ell_k=0$, and $L(p):=\max_k\ell_k$ satisfies
+   $$L(p)\ \ge\ \max\Bigl(\frac1K\max_j|C_j|,\ \ \frac{\gamma}{2(K-1)}\,\mathrm{osc}(B)\Bigr),\qquad\mathrm{osc}(B)=\max B-\min B .$$
+   So $L>0$ on $\{(B,C)\ne0\}$ (in the slice): in-plane changes and offsets raise $R$ **linearly**.
+2. *(second order, tilts)* $\frac1{2K}\sum_kq_k\ge\mu_K\,\overline{|A|^2}-\frac s8\overline{(\Delta B)^2}-\frac s{8\gamma^2}\overline{\delta^2}$,
+   where bars are means over $\mathbb Z_{2K}$ (equivalently over $j=0,\dots,K-1$), $\Delta B_k=B_k-B_{k-1}$,
+   $\delta_k=C_k+C_{k-1}$, and
+   $$\mu_K=\gamma\sin(2\pi/K)=\cos\tfrac\pi{2K}\sin\tfrac{2\pi}K\qquad(\mu_3=\tfrac34,\ \mu_4=\cos\tfrac\pi8=0.9239,\ \mu_5=0.9045,\ \mu_6=0.8365).$$
+   More precisely $\frac1{2K}\sum_kq^A_k=\sum_{m\text{ odd}}|\hat a_m|^2\,\frac{\sin^2(ma)-\sin^2a}{2s}$ (Fourier modes of
+   $A$ on $\mathbb Z_{2K}$, $m$ odd, $-K<m\le K$), which vanishes exactly on mode $\pm1$ (rigid tilts) and is smallest on mode $3$.
+3. *(mixed lower bound)* There are $\varepsilon_1,c>0$ (depending on $d,K$) with
+   $$R-s_K\ \ge\ c\,\bigl(|B|+|C|+|A|^2\bigr)\qquad\text{for }p\in\mathcal S,\ |p|\le\varepsilon_1 .$$
+4. *(sharpness)* (a) Linear terms: along $p=t(0,B,C)$, $(B,C)\ne0$, $R-s=tL(0,B,C)+O(t^2)$ with $L>0$. (b) Quadratic
+   term, sharp constant: for $A$ in mode 3 with $\overline{|A|^2}=t^2$ there are $B=O(t^2)$ (and $C=0$) with
+   $R-s=\mu_Kt^2+O(t^3)$; and for every family $p\to0$ in $\mathcal S$ with $A\ne0$,
+   $\liminf(R-s)/\overline{|A|^2}\ge\mu_K$. So the exponents (1 for $B,C$; 2 for $A$) and the constant $\mu_K$ are sharp,
+   and **there is no zero mode**: no direction in the 9-dimensional quotient ($d=3,K=4$) along which $R-s$ vanishes to
+   order higher than 2.
+
+*Proof.* 1. $\sum_{k\in\mathbb Z_{2K}}(B_k-B_{k-1})=0=\sum(C_k-C_{k-1})$ (telescoping on a cycle). Pairing $k$ and $k+K$
+($B_{k+K}=B_k$, $C_{k+K}=-C_k$): $\ell_k=x_k-z_k$, $\ell_{k+K}=x_k+z_k$ with $x_k=\frac\gamma2\Delta B_k$,
+$z_k=\frac12(C_k-C_{k-1})$, $k=0,\dots,K-1$. So $x_k+|z_k|\le L$ for all $k$, and $\sum_{k<K}x_k=0$. Hence
+$\sum_k|z_k|\le KL$, each positive $x_k$ is $\le L$, and the sum of the positive $x_k$ is $\le(K-1)L$ (at most $K-1$ of
+them are positive, unless all vanish). $B$ changes by $\frac2\gamma x_k$ from index $k-1$ to $k$ around the cycle
+$0,\dots,K-1,0$ ($B_{-1}=B_{K-1}$), so $\mathrm{osc}(B)\le\frac2\gamma\sum_kx_k^+\le\frac{2(K-1)}\gamma L$. For $C$:
+extend $z_k=\frac12(C_k-C_{k-1})$ to $k\in\mathbb Z_{2K}$; then $z_{k+K}=-z_k$, so $\sum$ of $|z_k|$ over any $K$
+consecutive $k$ equals $\sum_{k<K}|z_k|\le KL$. For every $j$, $2C_j=C_j-C_{j-K}=\sum_{k=j-K+1}^{j}(C_k-C_{k-1})=
+2\sum_{k=j-K+1}^{j}z_k$, so $|C_j|\le KL$.
+2. Parseval on $\mathbb Z_{2K}$: $\overline{|A_k-A_{k-1}|^2}=\sum_m|1-e^{-\mathrm im\pi/K}|^2|\hat a_m|^2=\sum_m4\sin^2(ma)|\hat a_m|^2$,
+$\overline{|A_k|^2}=\sum_m|\hat a_m|^2$; so $\overline{q^A}=\sum_m|\hat a_m|^2(\frac{\sin^2(ma)}{2s}-\frac s2)$. In the slice
+$|m|\ge3$ (odd, $|m|\le K$), $\sin^2(|m|a)\ge\sin^2(3a)$ as $|m|a\le\frac\pi2$, and
+$\frac{\sin^23a-\sin^2a}{2s}=\frac{\sin4a\sin2a}{2\sin a}=\gamma\sin4a=\gamma\sin(2\pi/K)$.
+3. By E2 and E1, for $|p|$ small: (I) $R-s\ge L(p)-c_1|p|^2$; (II) $R-s\ge\frac1{2K}\sum_k(F_k-s)=\overline q+O(|p|^3)$
+(using $\overline\ell=0$), so by 2., $R-s\ge\mu_K\overline{|A|^2}-c_2(|B|^2+|C|^2)-c_3|p|^3$. Write $P=|B|+|C|$,
+$\alpha^2=\overline{|A|^2}$ (comparable to $|A|^2$ with constants depending on $K$). In $\mathcal S$, $\sum_jB_j=0$, so
+$\min B\le0\le\max B$ and $|B|_\infty\le\mathrm{osc}(B)$; hence 1 gives $L\ge c_0(|B|+|C|)=c_0P$ with
+$c_0=\frac12\min\bigl(\frac1K,\frac\gamma{2(K-1)}\bigr)$ (this is the only use of the slice condition on $B$ in 3). Choose $\kappa=4c_1/c_0$. If $P\ge\kappa|A|^2$: (I) gives $R-s\ge c_0P-c_1|A|^2-c_1P^2\ge\frac{c_0}2P
+-c_1P^2\ge\frac{c_0}4P$ for $P\le\frac{c_0}{4c_1}$ (which holds as $P\le2|p|\le2\varepsilon_1$ once
+$\varepsilon_1\le\frac{c_0}{8c_1}$), and $\frac{c_0}4P\ge\frac{c_0}8P+\frac{c_0\kappa}8|A|^2$. If $P<\kappa|A|^2$:
+(II) gives $R-s\ge\mu_K\alpha^2-c_2\kappa^2|A|^4-c_3(|A|+\kappa|A|^2)^3\ge\frac{\mu_K}2\alpha^2$ for small $|A|$, which
+is $\ge c(|A|^2+P)$ for a suitable $c$.
+4. (a) is E2 with 1. (b) Given $A$ in mode 3, $q^A_{k+K}=q^A_k$ (since $A_{k+K}=-A_k$ and $q^A$ is quadratic). Solve
+$\ell_k=\overline{q^A}-q^A_k$ for all $k$ with $C=0$: this needs $x_k=\overline{q^A}-q^A_k$ ($k<K$), whose sum is $0$, so
+$B$ exists (unique up to a constant, which is removed in the slice) with $|B|=O(t^2)$. Then $\ell_k+q_k=\overline{q^A}+O(t^4)$
+for all $k$ and $R-s=\overline{q^A}+O(t^3)=\mu_Kt^2+O(t^3)$ (pure mode 3 gives equality in 2.). The liminf: in case
+$P\ge|A|^{3/2}$, (I) gives, for $P\le c_0/(2c_1)$,
+$R-s\ge c_0P-c_1|A|^2-c_1P^2\ge\frac{c_0}2P-c_1|A|^2\ge\frac{c_0}2|A|^{3/2}-c_1|A|^2$; for $0<|A|<(c_0/(2c_1))^2$ the right
+side is positive, and as $0<\alpha^2\le|A|^2$ the ratio $(R-s)/\alpha^2$ is $\ge\frac{c_0}{2|A|^{1/2}}-c_1\to\infty$. In case
+$P<|A|^{3/2}$ (then $P\le|A|$ for $|A|\le1$, so $|p|\le|A|$), (II) gives
+$R-s\ge\mu_K\alpha^2-c_2P^2-c_3|p|^3\ge\mu_K\alpha^2-O(|A|^3)$, and $|A|^3=O(\alpha^3)$. In both cases
+$\liminf(R-s)/\alpha^2\ge\mu_K$. $\square$
+
+FLOATING POINT checks. `local_pencil.py 2`: minimising the E1 formula over $B$ (and over $B,C$) along mode-3 tilts gives
+$(R-s)/t^2=0.749967,\ 0.923840,\ 0.904468,\ 0.836451$ at $t=0.005$ for $K=3,4,5,6$, against $\mu_K=0.75,\,0.923880,\,0.904508,\,0.836516$;
+allowing offsets does not lower it beyond $O(t^3)$. `local_pencil.py 6` ($K=4$, 400 random slice perturbations per scale
+$10^{-3},10^{-2},3\cdot10^{-2}$, sup norms): $\min(R-s)/(|B|+|C|+|A|^2)=0.21,\,0.26,\,0.24$, while
+$\min(R-s)/(|A|+|B|+|C|)\to0$ (quadratic directions) and $\min(R-s)/(|A|+|B|+|C|)^2\approx0.74$–$0.93$.
+
+*Relation to A4 (out-of-plane rate).* (Rewritten in round 10; the $\lambda_{\min}$ bookkeeping and the Claim were
+REFEREED in round 11, Claim accepted with fixes, applied.)
+Let $d=3$, central planes ($C=0$), parameters in the slice, and $M:=\frac1K\sum_jU_jU_j^{\mathsf T}$, $\lambda_{\min}$ its least
+eigenvalue (rotation, sign and relabelling invariant). With $A_j=a_je_3$,
+$U_j=(Q_j+a_je_3+B_jQ_j^\perp)/N_j$: the $e_3e_3$-entry of $M$ is $\frac1K\sum_ja_j^2/N_j^2=\overline{|A|^2}(1+O(|p|^2))$; the
+$\Pi$–$e_3$ entries are $\frac1K\sum_ja_j(Q_j+B_jQ_j^\perp)/N_j^2=\frac1K\sum_ja_jQ_j+O(|A||p|)=O(|A||p|)$, as
+$\sum_ja_jQ_j=0$ (no mode 1: **this uses the slice**; off the slice it fails, e.g. FLOATING POINT, referee round 11:
+$K=4$, $a_j=10^{-2}(\cos3\theta_j+\cos\theta_j)$ gives $\lambda_{\min}/\overline{a^2}=0.49985$) and $1/N_j^2=1+O(|p|^2)$; the
+$\Pi$-block is $\frac12I+O(|p|)$. By the Schur complement, $\lambda_{\min}=M_{33}-O(|A|^2|p|^2)$, and $|A|^2\le K\,\overline{|A|^2}$, so
+$$\lambda_{\min}=\overline{|A|^2}\,\bigl(1+O(|p|^2)\bigr)\qquad(\text{slice parameters}).$$
+*The set.* For $\varepsilon_1>0$ let $\mathcal U(\varepsilon_1)$ be the set of central configurations ($K$ unit normals in
+$\mathbb R^3$, $C=0$) that are the image, under a rotation, sign changes of normals and a relabelling, of a slice
+configuration $\mathrm{config}(A,B,0)$ with $|p|\le\varepsilon_1$. $\mathrm{cov}$ and $\lambda_{\min}$ are invariant under all three
+operations, so they may be computed on the slice representative. Take $\varepsilon_1$ at most the $\varepsilon_1$ of E3.3.
+By the slice lemma (offsets are rotation invariant, so $C=0$ is kept), every central configuration whose $\varepsilon$ (after
+the best relabelling and signs, i.e. $\mathrm{dist}$ of Section E6 with $C=0$) is $\le\varepsilon_1/c_{3,K}$ lies in
+$\mathcal U(\varepsilon_1)$; so the Claim covers all central configurations near the pencil.
+*Claim.* For $\lambda>0$ small, $m(\lambda):=\min\{\mathrm{cov}(U):U\in\mathcal U(\varepsilon_1),\ \lambda_{\min}(U)=\lambda\}$ exists
+(the minimum is attained) and
+$$m(\lambda)=s_K+\mu_K\lambda+o(\lambda)\qquad(\lambda\to0).$$
+Equivalently: for every $c<c_K:=\mu_K/s_K$ there is $\lambda_0(c)>0$ with $\mathrm{cov}(U)\ge s_K(1+c\,\lambda_{\min}(U))$ for all
+$U\in\mathcal U(\varepsilon_1)$ with $\lambda_{\min}(U)\le\lambda_0(c)$; and no $c>c_K$ has this property.
+*Proof.* Attainment: $\mathcal U(\varepsilon_1)$ is compact (continuous image of the compact set of slice parameters with
+$|p|\le\varepsilon_1$ times $SO(3)$ times the finite group of signs and relabellings), $\lambda_{\min}$ and $\mathrm{cov}$ are
+continuous, so $\{\lambda_{\min}=\lambda\}\cap\mathcal U(\varepsilon_1)$ is compact; it is nonempty for small $\lambda$ by the
+upper-bound family below.
+Upper bound: take $A=tA_0$ with $A_0$ pure mode 3, $\overline{|A_0|^2}=1$, and the $B$ of E3.4(b). That $B$ solves a linear
+system with right side $\overline{q^A}-q^A_k$, quadratic in $A$, normalised by $\sum B_j=0$; so $B=t^2B_0$ with $B_0$ fixed.
+The family $p(t)=(tA_0,t^2B_0,0)$ is continuous in $t$, lies in $\mathcal U(\varepsilon_1)$ for small $t$, and has
+$\lambda_{\min}(t)=t^2(1+O(t^2))$, continuous with $\lambda_{\min}(0)=0$; by the intermediate value theorem every small
+$\lambda>0$ is $\lambda_{\min}(t)$ for some $t$ with $t^2=\lambda(1+O(\lambda))$. There $\mathrm{cov}-s_K=\mu_Kt^2+O(t^3)=
+\mu_K\lambda+O(\lambda^{3/2})$. So $m(\lambda)\le s_K+\mu_K\lambda+O(\lambda^{3/2})$; in particular no $c>c_K$ is admissible.
+Lower bound, by contradiction (this makes the $o(\lambda)$ uniform over $\mathcal U(\varepsilon_1)$): suppose there are
+$\delta>0$ and $U^m\in\mathcal U(\varepsilon_1)$ with $\lambda_m:=\lambda_{\min}(U^m)\to0$, $\lambda_m>0$ and
+$\mathrm{cov}(U^m)-s_K\le(\mu_K-\delta)\lambda_m$. Let $p_m=(A^m,B^m,0)$ be slice representatives. As $\lambda_m>0$, $A^m\ne0$ (if
+$A=0$ all normals lie in $\Pi$ and $\lambda_{\min}=0$). By E3.3 with $C=0$, $c(|B^m|+|A^m|^2)\le\mathrm{cov}(U^m)-s_K\le
+\mu_K\lambda_m\to0$, so $p_m\to0$. Then $\lambda_m/\overline{|A^m|^2}\to1$ by the display above, and E3.4(b) (applicable: $p_m\to0$ in
+$\mathcal S$, $A^m\ne0$) gives $\liminf(\mathrm{cov}(U^m)-s_K)/\lambda_m=\liminf(R-s)/\overline{|A^m|^2}\ge\mu_K$, contradicting
+$\le\mu_K-\delta$. Hence for every $\delta>0$ there is $\lambda_0$ with $\mathrm{cov}-s_K\ge(\mu_K-\delta)\lambda_{\min}$ on
+$\mathcal U(\varepsilon_1)\cap\{0<\lambda_{\min}\le\lambda_0\}$ (and trivially when $\lambda_{\min}=0$, as $\mathrm{cov}\ge s_K$ by A2).
+With $c=(\mu_K-\delta)/s_K$ this is the equivalent form. $\square$
+
+So, locally and for central planes, $c_K=\mu_K/s_K$ is the **supremum** of the admissible constants $c$ in
+$\mathrm{cov}\ge s_K(1+c\lambda_{\min})$ (for $\lambda_{\min}\le\lambda_0$, as $\lambda_0\to0$); it is **not itself admissible**
+as far as the evidence goes: FLOATING POINT (referee round 11, Nelder–Mead, optimum re-evaluated at 50 digits with
+mpmath) found slice configurations with $\mathrm{cov}-s_K-\mu_K\lambda_{\min}=-5.6\cdot10^{-9}$ ($K=3$) and $-1.9\cdot10^{-9}$
+($K=4$) at $\lambda_{\min}=10^{-4}$ (deficit about $-0.56\lambda^2$ for $K=3$). Values:
+$$c_K=\mu_K/s_K=\sin\tfrac{2\pi}K\cot\tfrac\pi{2K}:\quad c_3=\tfrac32,\ c_4=1+\sqrt2=2.41421,\ c_5=2.92705,\ c_6=3.23205,\qquad c_K\uparrow4 .$$
+This is not an approximation valid for all configurations: when $B\ne0$, $\mathrm{cov}-s_K$ is of order $|B|\gg\lambda_{\min}$.
+*Comparison with Section 2.4 (FLOATING POINT A4):* the A4 ratios at small $\delta$ are $1.500$ ($K=3$), $2.414$ ($K=4$) and
+$2.994,\,2.974$ ($K=5$, stated there to be upper bounds from an unconverged run); they agree with $c_3,c_4$ and are
+consistent with $c_5=2.92705$. Section 2.4 said "the ratio … grows roughly linearly in $K$" and, as a HEURISTIC
+extrapolation from three values, "If $c_K$ grows linearly in $K$ …, then $\lambda_{\min}\lesssim\eta/(0.6K)$". What the
+local result refutes: since mode-3 families give $\mathrm{cov}=s_K(1+c_K\lambda_{\min}+o(\lambda_{\min}))$ with $c_K<4$, no
+lower bound $\mathrm{cov}\ge s_K(1+cK\lambda_{\min})$ for all small $\lambda_{\min}$, with $c>0$ fixed, can hold once
+$K>4/c$. It does not refute any statement about larger $\lambda_{\min}$: the neighbourhood of E1 has size
+$\varepsilon\lesssim s_K^3$, so nothing here is uniform in $K$.
+*Relation to conjecture (Z$_q$)* (Section 1: "$\mathrm{cov}(U)\ge s_k(1+c_k\lambda_{\min}(U))$ for $\lambda_{\min}(U)$ small"):
+the Claim proves it for $d=3$, central planes, configurations in $\mathcal U(\varepsilon_1)$ (a $K$-dependent neighbourhood
+of the regular pencil), with **every constant $c<c_K$** (for $\lambda_{\min}\le\lambda_0(c)$), not with $c=c_K$ itself. It does
+not prove (Z$_q$) as stated, which is not restricted to a neighbourhood. (Suggestion, not done: combining the Claim with the qualitative A2 by compactness looks
+like it would give (Z$_q$) for $d=3$ with some constant $c_K>0$; not written out, not claimed.)
+
+#### (4) Comparison with Proposition prop:window, and the window for all $K$
+
+*Notation for this subsection (renamed in round 10 to avoid clashes with E1–E3):* $\theta_j$ are angles between
+consecutive normals (not the linear terms $\ell_k$ of E2), $\mu_{\rm off}=\max_k|m_k|$ (not $\mu_K$), $\lambda_i,\lambda_i'$ the
+propagation coefficients, $r_i$ the propagation error, $\Delta_k$ the arcsine differences (not $\delta_k=C_k+C_{k-1}$),
+$\Sigma_i(h)$ the arcsine sums (not the tilts $A_j$), $\mathcal C_k(h)$ the caps (not the offsets $C_j$), and $\rho_S$ the
+covering radius over the sphere (the paper's $\rho(P)$ is over the ball; $\rho_S\le\rho(P)$).
+
+HEURISTIC dictionary (not a proof; an analogy between the two arguments). Step 1 of prop:window (two nearly opposite
+caps meet, by averaging) parallels "$\sum_k\ell_k=0$ and $R\ge$ the mean of the $F_k$" in E2/E3: its $\Lambda\ge\pi$ is the
+path inequality of E1′ (the tilt term $\Lambda-\pi\ge0$ is second order), its $\frac12|\Delta_{j+1}-\Delta_j|$ plays the role of
+the linear offset gain $|\sigma_k|$ (an offset helps one of the two antipodal maximisers $X_k$, $X_{k+K}$ and hurts the
+other, so the max gains), and its $\chi$ plays the role of the second-order offset loss $-s\delta_k^2/(8\gamma^2)$ in $q_k$
+(only an analogy: $\chi$ penalises each $m_i^2$ separately, E2 penalises $(C_k+C_{k-1})^2$). Step 2 (the middle caps contain
+the meeting point) corresponds to the "inactive planes" margin $\sin3a-\sin a$ in E1. In the proof of E5 below, the shape
+$\mu_{\rm off}+\alpha\le\tau_K$ is used only in Step 2; Step 1 uses only $\Lambda\ge\pi$ and $s+h+\mu_{\rm off}<1$, with no
+condition on $\alpha$. Step 1 does need an offset bound: in the proof below it is $\mu_{\rm off}\le\tau_K$ (to have
+$K\kappa_0\mu_{\rm off}<2$); for $K=4$ the claim that Step 1 holds for all offsets $\le3/5$ is in
+`experiments/simplex_d3/local_lemma.md`, "Addendum: Step 1 for offsets up to 3/5" (cited in a comment at line 1339 of
+`paper1/main_short.tex`); I did not re-check it. For general $K$, the offset range for which Step 1 holds is not determined
+here.
+
+**Proposition E4 (window for all $K\ge3$).** Let $d\ge3$, $K\ge3$, $a=\pi/(2K)$, $s=s_K$,
+$\tau_K:=s\tan a\cot2a=\frac s2(1-\tan^2a)$ ($\tau_3=\frac16$, $\tau_4=(\sqrt2-1)s_4=0.1585$, $\tau_5=0.1382$,
+$\tau_6=0.1201$, $\tau_K/s_K\to\frac12$). Let $H_k=\{\langle y,u_k\rangle=m_k\}$, $k=0,\dots,K-1$, $|u_k|=1$, $|m_k|\le M$, and
+suppose there are signs $\zeta_k$, orthonormal $e_1,e_2$ and $\alpha\ge0$ with $|\zeta_ku_k-q_k|\le\alpha$
+($q_k=\cos(2ka)e_1+\sin(2ka)e_2$) and $M+\alpha\le\tau_K$. Then some $x\in S^{d-1}$ has $\mathrm{dist}(x,H_k)\ge s_K$ for all
+$k$.
+
+E4 follows from the proof of E5 at $h=0$, with $\kappa$ replaced by $\kappa_0=\arcsin''(s+\tau_K)$ (see the end of that proof).
+
+**Theorem E5 (quantitative window).** In the setting of E4, let $c_k=\zeta_ku_k$, $c_{k+K}=-c_k$ ($k\in\mathbb Z_{2K}$),
+$\theta_j=\angle(c_j,c_{j+1})$, $\Lambda=\sum_{j=0}^{K-1}\theta_j$ ($\ge\pi$), $G=\max_{j<K}\theta_j$, $\mu_{\rm off}=\max_k|m_k|$,
+$\nu=\sqrt{1-(s+\tau_K)^2}$, and $\kappa=\arcsin''(s+2\tau_K)=\frac{s+2\tau_K}{(1-(s+2\tau_K)^2)^{3/2}}$. Then
+$$\rho_S\ :=\ \max_{x\in S^{d-1}}\min_k\mathrm{dist}(x,H_k)\ \ge\ s_K+\min\Bigl\{\tau_K,\ \frac\nu2\max\Bigl[\frac{\Lambda-\pi+\mu_{\rm off}(2-K\kappa\mu_{\rm off})}K,\ \ G-\frac\pi K-\kappa\mu_{\rm off}^2\Bigr]\Bigr\}$$
+whenever the max is $\ge0$, and $\rho_S\ge s_K$ in any case (E4). (When the max is negative the inequality is trivial
+anyway, since $\rho_S\ge s_K$.) For $K=4$: $\nu=2^{-1/4}=0.8409$, $\kappa=1.918852\ldots\le1.9189$, $4\kappa\le7.676$, so
+$$\rho_S-\sin\tfrac\pi8\ \ge\ \min\Bigl\{0.1585,\ 0.4204\max\bigl[\tfrac14(\Lambda-\pi)+\tfrac14\mu_{\rm off}(2-7.676\mu_{\rm off}),\ G-\tfrac\pi4-1.9189\mu_{\rm off}^2\bigr]\Bigr\}$$
+(all constants rounded in the safe direction), and in the window $2-7.676\mu_{\rm off}\ge2-7.676\tau_4\ge0.78$ (exactly
+$0.7833$). Also $G-\frac\pi K\ge\frac1{2K}\sum_j|\theta_j-\frac\pi K|$ (as $\sum_j(\theta_j-\frac\pi K)=\Lambda-\pi\ge0$).
+
+*Proof.* (Generalising the paper's proof of prop:window.) For $h\in[0,\tau_K]$ let
+$t_k(h)=s+h+\zeta_km_{i(k)}$ ($i(k)=k\bmod K$, $\zeta_{k+K}=-\zeta_k$), $|t_k(h)|\le s+2\tau_K<1$ (as $\tau_K<s/2$ and
+$s\le\frac12$), caps $\mathcal C_k(h)=\{x\in S^{d-1}:\langle x,c_k\rangle\ge t_k(h)\}$ of angular radius $\frac\pi2-\beta_k(h)$,
+$\beta_k(h)=\arcsin t_k(h)$. If $x\in\mathcal C_k(h)$ then $\zeta_k(\langle x,u_{i(k)}\rangle-m_{i(k)})\ge s+h$, so
+$\mathrm{dist}(x,H_{i(k)})\ge s+h$. It suffices to find $x$ in $K$ consecutive caps $\mathcal C_k(h),\dots,\mathcal C_{k+K-1}(h)$
+(they belong to the $K$ distinct planes).
+*Step 1.* Caps $\mathcal C_j(h)$ and $\mathcal C_{j+K+1}(h)$ have centres $c_j$, $-c_{j+1}$ at angle $\pi-\theta_j$ and radii summing to
+$\pi-\beta_j-\beta_{j+K+1}$; they meet if $\Phi_j:=\theta_j-\beta_j(h)-\beta_{j+K+1}(h)\ge0$ (paper's criterion for two
+caps). With $\Sigma_i(h)=\arcsin(s+h+m_i)+\arcsin(s+h-m_i)$, $\Delta_k=\beta_k-\beta_{k+K}$:
+$\Phi_j+\Phi_{j+K}=2\theta_j-\Sigma_{i(j)}-\Sigma_{i(j+1)}$, $\Phi_j-\Phi_{j+K}=\Delta_{j+1}-\Delta_j$, so
+$\max(\Phi_j,\Phi_{j+K})=\theta_j-\frac12(\Sigma_{i(j)}+\Sigma_{i(j+1)})+\frac12|\Delta_{j+1}-\Delta_j|$.
+(i) Averaging over $j=0,\dots,K-1$: $\max_j\Phi_j\ge\frac1K[\Lambda-\sum_i\Sigma_i(h)+\frac12\sum_j|\Delta_{j+1}-\Delta_j|]$. Here
+$\Lambda\ge\pi$ (path from $c_0$ to $c_K=-c_0$); $\frac12\sum_j|\Delta_{j+1}-\Delta_j|\ge\max_k|\Delta_k|=D_h(\mu_{\rm off})$
+(the summands are $K$-periodic as $\Delta_{k+K}=-\Delta_k$, and over a window $a,\dots,a+K-1$ they sum to
+$\ge|\Delta_{a+K}-\Delta_a|=2|\Delta_a|$; $\Delta_k=D_h(\zeta_km_{i(k)})$ with $D_h(t)=\arcsin(s+h+t)-\arcsin(s+h-t)$
+odd and increasing), and $D_h(\mu_{\rm off})\ge2\mu_{\rm off}$ ($\arcsin'\ge1$). And $\sum_i\Sigma_i(h)=2K\arcsin(s+h)+\sum_i\chi_h(m_i)$ with
+$\chi_h(t)=\arcsin(s+h+t)+\arcsin(s+h-t)-2\arcsin(s+h)$, which is even, nondecreasing in $|t|$ ($\arcsin'$ is even and
+increasing in $|y|$) and $\le t^2\arcsin''(s+h+|t|)\le\kappa t^2$ for $|t|\le\mu_{\rm off}$
+($\chi_h(t)=\int_0^{|t|}\int_{s+h-u}^{s+h+u}\arcsin''\,dv\,du$, and on $[s+h-u,s+h+u]$, $\arcsin''(v)=v(1-v^2)^{-3/2}\le\arcsin''(s+h+u)$
+as $\arcsin''$ is increasing on $(-1,1)$; and $s+h+|t|\le s+2\tau_K$). With $2K\arcsin s=\pi$:
+$$\max_j\Phi_j\ \ge\ \tfrac1K\bigl[\Lambda-\pi+2\mu_{\rm off}-K\kappa\mu_{\rm off}^2\bigr]-2\bigl(\arcsin(s+h)-\arcsin s\bigr).$$
+(ii) Taking $j$ with $\theta_j=G$: $\max_j\Phi_j\ge\max(\Phi_j,\Phi_{j+K})\ge G-\frac12(\Sigma_{i(j)}+\Sigma_{i(j+1)})\ge
+G-\frac\pi K-\kappa\mu_{\rm off}^2-2(\arcsin(s+h)-\arcsin s)$.
+Finally $\arcsin(s+h)-\arcsin s\le h/\sqrt{1-(s+h)^2}\le h/\nu$ for $h\le\tau_K$.
+*Step 2.* Let $\Phi_j\ge0$, $k=j+K+1$ (so $k+K-1=j$), and $x\in\mathcal C_k(h)\cap\mathcal C_{k+K-1}(h)$. So
+$\langle x,c_k\rangle,\langle x,c_{k+K-1}\rangle\ge s+h-M$. For $1\le i\le K-2$, $q_{k+i}=\lambda_iq_k+\lambda_i'q_{k+K-1}$ with
+$\lambda_i=\frac{\sin((K-1-i)2a)}{\sin((K-1)2a)}\ge0$, $\lambda_i'=\frac{\sin(2ia)}{\sin((K-1)2a)}\ge0$ (the angle from
+$q_k$ to $q_{k+K-1}$ is $(K-1)2a<\pi$, and $q_{k+i}$ lies between), and
+$S_i:=\lambda_i+\lambda_i'=\frac{\cos((K-1-2i)a)}{\sin a}\ge S:=\frac{\sin3a}{\sin a}$ (sum-to-product; the minimum is at
+$i=1,K-2$). As $|c_l-q_l|\le\alpha$ for all $l\in\mathbb Z_{2K}$, $r_i:=c_{k+i}-\lambda_ic_k-\lambda_i'c_{k+K-1}$ has
+$|r_i|\le(1+S_i)\alpha$, so $\langle x,c_{k+i}\rangle\ge S_i(s+h-M)-(1+S_i)\alpha$. This is $\ge s+h+M\ge t_{k+i}(h)$ iff
+$(S_i-1)(s+h)\ge(S_i+1)(M+\alpha)$, which follows from $(S-1)s\ge(S+1)\tau_K$ (as $\frac{S_i-1}{S_i+1}$ increases with
+$S_i$, and $h\ge0$), i.e. $\tau_K\le s\frac{\sin3a-\sin a}{\sin3a+\sin a}=s\frac{2\cos2a\sin a}{2\sin2a\cos a}=s\tan a\cot2a$:
+the definition of $\tau_K$. So $x\in\mathcal C_k(h)\cap\dots\cap\mathcal C_{k+K-1}(h)$ and $\rho_S\ge s+h$.
+*Conclusion.* If the bracket in (i) or the quantity in (ii) (without the $h$-term) is $\ge2h/\nu$ for some
+$h\in[0,\tau_K]$, then $\rho_S\ge s+h$; taking the largest such $h$ gives the displayed bound. For E4 ($h=0$) one needs
+$\max_j\Phi_j\ge0$; at $h=0$ the sharper constant $\kappa_0=\arcsin''(s+\tau_K)$ may replace $\kappa$ ($|t|\le\mu_{\rm off}\le\tau_K$),
+and then (i) is $\ge\frac{\mu_{\rm off}}K(2-K\kappa_0\mu_{\rm off})\ge\frac{\mu_{\rm off}}K(2-K\kappa_0\tau_K)\ge0$ because
+$K\kappa_0\tau_K\le0.81$ for all $K\ge3$: $K=3$: $\kappa_0=\arcsin''(\frac23)=1.610$, $3\cdot1.610\cdot\frac16=0.805$; $K=4$:
+$\arcsin''(\sqrt2s_4)=0.910$, $4\cdot0.910\cdot0.1585=0.577$; $K\ge5$: $s+\tau_K\le\frac32s\le0.4636$,
+$\kappa_0\le0.4636/(1-0.4636^2)^{3/2}\le0.667$ and $K\tau_K\le Ks/2\le\pi/4$, product $\le0.53$. (With $\kappa$ in place of
+$\kappa_0$ this can fail: for $K=3$, $3\kappa\tau_3=2.467>2$; so E4 is not literally E5 at $h=0$.) $K=4$ constants:
+$s+\tau_4=\sqrt2s_4$, $(\sqrt2s_4)^2=1-2^{-1/2}$, $\nu=2^{-1/4}$; $s+2\tau_4=(2\sqrt2-1)s_4=0.6997088$,
+$(s+2\tau_4)^2=0.4895924$, $\kappa=1.918852\ldots$ (mpmath, 30 digits; FLOATING POINT in the sense of high precision, not
+a certificate), rounded up to $1.9189$, and $4\kappa=7.675410\ldots\le7.676$. $\square$
+
+FLOATING POINT check (`local_pencil.py 8`, redone in round 10 with $\rho_S$, the max over the **sphere**, as in the
+statement; estimated from below by random sampling on $S^{d-1}$ plus SLSQP with the constraint $|x|=1$, over all
+sign patterns, re-evaluated at the normalised point, so a pass is meaningful): see Section 6 for the numbers. (Before
+round 10 the check compared with $R-s$, the max over the ball, which is $\ge\rho_S-s$ and so tested a weaker
+statement.)
+
+So **the eight-cap argument extends to every $K\ge3$** (in every $d\ge3$; nothing uses $d=3$), with the propagation
+identity $q_{k+i}=\lambda_iq_k+\lambda_i'q_{k+K-1}$ replacing $q_{k+1}=\sqrt2q_k+q_{k+3}$, and window
+$M+\alpha\le\frac{s_K}2(1-\tan^2\frac\pi{2K})$. For $K=\binom n3$ this concerns plane families near a regular $K$-pencil;
+whether spanned configurations can be there is the near-central question of B2/B3.
+
+To turn E5 into a statement in the slice coordinates (FLOATING POINT checked, proof only sketched): $\mu_{\rm off}=|C|_\infty$;
+$G-\pi/K\ge\frac1{2K}\sum|\theta_j-\pi/K|$ controls $B$ linearly (to first order $\theta_j-\pi/K=\Delta B_{j+1}+O(|p|^2)$, with
+$\Delta B_k=B_k-B_{k-1}$); and $\Lambda-\pi$ controls the tilts quadratically:
+$\Lambda-\pi=\frac2\gamma\sum_{k=1}^{K}(|V_k|-s)+\frac s{\gamma^3}\sum(|V_k|-s)^2+O(3)$ (from $\omega_k=2\arcsin|V_k|$),
+and by E2 the $B$-terms cancel, leaving $\Lambda-\pi=\frac{2K}\gamma\overline{q^A}+O(|p|^3)\ge2K\sin(2\pi/K)\,\overline{|A|^2}-O(|p|^3)$
+(FLOATING POINT check: $(\Lambda-\pi)/t^2=7.9994$ vs $8$ for $K=4$, mode 3, $t=0.005$). With E5 this gives
+$\rho_S-s\ge\nu\sin(2\pi/K)\overline{|A|^2}-O(|p|^3)$ (for $K=4$: $0.84\,\overline{|A|^2}$ against the sharp $0.92$). An explicit
+non-asymptotic lower bound for $\Lambda-\pi$ in terms of the distance of the $c_j$ to a great circle is **open** (it is
+a stability lemma for spherical polygons joining antipodal points; I have a proof sketch via spherical ellipses, not
+written out).
+
+#### Tetrahedra ($n=4$, $d=3$): local quantitative rigidity
+
+For a tetrahedron $P\subset B^3$, $\mathcal H_P$ = its four facet planes and $\rho(P)=R$ of these planes; conversely four
+planes in general position are the facet planes of exactly one tetrahedron (the bounded cell), whose vertices are the
+four triple intersections. So the spanned constraint is: *the four triple intersections lie in $B^3$*.
+
+**Distance to the pencils (defined in round 10).** For $K$ planes $H_j=\{\langle x,U_j\rangle=C_j\}$, $|U_j|=1$, put
+$$\mathrm{dist}(\mathcal H):=\min_{\sigma,\ \zeta,\ g}\ \max_j\bigl(|\zeta_jU_{\sigma(j)}-gQ_j|+|C_{\sigma(j)}|\bigr),$$
+the minimum over labellings $\sigma$ (permutations of $\{0,\dots,K-1\}$), signs $\zeta\in\{\pm1\}^K$ and rotations
+$g\in SO(d)$: the $\varepsilon$ of E1 after the best relabelling, sign change and rotation. The minimum is attained (finitely
+many $(\sigma,\zeta)$, $SO(d)$ compact, the objective continuous in $g$). It is invariant under
+rotations, relabelling and sign changes, and $\mathrm{dist}=0$ exactly on the regular central $K$-pencils. $\Phi$ below is
+measured with this distance **on planes**, not on vertices: the needles $P_t$ of 3(a) shrink to the single point $\{0\}$
+(vertices $O(t^2)$), which spans no planes, so a distance on vertex sets would be $O(t^2)$ while $\mathrm{dist}\asymp t$.
+Two facts used below. (D1) *Lipschitz:* for planes $H,H'$ (unit normals, any labelling),
+$|R(\mathcal H)-R(\mathcal H')|\le\max_j(|U_j-U'_j|+|C_j-C'_j|)$, since each $|\langle x,U_j\rangle-C_j|$ changes by at most
+that on $B^d$, and min and max preserve the bound; with the invariances and $R=s_K$ at the pencil,
+$R(\mathcal H)-s_K\le\mathrm{dist}(\mathcal H)$ for every family. (D2) *Tilt bound:* if $\mathrm{dist}(\mathcal H)\le\delta$ (realised by
+$\sigma,\zeta,g$) and $n:=ge_3$ ($d=3$), then $|\langle U_{\sigma(j)},n\rangle|=|\langle\zeta_jU_{\sigma(j)}-gQ_j,n\rangle|\le\delta$
+for all $j$, so $\lambda_{\min}\bigl(\frac1K\sum_jU_jU_j^{\mathsf T}\bigr)\le n^{\mathsf T}\bigl(\frac1K\sum_jU_jU_j^{\mathsf T}\bigr)n\le\delta^2$.
+
+**Theorem E6 (tetrahedra near the extremal pencil).** Let $s=\sin(\pi/8)$.
+1. (*explicit*) If the facet planes of $P$ satisfy the hypotheses of prop:window ($M+\alpha\le(\sqrt2-1)s$), then, with
+   $\Lambda$, $G$, $\mu_{\rm off}$ as in E5 for $K=4$ ($c_k=\zeta_ku_k$, $\theta_j=\angle(c_j,c_{j+1})$, $\Lambda=\sum_{j<4}\theta_j$,
+   $G=\max_{j<4}\theta_j$, $\mu_{\rm off}=\max_k|m_k|$),
+   $\rho(P)-s\ge\min\{0.1585,\ 0.4204\max[\frac14(\Lambda-\pi)+\frac14\mu_{\rm off}(2-7.676\mu_{\rm off}),\ G-\frac\pi4-1.9189\mu_{\rm off}^2]\}$.
+2. (*mixed rigidity*) There are $\varepsilon_1,c>0$ such that, if $\mathrm{dist}(\mathcal H_P)\le\varepsilon_1$, then in slice
+   coordinates $\rho(P)-s\ge c(|B|+|C|+|A|^2)$; in particular $\rho(P)-s\ge c'\,\mathrm{dist}(\mathcal H_P)^2$.
+3. (*both regimes occur for tetrahedra; the spanned constraint does not change the exponents*) (a) *Needles:* for
+   $A_j=t\cos(3j\pi/4-\frac\pi7)e_3$, the $B=B(t)=O(t^2)$ of E3.4(b) (rescaled: here $\overline{|A|^2}=t^2/2$, not $t^2$) with
+   $\sum_jB_j=0$, and $C=t^3(1,1,1,1)$, the four planes bound a tetrahedron $P_t$ with all vertices within $O(t^2)$ of the
+   centre, $\mathrm{dist}(\mathcal H_{P_t})\asymp t$ (precisely $t/2\le\mathrm{dist}\le c\,t$ for small $t$) and
+   $\rho(P_t)-s=\mu_4\overline{|A|^2}+O(t^3)=\frac{\cos(\pi/8)}2t^2+O(t^3)$. So the bound $c'\,\mathrm{dist}^2$ is attained up to the
+   constant, and $\Phi(t)=t$ (linear in the full distance) is **false**. (b) *Fixed-base clusters:* for $b\in(0,\sqrt2-1)$ fixed
+   and the vertices $p_k(L)=(b\,x_k,\ L\,\mathrm{Re}\frac1{\mathrm i-x_k},\ L\,\mathrm{Im}\frac1{\mathrm i-x_k})$,
+   $x_k=-\cot\frac{(2k+1)\pi}8$ ($k=0,\dots,3$; axis $e_1$; the B2(e) moment-curve type), there are $c_b,L_b>0$ with
+   $c_bL\le\rho(P_L)-s\le\mathrm{dist}(\mathcal H_{P_L})\le L/c_b$ for $0<L\le L_b$; so $\rho-s\asymp\mathrm{dist}$ (linear).
+
+*Proof.* 1: E5 with $K=4$ applies to any four planes; $\rho_S\le\rho(P)$ (sphere versus ball), and when the bracket is
+negative the inequality is trivial since $\rho(P)\ge s$ by prop:window. 2: if $\mathrm{dist}\le\varepsilon_1$, relabel, change
+signs and rotate (none of which changes $\rho$) so that $\varepsilon\le\varepsilon_1$; the slice lemma gives slice parameters
+$p$ with $|p|\le c_{3,4}\varepsilon$, and E3.3 gives the first claim. Conversely, the slice representative is $g\cdot\mathrm{config}(p)$
+and $|U_j(p)-Q_j|+|C_j|\le c|p|$ from the parametrisation, so $\mathrm{dist}\le c|p|$; and for $|p|\le1$,
+$|B|+|C|+|A|^2\ge|p|^2\ge\mathrm{dist}^2/c^2$ ($|p|$ the max norm).
+3(a). The facet planes are $H_j=\{\langle x,U_j\rangle=C_j\}$ with $U_j=(Q_j+A_j+B_jQ_j^\perp)/N_j$. For a triple $F$ the vertex
+$v_F$ solves $M_Fv=C_F$ with rows $U_j^{\mathsf T}$ ($j\in F$). Up to the factors $N_j$, $\det M_F=t\,D_F+O(t^3)$ where
+$D_F=\det[\cos\theta_j,\sin\theta_j,\cos(3\theta_j-\frac\pi7)]_{j\in F}$ ($\theta_j=j\pi/4$): the third column is
+$t\cos(3\theta_j-\frac\pi7)$, and the $B$-terms, $O(t^2)$, enter the first two columns, so they contribute $O(t\cdot t^2)$. By exact
+computation (sympy; the closed forms are sums of cosines of multiples of $\pi/28$) the four $D_F$ are
+$2\sin\frac{3\pi}{28}\approx0.660$, $\approx1.802$, $\approx1.888$, $\approx0.868$, all nonzero (at phase $0$ instead of
+$\frac\pi7$ one of them vanishes, so a generic phase is needed). The adjugate of $M_F$ is $O(1)$, so
+$|v_F|\le|\mathrm{adj}M_F||C_F|/|\det M_F|=O(t^3)/(t|D_F|/2)=O(t^2)$. No point lies on all four planes: the $4\times4$
+determinant with rows $(U_j^{\mathsf T}N_j,-C_j)$ is, by multilinearity in the columns (third column $t\cos(\cdot)$, fourth
+$-t^3$), $-t\cdot t^3\cdot(\det[\cos\theta_j,\sin\theta_j,\cos(3\theta_j-\frac\pi7),1]+O(t^2))$, and the exact value of that
+determinant is $\approx-0.1214\ne0$. So for small $t\ne0$ every three planes meet in one point, the four do not, and the
+four planes are the facet planes of the tetrahedron with vertices $v_F$ (elementary: $v_F$ lies on the three planes of
+$F$ and not on the fourth, so the four points are affinely independent). So $P_t\subset B^3$. By E1, E2 with this $p$
+($|C|=t^3$, $|B|=O(t^2)$): $R=s+\max_k(\ell_k+q_k)+O(t^3)$, and by the choice of $B$ (E3.4(b), rescaled)
+$\ell_k+q^A_k=\overline{q^A}$ for all $k$, while the $C$-part of $\ell_k$ is $O(t^3)$ and the $B,C$-parts of $q_k$ are
+$O(t^4)$. Mode 3 gives $\overline{q^A}=\mu_4\overline{|A|^2}$, $\overline{|A|^2}=t^2/2$.
+*$\mathrm{dist}\asymp t$.* Upper: the identity labelling, signs and rotation give $\mathrm{dist}\le\max_j(|U_j-Q_j|+|C_j|)=O(t)$.
+Lower (self-contained; round 11): let $M=\frac14\sum_jU_jU_j^{\mathsf T}$, $A_j=a_je_3$, $a_j=t\cos(3\theta_j-\frac\pi7)$,
+$N_j^2=1+a_j^2+B_j^2=1+O(t^2)$. Then $M_{33}=\frac14\sum_ja_j^2/N_j^2\ge\frac{t^2}2-O(t^4)$ (as $\frac14\sum_ja_j^2=\frac{t^2}2$ exactly);
+the $\Pi$–$e_3$ column is $b=\frac14\sum_ja_j(Q_j+B_jQ_j^\perp)/N_j^2=O(t^3)$, because $\sum_ja_jQ_j=0$ ($a$ is pure mode $\pm3$),
+$B=O(t^2)$ and $1/N_j^2=1+O(t^2)$; and the $\Pi$-block $P_\Pi$ is $\frac12I+O(t^2)$. An eigenvalue $\lambda<\lambda_{\min}(P_\Pi)$
+of $M$ satisfies $\lambda=M_{33}-b^{\mathsf T}(P_\Pi-\lambda)^{-1}b$, and $\lambda_{\min}(M)\le M_{33}<\lambda_{\min}(P_\Pi)$ for small $t$,
+so $\lambda_{\min}(M)\ge M_{33}-|b|^2/(\lambda_{\min}(P_\Pi)-M_{33})=\frac{t^2}2-O(t^4)$. By (D2), $\mathrm{dist}^2\ge\lambda_{\min}(M)$, so
+$\mathrm{dist}\ge\frac t{\sqrt2}(1-O(t^2))\ge\frac t2$ for small $t$. (This does not use the "Relation to A4" computation.)
+3(b). EXACT computation (`fixed_base_exact.py`: EXACT (sympy, symbolic), not a certificate; command
+`python3 fixed_base_exact.py`, about 2 s; every property used below is asserted in the script): the $x_k$ are
+$-1-\sqrt2,\,1-\sqrt2,\,\sqrt2-1,\,1+\sqrt2$; $\det(p_1-p_0,p_2-p_0,p_3-p_0)=-2bL^2\ne0$ for $L\ne0$, so $P_L$ is a tetrahedron;
+for each facet $F$ the normal $(p_j-p_i)\times(p_k-p_i)$ divided by $bL$ is a polynomial in $L$ (of degree $\le1$) with value at
+$L=0$ a nonzero vector of $E^\perp=\mathrm{span}(e_2,e_3)$ (namely $(0,-2\mp\sqrt2,\mp\sqrt2)$ up to the orientation of the cross
+product), so the unit normal $U_F(L)$ is real-analytic at $L=0$ and
+$|U_F(L)-U_F^0|=O(L)$; the limits $U_F^0$ have directions $\pm\frac{5\pi}8,\pm\frac{7\pi}8$ in $E^\perp$, i.e. as lines
+$\frac\pi8,\frac{3\pi}8,\frac{5\pi}8,\frac{7\pi}8$: a regular 4-pencil with axis $e_1$; the offsets $C_F(L)=\langle p_i,U_F(L)\rangle$ are
+analytic with $C_F(0)=0$, $C_F(L)=c_F^0L+O(L^2)$ (the script checks the series), $c_F^0=\pm0.78858\ldots,\ \pm0.05604\ldots$ (exact closed forms in the script output),
+so $\max_F|c_F^0|=0.78858\ldots>0$. Also $|p_k(L)|\le b(1+\sqrt2)+O(L)<1$ for $b<\sqrt2-1$ and small $L$, so $P_L\subset B^3$.
+Hence $\mathrm{dist}(\mathcal H_{P_L})\le\max_F(|U_F(L)-U_F^0|+|C_F(L)|)=O(L)$ (pencil $\{U_F^0\}$, after relabelling, signs and a
+rotation), and the upper bound $\rho-s\le\mathrm{dist}$ is (D1). Lower bound: for small $L$, $\mathrm{dist}\le\varepsilon_1$, so
+2 (in slice coordinates) gives $\rho-s\ge c|C|_\infty$; offsets are rotation invariant and $|C|_\infty$ is invariant under
+relabelling and signs, so $|C|_\infty=\max_F|C_F(L)|\ge0.78L-O(L^2)\ge0.7L$ for small $L$. So $\rho-s\ge0.7c\,L$, and
+$\mathrm{dist}\ge\rho-s$ gives $\mathrm{dist}\asymp L$ too. $\square$
+
+FLOATING POINT checks (`local_pencil.py 7`, $\rho$ by brute force; $\alpha+M$ by minimising over rotations, labellings
+and signs), same vertices with $b=0.3$:
+- fixed base $b=0.3$, lift $L=\epsilon$: $(\rho-s)/(\alpha+M)=0.254,0.256,0.256,0.256$ for $\epsilon=0.08,0.04,0.02,0.01$
+  (**linear**; consistent with 3(b), and $M/\epsilon\approx0.79$ matches $\max|c_F^0|=0.7886$);
+- needle $b=0.3\epsilon$, $L=\epsilon^2$: $(\rho-s)/(\alpha+M)^2=2.65,2.94,3.09,3.17$ (**quadratic**), while
+  $(\rho-s)/(\alpha+M)\to0$.
+
+*First-order dictionary (HEURISTIC, a first-order computation, not proved).* With axis $e_3$ and vertices
+$v_F=(y_F,z_F)$, $y_F\in\Pi$: to first order $\langle y_F,Q_j\rangle+z_FA_j=C_j$ ($j\in F$), so with $\lambda^F$ the linear
+dependency of the three $Q_j$ ($j\in F$), $z_F\approx\lambda^F\!\cdot C_F/\lambda^F\!\cdot A_F$. Vertices in $B^3$ force
+$|\lambda^F\cdot C_F|\lesssim|\lambda^F\cdot A_F|$: **for tetrahedra the offsets are controlled by the tilts**, so
+dist $\asymp|A|+|B|$, and the planes of a tetrahedron cannot be near the pencil in a pure offset or pure in-plane
+direction with $|A|\ll|C|$. In point language (B2(e)): base points at scale $b$ along the axis, lifts at scale $L\ll b$, and
+$w_F$-directions within $\beta$ of regular give $|A|\sim L/b$, $|C|\sim L$, $|B|\sim\beta$, hence
+$\rho-s\asymp L+\beta+(L/b)^2$: linear for fixed-base clusters, quadratic for needles ($L\sim b^2$).
+
+**Answer to "which $\Phi$" (local: for tetrahedra with $\mathrm{dist}(\mathcal H_P)\le\varepsilon_1$; globally even
+$\rho\ge s$ for all tetrahedra is open, Conjecture conj:simplex).** With $\mathrm{dist}$ as defined above (on planes), the
+mixed form $\rho-s\ge c(|B|+|C|+|A|^2)$ (linear in in-plane angles and offsets, quadratic in out-of-plane tilt modulo
+rotations, i.e. tilting the axis; moving the axis off the centre is a mode-1 offset, which is linear and not a symmetry)
+is right; locally $\Phi(t)=t^2$ is the best function of $\mathrm{dist}$ alone (sharp along needles, 3(a)), $\Phi(t)=t$ fails, and
+along fixed-base clusters the rate is linear (3(b)). No zero modes. Sharp quadratic constant: $\mu_4=\cos(\pi/8)$ per unit
+of $\overline{|A|^2}$.
+
+#### (5) Equality cases with offsets
+
+- *Locally:* by E3 the regular central pencil is a strict local minimiser of $R$ modulo rotations: within
+  $\varepsilon_1$ (in $\mathrm{dist}$) there is no configuration with $R=s_K$ other than rotated, relabelled or sign-changed
+  regular central pencils. The pencil itself is not a tetrahedron (its planes share the axis), so for tetrahedra this says:
+  every tetrahedron $P$ with $0<\mathrm{dist}(\mathcal H_P)\le\varepsilon_1$ has $\rho(P)>s$ strictly. FLOATING POINT
+  (`local_pencil.py 3`, $K=4$): along the 9 basis rays up to amplitude 1, $R-s$ stays positive except on the in-plane ray
+  $B\propto(-1)^j$ at amplitude 1, where $R=s$; there the normals have directions $\frac\pi4,0,\frac{3\pi}4,\frac\pi2$,
+  i.e. **the same regular pencil relabelled** (a symmetry, not a new family).
+- *Globally, for arbitrary planes:* $R=s_K$ is **not** extremal: $K$ parallel equally spaced planes have $R=1/K<s_K$
+  (checked directly; $\sin x>2x/\pi$). (The earlier remark that this is the equality case of Bang's bound was from memory:
+  TODO verify ref; it is not needed.) Since $R$ is continuous on the connected configuration space and takes values above
+  and below $s_K$, the level set $\{R=s_K\}$ contains many non-pencil configurations; the pencil is a local, not a global,
+  minimiser among plane families.
+- *$d=2$, $K=3$:* the equilateral family (regular directions, offsets $c(-1)^j$ in the antiperiodic mode $m=3=K$) has
+  $R=\frac12+c$ for $c\le\frac14$ and $R=1-c$ for $\frac14\le c\le\frac12$ (FLOATING POINT, `local_pencil.py 5`; the slope
+  $1$ at $c=0$ is $L=|c|$ from E3.1). E3 is stated for $d\ge3$; for $d=2$ the argument of E3.1 plus case (I) of the proof of
+  E3.3 works unchanged (there is no $A$), so the pencil is a strict local minimiser in $d=2$ as well. The family leaves the
+  pencil linearly upwards and returns to $R=\frac12$ at $c=\frac12$: the inscribed equilateral triangle. So the non-central
+  equality cases of $d=2$, $n=3$ are **not** in any neighbourhood of the pencil; they lie on the level set of a different
+  branch (where the active pairs change). The boundary triangles (Remark rem:boundary; this claim was not checked by the
+  round-10 referee, who did not have that remark) are likewise far: concurrent at a boundary point (a translation of size
+  1, mode $m=1$ of $C$) with non-regular directions.
+- *Spanned tetrahedra, globally:* whether $\rho(P)=\sin(\pi/8)$ has equality cases other than the limits of
+  Corollary cor:simplex is **open** (it is the equality part of Conjecture conj:simplex). Nothing is claimed about equality
+  cases of [GKP, Cor 1.15].
+
 ---
 
 ## 3. (c) The unified picture
@@ -699,13 +1319,15 @@ structure. Stability at the conjectured value must come from the zone theorem / 
 **Candidate principle (P).** *Near the optimum, coverings of $B^d$ by $K$ equal slabs whose middle hyperplanes are
 (nearly) central look like regular pencils: the zone theorem is rigid.* Precisely, the zone theorem has a unique
 equality case, the regular pencil ([JP], **proved**), and it is stable: qualitatively in all $d$ (A2, **proved**),
-quantitatively in $d=2$ (A1, B1, **proved**), quantitatively in $d\ge3$ (Z$_q$, **conjectural**, FLOATING POINT A4).
+quantitatively in $d=2$ (A1, B1, **proved**), quantitatively in $d\ge3$ (Z$_q$, **conjectural**, FLOATING POINT A4; proved only locally, for $d=3$ and central planes near the pencil, for every $c<c_K$, by the Claim after E3 in Section 2.13).
 
 Under (P) the four parts of the paper are one phenomenon:
 
 1. **Zone theorem (2).** Lower bound $\sin(\pi/(2k))$ for $k$ central hyperplanes ([JP]); equality exactly for the
    regular pencil ([JP], **proved**, quoted in A2); near-equality forces near-pencils (A1, A2, A3: **proved**; rate in
-   $d\ge3$ **conjectural**).
+   $d\ge3$: **proved locally** with the sharp liminf constant $\mu_K$, E3 (for $\lambda_{\min}$: every $c<c_K$, Claim after E3) — linear in in-plane changes and offsets, quadratic in
+   out-of-plane tilts; non-local/$K$-uniform rate **conjectural**). Near the pencil the zone theorem *is* the
+   triangle inequality for the polygon of normals (E1′).
 2. **Near-central barrier (3).** Corollary cor:barrier says configurations with hyperplanes tending to the centre obey
    the zone bound in the limit. With (P) one gets the *structure* of the equality cases: for fixed $n$, a configuration
    approaching the barrier is a near-regular pencil of all $K$ spanned hyperplanes around a central $(d-2)$-flat $E$,
@@ -797,7 +1419,7 @@ Under (P) the four parts of the paper are one phenomenon:
 - Not worth adding: D1 (small gain, only for $\eta<1/3$, irrelevant at the conjectured value); D2 is a one-line remark
   explaining why the tilt-budget method cannot reach $\pi/2$ (the paper already notes the planar study's version).
 
-## 6. Files and commands (all FLOATING POINT)
+## 6. Files and commands (all FLOATING POINT, except `fixed_base_exact.py`, exact)
 
 - `zone_d3.py` — A4. Commands: `python3 zone_d3.py 3 3 10 > log_zone_d3_K3.txt`, `python3 zone_d3.py 4 4 8 >
   log_zone_d3_K4.txt` (these two with random starts only, the first version of the script), `python3 zone_d3.py 5 5 8
@@ -810,4 +1432,20 @@ Under (P) the four parts of the paper are one phenomenon:
   `python3 polish_d2.py 6 0.1557 -0.07004 0.51674 0.11521 0.60597 2.23252 -0.78475 0.30886 -0.47088 -0.1251 -0.90701 0.93354`,
   `python3 polish_d2.py 7 0.68926 -0.18599 0.18311 -0.30639 -0.46688 0.6132 0.73933 -0.8563 0.01363 -0.9069 -0.6035 -0.74539 0.51156 0.16349`
   (outputs quoted in Section 2.8).
+- `local_pencil.py` — Section 2.13 (E1–E6). Commands: `python3 local_pencil.py 1 2` (formula check, second-order
+  constants; about 85 s), `python3 local_pencil.py 3` (rays, 22 s), `python3 local_pencil.py 4 5` (window function,
+  $d=2$ equilateral family; 2 s), `python3 local_pencil.py 6 7` (random ratios, tetrahedra; 18 s),
+  `python3 local_pencil.py 8 > log_check8_round10.txt` (E5 bound against $\rho_S$, the max over the sphere, and
+  $\Lambda-\pi$; 50 s; redone in round 10). Output: for $(K,d)=(3,3),(4,3),(5,3),(6,3),(4,4)$, 120 window configurations each
+  (most near the window boundary $M+\alpha\approx\tau_K$; in-plane, tilt-only and general direction perturbations; offsets
+  uniform, $\pm M$, or translation-like), **no violation**: $\min(\rho_S-s)-\text{bound}=3.8\cdot10^{-4},\ 8.4\cdot10^{-4},\
+  1.4\cdot10^{-3},\ 2.6\cdot10^{-4},\ 1.0\cdot10^{-3}$; $\min(\rho_S-s)>0$ in all cases (E4); median ratio $(\rho_S-s)/\text{bound}$
+  $=4.34,\ 2.76,\ 2.41,\ 2.30,\ 3.14$. $\rho_S$ is estimated from below (20000 random points on $S^{d-1}$ plus the $2K$ points
+  $X_k$, refined by SLSQP with $|x|=1$, re-evaluated at the normalised point), so a pass is meaningful. Seed 12345. Exact
+  determinants for E6.3(a) by sympy (one-off command recorded in the proof).
+- `fixed_base_exact.py` — EXACT (sympy, symbolic), not a certificate; asserts every property used in the proof of
+  E6.3(b) (round 11). Facet normals, their limits and offsets for the fixed-base clusters of
+  E6.3(b), $b$ symbolic. Command: `python3 fixed_base_exact.py` (2 s; ends with "all asserts passed"). Output: $\det=-2bL^2$; limit normals at $\pm\frac{5\pi}8,\pm\frac{7\pi}8$
+  in $\mathrm{span}(e_2,e_3)$ (gaps $\pi/4$: regular pencil); $\lim C_F/L=\pm0.788580507475,\ \pm0.0560426911460$ (exact closed
+  forms printed).
 - Python 3, numpy 2.5.3, scipy 1.18.1; no seeds other than those in the scripts.

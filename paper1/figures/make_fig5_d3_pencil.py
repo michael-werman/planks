@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Figure fig:d3 of the short version: the construction of Lemma lem:B-moment / Corollary cor:simplex for d = 3.
-E = first coordinate axis; points y_k(r) = (eta*tau_k, r/(i - tau_k)), theta_k = (k - 1/2) pi/4, tau_k = -cot theta_k.
-Left: the simplex for a moderate r with its four facet planes (discs of radius 1 about the foot of the centre);
-right: the limit r -> 0 seen along E: four planes containing E, normals spaced pi/4, rho -> sin(pi/8).
+E = first coordinate axis; points y_k(s) = (eta*tau_k, s/(i - tau_k)), theta_k = (k - 1/2) pi/4, tau_k = -cot theta_k.
+Left: the simplex for a moderate s with its four facet planes (discs of radius 1 about the foot of the centre);
+right: the limit s -> 0 seen along E: four planes containing E, normals spaced pi/4, rho -> sin(pi/8).
 Plotting only (floating point); no result depends on it.  Outputs: fig5_d3_pencil.pdf (vector), fig5_d3_pencil.png.
 Sized for inclusion at 0.78\\textwidth (about 5.1 in) or wider."""
 import numpy as np, matplotlib
@@ -61,7 +61,7 @@ for k in range(4):
     ax.text(*(P[k] + np.array(offs[k])), '$p_%d$' % (k + 1), fontsize=13, ha='center')
 ax.set_box_aspect((1, 1, 1), zoom=1.38); ax.set_axis_off(); ax.view_init(elev=22, azim=-70)
 ax.set_xlim(-1, 1); ax.set_ylim(-1, 1); ax.set_zlim(-1, 1)
-fig.text(0.25, 0.95, '$r=0.3$: four points near the line $E$', fontsize=13, ha='center')
+fig.text(0.25, 0.95, '$s=0.3$: four points near the line $E$', fontsize=13, ha='center')
 
 # ---- right: the limit r -> 0 in the plane E^perp ------------------------------------------------------------------
 ax2 = fig.add_subplot(gs[1])
@@ -91,7 +91,7 @@ ax2.plot(0, 0, 'k.', ms=7, zorder=6)                                    # the tr
 ax2.text(0.0, -0.1, '$E$', fontsize=14, ha='center', va='top')
 ax2.set_aspect('equal'); ax2.set_axis_off()
 ax2.set_xlim(-1.06, 1.5); ax2.set_ylim(-1.06, 1.06)
-fig.text(0.71, 0.95, r'limit $r\to0$, seen along $E$', fontsize=13, ha='center')
+fig.text(0.71, 0.95, r'limit $s\to0$, seen along $E$', fontsize=13, ha='center')
 fig.subplots_adjust(left=0.0, right=1.0, top=0.93, bottom=0.02)
 plt.savefig('fig5_d3_pencil.png', dpi=200, bbox_inches='tight', pad_inches=0.03)
 plt.savefig('fig5_d3_pencil.pdf', bbox_inches='tight', pad_inches=0.03)

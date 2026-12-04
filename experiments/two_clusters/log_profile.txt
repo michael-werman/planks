@@ -1,0 +1,14 @@
+# python 3.13.18 numpy 2.5.3   FLOATING POINT
+# (a) Theorem C' check: shaped profiles, centres +-0.5 e1, N directions each with density proportional to 1/g.
+  g1 = 1 + 0.6 cos(2psi), g2 = 1 - 0.6 cos(2psi): N=  100  N*Phi=2.7164  N*F*=2.7547  Phi/F*=0.9861  x_Phi=[ 0.5   -0.866] x_F=[0.48  0.877]
+  g1 = 1 + 0.6 cos(2psi), g2 = 1 - 0.6 cos(2psi): N=  400  N*Phi=2.7386  N*F*=2.7547  Phi/F*=0.9941  x_Phi=[0.486 0.872] x_F=[0.48  0.877]
+  g1 = 1 + 0.6 cos(2psi), g2 = 1 - 0.6 cos(2psi): N= 1600  N*Phi=2.7472  N*F*=2.7547  Phi/F*=0.9973  x_Phi=[ 0.479 -0.875] x_F=[0.48  0.877]
+  g1 = g2 = 1 + 0.6 sin(2psi): N=  100  N*Phi=1.9484  N*F*=1.9495  Phi/F*=0.9994  x_Phi=[-0.8   -0.599] x_F=[0.795 0.607]
+  g1 = g2 = 1 + 0.6 sin(2psi): N=  400  N*Phi=1.9491  N*F*=1.9495  Phi/F*=0.9998  x_Phi=[-0.8   -0.599] x_F=[0.795 0.607]
+  g1 = g2 = 1 + 0.6 sin(2psi): N= 1600  N*Phi=1.9494  N*F*=1.9495  Phi/F*=0.9999  x_Phi=[-0.792 -0.61 ] x_F=[0.795 0.607]
+# (b) Voronoi-shaped profile: cluster j gets density proportional to l_j(psi) = max exit length from c_j of the
+#     half-disc A_j (A_1 = {x1<=0}, A_2 = {x1>=0}) along +-e(psi). Prediction V* = int l_j / (2N); uniform V0 = pi R2/(2N).
+  int_0^pi l_1 = 2.3614;  pi R2 = 3.5124;  predicted ratio V*/V0 = 0.6723
+  N=  100: N*Phi(shaped)=1.1804  (pred N V* = 1.1807)   N*Phi(uniform)=1.7507  (pred N V0 = 1.7562)   shaped/uniform=0.6743
+  N=  400: N*Phi(shaped)=1.1807  (pred N V* = 1.1807)   N*Phi(uniform)=1.7534  (pred N V0 = 1.7562)   shaped/uniform=0.6734
+  N= 1600: N*Phi(shaped)=1.1807  (pred N V* = 1.1807)   N*Phi(uniform)=1.7534  (pred N V0 = 1.7562)   shaped/uniform=0.6734

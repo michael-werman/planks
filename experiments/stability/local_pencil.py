@@ -15,9 +15,10 @@ Checks:
   5. d=2, K=3: the equilateral family (offsets in mode m=3) R(c), c in [0, 0.5];
   6. K=4, d=3: random slice perturbations, ratios (R-s)/(|B|+|C|+|A|^2), (R-s)/dist^2, (R-s)/dist;
   7. tetrahedra near the pencil: fixed-base clusters versus needles, rho-s against alpha+M of prop:window;
-  8. Theorem E4 (explicit window bound) never above R; Lambda-pi versus 2K sin(2pi/K) mean A^2.
+  8. Theorem E5 (explicit window bound) never above rho_S - s, rho_S the max over the SPHERE (round 10; before,
+     it was compared with the E1 formula for the ball maximum); Lambda-pi versus 2K sin(2pi/K) mean A^2.
 
-Usage: python3 local_pencil.py [check ...]   (checks: 1 2 3 4 5; default all)
+Usage: python3 local_pencil.py [check ...]   (checks: 1 ... 8; default all)
 """
 import sys
 import numpy as np
@@ -281,47 +282,124 @@ def check7():
                   f"  (rho-s)/(alpha+M)^2={(rho - s) / dd ** 2:.3f}")
 
 
-def E4_bound(U, C, K):
-    """Lower bound of Theorem E4 for rho - s_K, from the signed normals c_j = U_j (already oriented near Q_j),
-    offsets m_j = C_j, with e1,e2 the standard pair (identity rotation).  Returns (bound, alpha, M) or None if
-    the window hypothesis M + alpha <= tau_K fails."""
+def rho_sphere(U, C, nsamp=20000, nrefine=12):
+    """rho_S = max_{|x|=1} min_j |<x,U_j>-C_j|, estimated FROM BELOW (FLOATING POINT): random sampling on the
+    sphere, plus the 2K pencil maximisers X_k as extra starts; the best points are refined by SLSQP on
+    max z s.t. sg_j(<x,U_j>-C_j) >= z, |x|^2 = 1 (sign pattern taken at the start point), and every candidate is
+    re-evaluated exactly at the normalised point, so the returned value is attained by a unit vector."""
+    K, d = U.shape
+    f = lambda X: np.min(np.abs(X @ U.T - C), axis=1)
+    X = rng.normal(size=(nsamp, d))
+    X /= np.linalg.norm(X, axis=1)[:, None]
+    extra = []
+    for k in range(2 * K):
+        psi = (2 * k - 1) * np.pi / (2 * K) + np.pi / 2
+        v = np.zeros(d)
+        v[:2] = e(psi)
+        extra.append(v)
+    X = np.vstack([X, np.array(extra)])
+    vals = f(X)
+    best = vals.max()
+    order = np.argsort(-vals)[:nrefine]
+    starts = list(order) + list(range(nsamp, nsamp + 2 * K))
+    for idx in starts:
+        x0 = X[idx]
+        sg = np.sign(U @ x0 - C)
+        sg[sg == 0] = 1
+        cons = [{'type': 'ineq', 'fun': (lambda z, j=j: sg[j] * (z[:d] @ U[j] - C[j]) - z[d])} for j in range(K)]
+        cons.append({'type': 'eq', 'fun': lambda z: z[:d] @ z[:d] - 1.0})
+        z0 = np.concatenate([x0, [vals[idx]]])
+        r = minimize(lambda z: -z[d], z0, constraints=cons, method='SLSQP',
+                     options={'ftol': 1e-14, 'maxiter': 500})
+        x = r.x[:d] / np.linalg.norm(r.x[:d])
+        best = max(best, f(x[None, :])[0])
+    return best
+
+
+def window_config(K, d, mode):
+    """Random configuration near the regular K-pencil with M + alpha close to tau_K (window boundary).
+    mode: 'inplane', 'tilt', 'general' for the direction perturbation; offsets uniform, +-M, or translation-like."""
     s = np.sin(np.pi / (2 * K))
     a = np.pi / (2 * K)
     tau = s * (1 - np.tan(a) ** 2) / 2
-    Q = np.array([[np.cos(j * np.pi / K), np.sin(j * np.pi / K), 0.0] for j in range(K)])
+    budget = tau * rng.uniform(0.5, 0.999)
+    split = rng.uniform(0, 1)
+    alpha_t, M_t = split * budget, (1 - split) * budget
+    Q = np.zeros((K, d))
+    for j in range(K):
+        Q[j, :2] = e(j * np.pi / K)
+    U = np.zeros((K, d))
+    for j in range(K):
+        w = rng.normal(size=d)
+        if mode == 'inplane':
+            w[2:] = 0
+        elif mode == 'tilt':
+            w[:2] = 0
+        w -= (w @ Q[j]) * Q[j]
+        w *= rng.uniform(0, 1) * 2 * np.sin(alpha_t / 2) / max(np.linalg.norm(w), 1e-15)
+        # rotate Q_j towards w by the angle that gives |U_j - Q_j| = |w| (chord length)
+        ang = 2 * np.arcsin(min(np.linalg.norm(w) / 2, 1.0))
+        U[j] = np.cos(ang) * Q[j] + np.sin(ang) * w / max(np.linalg.norm(w), 1e-15)
+    om = rng.integers(3)
+    if om == 0:
+        C = rng.uniform(-M_t, M_t, size=K)
+    elif om == 1:
+        C = M_t * rng.choice([-1.0, 1.0], size=K)
+    else:
+        v = rng.normal(size=d)
+        C = U @ v
+        C *= M_t / max(np.max(np.abs(C)), 1e-15)
+    return U, C, s, tau
+
+
+def E5_bound_general(U, C, K):
+    """Theorem E5 lower bound for rho_S - s_K (0 if the max is negative, by E4), with c_j = U_j, q_j the standard
+    pencil in the e1e2-plane; returns (bound, alpha, M) or None outside the window.  kappa evaluated exactly in
+    floating point (not rounded)."""
+    K_, d = U.shape
+    s = np.sin(np.pi / (2 * K))
+    a = np.pi / (2 * K)
+    tau = s * (1 - np.tan(a) ** 2) / 2
+    Q = np.zeros((K, d))
+    for j in range(K):
+        Q[j, :2] = e(j * np.pi / K)
     alpha = max(np.linalg.norm(U[j] - Q[j]) for j in range(K))
     M = np.max(np.abs(C))
     if M + alpha > tau:
         return None
     cc = np.concatenate([U, -U])
-    ell = np.array([np.arccos(np.clip(cc[j] @ cc[j + 1], -1, 1)) for j in range(K)])
-    Lam, G = ell.sum(), ell.max()
+    th = np.array([np.arccos(np.clip(cc[j] @ cc[j + 1], -1, 1)) for j in range(K)])
+    Lam, G = th.sum(), th.max()
     y = s + 2 * tau
     kap = y / (1 - y * y) ** 1.5
     first = (Lam - np.pi) / K + M * (2 - K * kap * M) / K
     second = G - np.pi / K - kap * M * M
-    return min(tau, np.sqrt(1 - (s + tau) ** 2) / 2 * max(first, second)), alpha, M
+    mx = max(first, second)
+    return (min(tau, np.sqrt(1 - (s + tau) ** 2) / 2 * mx) if mx >= 0 else 0.0), alpha, M
 
 
 def check8():
-    print("Check 8: Theorem E4 lower bound versus R (must never exceed it), and Lambda-pi asymptotics (FLOATING POINT)")
-    for K in (4, 5, 6):
-        s = np.sin(np.pi / (2 * K))
-        worst, n, ratios = np.inf, 0, []
-        for trial in range(300):
-            sc = rng.choice([0.003, 0.01, 0.03])
-            A, B, C = sc * rng.normal(size=K), sc * rng.normal(size=K), sc * rng.normal(size=K)
-            U, CC = config(K, A, B, C)
-            r = E4_bound(U, CC, K)
+    print("Check 8 (round 10): Theorem E5 lower bound versus rho_S - s, rho_S = max over the SPHERE, estimated from "
+          "below; must never exceed it (FLOATING POINT)")
+    for K, d in ((3, 3), (4, 3), (5, 3), (6, 3), (4, 4)):
+        worst, worst_E4, n, ratios, nonzero = np.inf, np.inf, 0, [], 0
+        for trial in range(120):
+            mode = ('inplane', 'tilt', 'general')[trial % 3]
+            U, C, s, tau = window_config(K, d, mode)
+            r = E5_bound_general(U, C, K)
             if r is None:
                 continue
             n += 1
-            Rv = R_formula(U, CC) - s
-            worst = min(worst, Rv - r[0])
+            rv = rho_sphere(U, C) - s
+            worst = min(worst, rv - r[0])
+            worst_E4 = min(worst_E4, rv)
             if r[0] > 0:
-                ratios.append(Rv / r[0])
-        print(f"  K={K}: {n} configurations in the window; min (R-s) - bound = {worst:.3e} (>=0 expected); "
-              f"median (R-s)/bound = {np.median(ratios):.3f}")
+                nonzero += 1
+                ratios.append(rv / r[0])
+        med = np.median(ratios) if ratios else float('nan')
+        print(f"  K={K} d={d}: {n} window configurations ({nonzero} with positive bound); "
+              f"min (rho_S-s) - bound = {worst:.3e} (>=0 expected); min rho_S - s = {worst_E4:.3e} (E4: >=0); "
+              f"median ratio = {med:.3f}")
     for K in (3, 4, 5, 6):
         A0 = slice_tilt(K, 0.4)
         for t in (0.02, 0.005):

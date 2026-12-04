@@ -212,10 +212,10 @@ Quantity & \begin{tabular}[t]{@{}l@{}}Lower bound\\ (Bang's in parentheses)\end{
 \midrule
 \multicolumn{4}{@{}l}{\emph{Large $n$} (bounds for $\liminf_n$ and $\limsup_n$)}\\
 \addlinespace
-$n^2\lambda_2(n)$, $n\to\infty$ & $\frac{601}{300}$ \ ($2$) & $\frac{9\pi}7\approx4.04$ & $\ge\pi$\\
+$n^2\lambda_2(n)$, $n\to\infty$ & $\frac{181}{90}$ \ ($2$) & $\frac{9\pi}7\approx4.04$ & $\ge\pi$\\
 \addlinespace
-$n^d\lambda_d(n)/d!$, $n\to\infty$ & \begin{tabular}[t]{@{}l@{}}$\frac{601}{600}$ (all $d$)\\ $\frac{301}{300}$ if $d\ge3$\\
-  $\frac{51}{50}$ if $d\ge11$\\ ($1$)\end{tabular} &
+$n^d\lambda_d(n)/d!$, $n\to\infty$ & \begin{tabular}[t]{@{}l@{}}$\frac{181}{180}$ (all $d$)\\ $\frac{91}{90}$ if $d\ge3$\\
+  $\frac{41}{40}$ if $d\ge11$\\ ($1$)\end{tabular} &
   \begin{tabular}[t]{@{}l@{}}$\frac\pi{2\sigma_dd!}\le\frac{\pi(d+1)^{d-1}}{2\,d!}$\\ $(\pi+o(1))\,d\log d$\end{tabular} &
   $\ge\frac\pi2$\\
 \addlinespace
@@ -273,21 +273,34 @@ each point is lifted out of $E$ by a small multiple of
 $1/(\mathrm i-x_k)\in\mathbb C=E^\perp$, where $x_k=-\cot\theta_k$. A
 divided-difference identity for the moment curve then gives the angles $\frac\pi2-\sum_{k\in F}\theta_k$
 (Lemma~\ref{lem:B-moment}). For $d=2$ there is no moment curve, and the points are the lifts themselves:
-$r/(\mathrm i-x_k)=r\sin\theta_k\,e^{-\mathrm i\theta_k}=r(1-e^{-2\mathrm i\theta_k})/(2\mathrm i)$ lies on the circle
-of radius $r/2$ about $-\mathrm ir/2$, which passes through the centre, at angle $\frac\pi2-2\theta_k$; by the chord rule
+$s/(\mathrm i-x_k)=s\sin\theta_k\,e^{-\mathrm i\theta_k}=s(1-e^{-2\mathrm i\theta_k})/(2\mathrm i)$ lies on the circle
+of radius $s/2$ about $-s\mathrm i/2$, which passes through the centre (the M\"obius map $x\mapsto1/(\mathrm i-x)$
+takes the real line onto this circle for $s=1$, without the centre), at angle $\frac\pi2-2\theta_k$; by the chord rule
 of Figure~\ref{fig:sums}, the line through the points $k$ and $l$ has normal direction $\frac\pi2-(\theta_k+\theta_l)$
 mod $\pi$. For the correspondence between parallel chords and equal sums of angles on conics,
 see~\cite[Proposition~2.2]{Pilatte}.
+
+Clusters on a circle are not always best. For $n=5$ the Construction Theorem gives $\lambda_2(5)\le\sin(\pi/18)\approx0.1736$, as
+$p_2(5)=9$ (the sums of two distinct elements of $\{0,1,2,4,7\}$ cover $\Z_9$, and $p_2(5)\le9$ by~\cite[Theorem~5]{GS}).
+A tiny cluster of five points that do not lie on a circle does better: the set $10^{-12}\{(0,0),(10^6,0),(686808,111689),
+(134167,-477248),(619207,-873598)\}$ has covering radius at most $0.1705$, checked in exact arithmetic
+(\href{https://github.com/michael-werman/planks/blob/main/certificates/lambda2_five/cert_lambda2_five.py}{\nolinkurl{certificates/lambda2_five/cert_lambda2_five.py}}),
+so $\lambda_2(5)\le0.1705$. Floating-point searches suggest the same for $n=6,7$: the best clusters found have
+largest direction gaps about $1.124\pi/15$ and $1.134\pi/21$, below the gaps $\pi/13$ and $\pi/17$ of the Construction
+Theorem ($p_2(6)=13$ and $p_2(7)=17$, by exhaustive search).
+% Source: certificates/lambda2_five/NOTES.md (exact quadtree certificate, refereed 2026-12-04, with an independent exact
+% checker). Floating point: rho(P) = 0.1704421; the cluster limit has largest direction gap about 1.0904*pi/10.
+% n=6,7: experiments/stability/NOTES.md Section 2.8 (B4, floating point); p_2(6), p_2(7): experiments/stability/p2_small.py (exact).
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=0.78\textwidth]{figures/fig5_d3_pencil.pdf}
 \caption{Corollary~\ref{cor:simplex} for $d=3$: Lemma~\ref{lem:B-moment} with $\theta_k=(k-\frac12)\pi/4$ and
-$\eta=\frac14$. Left: the four points for $r=0.3$, near the line $E$ through the centre, with their facet planes.
-Right: as $r\to0$, the facet planes tend to the four planes through $E$, whose traces in $E^\perp$ (same colours and line styles)
+$\eta=\frac14$. Left: the four points for $s=0.3$, near the line $E$ through the centre, with their facet planes.
+Right: as $s\to0$, the facet planes tend to the four planes through $E$, whose traces in $E^\perp$ (same colours and line styles)
 are four lines through the centre with gaps $\pi/4$.
 The marked point of the sphere is at distance $\sin(\pi/8)$ from the two nearest planes and $\sin(3\pi/8)$ from the
-other two; no point of the ball is farther from all four, and $\rho(P_r)\to\sin(\pi/8)$. (At $r=0.3$ the points are not yet close
+other two; no point of the ball is farther from all four, and $\rho(P_s)\to\sin(\pi/8)$. (At $s=0.3$ the points are not yet close
 to the limit: $\rho(P_{0.3})\approx0.49$, computed in floating point.)}\label{fig:d3}
 \end{figure}
 
@@ -498,22 +511,22 @@ angles appear as arguments of the vectors $w_F$.
 
 \begin{lemma}[Moment-curve clusters]\label{lem:B-moment}
 Let $d\ge2$, $n\ge d$, and let $\theta_1,\dots,\theta_n\in(0,\pi)$ be distinct; put $x_k=-\cot\theta_k$. Identify
-$\mathbb C$ with $\R^2$, fix $\eta>0$ with $\eta^2|(x_k,\dots,x_k^{d-2})|^2<1/2$ for every $k$, and for $r>0$ put
+$\mathbb C$ with $\R^2$, fix $\eta>0$ with $\eta^2|(x_k,\dots,x_k^{d-2})|^2<1/2$ for every $k$, and for $s>0$ put
 \[
-y_k(r)=\bigl(\eta\cdot(x_k,\dots,x_k^{d-2}),\,r/(\mathrm i-x_k)\bigr)\in\R^{d-2}\times\R^2
+y_k(s)=\bigl(\eta\cdot(x_k,\dots,x_k^{d-2}),\,s/(\mathrm i-x_k)\bigr)\in\R^{d-2}\times\R^2
 \]
-(the factor $\R^{d-2}$ is absent if $d=2$). For $0<r\le1/\sqrt2$ the $y_k(r)$ are $n$ distinct points of $\ball^d$ (their last
-components $r/(\mathrm i-x_k)$ are distinct, and $|y_k(r)|\le1$ by the choice of $\eta$); let $P_r$ be the set of these points. Any $d$ of them are affinely independent, and for each $d$-subset
+(the factor $\R^{d-2}$ is absent if $d=2$). For $0<s\le1/\sqrt2$ the $y_k(s)$ are $n$ distinct points of $\ball^d$ (their last
+components $s/(\mathrm i-x_k)$ are distinct, and $|y_k(s)|\le1$ by the choice of $\eta$); let $P_s$ be the set of these points. Any $d$ of them are affinely independent, and for each $d$-subset
 $F$, with base points $\eta(x_k,\dots,x_k^{d-2})$ and lifts $a_k=1/(\mathrm i-x_k)$ ($k\in F$) in
 Lemma~\ref{lem:B-lemma2-flats}, the direction of $w_F$ is $-\sum_{k\in F}\theta_k$ mod $\pi$ (so the limiting hyperplane has normal direction
 $\frac\pi2-\sum_{k\in F}\theta_k$ in $\{0\}\times\R^2$).
 If the sums $\sum_{k\in F}\theta_k$ over the $d$-subsets $F$ have largest gap $G$ mod
-$\pi$, then $\rho(P_r)\to\sin(G/2)$ as $r\to0$; in particular $\lambda_d(n)\le\sin(G/2)$.
+$\pi$, then $\rho(P_s)\to\sin(G/2)$ as $s\to0$; in particular $\lambda_d(n)\le\sin(G/2)$.
 \end{lemma}
 
 \begin{proof}
-The $x_k$ are distinct, and as $|1/(\mathrm i-x_k)|=\sin\theta_k\le1$, all $y_k(r)$ lie in $\ball^d$ for
-$r^2\le1/2$. We apply Lemma~\ref{lem:B-lemma2-flats} with $j=d-1$ and $s=r$: for a $d$-subset $F$, the base points are the moment-curve
+The $x_k$ are distinct, and as $|1/(\mathrm i-x_k)|=\sin\theta_k\le1$, all $y_k(s)$ lie in $\ball^d$ for
+$s^2\le1/2$. We apply Lemma~\ref{lem:B-lemma2-flats} with $j=d-1$ and this $s$: for a $d$-subset $F$, the base points are the moment-curve
 points $t^F_k=\eta(x_k,\dots,x_k^{d-2})$ and the lifts are $a^F_k=a_k=1/(\mathrm i-x_k)$, $k\in F$.
 
 \emph{The dependency.} Let $c^F_k=1/\prod_{l\in F,\,l\ne k}(x_k-x_l)$ for $k\in F$ (the weights of the divided difference at the nodes $x_k$, $k\in F$). By partial fractions (the first
@@ -523,16 +536,16 @@ equality holds for $z\notin\{x_k\}$, the second for $|z|>\max_k|x_k|$),
 \]
 The left side is $O(|z|^{-d})$, so $\sum_kc^F_kx_k^e=0$ for $0\le e\le d-2$. Thus $c^F$ is an affine dependency of the
 $t^F_k$, which affinely span $\R^{d-2}$ (Vandermonde), so it spans their dependencies. Setting $z=\mathrm i$ and using
-$\mathrm i-x_k=e^{\mathrm i\theta_k}/\sin\theta_k$, we get
+$\mathrm i-x_k=\mathrm i+\cot\theta_k=e^{\mathrm i\theta_k}/\sin\theta_k$, we get
 \[
   w_F=\sum_{k\in F}c^F_ka_k=\frac1{\prod_{k\in F}(\mathrm i-x_k)}=\Bigl(\prod_{k\in F}\sin\theta_k\Bigr)\,e^{-\mathrm i\sum_{k\in F}\theta_k}\ne0 .
 \]
 Its argument is $-\sum_{k\in F}\theta_k$, as $\prod_{k\in F}\sin\theta_k>0$; so $L_{w_F}$, which contains
 $\R^{d-2}\times\{0\}$ and $(0,w_F)$, has normal direction $\frac\pi2-\sum_{k\in F}\theta_k$ in $\{0\}\times\R^2$, as claimed.
 
-\emph{The limit.} By Lemma~\ref{lem:B-lemma2-flats}(i) any $d$ of the $y_k(r)$ are affinely independent; hence $\mathcal H_{P_r}$ is the set of the $\mathcal M^F_r$ (repetitions do not
-affect $\rho$), and $\rho(P_r)$ is the covering radius of Lemma~\ref{lem:B-lemma2-flats}(iii) with $\Omega=\ball^d$, $o=0$, $Q=I$. The directions of the $w_F$ are the values $-\sum_{k\in F}\theta_k$ mod $\pi$; they have largest gap $G$
-(negation preserves gaps), so $\rho(P_r)\to\sin(G/2)$ as $r\to0$, and $\lambda_d(n)\le\rho(P_r)$ gives the last claim.
+\emph{The limit.} By Lemma~\ref{lem:B-lemma2-flats}(i) any $d$ of the $y_k(s)$ are affinely independent; hence $\mathcal H_{P_s}$ is the set of the $\mathcal M^F_s$ (repetitions do not
+affect $\rho$), and $\rho(P_s)$ is the covering radius of Lemma~\ref{lem:B-lemma2-flats}(iii) with $\Omega=\ball^d$, $o=0$, $Q=I$. The directions of the $w_F$ are the values $-\sum_{k\in F}\theta_k$ mod $\pi$; they have largest gap $G$
+(negation preserves gaps), so $\rho(P_s)\to\sin(G/2)$ as $s\to0$, and $\lambda_d(n)\le\rho(P_s)$ gives the last claim.
 \end{proof}
 
 \begin{proof}[Proof of the Construction Theorem]
@@ -550,18 +563,18 @@ $\lambda_d(n)\le\sin(\pi/(2N))$.
 \end{proof}
 
 \begin{corollary}[Simplices]\label{cor:simplex}
-For every $d\ge2$ there are $(d+1)$-point sets $P_r\subset\ball^d$ ($0<r\le1/\sqrt2$), affinely independent for
-all small $r$, whose spanned hyperplanes all pass within $o(1)$ of the centre and satisfy $\rho(P_r)\to\sin(\pi/(2(d+1)))$ as $r\to0$. Hence
+For every $d\ge2$ there are $(d+1)$-point sets $P_s\subset\ball^d$ ($0<s\le1/\sqrt2$), affinely independent for
+all small $s$, whose spanned hyperplanes all pass within $o(1)$ of the centre and satisfy $\rho(P_s)\to\sin(\pi/(2(d+1)))$ as $s\to0$. Hence
 $\lambda_d(d+1)\le\sin(\pi/(2(d+1)))$.
 \end{corollary}
 
 \begin{proof}
 Take $\theta_k=(k-\frac12)\pi/(d+1)$, $k=1,\dots,d+1$, in Lemma~\ref{lem:B-moment}. The sum over the $d$-subset that
 omits $l$ is $\bar\theta-\theta_l$, with $\bar\theta=\sum_k\theta_k$, so the $d+1$ sums are spaced $\pi/(d+1)$ apart modulo $\pi$, and
-$G=\pi/(d+1)$. Hence $\rho(P_r)\to\sin(\pi/(2(d+1)))<1$, and each spanned hyperplane $\mathcal M^F_r$ passes within $o(1)$ of the centre: for each
-$d$-subset $F$, $\dist(0,\mathcal M^F_r)\to\dist(0,L_{w_F})=0$ by Lemma~\ref{lem:B-lemma2-flats}(ii) at $x=0$.
-For small $r$, $P_r$ does not lie in a hyperplane $H_0$: otherwise every $d$ of its points span $H_0$, so
-$\mathcal H_{P_r}=\{H_0\}$ and $\rho(P_r)=1+\dist(0,H_0)\ge1$. So it is affinely independent.
+$G=\pi/(d+1)$. Hence $\rho(P_s)\to\sin(\pi/(2(d+1)))<1$, and each spanned hyperplane $\mathcal M^F_s$ passes within $o(1)$ of the centre: for each
+$d$-subset $F$, $\dist(0,\mathcal M^F_s)\to\dist(0,L_{w_F})=0$ by Lemma~\ref{lem:B-lemma2-flats}(ii) at $x=0$.
+For small $s$, $P_s$ does not lie in a hyperplane $H_0$: otherwise every $d$ of its points span $H_0$, so
+$\mathcal H_{P_s}=\{H_0\}$ and $\rho(P_s)=1+\dist(0,H_0)\ge1$. So it is affinely independent.
 \end{proof}
 
 \section{Additive bases}\label{sec:pd}
@@ -901,7 +914,32 @@ The constants $\frac1{600}$, $\frac1{300}$ and $\frac1{50}$ come from the choice
 Lemma~\ref{lem:pole} and from the bound $\eps\le(1+\eta_0)/(d+1)$, which uses only $K\ge d+1$. A floating-point search
 over $s_0$ and $r$ (Section~\ref{sec:comp}) improves them only to about $\frac1{524}$ in Proposition~\ref{prop:alld} and,
 in Proposition~\ref{prop:uniform}, to about $\frac1{267}$ for $d=3$ and $\frac1{49}$ for $d=11$; for $d=2$ the two-ball
-argument gives only about $\frac1{6300}$. The threshold $d\ge11$ is where, for $\eta_0=\frac1{50}$, the conditions $t_*>0$
+argument gives only about $\frac1{6300}$. For large $K$, however, $\eps$ is small, which leaves more room in $t_*$:
+
+\begin{corollary}\label{cor:bang-large-n}
+Let $n>d\ge2$ with $\binom nd\ge1000$. Then $\binom nd\lambda_d(n)\ge1+\frac1{180}$; if $d\ge3$, then
+$\binom nd\lambda_d(n)\ge1+\frac1{90}$; and if $d\ge11$, then $\binom nd\lambda_d(n)\ge1+\frac1{40}$. Hence
+$\liminf_nn^d\lambda_d(n)/d!$ is at least $\frac{181}{180}$, at least $\frac{91}{90}$ if $d\ge3$, and at least
+$\frac{41}{40}$ if $d\ge11$.
+\end{corollary}
+
+\begin{proof}
+The proofs of Propositions~\ref{prop:alld} and~\ref{prop:uniform} apply verbatim with $\eps\le(1+\eta_0)/1000$ (from
+$K\ge1000$) in place of the bounds $\eps\le\frac{601}{1800}$ and $\eps\le(1+\eta_0)/(d_0+1)$ obtained there from
+$K\ge d+1$, and with the following parameters. For all $d\ge2$: $\eta_0=\frac1{180}$,
+$s_0=\frac{33}{100}$, $r=\frac7{50}$, and the threshold $\frac{17}{50}$ in place of $\frac9{50}$; then
+$\frac{9439}{10000}<c_0<\frac{944}{1000}$, $t_*\ge\frac{191671}{562500}>\frac{17}{50}$,
+$\gamma>\frac{257}{6335}>\frac{405}{10000}$ and $q=\frac{4\eta_0}{1+\eta_0}(\frac{50}{17})^2=\frac{10000}{52309}$,
+so $q^2<\frac{366}{10000}<\gamma$. For $d\ge3$: $\eta_0=\frac1{90}$, $s_0=\frac{41}{100}$, $r=\frac{13}{50}$; then
+$\frac{9120}{10000}<c_0<\frac{9121}{10000}$, $t_*\ge\frac{1741}{450000}>0$ and $\gamma>\frac{7549}{57135}>\frac18$.
+For $d\ge11$: $\eta_0=\frac1{40}$, $s_0=\frac{12}{25}$, $r=\frac{21}{100}$; then
+$\frac{8772}{10000}<c_0<\frac{8773}{10000}$, $t_*\ge\frac{1963}{10^6}>0$ and $\gamma>\frac{1534}{251535}>2^{-11}$.
+These numbers are confirmed by
+\href{https://github.com/michael-werman/planks/blob/main/certificates/uniform_bang/check_large_n.py}{\nolinkurl{certificates/uniform_bang/check_large_n.py}}. Finally, for fixed $d$, $\binom nd\ge1000$ for all large $n$, so
+$n^d\lambda_d(n)/d!\ge\frac{n^d}{d!\binom nd}(1+\eta_0)\to1+\eta_0$.
+\end{proof}
+
+\noindent The threshold $d\ge11$ is where, for $\eta_0=\frac1{50}$, the conditions $t_*>0$
 and $\gamma>2^{-d}$ become compatible; it marks no geometric transition.
 
 % Ball version (2026-12-03) replaces the earlier cylinder and Ball's plank theorem; exact checks check_alld_ball.py,
@@ -959,7 +997,10 @@ Let $d\ge2$.
     $o(n_i^{d/2})$ of their spanned hyperplanes are at distance more than $\delta$ from the centre. Then
     $\liminf_{i\to\infty}n_i^d\rho(P_i)\ge\frac\pi2\sqrt{1-\delta^2}\,d!$. The conclusion also holds if all spanned
     hyperplanes of $P_i$ pass within $\delta_i$ of the centre, with $\limsup_i\delta_i\le\delta$, or if at most
-    $o(\sqrt{n_i})$ points of $P_i$ are at distance more than $\delta$ from the centre.
+    $o(\sqrt{n_i})$ points of $P_i$ are at distance more than $\delta$ from the centre. Finally,
+    $\liminf_{i\to\infty}n_i^d\rho(P_i)\ge\frac\pi2\,d!$ (whatever $\delta$ is) if, for every $\eta>0$, at most $o(n_i^d)$ spanned
+    hyperplanes of $P_i$ are at distance more than $\eta$ from the centre and, for some $c\in(0,1)$, at most
+    $o(n_i^{d/2})$ are at distance more than $1-c$.
 \end{enumerate}
 \end{corollary}
 
@@ -979,11 +1020,21 @@ $\pi h_i\sqrt{C_*+1}\,n_i^{-d/2}\to0$. By the mean value theorem, the bracket is
 $y_i$ between $\delta\pm\eps_i$, so
 $n_i^d\eps_i\ge(n_i^d/K_i)\,\frac\pi2\sqrt{1-y_i^2}\,(1-o(1))\to\frac\pi2\sqrt{1-\delta^2}\,d!$, so
 $C_*\ge\frac\pi2\sqrt{1-\delta^2}\,d!$. For the first
-special case, take any $\delta'\in(\delta,1)$: for large $i$ no spanned hyperplane is farther than $\delta'$ from the
-centre, so the bound holds with $\delta'$, and we let $\delta'\downarrow\delta$. For the second, a spanned hyperplane
+special case, take any $\delta'\in(\delta,1)$. For large $i$ no spanned hyperplane is farther than $\delta'$ from the
+centre, so the bound holds with $\delta'$ in place of $\delta$; letting $\delta'\downarrow\delta$ gives the claim. For the second, a spanned hyperplane
 farther than $\delta$ from the centre contains only points farther than $\delta$; if $a_i=o(\sqrt{n_i})$ points of $P_i$
 are farther than $\delta$ from the centre, such a hyperplane is spanned by $d$ of them, so there are at most
 $\binom{a_i}d\le a_i^d/d!=o(n_i^{d/2})$ such hyperplanes.
+
+For the last statement, fix $\eta\in(0,1-c)$, let $h_i'$ and $h_i''$ be the numbers of spanned hyperplanes at distance
+in $(\eta,1-c]$ and more than $1-c$ from the centre, and let $f_i(\mu)=\arccos(\mu-\eps_i)-\arccos(\mu+\eps_i)$. For
+large $i$, $\eps_i<c/2$; in particular $\eps_i<1-\eta$ and $1-c\in[0,1-\eps_i]$. The proof of
+Proposition~\ref{prop:nearcentral}, with the remaining slabs split into three classes instead of two (near: $m\le\eta$,
+width at most $f_i(\eta)$, at most $K_i$ of them; middle: $\eta<m\le1-c$, width $f_i(m)\le f_i(1-c)$, as $f_i$ is
+nondecreasing on $[0,1-\eps_i]$, at most $h_i'$ of them; far: width at most $2\arcsin\sqrt{\eps_i}$, at most $h_i''$
+of them; all widths are nonnegative), gives $\pi\le K_if_i(\eta)+h_i'f_i(1-c)+h_i''\cdot2\arcsin\sqrt{\eps_i}$. By the mean value theorem, $f_i(1-c)\le2\eps_i/\sqrt{1-(1-c/2)^2}$, so the
+middle term is $o(n_i^d)\cdot O(n_i^{-d})\to0$, and the last term tends to $0$ as before. Hence, as before (the subsequence and $C_*$ do not depend on $\delta$),
+$C_*\ge\frac\pi2\sqrt{1-\eta^2}\,d!$, and we let $\eta\downarrow0$.
 \end{proof}
 
 The exponent $d/2$ comes from the width, at most $2\arcsin\sqrt\eps$, of the part of the sphere covered by a slab far
@@ -1001,6 +1052,25 @@ If $x$ is at distance more than $h$ from both, then $x_2>2h$ and $x_1>x_2+\sqrt2
 $\rho(P)\le h$, with equality at $(0,1)$, whose distances to the six lines are $h,h,1-h,1+h,1/\sqrt2,1/\sqrt2$. So $\lambda_2(4)\le h<\sin(\pi/12)$. We do not know whether the square is optimal for $n=4$, or whether
 $\lambda_2(4)$ is attained; Main Theorem~(a) gives only $\lambda_2(4)\ge\frac{601}{3600}>0.166$. On the scale of Conjecture~\ref{conj:asymp}, however, the square is not
 good: $n^2\rho(P)=16h\approx4.044>\pi$.
+\end{remark}
+
+\begin{remark}[Near-central configurations close to the barrier are pencils]\label{rem:pencil-stability}
+% Source: experiments/stability/NOTES.md, Theorem B2 (refereed) and Theorem A2; [JP, Theorem 1] with its equality case
+% checked in arXiv:1703.10550v2 (the accepted version, journal-ref GAFA 27 (2017) 1367-1377) on 2026-12-04; the
+% published PDF was not accessible.
+The zone theorem has a rigid equality case: $k$ zones of width $\pi/k$ cover the sphere only if their normals are
+coplanar and consecutive ones meet at angle $\pi/k$, that is, only for the regular pencil~\cite[Theorem~1]{JP}. A
+compactness argument turns this into a stability statement for spanned hyperplanes. Let $n>d$ be fixed, $K=\binom nd$,
+and let $P_i\subset\ball^d$ be $n$-point sets whose spanned hyperplanes all pass within $\delta_i\to0$ of the centre,
+with $\rho(P_i)\to\sin(\pi/(2K))$. Then for large $i$ the $K$ spanned hyperplanes are distinct; along subsequences
+they converge to the regular pencil around some $(d-2)$-dimensional subspace $E$; and all points of $P_i$ tend to $E$.
+If, moreover, every $d$ of the limit points affinely span $E$ and a nondegeneracy condition holds, then to first order
+the $P_i$ are the clusters of Lemma~\ref{lem:B-lemma2-flats}(iii), with base points in $E$ and with the directions of
+the $K$ vectors $w_F$ spaced exactly $\pi/K$ apart. The proof is a routine compactness argument based on
+\cite[Theorem~1]{JP} and Corollary~\ref{cor:barrier}(a); we omit it. So, near the centre, approaching
+Corollary~\ref{cor:barrier}(a) forces the cluster structure that the construction of Section~\ref{sec:hyperplanes}
+uses (there with the base points on a moment curve). Away from the centre this fails: the square of
+Remark~\ref{rem:square} beats every near-central configuration with $n=4$, and its six lines do not form a pencil.
 \end{remark}
 
 \section{Simplices}\label{sec:simplices}
@@ -1378,15 +1448,15 @@ $\Omega$.
 
 \begin{proof}[Proof of Theorem~\ref{thm:flats}(c)]
 \emph{Upper bound.} Let $N=p_d(n)$, and take the $\theta_k$ of the proof of the Construction Theorem and the points
-$y_k(r)$ of Lemma~\ref{lem:B-moment}. Fix $o\in\inter\Omega$, a $(d-2)$-dimensional linear subspace $E$, an orthogonal $Q$ with
-$Q(\R^{d-2}\times\{0\})=E$ and $r_0>0$ with $o+r_0\ball^d\subset\Omega$, and let $P'_r$ be the set of the $n$ points
-$o+r_0Qy_k(r)\in\Omega$ for $0<r\le1/\sqrt2$ (as $y_k(r)\in\ball^d$). In Lemma~\ref{lem:B-lemma2-flats} (up to
-$x\mapsto o+Qx$, with $j=d-1$ and $s=r$), the base points of $P'_r$ are $r_0\eta(x_k,\dots,x_k^{d-2})$ and its lifts are
+$y_k(s)$ of Lemma~\ref{lem:B-moment}. Fix $o\in\inter\Omega$, a $(d-2)$-dimensional linear subspace $E$, an orthogonal $Q$ with
+$Q(\R^{d-2}\times\{0\})=E$ and $r_0>0$ with $o+r_0\ball^d\subset\Omega$, and let $P'_s$ be the set of the $n$ points
+$o+r_0Qy_k(s)\in\Omega$ for $0<s\le1/\sqrt2$ (as $y_k(s)\in\ball^d$). In Lemma~\ref{lem:B-lemma2-flats} (up to
+$x\mapsto o+Qx$, with $j=d-1$ and this $s$), the base points of $P'_s$ are $r_0\eta(x_k,\dots,x_k^{d-2})$ and its lifts are
 $r_0a_k$, where $a_k=1/(\mathrm i-x_k)$. Scaling keeps the affine dependencies $c^F$ and multiplies each $w_F$ by $r_0$;
-so the $w_F$ are nonzero and every $d$-subset of $P'_r$ is affinely independent (Lemma~\ref{lem:B-moment} and
+so the $w_F$ are nonzero and every $d$-subset of $P'_s$ is affinely independent (Lemma~\ref{lem:B-moment} and
 Lemma~\ref{lem:B-lemma2-flats}(i); in particular the $n$ points are distinct), and, by
 Lemma~\ref{lem:B-moment}, the directions of the $w_F$ are the $-\sum_{k\in F}\theta_k$ mod $\pi$, which have largest gap $\pi/N$ by the choice of the $\theta_k$. Hence
-Lemma~\ref{lem:B-lemma2-flats}(iii) gives $\limsup_{r\to0}\rho_{\Omega,d-1}(P'_r)\le R_{o,E}(\Omega)\sin(\pi/(2N))$.
+Lemma~\ref{lem:B-lemma2-flats}(iii) gives $\limsup_{s\to0}\rho_{\Omega,d-1}(P'_s)\le R_{o,E}(\Omega)\sin(\pi/(2N))$.
 Take the infimum over $o$ and $E$. The asymptotic bound follows from $\sin x\le x$ and $p_d(n)/n^d\to\sigma_d$.
 
 \emph{Lower bound.} If $\rho=\rho_{\Omega,d-1}(P)<\infty$, the closed $\rho$-neighbourhoods of the at most $\binom nd$
@@ -1425,10 +1495,10 @@ case $j=d-1$ is that of Table~\ref{tab:bounds}.
 
 \paragraph{The conjectures.}
 \begin{enumerate}
-\item\label{op:dim} Conjecture~\ref{conj:asymp}. Our lower bound for $\liminf_nn^d\lambda_d(n)/d!$ is $\frac{601}{600}$
-($\frac{301}{300}$ for $d\ge3$ and $\frac{51}{50}$ for $d\ge11$; Main Theorem~(a) and Proposition~\ref{prop:uniform}), against the conjectured $\frac\pi2$, which Corollary~\ref{cor:barrier} proves in the limit for configurations whose spanned hyperplanes tend to the
+\item\label{op:dim} Conjecture~\ref{conj:asymp}. Our lower bound for $\liminf_nn^d\lambda_d(n)/d!$ is $\frac{181}{180}$
+($\frac{91}{90}$ for $d\ge3$ and $\frac{41}{40}$ for $d\ge11$; Corollary~\ref{cor:bang-large-n}), against the conjectured $\frac\pi2$, which Corollary~\ref{cor:barrier} proves in the limit for configurations whose spanned hyperplanes tend to the
 centre.
-Even $\liminf_nn^2\lambda_2(n)>2\cdot\frac{601}{600}$ would be progress; in the plane one might try the caps of the proof of
+Even $\liminf_nn^2\lambda_2(n)>2\cdot\frac{181}{180}$ would be progress; in the plane one might try the caps of the proof of
 Proposition~\ref{prop:three} and the covering of the circle by the arcs of the slabs.
 \item\label{op:simplex} Conjecture~\ref{conj:simplex} for $d\ge3$ (status in Section~\ref{sec:intro-results}). The
 inscribed regular simplex is not extremal for $d\ge3$ (Section~\ref{sec:intro-results}). The planar proof uses the cyclic order of
@@ -1438,10 +1508,23 @@ the side lines and the one-dimensional Helly theorem, neither of which is availa
 \end{enumerate}
 \paragraph{Structure of near-optimal configurations.}
 \begin{enumerate}[resume]
-\item\label{op:stability} Stability. Let $P_n\subset\ball^d$ be $n$-point sets with $n^d\rho(P_n)-n^d\lambda_d(n)\to0$. Must the spanned
-hyperplanes, apart from a vanishing fraction, tend (after rotations) to a pencil around a $(d-2)$-flat through the centre, as
-in our constructions? This would be a structural counterpart of Conjecture~\ref{conj:asymp}. Lemma~\ref{lem:heights}
-is a statement of this kind near Bang's bound: there, almost all points lie near one hyperplane.
+\item\label{op:stability} Stability. Let $P_n\subset\ball^d$ be $n$-point sets with
+$n^d\rho(P_n)-n^d\lambda_d(n)\to0$.
+(i) Is it true that for every $\delta>0$ all but $o(n^d)$ spanned hyperplanes pass within $\delta$ of the centre and,
+for some $c>0$, all but $o(n^{d/2})$ pass within $1-c$? A positive answer gives the lower bound of
+Conjecture~\ref{conj:asymp}, by Corollary~\ref{cor:barrier}(b).
+(ii) If so, do the normals of all but $o(n^d)$ spanned hyperplanes approach a great circle, with equidistributed
+directions, as in our constructions? For fixed $n$ the answer is yes near the centre
+(Remark~\ref{rem:pencil-stability}); for $n\to\infty$ this would be a stability version of the zone theorem that is
+uniform in the number of zones. Lemma~\ref{lem:heights} is a statement of this kind near Bang's bound: there, almost
+all points lie near one hyperplane. For $d=2$, equidistribution alone already gives the constant of
+Conjecture~\ref{conj:asymp}. Let $P_n\subset\ball^2$ be $n$-point sets and $g_n(v)=\frac1K\sum_F|\ip{u_{H(F)}}v|$, the sum
+over the $K$ pairs $F\subset P_n$. If the directions of the lines $H(F)$, counted with multiplicity, become
+equidistributed modulo $\pi$, then $g_n(v)\to\frac1\pi\int_0^\pi|\cos t|\,dt=\frac2\pi$ for each $v$, and uniformly in
+$|v|=1$ since every $g_n$ is $1$-Lipschitz in $v$. Lemma~\ref{lem:bang} gives $K\rho(P_n)\ge1/\max_{|v|=1}g_n(v)$, so
+$\liminf_nK\rho(P_n)\ge\pi/2$, that is, $\liminf_nn^2\rho(P_n)\ge\pi$. Averaging over $v$ shows $\max_vg_n(v)\ge\frac2\pi$
+for every configuration, so this is the most Lemma~\ref{lem:bang} can give; the missing step is
+$\max_vg_n(v)\to\frac2\pi$ (for example, equidistribution) for near-optimal sets.
 \item\label{op:limit} Does $\lim_n n^d\lambda_d(n)$ exist?
 \end{enumerate}
 \paragraph{Additive combinatorics.}
@@ -1473,12 +1556,17 @@ Karasev and Petrov~\cite[Conjecture~8.4]{AKP}, which restates a problem of Bezde
 \subsection{Computations}\label{sec:comp}
 
 \begin{sloppypar}
-No proof depends on a computer: all proofs, including their numerical steps, are done by hand. The following
+No proof depends on a computer: all proofs, including their numerical steps, are done by hand. The one exception is the
+bound $\lambda_2(5)\le0.1705$ (Section~\ref{sec:intro-upper}), a computer check in exact rational arithmetic, with an
+independent second check, in
+\href{https://github.com/michael-werman/planks/tree/main/certificates/lambda2_five}{\nolinkurl{certificates/lambda2_five/}};
+nothing else uses it. The following
 scripts use exact integer and rational arithmetic and only confirm the arithmetic of hand proofs:
 \href{https://github.com/michael-werman/planks/blob/main/certificates/uniform_bang/check_alld_ball.py}{\nolinkurl{certificates/uniform_bang/check_alld_ball.py}},
 \href{https://github.com/michael-werman/planks/blob/main/certificates/uniform_bang/check_uniform_small_d.py}{\nolinkurl{certificates/uniform_bang/check_uniform_small_d.py}},
-\href{https://github.com/michael-werman/planks/blob/main/certificates/uniform_bang/check_uniform_ball.py}{\nolinkurl{certificates/uniform_bang/check_uniform_ball.py}} and
-\href{https://github.com/michael-werman/planks/blob/main/certificates/blowup_bases/check_seed56.py}{\nolinkurl{certificates/blowup_bases/check_seed56.py}}, for Propositions~\ref{prop:alld} and~\ref{prop:uniform} and Lemma~\ref{lem:B-seed}. Paths are relative to the root of
+\href{https://github.com/michael-werman/planks/blob/main/certificates/uniform_bang/check_uniform_ball.py}{\nolinkurl{certificates/uniform_bang/check_uniform_ball.py}},
+\href{https://github.com/michael-werman/planks/blob/main/certificates/uniform_bang/check_large_n.py}{\nolinkurl{certificates/uniform_bang/check_large_n.py}} and
+\href{https://github.com/michael-werman/planks/blob/main/certificates/blowup_bases/check_seed56.py}{\nolinkurl{certificates/blowup_bases/check_seed56.py}}, for Propositions~\ref{prop:alld} and~\ref{prop:uniform}, Corollary~\ref{cor:bang-large-n} and Lemma~\ref{lem:B-seed}. Paths are relative to the root of
 the repository \url{https://github.com/michael-werman/planks}; programs and logs (command, parameters, Python version,
 base commit, script SHA-256, runtime, exit status) are in \href{https://github.com/michael-werman/planks/tree/main/certificates}{\nolinkurl{certificates/}}, and floating-point experiments are in
 \href{https://github.com/michael-werman/planks/tree/main/experiments}{\nolinkurl{experiments/}}.

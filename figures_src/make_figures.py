@@ -1,6 +1,6 @@
-"""Figures 1, 3, 4 of the paper "Planks through points" (drawn from exact constructions);
-Figure 2 is drawn by make_paper1_testmeasure.py.
-Usage: python3 make_figures.py   (writes ../paper1/figures/fig1_square_hexagon.png, fig3_sums.png and .pdf, fig4_hexagon_sector.png)
+"""Figures 1 and 4 of the paper "Planks through points" (drawn from exact constructions);
+Figure 2 is drawn by make_paper1_testmeasure.py, and fig3_sums by paper1/figures/make_fig3_sums.py.
+Usage: python3 make_figures.py   (writes ../paper1/figures/fig1_square_hexagon.png, fig4_hexagon_sector.png)
 """
 import numpy as np, matplotlib
 matplotlib.use("Agg")
@@ -49,38 +49,6 @@ r = 1/sqrt(14 + 4*sqrt(3))
 H = np.array([[r*cos(k*pi/3), r*sin(k*pi/3)] for k in range(6)])
 draw_panel(axs[1], H, r/2, f"n = 6: regular hexagon, ρ = r/2 ≈ {r/2:.4f}")
 fig.tight_layout(); fig.savefig(os.path.join(out, "fig1_square_hexagon.png"), dpi=200); plt.close(fig)
-
-# Figure 2: chord directions are sums
-N, S = 6, [0, 1, 2, 4]
-fig, axs = plt.subplots(1, 2, figsize=(8, 4.2))
-ax = axs[0]; th = np.linspace(0, 2*pi, 400)
-ax.plot(np.cos(th), np.sin(th), color="#bbbbbb", lw=1)
-pts = {s: np.array([cos(2*pi*s/N), sin(2*pi*s/N)]) for s in S}
-cols = plt.cm.tab10(np.arange(6))
-for s, t in combinations(S, 2):
-    k = (s + t) % N
-    ax.plot(*zip(pts[s], pts[t]), color=cols[k], lw=2)
-    mid = (pts[s] + pts[t])/2
-    ax.annotate(f"{s}+{t}≡{k}", mid, fontsize=8, color=cols[k], ha="center", va="center",
-                bbox=dict(boxstyle="round,pad=0.15", fc="white", ec="none", alpha=0.85))
-for s, p in pts.items():
-    ax.scatter(*p, s=40, color=INK, zorder=5); ax.annotate(f"s={s}", p*1.2, ha="center", va="center", fontsize=9)
-ax.set_aspect("equal"); ax.axis("off"); ax.set_xlim(-1.3, 1.3); ax.set_ylim(-1.3, 1.3)
-ax.set_title("Points at angles 2πs/6, s ∈ {0,1,2,4}:\nchord {s,t} has direction π(s+t)/6 + π/2", fontsize=10)
-ax = axs[1]
-ax.plot(np.cos(th), np.sin(th), color=INK, lw=1.2)
-for s, t in combinations(S, 2):
-    k = (s + t) % N; ang = pi*k/N + pi/2
-    d = np.array([cos(ang), sin(ang)])
-    ax.plot([-d[0], d[0]], [-d[1], d[1]], color=cols[k], lw=2)
-    ax.annotate(f"{k}", 1.2*d, color=cols[k], ha="center", va="center", fontsize=9)
-gap_mid = pi/2 + pi/12; m = np.array([cos(gap_mid), sin(gap_mid)])
-ax.scatter(*m, s=40, marker="*", color=HI, zorder=6)
-ax.annotate("ρ = sin(π/12) here", m, xytext=(-1.45, 1.38), fontsize=9, color=HI,
-            arrowprops=dict(arrowstyle="-", color=HI, lw=0.8))
-ax.set_aspect("equal"); ax.axis("off"); ax.set_xlim(-1.5, 1.5); ax.set_ylim(-1.4, 1.5)
-ax.set_title("Limit as the points shrink to the centre:\na pencil with all gaps π/6, so ρ → sin(π/12)", fontsize=10)
-fig.tight_layout(rect=(0, 0, 1, 0.97)); fig.savefig(os.path.join(out, "fig3_sums.png"), dpi=200, bbox_inches="tight", pad_inches=0.15); fig.savefig(os.path.join(out, "fig3_sums.pdf"), bbox_inches="tight", pad_inches=0.15); plt.close(fig)
 
 # Figure 4: the sector argument for the hexagon (Proposition 4.4(iii), n = 6)
 r = 1/sqrt(14 + 4*sqrt(3)); h = r/2
