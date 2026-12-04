@@ -247,6 +247,8 @@ factor `(π/2) κ` when all `|c_j| = |c|`, i.e. whenever `|c| < sqrt(1 - 4/π^2)
 P4's bound `π sqrt(1 - |c|^2)` again, and for lines through the centre it is the first-order form of the central-pencil
 bound `sin(π/(2K))` quoted in the paper's introduction (`main_short.tex`, around line 83). Whether this boundary-arc
 argument is in the literature: `TODO verify ref`.
+(Later comparison, `../circle_bound/NOTES.md`: E is the `d = 2` case of the paper's `prop:nearcentral` +
+`cor:barrier(b)` (the arc count and its mean-value step); the only new ingredient is E''s cross-line step for clusters.)
 
 **Direction version.** Assume `|c_j| + Φ < 1` and `δ_12 + Φ < 1`, and put `κ_12 = sqrt(1 - δ_12^2)`. Applied to the
 idealised family of R (each pencil line has `δ <= |c_j|`), the same argument

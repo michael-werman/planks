@@ -1,0 +1,70 @@
+== zones: per-slab measure of S^{d-1} divided by eps (eps = 1e-4), and the bound K*eps >= 1/max ==
+  d    c_d     m=0       m=0.5     m=0.771   m=0.9     m=0.99    m=0.9999   measure bound (all m)   width bound (m<=0)
+  2  0.3183     0.637     0.735     1.000     1.461     4.513    63.663   K eps >=   0.0157      K eps >= 1.5708 (=pi/2)
+  3  0.5000     1.000     1.000     1.000     1.000     1.000     1.000   K eps >=   1.0000      K eps >= 1.5708 (=pi/2)
+  4  0.6366     1.273     1.103     0.811     0.555     0.180     0.017   K eps >=   0.7854      K eps >= 1.5708 (=pi/2)
+  5  0.7500     1.500     1.125     0.608     0.285     0.030     0.000   K eps >=   0.6667      K eps >= 1.5708 (=pi/2)
+  6  0.8488     1.698     1.103     0.438     0.141     0.005     0.000   K eps >=   0.5890      K eps >= 1.5708 (=pi/2)
+  7  0.9375     1.875     1.055     0.308     0.068     0.001     0.000   K eps >=   0.5333      K eps >= 1.5708 (=pi/2)
+  8  1.0186     2.037     0.992     0.213     0.032     0.000     0.000   K eps >=   0.4909      K eps >= 1.5708 (=pi/2)
+  d=2: measure = width/pi exactly (two arcs), so the measure bound IS the width bound (proposition E).
+  d=3: Archimedes, measure = eps for every slab inside: K eps >= 1, i.e. Bang only, whatever the distances.
+  d>=4: measure largest for central slabs (2 c_d eps > eps): weaker than Bang. Only the GKP width bound gains.
+  Distribution form (all d, GKP): sum_H w(m_H) >= pi, w(m) ~ 2 eps/sqrt(1-m^2) for m < 1-eps,
+  w <= 2 asin(sqrt eps) always, so K eps * E_H[(1-m_H^2)^(-1/2)] >= pi/2 (1-o(1)) if o(n^{d/2}) slabs are near-tangent.
+  E[(1-m^2)^(-1/2)] for m uniform on [0,1] (parallel family) = 1.570796 (pi/2 = 1.570796) -> bound 1 = Bang
+  threshold: the zone bound beats Bang iff E_H[(1-m_H^2)^(-1/2)] < pi/2; for all m_H <= delta iff delta < sqrt(1-4/pi^2) = 0.7712
+
+== tight: sum of arcs (d = 2) for exact covers ==
+  K=    6: parallel, K eps = 1:  sum arcs / 2pi = 0.999999995257;   regular pencil, eps = sin(pi/2K): 1.000000000000
+  K=   50: parallel, K eps = 1:  sum arcs / 2pi = 1.000000000000;   regular pencil, eps = sin(pi/2K): 1.000000000000
+  K= 1000: parallel, K eps = 1:  sum arcs / 2pi = 1.000000000000;   regular pencil, eps = sin(pi/2K): 1.000000000000
+  So arc bound + Bang's bound (for arbitrary lines) give no gain over Bang: parallel slabs satisfy both with equality.
+
+== family: radial test measures, bound for K eps as eps -> 0, maximised over beta in [-1/2, 0] ==
+  (i) all slabs at the same distance delta: log-convex in beta, so the max is at an endpoint:
+    delta=0.000: best beta=-0.500, bound=1.5708   (endpoints: E-type 1.5708, Archimedes 1.0000)
+    delta=0.300: best beta=-0.500, bound=1.4984   (endpoints: E-type 1.4984, Archimedes 1.0000)
+    delta=0.600: best beta=-0.500, bound=1.2566   (endpoints: E-type 1.2566, Archimedes 1.0000)
+    delta=0.700: best beta=-0.500, bound=1.1218   (endpoints: E-type 1.1218, Archimedes 1.0000)
+    delta=0.771: best beta=-0.500, bound=1.0003   (endpoints: E-type 1.0003, Archimedes 1.0000)
+    delta=0.800: best beta=+0.000, bound=1.0000   (endpoints: E-type 0.9425, Archimedes 1.0000)
+    delta=0.900: best beta=+0.000, bound=1.0000   (endpoints: E-type 0.6847, Archimedes 1.0000)
+  (ii) mixtures (fraction p of slabs at distance 0, the rest at distance 0.95):
+    p=0.5: best beta=+0.000, bound=1.0000 (endpoints 0.7475, 1.0000)
+    p=0.7: best beta=+0.000, bound=1.0000 (endpoints 0.9458, 1.0000)
+    p=0.8: best beta=-0.500, bound=1.0904 (endpoints 1.0904, 1.0000)
+    p=0.9: best beta=-0.500, bound=1.2873 (endpoints 1.2873, 1.0000)
+  Interior maxima exist for mixtures, but every bound of this family is <= 1 for some line family with K eps = 1 (parallel slabs): no gain without spanning information.
+
+== cluster: arc supplied by L lines through one boundary point, L = c K, c = (eta/(1+eta))/(1-2/pi) ==
+  check (L/pi) I(eps) against the exact sum: K=1000000, L=10000: exact 0.21590, integral 0.21511; I/(4eps) - log(1/eps) = 3.0794
+  check (L/pi) I(eps) against the exact sum: K=100000000, L=1000000: exact 0.27374, integral 0.27378; I/(4eps) - log(1/eps) = 3.0820
+  eta = 0.00167, c = 0.00458
+    n=     100: cluster arc sum =  0.0522; with K-L central lines  4.0411  (need 2pi = 6.2832)
+    n=    1000: cluster arc sum =  0.0950; with K-L central lines  4.0833  (need 2pi = 6.2832)
+    n=   10000: cluster arc sum =  0.1215; with K-L central lines  4.1099  (need 2pi = 6.2832)
+    n= 1000000: cluster arc sum =  0.1551; with K-L central lines  4.1435  (need 2pi = 6.2832)
+    sum of arcs reaches 2pi at log(1/eps) ~ 389.9, i.e. log n ~ 195.3
+  eta = 0.00556, c = 0.01520
+    n=     100: cluster arc sum =  0.2421; with K-L central lines  4.2034  (need 2pi = 6.2832)
+    n=    1000: cluster arc sum =  0.3152; with K-L central lines  4.2763  (need 2pi = 6.2832)
+    n=   10000: cluster arc sum =  0.4049; with K-L central lines  4.3660  (need 2pi = 6.2832)
+    n= 1000000: cluster arc sum =  0.5171; with K-L central lines  4.4782  (need 2pi = 6.2832)
+    sum of arcs reaches 2pi at log(1/eps) ~ 116.2, i.e. log n ~ 58.5
+  eta = 0.05000, c = 0.13104
+    n=     100: cluster arc sum =  2.0142; with K-L central lines  5.6644  (need 2pi = 6.2832)
+    n=    1000: cluster arc sum =  2.8298; with K-L central lines  6.4794  (need 2pi = 6.2832)
+    n=   10000: cluster arc sum =  3.6367; with K-L central lines  7.2864  (need 2pi = 6.2832)
+    n= 1000000: cluster arc sum =  4.6532; with K-L central lines  8.3028  (need 2pi = 6.2832)
+    sum of arcs reaches 2pi at log(1/eps) ~ 12.0, i.e. log n ~ 6.3
+  So the arc constraint can be met at a vanishing cost in the tilt budget and none in height variance as n -> oo (log growth): no asymptotic gain; for realistic n it is not met this way.
+
+== pole: slabs needed to cover a ball D of radius r at the pole (Bang: r/eps) vs the polar arc of S^1 ==
+  K=     100: ball needs >=       14.0 slabs;  arc alone forces only >=      3.8  (ratio      3.7)
+  K=    1000: ball needs >=      140.0 slabs;  arc alone forces only >=     12.1  (ratio     11.5)
+  K=   10000: ball needs >=     1400.0 slabs;  arc alone forces only >=     38.3  (ratio     36.5)
+  K= 1000000: ball needs >=   140000.0 slabs;  arc alone forces only >=    383.5  (ratio    365.1)
+  Far (near-tangent) lines cover MORE arc per unit width: per arc 2eps/sqrt(1-m^2), up to 4 asin(sqrt eps) in all.
+
+runtime .564008645 s
