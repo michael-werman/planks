@@ -21,9 +21,9 @@ max_j ∫_0^π ℓ_j` (`ℓ_j` = reach of `A_j` from `c_j` along the line of dir
 
 | # | Statement | Status |
 |---|---|---|
-| M | affine images of the additive cluster realise exactly the "Möbius" profiles `γ = 4π(λ cos^2 + λ^{-1} sin^2)(ψ-ψ_0)` at budget 1/4; non-affine projective images break the equal spacing (only their derivative matters for tiny clusters) | PROVED (unrefereed), elementary; projective part EVIDENCE |
-| A, S | **shaping is free at the additive budget:** for every continuous `γ > 0` on `R/πZ` with `∫_0^π dψ/γ = 1/4` there are `m`-point sets on a circle (any radius, any centre) all of whose direction gaps near `ψ` are `<= (1+o(1)) γ(ψ)/m^2`, uniformly in `ψ` (anchored multi-step sets) | PROVED (unrefereed) |
-| T | two clusters: for every closed cover `B = A_1 ∪ A_2`, `limsup n^2 rho <= 8 max_j ∫ ℓ_j`; at `±0.5e_1` with the Voronoi cover: `limsup n^2 rho <= 8[ln(2+√5) + 1 - 2/√5 + ∫_{arctan 2}^{π/2} sqrt(3+cos^2ψ) dψ] = 18.8909` (vs C4's `8πR_2 = 28.0993` for additive clusters: factor `0.6723`) | PROVED (unrefereed); the integral is evaluated in FLOATING POINT |
+| M | affine images of the additive cluster realise exactly the "Möbius" profiles `γ = 4π(λ cos^2 + λ^{-1} sin^2)(ψ-ψ_0)` at budget 1/4; non-affine projective images break the equal spacing (only their derivative matters for tiny clusters) | PROVED (refereed: accept), elementary; projective part EVIDENCE |
+| A, S | **shaping is free at the additive budget:** for every continuous `γ > 0` on `R/πZ` with `∫_0^π dψ/γ = 1/4` there are `m`-point sets on a circle (any radius, any centre) all of whose direction gaps near `ψ` are `<= (1+o(1)) γ(ψ)/m^2`, uniformly in `ψ` (anchored multi-step sets) | PROVED (refereed: accept with fixes; large `m`) |
+| T | two clusters: for every closed cover `B = A_1 ∪ A_2`, `limsup n^2 rho <= 8 max_j ∫ ℓ_j`; at `±0.5e_1` with the Voronoi cover: `limsup n^2 rho <= 8[ln(2+√5) + 1 - 2/√5 + ∫_{arctan 2}^{π/2} sqrt(3+cos^2ψ) dψ] = 18.8909` (vs C4's `8πR_2 = 28.0993` for additive clusters: factor `0.6723`) | PROVED (refereed: accept with fixes; centres in the open disc); the integral is evaluated in FLOATING POINT |
 | T' | better covers than Voronoi exist but gain little: best found `max_j ∫ℓ_j = 2.3570` (asymmetric), i.e. `18.856` | EVIDENCE (FLOATING POINT, grid) |
 | MÖ | simplest explicit improvement of C4: the image of the additive cluster under `(x,y) -> (0.56x, y)` (and its mirror image): `n^2 rho -> 22.62` | PROVED (unrefereed) via C'; constant FLOATING POINT |
 | P | parabola / one-branch hyperbola clusters (conic groups `R`, `R^*`): profiles with macroscopic holes; best parabola value `37.97`, one-branch hyperbola unbounded at `±0.5e_1` | EVIDENCE (FLOATING POINT), formulas elementary |
@@ -116,7 +116,7 @@ vertical: `n^2 rho -> 37.97` (worse than additive); one-branch hyperbola: the tw
 
 ## 3. Construction S: anchored multi-step sets
 
-**Lemma A (anchored sets; PROVED (unrefereed)).** Let `K >= 2`, `L = π/K`, `0 < δ_k <= Δ < L/2`
+**Lemma A (anchored sets; PROVED (refereed 2026-12-04: accept, cosmetic fixes applied)).** Let `K >= 2`, `L = π/K`, `0 < δ_k <= Δ < L/2`
 (`k = 0, …, K-1`), `c = ⌈L/Δ⌉ + 1`, `b_k = ⌈Δ/δ_k⌉`, `η ∈ R`, and
 
     C = {η + jΔ : 0 <= j < c},   F_k = {kL - η + iδ_k : 0 <= i < b_k},   Θ = C ∪ F_0 ∪ … ∪ F_{K-1}   (mod π).
@@ -124,7 +124,8 @@ vertical: `n^2 rho -> 37.97` (worse than additive); one-branch hyperbola: the tw
 (a) For all `η` outside a finite subset of `R/πZ`, the `M := c + Σ_k b_k` listed elements are distinct mod `π`.
 (b) If they are distinct, then every gap of `Θ ∔ Θ` (open arc of `R/πZ` between consecutive elements) that meets the
 open arc `(kL, (k+1)L)` has length `<= δ_k`.
-(c) `M <= L/Δ + Δ Σ_k δ_k^{-1} + K + 2`; with `Δ = (L / Σ_k δ_k^{-1})^{1/2}`, `M <= 2 (L Σ_k δ_k^{-1})^{1/2} + K + 2`.
+(c) `M <= L/Δ + Δ Σ_k δ_k^{-1} + K + 2`; with `Δ = (L / Σ_k δ_k^{-1})^{1/2}`, `M <= 2 (L Σ_k δ_k^{-1})^{1/2} + K + 2`
+(substitution; AM–GM only shows this `Δ` is optimal; that this `Δ` satisfies `δ_k <= Δ < L/2` is checked in Theorem S).
 
 *Proof.* (a) `C ⊂ η + [0, cΔ)` and `cΔ < L + 2Δ < 2L <= π`, so the elements of `C` are distinct; `F_k ⊂ kL - η + [0,
 b_kδ_k)` with `b_kδ_k < Δ + δ_k <= 2Δ < L <= π`, so the elements of each `F_k` are distinct and the `F_k` lie in the
@@ -141,11 +142,11 @@ sumset meeting `(kL, (k+1)L)` contains no point of `kL + Σ_k` and a point of th
 gaps: `|γ| <= δ_k`.
 (c) `c <= L/Δ + 2`, `b_k <= Δ/δ_k + 1`; then AM–GM. ∎
 
-**Theorem S (shaping is free at the additive budget; PROVED (unrefereed)).** Let `h : R/πZ -> (0, ∞)` be continuous and
-`B_h = ∫_0^π du/h(u)`. For every `m` there are `Θ_m ⊂ R/πZ` with `|Θ_m| = m` and `s_m > 0` with
+**Theorem S (shaping is free at the additive budget; PROVED (refereed 2026-12-04: accept with fixes, applied)).** Let `h : R/πZ -> (0, ∞)` be continuous and
+`B_h = ∫_0^π du/h(u)`. For all large `m` (referee fix; for small `m` take `s_m >= π/min h`) there are `Θ_m ⊂ R/πZ` with `|Θ_m| = m` and `s_m > 0` with
 `m^2 s_m -> 4 B_h` such that for every `u ∈ R/πZ`, every gap of `Θ_m ∔ Θ_m` whose closure contains `u` has length
-`<= s_m h(u)`. Consequently, for any `r > 0` and centre `c`, the `m`-point cluster `Q(Θ_m, r, c) ⊂ D(c, r)` has all
-direction gaps near `ψ` at most `s_m h(-ψ)`:
+`<= s_m h(u)`. Consequently, for any `r > 0` and centre `c`, the `m`-point cluster `Q(Θ_m, r, c) ⊂ D(c, r)` has the
+direction gap whose closure contains `ψ` of length at most `s_m h(-ψ)`:
 
     G(ψ) <= (1 + o(1)) 4 B_h h(-ψ) / m^2     uniformly in ψ.
 
@@ -166,11 +167,16 @@ shared by all regions; `F_k` carries both the offset `kL` of region `k` and its 
 `2(Σ_k N_k)^{1/2}` rather than `Σ_k 2N_k^{1/2}` for `K` separate additive clusters. (3) The other sums are
 `C + C` (an AP of step `Δ ≫ δ_k`, about `2c` points spread over two regions), `F_k + F_l` (all inside `K` arcs of length
 `< 4Δ` at the points `(k+l)L - 2η`, total measure `O(KΔ) = O(1/m)`), the overlaps of `C + F_k` past `(k+1)L` (arcs of
-length `O(Δ)`), and the `O(Km)` sums involving the `O(K)` padding elements. Hence the lower half of
-C' also holds (in every window of length `w`, `Δ ≪ w -> 0`, there are untouched gaps of length exactly `δ_k`), and the
-limit in Corollary T is an equality for the constructed sets (HEURISTIC: this last step is only sketched here).
+length `O(Δ)`), and the `O(Km)` sums involving the `O(K)` padding elements. HEURISTIC (referee: the claim that the lower half of C' holds is FALSE for some
+paddings the proof allows: each padding element `p` adds the AP `p + C`, and with `K ≈ m^{1/2}` up to `K+1` padding
+elements can halve the gaps in a region — exact counterexample `h ≡ 1, K = 8, m = 74`, largest gap `δ/2` instead of `δ`;
+also `p + F_l` can tile `≈ 2/m` of consecutive blocks, so windows need `w ≫ 1/m`). With generic/random padding or
+`K = o(m^{1/2})`, windows `w ≫ 1/m`, and the `O(K^2)` padding sums counted, the lower half of C' should hold and the
+limit in Corollary T should be an equality; not proved. (Also: blocks of `Σ_k` never overlap, as `(b_k-1)δ_k < Δ`;
+the wrap case `max Σ_k >= π` cannot occur; `C ∔ C` can meet three regions.)
 (4) The number of distinct directions is `≈ 0.34–0.37 m^2` (exact counts in `log_check.txt`), more than `m^2/4`, but
-the excess is concentrated in sets of measure `O(1/m)` and does not help the largest local gaps.
+the excess (apart from the `O(Km) = o(m^2)` padding sums, which are not confined to a small set) is concentrated in sets
+of measure `O(1/m)` and does not help the largest local gaps (referee: `|Θ ∔ Θ|/m^2 = 0.32–0.37` exactly for one `h`).
 (5) Exact-integer check (`anchored.py check`, angles in units `π/Q`, `Q ≈ 10^8`): for the Voronoi-shaped target and
 `m = 8 … 1024`, every gap meeting region `k` is `<= δ_k` (worst ratio exactly `1.000`).
 
