@@ -1081,8 +1081,8 @@ $C_j$ and $C_{j+5}$ meet if
 \]
 Let $\Delta(t)=\arcsin(s+t)-\arcsin(s-t)$, $\chi(t)=\arcsin(s+t)+\arcsin(s-t)-2\arcsin s$ and
 $A_i=\arcsin(s+m_i)+\arcsin(s-m_i)$, and put $\delta_k=\beta_k-\beta_{k+4}$. Then $\beta_k+\beta_{k+4}=A_{\pi(k)}$,
-$\delta_{k+4}=-\delta_k$ and $\delta_k=\Delta(\zeta_km_{\pi(k)})$, so $|\delta_k|=\Delta(|m_{\pi(k)}|)$ as $\Delta$ is odd
-and increasing. Hence $\Phi_j+\Phi_{j+4}=2\ell_j-A_{\pi(j)}-A_{\pi(j+1)}$ and $\Phi_j-\Phi_{j+4}=\delta_{j+1}-\delta_j$, so
+$\delta_{k+4}=-\delta_k$ and $\delta_k=\Delta(\zeta_km_{\pi(k)})$ (as $t_{k+4}=s-\zeta_km_{\pi(k)}$), so $|\delta_k|=\Delta(|m_{\pi(k)}|)$ as $\Delta$ is odd
+and increasing on $[s-1,1-s]$ (its derivative is $\arcsin'(s+t)+\arcsin'(s-t)>0$). Hence $\Phi_j+\Phi_{j+4}=2\ell_j-A_{\pi(j)}-A_{\pi(j+1)}$ and $\Phi_j-\Phi_{j+4}=\delta_{j+1}-\delta_j$, so
 $\max(\Phi_j,\Phi_{j+4})=\ell_j-\frac12(A_{\pi(j)}+A_{\pi(j+1)})+\frac12|\delta_{j+1}-\delta_j|$. Averaging over
 $j=0,1,2,3$,
 \[
@@ -1110,7 +1110,7 @@ increases up to the positive root $\tau=(\sqrt{64+225s^2}-17s)/8=0.4175\ldots$ o
 $[\tau,1-s)$, hence $W\ge\min(W(0),W(\frac35))$ on $[0,\frac35]$; and $W(\frac35)>0$: since
 $\arcsin y=\frac\pi2-\arcsin\sqrt{1-y^2}$ for $y\in[0,1]$ and $\arcsin z\ge z$ for $z\in[0,1]$,
 $W(\frac35)=-\frac\pi2+3\arcsin\sqrt{1-(s+\frac35)^2}+5\arcsin(\frac35-s)\ge-\frac\pi2+3\sqrt{1-(s+\frac35)^2}+5(\frac35-s)>0.07$,
-using $0.382683<s<0.382684$. So $\Phi_j\ge0$, and $C_j$ and $C_{j+5}$ meet, for some $j\in\Z_8$.
+using $s<0.382684$ and $\pi<3.1416$. So $\Phi_j\ge0$, and $C_j$ and $C_{j+5}$ meet, for some $j\in\Z_8$.
 
 \emph{Step 2: the middle caps contain the meeting point.} Take such a $j$, put $k=j+5$, so that $k+3=j$ in $\Z_8$, and
 take $x\in C_k\cap C_{k+3}$. For $j'\in\{k+1,k+2\}$ and $\gamma,\gamma'\ge0$ as in~\eqref{eq:caps-G}, as $|x|=1$,
@@ -1137,7 +1137,8 @@ affinely independent $4$-point set $P\subset\ball^3$ whose facet planes, suitabl
 
 That is, the normals are within $\alpha$ of those of the extremal pencil (whose planes contain $\R(e_1\times e_2)$),
 and each plane passes within $M\le0.1585$ of the centre. At $M=\alpha=0$ the planes form the pencil, where
-$\max_{x\in\Sph^2}\min_k\dist(x,H_k)=s$; so the bound is attained.
+$\max_{x\in\Sph^2}\min_k\dist(x,H_k)=s$; so the constant $s$ is sharp for planes. (A pencil is not the set of
+facet planes of a tetrahedron, but tetrahedra approach it; see Corollary~\ref{cor:simplex}.)
 
 \begin{proof}
 Apply Lemma~\ref{lem:caps} to $H_0,\dots,H_3$, taken as its $H_1,\dots,H_4$ in this order, with $\pi(k)=k+1$
@@ -1167,7 +1168,7 @@ Conjecture~\ref{conj:simplex} holds for $d=3$.
 
 The proof (Appendix~\ref{app:tetra}) is computer-assisted. A normalised tetrahedron is a point of a box
 $D\subset\R^9$ (offsets and stereographic coordinates of the facet normals). We cover $D$ by boxes, each certified in
-exact rational arithmetic by one of five tests: three exclude normalised tetrahedra, and two show $\rho\ge\sin(\pi/8)$,
+exact rational arithmetic by one of five tests: three exclude points of $D$ violating (F), (N) or (O1)--(O3) of Appendix~\ref{app:tetra}, and two show $\rho\ge\sin(\pi/8)$,
 by a witness point or by Lemma~\ref{lem:caps}. The latter makes the search finite: witness points have no margin at the
 extremal pencil, where $\rho=\sin(\pi/8)$, but~\eqref{eq:caps-G} holds there with slack $\sqrt2\sin(\pi/8)$ for the
 coefficients of the proof of Proposition~\ref{prop:window}, so, by continuity, Lemma~\ref{lem:caps} applies on every
@@ -1436,9 +1437,9 @@ distinct elements cover $\Z_N$.
 
 Let $s=\sin(\pi/8)$. Planes are written $H=\{y:\ip yu=m\}$ with $|u|=1$, so that $\dist(x,H)=|\ip xu-m|$.
 
-\emph{Degenerate sets.} If $P$ is affinely dependent, it lies in a plane $E=\{\ip yu=m\}$, and every affinely independent
-triple of $P$ spans $E$. So $\rho(P)=\max_{|x|\le1}|\ip xu-m|=1+|m|>s$, or $P$ is collinear, spans no plane, and
-$\rho(P)=+\infty$ (with $\min\emptyset=+\infty$). Now let $P$ be a tetrahedron. Its spanned planes are its four facet
+\emph{Degenerate sets.} If $P$ is collinear, it spans no plane, and $\rho(P)=+\infty$ (with $\min\emptyset=+\infty$).
+If $P$ is affinely dependent but not collinear, it lies in a plane $E=\{\ip yu=m\}$, and every affinely independent
+triple of $P$ spans $E$; so $\rho(P)=\max_{|x|\le1}|\ip xu-m|=1+|m|>s$. Now let $P$ be a tetrahedron. Its spanned planes are its four facet
 planes $H_1,\dots,H_4$; as $H_i$ contains a vertex, $|m_i|\le1$; and
 \begin{itemize}
   \item[(F)] any three of the facet planes have a common point in $\ball^3$ (the vertex they share).
@@ -1447,7 +1448,8 @@ planes $H_1,\dots,H_4$; as $H_i$ contains a vertex, $|m_i|\le1$; and
 \emph{Normalisation.} Relabel so that $|\ip{u_1}{u_2}|\le|\ip{u_i}{u_j}|$ for all $i\ne j$ (the normal lines of $H_1$
 and $H_2$ make the largest angle), $|m_1|\ge|m_2|$ and $|m_3|\ge|m_4|$. Replacing $(u_i,m_i)$ by $(-u_i,-m_i)$ does not
 change $H_i$, and orthogonal maps fix $\ball^3$ and send $\{\ip yu=m\}$ to $\{\ip y{Qu}=m\}$; so, without changing
-$\rho(P)$ or~(F), we may assume that $m_1\ge0$, $u_1=e_3$, $u_2=(x_2,0,z_2)$ with $x_2,z_2\ge0$, that $u_3$ and $u_4$
+$\rho(P)$ or~(F), we may assume (fixing the sign of $(u_1,m_1)$ and rotating $u_1$ to $e_3$, then the signs of $u_2,u_3,u_4$,
+then rotating about $e_3$, then reflecting) that $m_1\ge0$, $u_1=e_3$, $u_2=(x_2,0,z_2)$ with $x_2,z_2\ge0$, that $u_3$ and $u_4$
 have nonnegative third coordinate, and (applying $(x,y,z)\mapsto(x,-y,z)$, which fixes $e_3$, $u_2$ and the offsets)
 that $u_3$ has nonnegative second coordinate. A unit vector with nonnegative third coordinate is
 $\operatorname{St}(a,b)=(2a,2b,1-a^2-b^2)/(1+a^2+b^2)$ for exactly one $(a,b)$ with $a^2+b^2\le1$. So $P$ gives a point
@@ -1511,16 +1513,16 @@ Proposition~\ref{prop:window}, \eqref{eq:caps-G} has slack $\sqrt2\,s$ at the pe
 \emph{The computation.} The program bisects $D$ at exact dyadic midpoints (coordinates in $2^{-50}\Z$) until every
 box is certified. Floating-point arithmetic only proposes which test to try and its data ($x$, $\lambda$, the
 labelling and $\gamma,\gamma'$); every test is then checked in exact rational arithmetic (Python integers and fractions),
-with square roots replaced by rational bounds in the safe direction and $s$ by rational bounds less than $10^{-30}$
-apart. A proposal that fails the exact check leads to a further bisection. The run processed $27\,066\,615$ boxes, of
+with square roots and $s$ replaced by rational bounds ($10^{-30}$ apart for $s$), each taken in the safe direction for
+the sign of its net coefficient. A proposal that fails the exact check leads to a further bisection. The run processed $27\,066\,615$ boxes, of
 which $13\,533\,308$ were certified (DOM $137\,686$, ORD $2\,272\,016$, INF $2\,923\,504$, WIN $68\,782$, WIT
-$8\,131\,320$); the certified boxes are the leaves of the bisection tree of $D$ (so they cover $D$, with disjoint
-interiors), and as a check their exact volumes add up to the volume of $D$. It takes about half an hour on four cores.
-An independent implementation of the tests, with a different bisection, also certifies all of $D$ ($13\,372\,144$
-boxes). Programs and logs are in \nolinkurl{certificates/lambda3_four/} (Section~\ref{sec:comp}).
+$8\,131\,320$); the certified boxes are the leaves of the bisection tree of $D$ (so they cover $D$, with disjoint interiors); as consistency checks, there is one more leaf than splits, and the exact
+leaf volumes add up to the volume of $D$. It takes about 40 minutes on four cores.
+An independent implementation of the exact tests (with a sharper radius bound for $\operatorname{St}$, and the same
+floating-point proposals), with a different bisection, also certifies all of $D$ ($13\,372\,144$ boxes). Programs and logs are in \nolinkurl{certificates/lambda3_four/} (Section~\ref{sec:comp}).
 
 \emph{Conclusion.} Every $p\in D$ satisfying (F), (N) and (O1)--(O3) lies in a certified box. DOM, ORD and INF boxes
-violate one of these conditions strictly at every point, so $p$ lies in a WIT or WIN box, and $\rho(p)\ge s$. With
+contain no point satisfying all these conditions (each test excludes the whole closed box), so $p$ lies in a WIT or WIN box, and $\rho(p)\ge s$. With
 Main Theorem~(c), $\lambda_3(4)=\sin(\pi/8)$.\qed
 % Source: certificates/lambda3_four/NOTES.md (proof refereed in four parts 2026-12-05/06, fixes applied).
 \section{The grid construction for flats}\label{app:flats}
