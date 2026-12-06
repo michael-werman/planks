@@ -60,7 +60,7 @@ $P\subset\ball^d$ let
 \]
 (with $\rho(P)=\infty$ if $\mathcal H_P$ is empty). The maximum is attained, so $\rho(P)$ is the smallest $t$ for which
 the closed $t$-neighbourhoods of the spanned hyperplanes cover $\ball^d$. Let
-$\lambda_d(n)=\inf\{\rho(P):P\subset\ball^d,\ |P|=n\}$ and $K=\binom nd$. We write $\Sph^{d-1}$ for the unit sphere,
+$\lambda_d(n)=\inf\{\rho(P):P\subset\ball^d,\ |P|=n\}$ and $K=\binom nd$. We write $\ball^d$ for the closed unit ball, $\Sph^{d-1}$ for the unit sphere,
 and $\Z_N=\Z/N\Z$; logarithms are natural.
 
 \paragraph{Bang's bound and pencils.} Tarski proved that planks covering a disc have total width at least its
@@ -362,20 +362,22 @@ multiples of $(c_i)_{i\ne i_0}$, whose $i_1$-entry is nonzero; so dropping $i_1$
 vectors $y_i-y_{i_0}$ ($i\notin\{i_0,i_1\}$) and $(0,w)$ are linearly independent (their $\R^{j-1}$-parts are the
 $t_i-t_{i_0}$ and $0$, and $w\ne0$), so they form a basis of $D_s$, which has dimension $j$ by (i). As
 $s\to0$ this basis tends to the basis $(t_i-t_{i_0},0)$, $(0,w)$ of the direction space of $L_w$, and orthogonal
-projectors depend continuously on a basis; so the projector $\mathsf P_s$ onto $D_s$ tends to the projector $\mathsf P$
-onto that space. As $(t_{i_0},0)\in L_w$ and $\norm{I-\mathsf P}\le1$, for $|x|\le R$ we have
-$|\dist(x,\mathcal M_s)-\dist(x,L_w)|=\bigl||(I-\mathsf P_s)(x-y_{i_0})|-|(I-\mathsf P)(x-(t_{i_0},0))|\bigr|
-\le\norm{\mathsf P_s-\mathsf P}(R+|y_{i_0}|)+|y_{i_0}-(t_{i_0},0)|\to0$.
+projectors depend continuously on a basis ($B(B^{\top}B)^{-1}B^{\top}$ for a matrix $B$ with the basis as columns); so the projector $\mathsf P_s$ onto $D_s$ tends to the projector $\mathsf P$
+onto that space. Let $p=(t_{i_0},0)\in L_w$. As $(I-\mathsf P_s)(x-y_{i_0})-(I-\mathsf P)(x-p)=(\mathsf P-\mathsf P_s)(x-y_{i_0})+(I-\mathsf P)(p-y_{i_0})$
+and $\norm{I-\mathsf P}\le1$, for $|x|\le R$ we have
+$|\dist(x,\mathcal M_s)-\dist(x,L_w)|=\bigl||(I-\mathsf P_s)(x-y_{i_0})|-|(I-\mathsf P)(x-p)|\bigr|
+\le\norm{\mathsf P_s-\mathsf P}(R+|y_{i_0}|)+|y_{i_0}-p|\to0$.
 
 (iii) By (ii), $g_F=\dist(\cdot,\mathcal M^F_s)$ tends uniformly on $\Omega$ to $f_F=\dist(\cdot,L_{w_F})$; as
 $(g_F)_F\mapsto\max_\Omega\min_Fg_F$ is $1$-Lipschitz in the sup norm, the covering radius tends to
 $\max_{x\in\Omega}\min_Ff_F(x)$. Let $x=(z_1,z_2)\in\Omega\subset\R^{j-1}\times\R^m$, so $|z_2|=\dist(x,E_0)\le
 R_{E_0}(\Omega)$. As $L_{w_F}=\R^{j-1}\times\R w_F$, $f_F(x)=\dist(z_2,\R w_F)$, which is $0$ if $z_2=0$ and otherwise
 $|z_2|\sin\angle(z_2,\R w_F)$ with the angle in $[0,\pi/2]$, where $\sin$ is increasing; so for $z_2\ne0$,
-$\min_Ff_F(x)=|z_2|\sin\min_F\angle(z_2,\R w_F)\le R_{E_0}(\Omega)\sin\phi_*$, and this also holds for $z_2=0$. For $\Omega=\ball^d$,
+$\min_Ff_F(x)=|z_2|\sin\min_F\angle(z_2,\R w_F)\le R_{E_0}(\Omega)\sin\phi_*$ (take $y=z_2/|z_2|\in\Sph^{m-1}$), and this also holds for $z_2=0$. For $\Omega=\ball^d$,
 $R_{E_0}(\Omega)=1$ and the bound is attained at $x=(0,y)$ for a unit vector $y$ attaining $\phi_*$ (the maximum exists, as $y\mapsto\min_F\angle(y,\R w_F)$ is continuous on $\Sph^{m-1}$). For $j=d-1$, the
 angle from $y\in\Sph^1$ to $\R w_F$ is the distance in $\R/\pi\Z$ between their directions, so $\phi_*$ is the largest
-distance in $\R/\pi\Z$ from a point to the finite set of directions of the $w_F$, which is $G/2$.
+distance in $\R/\pi\Z$ from a point to the finite set of directions of the $w_F$, which is $G/2$: a point in a gap of length $g$ is within $g/2$
+of an end of that gap, and the gap's midpoint is at distance exactly $g/2$.
 \end{proof}
 
 \subsection{Hyperplanes: moment curves}\label{sec:hyperplanes}
@@ -397,7 +399,7 @@ $\pi$, then $\rho(P_s)\to\sin(G/2)$ as $s\to0$; in particular $\lambda_d(n)\le\s
 
 \begin{proof}
 The $x_k$ are distinct, so the last components $s/(\mathrm i-x_k)$ are; and as $|1/(\mathrm i-x_k)|=\sin\theta_k\le1$,
-the choice of $\eta$ gives $|y_k(s)|\le1$ for $s^2\le1/2$. Fix a $d$-subset $F$; we apply
+the choice of $\eta$ gives $|y_k(s)|\le1$ for $s^2\le1/2$. Fix a $d$-subset $F$, listed in any order; we apply
 Lemma~\ref{lem:B-lemma2-flats} with $j=d-1$, base points $t^F_k=\eta(x_k,\dots,x_k^{d-2})$ and lifts $a^F_k=a_k$,
 $k\in F$. Let $c^F_k=1/\prod_{l\in F,\,l\ne k}(x_k-x_l)$ for $k\in F$ (the divided-difference weights at the nodes
 $x_k$, $k\in F$). By partial fractions (the first equality holds for $z\notin\{x_k\}$, the second for
@@ -406,7 +408,7 @@ $|z|>\max_k|x_k|$),
 \frac1{\prod_{k\in F}(z-x_k)}=\sum_{k\in F}\frac{c^F_k}{z-x_k}=\sum_{e\ge0}\Bigl(\sum_{k\in F}c^F_kx_k^e\Bigr)z^{-e-1}.
 \]
 The left side is $O(|z|^{-d})$, so $\sum_kc^F_kx_k^e=0$ for $0\le e\le d-2$: $c^F$ is an affine dependency of the
-$t^F_k$, which affinely span $\R^{d-2}$ (Vandermonde), so it spans their dependencies. Setting $z=\mathrm i$ and using
+$t^F_k$, which affinely span $\R^{d-2}$ (Vandermonde; trivially if $d=2$), so it spans their dependencies. Setting $z=\mathrm i$ and using
 $\mathrm i-x_k=\mathrm i+\cot\theta_k=e^{\mathrm i\theta_k}/\sin\theta_k$ gives
 \[
   w_F=\sum_{k\in F}c^F_ka_k=\frac1{\prod_{k\in F}(\mathrm i-x_k)}=\Bigl(\prod_{k\in F}\sin\theta_k\Bigr)\,e^{-\mathrm i\sum_{k\in F}\theta_k}\ne0,
@@ -512,16 +514,16 @@ $\sigma_d\,d!\ge(1+o(1))/(2d\log d)$ as $d\to\infty$, with $o(1)=O(\log\log d/\l
 \begin{proof}
 \emph{Step 1 (parameters).} Let $\delta=1/\log d$ ($\le\frac14$ for $d\ge55$), $n_0=\lceil d^3(\log d)^3\rceil$,
 and $N\ge1$ the largest integer with $\mu:=\binom{n_0}d/N\ge(1+2\delta)\log(2N)$, the first hypothesis of
-Lemma~\ref{lem:B-random}. Such $N$ exist, as $\binom{n_0}d\ge n_0>\frac32\log2$, and $N\le\binom{n_0}d$ (trivially if
-$N=1$, and as $\log(2N)>1$ otherwise), so $N\le n_0^d/d!\le(\frac{en_0}d)^d$.
+Lemma~\ref{lem:B-random}. $N=1$ satisfies it, as $\binom{n_0}d\ge n_0>\frac32\log2$, and every $N$ satisfying it has
+$N\le\binom{n_0}d$ (trivially if $N=1$, and as $\log(2N)>1$ otherwise); so a largest $N$ exists, and $N\le n_0^d/d!\le(\frac{en_0}d)^d$.
 
 \emph{Step 2 (bound on $\mu$; the other hypotheses, for large $d$).} By maximality, and as $2N+2\le4N$,
 \[
   \mu<(1+2\delta)\bigl(1+\tfrac1N\bigr)\log(2N+2)\le(1+2\delta)\bigl(1+\tfrac1N\bigr)\bigl(\log4+d\log\tfrac{en_0}d\bigr),
 \]
 where $\log\frac{en_0}d\le1+2\log d+3\log\log d+\log(1+d^{-3}(\log d)^{-3})=2\log d\,\bigl(1+O(\frac{\log\log d}{\log
-d})\bigr)$. So $\mu=O(d\log d)$, and as $\frac{n_0}d\ge d^2$ and $n_0^2\mu=O(d^7(\log d)^7)$,
-$n_0^2\le d^{2d}/\mu\le(\frac{n_0}d)^d/\mu\le\binom{n_0}d/\mu=N$. Hence $1+\frac1N\le1+d^{-6}$, so
+d})\bigr)$. So $\mu=O(d\log d)$ (using $1+\frac1N\le2$), and as $\frac{n_0}d\ge d^2$ and $n_0^2\mu=O(d^7(\log d)^7)$,
+for large $d$ we have $n_0^2\le d^{2d}/\mu\le(\frac{n_0}d)^d/\mu\le\binom{n_0}d/\mu=N$. Hence $1+\frac1N\le1+d^{-6}$, so
 $\mu\le(2+o(1))\,d\log d$ with $o(1)=O(\log\log d/\log d)$ (the other factors are closer to $1$), and
 $\mu d^2/\delta\le(2+o(1))d^3(\log d)^2\le n_0-d+1$. So Lemma~\ref{lem:B-random} gives a seed $(n_0,N)$.
 
@@ -539,18 +541,19 @@ with the same $o(1)$, as $1-\frac{d^2}{2n_0}$ is closer to $1$.
 % (e.g. d = 3, m = 1147, N = 7893667). Details: experiments/random_seeds/NOTES.md.
 
 \begin{remark}[Origin of the factor $2$]
-This factor gives $\pi$ in place of $\frac\pi2$ in Main Theorem~(b). As $\mu\gtrsim\log N\approx d\log(n_0/d)$,
-the second hypothesis of Lemma~\ref{lem:B-random} forces $n_0\ge d^{3+o(1)}$, so $\mu\ge(2+o(1))d\log d$, while
-$\sigma_dd!\gtrsim\binom{n_0}d\frac{d!}{n_0^d}/\mu\approx e^{-d^2/(2n_0)}/\mu$. Removing it would need
+This factor gives $\pi$ in place of $\frac\pi2$ in Main Theorem~(b). Heuristically, within the method of
+Lemma~\ref{lem:B-random}: as $\mu\gtrsim\log N\approx d\log(n_0/d)$,
+the second hypothesis of Lemma~\ref{lem:B-random} forces $n_0\ge d^{3+o(1)}$, so $\mu\gtrsim(2+o(1))d\log d$, while
+$\sigma_dd!\gtrsim\binom{n_0}d\frac{d!}{n_0^d}/\mu\approx e^{-d^2/(2n_0)}/\mu$. Removing it by this method would need
 $n_0=d^{2+o(1)}$ with $n_0/d^2\to\infty$, so that $\mu\approx d\log d$ while $e^{-d^2/(2n_0)}\to1$, and a sharper
 concentration argument.
 \end{remark}
 
 \begin{proof}[Proof of Main Theorem~(b)]
 By the Construction Theorem and $\sin x\le x$, $n^d\lambda_d(n)\le\pi n^d/(2p_d(n))$ for $n>d$. By
-Proposition~\ref{prop:B-blowup}(c) and~(a), $\sigma_d\ge p_d(d+1)/(d+1)^d=(d+1)^{1-d}>0$ and $n^d/p_d(n)\to1/\sigma_d$, so
+Proposition~\ref{prop:B-blowup}(c) and~(a), $\sigma_d\ge p_d(d+1)/(d+1)^d=(d+1)^{1-d}>0$ (as $d+1\le p_d(d+1)\le\binom{d+1}d=d+1$) and $n^d/p_d(n)\to1/\sigma_d$, so
 $\limsup_nn^d\lambda_d(n)\le\pi/(2\sigma_d)\le\frac\pi2(d+1)^{d-1}$. For $d=2$, Lemma~\ref{lem:B-seed} gives
-$\sigma_2\ge7/18$, so $\pi/(2\sigma_2)\le9\pi/7$. Finally, Proposition~\ref{prop:B-random} gives
+$\sigma_2\ge7/18$, so $\pi/(2\sigma_2)\le9\pi/7$. Finally, Proposition~\ref{prop:B-random} gives, as $1/(1+o(1))=1+o(1)$,
 $1/\sigma_d\le(2+o(1))\,d!\,d\log d$, so $\pi/(2\sigma_d)\le(\pi+o(1))\,d!\,d\log d$ as $d\to\infty$.
 \end{proof}
 \section{Lower bounds}\label{sec:lower}
@@ -565,8 +568,8 @@ balls at both poles do better (Proposition~\ref{prop:uniform}). The near-central
 \subsection{Bang's sign argument and the tilt budget}\label{sec:bang}
 
 \begin{lemma}[Bang's sign argument]\label{lem:bang}
-If the closed $\eps$-slabs around hyperplanes $H_i=\{\ip{x}{u_i}=m_i\}$, $i=1,\dots,k$ (not necessarily distinct), with $|u_i|=1$ cover $\ball^d$,
-then $\eps\cdot\max_{|v|=1}\sum_i|\ip{u_i}{v}|\ge1$. In particular, $\eps\ge1/k$.
+If the closed $\eps$-slabs $\{x:\dist(x,H_i)\le\eps\}$ around hyperplanes $H_i=\{\ip{x}{u_i}=m_i\}$, $i=1,\dots,k$ (not necessarily distinct), with $|u_i|=1$ cover $\ball^d$,
+then $\eps\cdot\max_{|v|=1}\sum_i|\ip{u_i}{v}|\ge1$ (the maximum exists by continuity and compactness). In particular, $\eps\ge1/k$.
 \end{lemma}
 
 \begin{proof}
@@ -588,7 +591,7 @@ $H\in\mathcal H_P$ write $H=\{\ip x{u_H}=m_H\}$ with $|u_H|=1$.
 
 \begin{lemma}[Tilt budget]\label{lem:tilt}
 For $P$ and $\eps$ as above, $\eps>0$, and there is a unit vector $v$ with $\sum_{F\text{ indep}}|\ip{u_{H(F)}}v|\ge1/\eps$. For such a $v$,
-orient each $u_H$ so that $\cos\psi_H:=\ip{u_H}v\ge0$ with $\psi_H\in[0,\pi/2]$, call $\kappa_H=1-\cos\psi_H\in[0,1]$
+orient each $H$, replacing $(u_H,m_H)$ by $(-u_H,-m_H)$ if needed, so that $\cos\psi_H:=\ip{u_H}v\ge0$ with $\psi_H\in[0,\pi/2]$, call $\kappa_H=1-\cos\psi_H\in[0,1]$
 the \emph{tilt} of $H$, and put $\kappa_F=\kappa_{H(F)}$ if $F$ is independent and $\kappa_F=1$ if $F$ is dependent.
 Then
 \begin{equation}\label{eq:tilt}
@@ -600,9 +603,10 @@ same $\psi_H$, $\kappa_H$ and $\kappa_F$ (take $-u_H$, $-m_H$ in place of $u_H$,
 
 \begin{proof}
 Every $x\in\ball^d$ is within $\eps$ of some $H\in\mathcal H_P$, so the closed $\eps$-slabs around the hyperplanes
-$H(F)$, $F$ independent, listed with repetition, cover $\ball^d$, and Lemma~\ref{lem:bang} gives $v$ (and $\eps>0$). As
-there are $K$ sets $F$, $\sum_F\kappa_F=K-\sum_{F\text{ indep}}\cos\psi_{H(F)}\le K-1/\eps$. Each $H\in\mathcal H_P$ is
-$H(F)$ for some independent $F$, and $\kappa_F\ge0$ for every $F$, which gives the second bound.
+$H(F)$, $F$ independent, listed with repetition, cover $\ball^d$, and Lemma~\ref{lem:bang} gives $v$ (the list is nonempty as $\eps<\infty$), and $\eps>0$ as $\eps\ge0$ and $\eps\cdot\max_v\sum_{F\text{ indep}}|\ip{u_{H(F)}}v|\ge1$. As
+there are $K$ sets $F$, $\sum_F\kappa_F=K-\sum_{F\text{ indep}}\cos\psi_{H(F)}\le K-1/\eps$. Choosing for each $H\in\mathcal H_P$ one
+independent $F_H$ with $H(F_H)=H$ gives distinct sets $F_H$, so $\sum_H\kappa_H=\sum_H\kappa_{F_H}\le\sum_F\kappa_F$
+as $\kappa_F\ge0$; this is the second bound.
 The last claim holds as $|\ip u{-v}|=|\ip uv|$.
 \end{proof}
 
@@ -617,7 +621,7 @@ $\gamma=\frac{r-\eta_0/(1-c_0)}{1+\eta_0}$. If $K\eps\le1+\eta_0$ and $t_*>0$, t
 \end{lemma}
 
 \begin{proof}
-See Figure~\ref{fig:pole}. Let $\Sigma_H$ be the closed $\eps$-slab around $H\in\mathcal H_P$ and $D=\{x:|x-(1-r)v|\le r\}$, a ball in $\ball^d$
+See Figure~\ref{fig:pole}. Let $\Sigma_H$ be the closed $\eps$-slab around $H\in\mathcal H_P$ and $D=\{x:|x-(1-r)v|\le r\}$, a ball in $\ball^d$ (as $|x|\le|x-(1-r)v|+1-r$)
 touching $\Sph^{d-1}$ at $v$. Call $H$ \emph{steep} if $\sin\psi_H>s_0$, \emph{shallow} otherwise. A steep $H$ has
 $\kappa_H>1-c_0$, so by Lemma~\ref{lem:tilt} at most $(K-1/\eps)/(1-c_0)$ hyperplanes in $\mathcal H_P$ are steep.
 The $\Sigma_H$ meeting $D$ cover $D$, and $x\mapsto(x-(1-r)v)/r$ maps $D$ onto $\ball^d$ and them to slabs of
@@ -631,7 +635,7 @@ Let $H$ be one of them; then $\cos\psi_H\ge c_0>0$, as $\psi_H\in[0,\pi/2]$.
 For $z\in D\cap\Sigma_H$, as $\ip z{u_H}=(1-r)\cos\psi_H+\ip{z-(1-r)v}{u_H}$ and $|z-(1-r)v|\le r$,
 $m_H\ge\ip z{u_H}-\eps\ge(1-r)c_0-r-\eps$. For $x\in\ball^d\cap H$, as $|u_H-\cos\psi_H\,v|=\sin\psi_H\le s_0$,
 $m_H=\ip x{u_H}\le\cos\psi_H\,t(x)+s_0$. So $\cos\psi_H\,t(x)\ge t_*>0$, and $t(x)\ge t_*$ as $\cos\psi_H\le1$.
-Thus $H=H(F)$ for a $d$-subset $F$ of $\{p\in P:t_p\ge t_*\}$, and distinct hyperplanes need distinct $F$; this gives
+Thus, choosing an independent $F\subset P$ with $H(F)=H$ (so $F\subset\ball^d\cap H$), $F$ is a $d$-subset of $\{p\in P:t_p\ge t_*\}$, and distinct hyperplanes need distinct $F$; this gives
 the first bound. By Lemma~\ref{lem:tilt}, $-v$ may replace $v$, with the same $\psi_H$ and $\kappa_H$; this negates
 every height and leaves $t_*$ and $\gamma$ unchanged, so it gives the second bound.
 \end{proof}
@@ -663,10 +667,10 @@ By the tilt budget (Lemma~\ref{lem:tilt}) and $1/\eps\ge K/(1+\eta_0)$,
 \end{equation}
 Let $\mathcal V_F$ be the population variance of the heights $t_p$, $p\in F$; we show $\mathcal V_F\le2\kappa_F$. If $F$ is
 independent, let $H=H(F)$, $a=\cos\psi_H$ and $b=\sin\psi_H$. Each $p\in F$ is $m_Hu_H+y$ with $y\perp u_H$ and
-$|y|\le1$ (as $|y|^2=|p|^2-m_H^2$), and $v=au_H+be'$ with $e'\perp u_H$ a unit vector, so
+$|y|\le1$ (as $|y|^2=|p|^2-m_H^2$), and $v=au_H+be'$ with $e'\perp u_H$ a unit vector (any such $e'$ if $b=0$), so
 $t_p=am_H+b\ip y{e'}\in[am_H-b,am_H+b]$. Hence
 $\mathcal V_F\le\frac1d\sum_{p\in F}(t_p-am_H)^2\le b^2=(1-a)(1+a)\le2\kappa_F$. If $F$ is dependent,
-$\mathcal V_F\le1<2\kappa_F$, as heights lie in $[-1,1]$. Now sum
+$\mathcal V_F\le\frac1d\sum_{p\in F}t_p^2\le1<2\kappa_F$, as heights lie in $[-1,1]$. Now sum
 $\mathcal V_F=\frac1{2d^2}\sum_{p,p'\in F}(t_p-t_{p'})^2$ (ordered pairs) over $F$: each pair of distinct points lies
 in $\binom{n-2}{d-2}=K\frac{d(d-1)}{n(n-1)}$ sets $F$, and $\sum_{p,p'\in P}(t_p-t_{p'})^2=2nQ_P$ as $m_0$ is
 the mean, so
@@ -688,9 +692,9 @@ Then $K\eps>1+\eta_0$.
 \end{lemma}
 
 \begin{proof}
-Suppose $K\eps\le1+\eta_0$. Then $\eps\le(1+\eta_0)/K\le\bar\eps$, as $K\ge K_0$, so
+Suppose $K\eps\le1+\eta_0$. Since $K\ge K_0>0$, we have $n\ge d$ and $\eps\le(1+\eta_0)/K\le\bar\eps$; so
 $t_*=(1-r)c_0-r-s_0-\eps\ge\bar t>0$ (in~(ii), $\bar t\ge\tau>0$), and
-Lemma~\ref{lem:pole} applies. We use $\binom md/\binom nd\le(m/n)^d$ for $0\le m\le n$ (the left side is $0$ if $m<d$).
+Lemma~\ref{lem:pole} applies. We use that $\binom md$ is nondecreasing in $m$, and $\binom md/\binom nd\le(m/n)^d$ for $0\le m\le n$ (the left side is $0$ if $m<d$).
 
 (i) Lemma~\ref{lem:pole} gives $\binom{n_\pm}d\ge\gamma K$, where $n_+=|\{p\in P:t_p>0\}|$ and
 $n_-=|\{p\in P:t_p<0\}|$ (as $t_*>0$, these sets contain $\{t_p\ge t_*\}$ and $\{t_p\le-t_*\}$). Hence
@@ -713,7 +717,7 @@ column $q^2$ are upper bounds for $q^2$. All entries are exact rationals; $c_0^\
 \centering
 \small
 \caption{Parameter rows for Lemma~\ref{lem:criteria}; the entries for $\bar t$ and $\gamma$ are lower bounds, those
-for $q^2$ upper bounds.}%
+for $q^2$ upper bounds, and those for $q$ exact.}%
 \label{tab:rows}
 \begin{tabular}{@{}cccccccc@{}}
 \toprule
@@ -775,7 +779,7 @@ Each of these inequalities compares entries of the table. The arithmetic is conf
 Now let $P\subset\ball^d$ be an $n$-point set. If $\rho(P)=\infty$, then $K\rho(P)>1+\eta_0$; otherwise
 Lemma~\ref{lem:criteria} gives $K\rho(P)>1+\eta_0$. Taking the infimum over $P$ gives $\binom nd\lambda_d(n)\ge1+\eta_0$.
 The bounds on $n^d\lambda_d(n)$ in Proposition~\ref{prop:uniform} follow as $n^d\ge d!\binom nd$. For the $\liminf$ in
-Corollary~\ref{cor:bang-large-n}, fix $d$; then $\binom nd\ge1000$ for all large $n$, so $n^d\lambda_d(n)/d!\ge\frac{n^d}{d!\binom nd}(1+\eta_0)\to1+\eta_0$.
+Corollary~\ref{cor:bang-large-n}, fix $d$; then $\binom nd\ge1000$ for all large $n$, so $n^d\lambda_d(n)/d!\ge\frac{n^d}{d!\binom nd}(1+\eta_0)\ge1+\eta_0$, hence the $\liminf$ is at least $1+\eta_0$.
 \end{proof}
 
 A floating-point search over $s_0$ and $r$ (a grid search with bisection on $\eta_0$,
@@ -813,10 +817,11 @@ $\{x:|\ip xu-m|\le\eps\}$ with $|u|=1$ and $m=\dist(0,H)\ge0$ (change the sign o
 $m-\eps\ge1$ meets $\Sph^{d-1}$ at most in $u$. The other slabs are closed and cover the complement of a finite set,
 which is dense, so they cover $\Sph^{d-1}$. Each of them has $-1<m-\eps<1$ (as $m\ge0$ and $\eps<1$) and meets
 $\Sph^{d-1}$ in $\{x:\phi_-\le\angle(x,u)\le\phi_+\}$, where $\phi_+=\arccos(m-\eps)\in(0,\pi)$ and
-$\phi_-=\arccos(\min(1,m+\eps))\in[0,\phi_+)$. With $\phi_0=(\phi_-+\phi_+)/2\in(0,\pi)$, this is the closed geodesic
-$(\phi_+-\phi_-)/2$-neighbourhood of $\Sph^{d-1}\cap H'$, $H'=\{\ip xu=\cos\phi_0\}$, since the geodesic distance from
+$\phi_-=\arccos(\min(1,m+\eps))\in[0,\phi_+)$. Let $\phi_0=(\phi_-+\phi_+)/2\in(0,\pi)$ and $H'=\{\ip xu=\cos\phi_0\}$, so that
+$\Sph^{d-1}\cap H'=\{x:\angle(x,u)=\phi_0\}$. The set $\{x:\phi_-\le\angle(x,u)\le\phi_+\}$ is the closed geodesic
+$(\phi_+-\phi_-)/2$-neighbourhood of $\Sph^{d-1}\cap H'$, since the geodesic distance from
 $x$ to $\Sph^{d-1}\cap H'$ is $|\angle(x,u)-\phi_0|$ (triangle inequality for angles, with equality on a great circle
-through $u$ and $x$). As $|\cos\phi_0|<1$, $H'$ meets the open ball, so this is a spherical segment of width
+through $u$ and $x$). So it is a spherical segment of width
 $\phi_+-\phi_-=w_\eps(m)$~\cite[Definition~1.14]{GKP}, and segments covering $\Sph^{d-1}$ have total width at least
 $\pi$~\cite[Corollary~1.15]{GKP}. (For $d=2$ this is elementary: in $\Sph^1$ each segment here, of width $\omega'$, is two arcs
 of length $\omega'$ (possibly abutting), so the total width is at least $2\pi/2=\pi$.) The discarded slabs add terms $w_\eps\ge0$.
@@ -849,18 +854,18 @@ The at most $K_i$ terms of hyperplanes within $\delta$ of the centre are at most
 $2\arcsin\sqrt{\eps_i}$, so $K_i[\arccos(\delta-\eps_i)-\arccos(\delta+\eps_i)]+h_i\cdot2\arcsin\sqrt{\eps_i}\ge\pi$. As
 $2\arcsin y\le\pi y$ for $0\le y\le1$, the second term is at most $\pi h_i\sqrt{C_*+1}\,n_i^{-d/2}\to0$. By the mean
 value theorem, the bracket is $2\eps_i/\sqrt{1-y_i^2}$ with $y_i$ between $\delta\pm\eps_i$, so
-$n_i^d\eps_i\ge(n_i^d/K_i)\,\frac\pi2\sqrt{1-y_i^2}\,(1-o(1))\to\frac\pi2\sqrt{1-\delta^2}\,d!$, and $C_*$ is at least
+$n_i^d\eps_i\ge(n_i^d/K_i)\,\frac\pi2\sqrt{1-y_i^2}\,\bigl(1-h_i\cdot2\arcsin\sqrt{\eps_i}/\pi\bigr)\to\frac\pi2\sqrt{1-\delta^2}\,d!$, and $C_*$ is at least
 this. This is the bound under the first hypothesis. Under the second, a spanned hyperplane farther than $\delta$ from
 the centre contains only points farther than $\delta$, so it is spanned by $d$ of these $a_i=o(\sqrt{n_i})$ points;
 there are at most $\binom{a_i}d\le a_i^d/d!=o(n_i^{d/2})$ such hyperplanes, so the first hypothesis holds. Under the
 third, for any $\delta'\in(\delta,1)$ and large $i$ no spanned hyperplane is farther than $\delta'$, so the first
-hypothesis holds with $\delta'$ and the bound holds with $\delta'$; let $\delta'\downarrow\delta$. Finally, if one of
-the hypotheses holds for every $\delta>0$, the bound holds for every $\delta\in(0,1)$; let $\delta\to0$.
+hypothesis holds with $\delta'$ and the bound holds with $\delta'$; let $\delta'\downarrow\delta$. Finally, if, for every
+$\delta\in(0,1)$, one of the hypotheses holds, the bound holds for every such $\delta$; let $\delta\to0$.
 
 \emph{Corollary~\ref{cor:barrier}.} Define $K_i$, $C_*$ (assumed finite, so $n_i^d\eps_i\le C_*+1$ and $\eps_i\to0$) and the subsequence as in~(b) (they do not depend on
 $\delta$), and fix $\eta\in(0,1-c)$. For large $i$, $\eps_i<c/2$; so $\eps_i<1-\eta$ and $1-c\in[0,1-\eps_i]$. Split
 the hyperplanes into three classes: within $\eta$ of the centre (at most $K_i$, terms at most $f_i(\eta)$); at distance
-in $(\eta,1-c]$ (at most $h_i'=o(n_i^d)$, terms $f_i(\dist(0,H))\le f_i(1-c)$, as $f_i$ is nondecreasing on
+in $(\eta,1-c]$ (at most $h_i'$, the number of spanned hyperplanes farther than $\eta$, which is $o(n_i^d)$; terms $f_i(\dist(0,H))\le f_i(1-c)$, as $f_i$ is nondecreasing on
 $[0,1-\eps_i]$); farther than $1-c$ (at most $h_i''=o(n_i^{d/2})$, terms at most $2\arcsin\sqrt{\eps_i}$). As $f_i\ge0$ on $[0,1-\eps_i]$, $\pi\le K_if_i(\eta)+h_i'f_i(1-c)+h_i''\cdot2\arcsin\sqrt{\eps_i}$. By the mean value theorem,
 $f_i(1-c)\le2\eps_i/\sqrt{1-(1-c/2)^2}$, so the middle term is $o(n_i^d)\cdot O(n_i^{-d})\to0$, and the last term tends
 to $0$ as in~(b). So, as in~(b) with $\eta$ in place of $\delta$, $C_*\ge\frac\pi2\sqrt{1-\eta^2}\,d!$; let
@@ -909,10 +914,10 @@ side), and $u_j,m_j,\tau_j$ depend only on $j\bmod6$; $\alpha_j>0$, $\alpha_{j+3
 $\alpha_j+\alpha_{j+1}+\alpha_{j+2}=\pi$ for all $j$ (so $\sum\alpha_i=\pi$).
 
 \emph{Vertex constraints.} For all $j$, (V)~$|\tau_{j+1}-\tau_j|\le\alpha_j$. Indeed, $L_j$ and $L_{j+1}$ meet at a
-vertex $V$ with $|V|\le1$. The function $h(\theta)=\arccos\ip V{e(\theta)}$ is continuous and $1$-Lipschitz, as
+vertex $V$ with $|V|\le1$. The function $h(\theta)=\arccos\ip V{e(\theta)}$ is continuous and $1$-Lipschitz (by the mean value theorem on each interval between consecutive exceptional points below, and continuity), as
 $|h'(\theta)|=|\ip V{e(\theta+\frac\pi2)}|/\sqrt{1-\ip V{e(\theta)}^2}\le1$ wherever $|\ip V{e(\theta)}|<1$ (for all but
 at most two $\theta$ mod $2\pi$), because $\ip V{e(\theta)}^2+\ip V{e(\theta+\frac\pi2)}^2=|V|^2\le1$. As
-$\ip V{u_j}=m_j=\cos(\pi/2+\tau_j)$, $h(\psi_j)=\pi/2+\tau_j$, and likewise $h(\psi_{j+1})=\pi/2+\tau_{j+1}$, as
+$\ip V{u_j}=m_j=\cos(\pi/2+\tau_j)$, $h(\psi_j)=\pi/2+\tau_j$ (as $\pi/2+\tau_j\in(0,\pi)$), and likewise $h(\psi_{j+1})=\pi/2+\tau_{j+1}$, as
 $V\in L_{j+1}$. Hence $|\tau_{j+1}-\tau_j|\le\psi_{j+1}-\psi_j=\alpha_j$.
 
 \emph{Caps.} For $X=e(\theta)$ we have $\ip X{u_j}-m_j=\cos(\theta-\psi_j)+\sin\tau_j$. Let
@@ -948,7 +953,7 @@ interval is at least the smaller of its endpoint values.
 $R(\frac\pi6)=\frac\pi2$: as $\sin\frac\pi{10}=\frac{\sqrt5-1}4=\cos\frac{2\pi}5$ and $\cos\frac\pi5=\frac{1+\sqrt5}4$,
 $R(-\frac\pi{10})=\frac\pi5$ and $R(\frac\pi{10})=\arccos\frac{3-\sqrt5}4\ge\frac{2\pi}5$, since
 $\frac{3-\sqrt5}4\le\frac{\sqrt5-1}4$; the other values are immediate.
-(R2) $R$ is increasing on $[-\frac\pi6,\frac\pi2]$, as $\frac12-\sin t$ decreases there and $\arccos$ decreases.
+(R2) $R$ is strictly increasing on $[-\frac\pi6,\frac\pi2]$, as $\frac12-\sin t$ decreases there and $\arccos$ decreases.
 (R3) $R$ is concave on $[-\frac\pi6,\frac\pi2]$: it is continuous there, and for $-\frac\pi6<t<\frac\pi2$, with
 $w=\frac12-\sin t\in(-1,1)$,
 \[
@@ -977,7 +982,8 @@ $1,2,3$) passes; their conditions (A), (B), (C) read
 \]
 The \emph{reflection} $(a,b,c;\alpha_1,\alpha_2,\alpha_3)\mapsto(a,-c,-b;\alpha_3,\alpha_2,\alpha_1)$ preserves the
 normalisation and (V$'$), exchanges $\mathcal T_2$ and $\mathcal T_6$ and fixes $\mathcal T_1$, exchanging the conditions
-(A) and (B) throughout (see the display). If $|b|\le\frac\pi6<|c|$, the reflected data have $|b'|=|c|>\frac\pi6$. So it
+(A) and (B) throughout (see the display); the case analysis below uses only the normalisation, (V$'$), $\alpha_i>0$ and
+$\sum\alpha_i=\pi$. If $|b|\le\frac\pi6<|c|$, the reflected data have $|b'|=|c|>\frac\pi6$. So it
 suffices to treat the cases $b>\frac\pi6$, $b<-\frac\pi6$ and $|b|,|c|\le\frac\pi6$.
 
 \emph{Case $b>\frac\pi6$.} Then $a\ge b>\frac\pi6$, so $R(a),R(b)>\frac\pi2$ and $R(a)+R(b)>\pi$ exceeds every
@@ -1387,7 +1393,7 @@ contradiction. So the $a_k$ are pairwise coprime, and $\gcd(M,N_0)=1$.
 \emph{The homomorphisms $\chi_J$.} By the Chinese remainder theorem, $\Z_M\cong\prod_k\Z_{a_k}$; let $g_j\in\Z_M$ satisfy
 $g_j\equiv(u_j)_k\pmod{a_k}$ for every $k$, and for $J\in\mathcal J$ let $\chi_J:\Z^d\to\Z_M$, $\chi_J(z)=\sum_sz_sg_{j_s}$,
 whose $k$-th component is $(V_Jz)_k\bmod a_k$. As $\det V_J$ is invertible mod $M$, for any $y\in\Z^d$ the vector
-$z\equiv(\det V_J)^{-1}\adj(V_J)\,y\pmod M$ has $V_Jz\equiv y\pmod M$; so $\chi_J$ is onto.
+$z\equiv(\det V_J)^{-1}\adj(V_J)\,y\pmod M$, with $(\det V_J)^{-1}$ an inverse mod $M$, has $V_Jz\equiv y\pmod M$; so $\chi_J$ is onto.
 
 \emph{A sublattice of the kernel.} With $\Delta=\operatorname{diag}(0,\dots,d-1)$ and $a=(a_1,\dots,a_d)$ we have
 $\operatorname{diag}(a)=\nu I+W_0\Delta$, and $\Theta_J=V_J^{-1}\operatorname{diag}(a)V_J=\nu I+W_0V_J^{-1}\Delta V_J$ is
@@ -1397,7 +1403,7 @@ is $\equiv0\pmod{a_k}$, so $\Theta_J\Z^d\subseteq\ker\chi_J$.
 \emph{A box meets every coset.} Let $\varsigma_{J,k}$ be the sum of the negative entries of row $k$ of $\Theta_J$ and
 $T_{J,k}$ its $\ell^1$-norm. As $\det\Theta_J=M\ne0$, a coset $z_0+\Theta_J\Z^d$ contains
 $z=z_0-\Theta_J\lfloor\Theta_J^{-1}z_0\rfloor=\Theta_Jv$ with $v=\Theta_J^{-1}z_0-\lfloor\Theta_J^{-1}z_0\rfloor\in[0,1)^d$,
-and each $z_k=\sum_s(\Theta_J)_{ks}v_s$ is an integer in $[\varsigma_{J,k},\varsigma_{J,k}+T_{J,k}]$. So, with
+and each $z_k=\sum_s(\Theta_J)_{ks}v_s$ is an integer (as $z\in z_0+\Theta_J\Z^d\subseteq\Z^d$) in $[\varsigma_{J,k},\varsigma_{J,k}+T_{J,k}]$. So, with
 $b_J=(\varsigma_{J,1},\dots,\varsigma_{J,d})$, $T=1+\max_{J,k}T_{J,k}$ and $B_T=\{0,\dots,T-1\}^d$, the box
 $b_J+B_T$ meets every coset of $\Theta_J\Z^d$, hence of $\ker\chi_J$. So $\chi_J(b_J+B_T)=\Z_M$ and, translating,
 $\chi_J(B_T)=\Z_M$; that is, with $X_j=\{i\,g_j:0\le i<T\}\subset\Z_M$, $X_{j_1}+\dots+X_{j_d}=\Z_M$ for every
@@ -1431,7 +1437,7 @@ $\mu=\binom{n_0}d/N$ of the lemma, and for $T\ne T'$, conditioning on $(x_j)_{j\
 gives $\Pr(A_T\cap A_{T'})=1/N^2$. Join $T\ne T'$ by an edge if $T\cap T'\ne\emptyset$. If two disjoint families of
 $d$-sets have no edge between them, the unions of their members are disjoint, so the two families of events are
 independent: this is a dependency graph. We have $n_0\ge2d$ (so that $d/(n_0-d+1)\le1$ below and Bernoulli's
-inequality applies), since $\mu\ge\log2$ and hence $n_0-d+1\ge4\log2\cdot d^2\ge d+1$. Each $T$ meets
+inequality applies), since $\mu\ge(1+2\delta)\log(2N)\ge\log2$ (as $N\ge1$) and hence $n_0-d+1\ge\mu d^2/\delta\ge4\log2\cdot d^2\ge d+1$. Each $T$ meets
 $\binom{n_0}d-\binom{n_0-d}d-1\le\binom{n_0}d d^2/(n_0-d+1)$ other $d$-sets, since
 $\binom{n_0-d}d/\binom{n_0}d=\prod_{i<d}\frac{n_0-d-i}{n_0-i}\ge\bigl(1-\frac d{n_0-d+1}\bigr)^d\ge1-\frac{d^2}{n_0-d+1}$.
 Hence $\bar\delta\le\mu d^2/(n_0-d+1)\le\delta$ and
@@ -1439,7 +1445,7 @@ $\bar\Delta\le\frac12\binom{n_0}d\cdot\binom{n_0}d\frac{d^2}{n_0-d+1}\cdot\frac1
 inequality gives
 $\Pr(\text{no }A_T)\le\exp(-\mu+\bar\Delta e^{2\bar\delta})\le\exp(-\mu(1-\frac\delta2e^{2\delta}))\le\exp(-\log(2N))=\frac1{2N}$,
 since $e^{2\delta}\le e^{1/2}<1.65$ gives
-$(1+2\delta)(1-\frac\delta2e^{2\delta})\ge(1+2\delta)(1-0.825\delta)=1+1.175\delta-1.65\delta^2\ge1$. By the union
+$(1+2\delta)(1-\frac\delta2e^{2\delta})\ge(1+2\delta)(1-0.825\delta)=1+1.175\delta-1.65\delta^2\ge1$ (in particular $1-\frac\delta2e^{2\delta}>0$). By the union
 bound over $b$, some residue is not a sum of $x_i$ over $d$ distinct indices with probability at most $\frac12$, while
 $\Pr(x_i=x_j\text{ for some }i<j)\le\binom{n_0}2/N<\frac12$. So some outcome has distinct $x_i$ whose sums of $d$
 distinct elements cover $\Z_N$.
