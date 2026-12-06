@@ -1,6 +1,6 @@
 # Asymptotic lower bounds in the plane: Bang in the limit, and where it is weak
 
-Status (2026-12-06): F1-F5 PROVED (refereed: accept with fixes, applied); F5', F6, F7, F8 PROVED (refereed 2026-12-06: F7 correct; F5', F6, F8 correct with fixes, applied). Numerics FLOATING POINT (exploration only).
+Status (2026-12-06): F1-F5 PROVED (refereed: accept with fixes, applied); F5', F6, F7, F8, F9, F10, F11 PROVED (refereed 2026-12-06: F7 correct; F5', F6, F8, F9, F10, F11 correct with fixes, applied). Numerics FLOATING POINT (exploration only).
 Archive results are not used. Related: the long version's Theorem A (test measures) is not assumed here; F5 is a
 test-measure argument of the same kind, done from scratch in the limit.
 
@@ -142,7 +142,7 @@ W(0,S) >= (1/pi) integral_0^pi |L_psi cap S| dpsi = (1/pi) integral_S dA/|y| >= 
 hence measurable), so the test term is <= pi/2; the boundary annulus {1 - W <= |y| <= 1} (area 2 pi W - pi W^2,
 W(0,S) = 2W) shows it equals pi/2 (also F5' at t = 0).
 So the method can give at most the conjectured constant; Conjecture conj:asymp for d = 2 would follow from
-B(nu) >= pi/2 for every nu. We do not know whether kappa_* = pi/2.
+B(nu) >= pi/2 for every nu. In fact kappa_* < pi/2 (F10(b)), so this route alone cannot prove the conjecture.
 
 ## One principle (unrefereed remarks)
 
@@ -294,15 +294,180 @@ floating point, min_t M(7/10) is about 0.086, at t about 0.53). So M >= 0 on [7/
 bound in (b) is >= pi/2. QED
 
 
+## F10. Stability of F9, and its failure at delta_0: kappa_* < pi/2 (PROVED; refereed 2026-12-06: correct with fixes, applied)
+
+Uses F3(b), F8, F9. Notation of F8 (B(nu), kappa_*); here B also denotes the disc.
+
+Proposition F10. Let Lambda be the set of probability measures on B supported on a line, and d the Levy-Prokhorov metric.
+(a) (Stability of F9 away from delta_0.) B(nu_0) > pi/2 for every nu_0 in Lambda other than delta_0. Hence for every
+    eta > 0 there is eps > 0 such that B(nu) > pi/2 whenever d(nu, nu_0) < eps for some nu_0 in Lambda with
+    d(nu_0, delta_0) >= eta.
+(b) (Failure at delta_0.) Let sigma_eps be the uniform probability measure on the circle |x| = eps. For 0 < f < 1 and
+    0 < eps < 1 - f^2, the measure nu = (1 - f) delta_0 + f sigma_eps has B(nu) < pi/2. In particular kappa_* < pi/2,
+    and there are nu with B(nu) < pi/2 arbitrarily close to delta_0 (d(nu, delta_0) <= eps).
+
+Proof of (a). Let nu_0 in Lambda, nu_0 != delta_0, on a line l; use the notation of F9 (atoms c_j, masses f_j, largest
+mass f at c_0, t = |c_0|, g = sum_{j != 0} f_j^2, F = sum f_j^2). B(nu_0) >= sup_S area(S)/(2 D_S(nu_0)), and F9
+bounds this supremum below by the bound of F9(a) or (b), as follows.
+ - No atoms: F = 0, and the proof of F9(a) gives a closed S' with area(S') > 0 and D_{S'}(nu_0) = 0, so B = +infinity.
+ - f <= 7/10: F9(a) and the first step of F9(c) give B >= 50/29 > pi/2.
+ - f > 7/10, g > 0: in the proof of F9(c), the bound of F9(b) minus pi/2 is >= M(f)/(f^2 + mu g) with mu > 0, and
+   M(f) > 0 for 7/10 <= f < 1 (M is concave in f, M(7/10) > 0, M(1) >= 0); here f < 1 since g > 0.
+ - f > 7/10, g = 0: F9(b) with mu -> infinity gives B >= A/f^2 with A = pi/2 + (2 - pi/2) t^2 >= pi/2; this is > pi/2
+   unless f = 1 and t = 0, i.e. nu_0 = delta_0.
+Now fix eta > 0 and let C = {nu_0 in Lambda : d(nu_0, delta_0) >= eta} (if C is empty there is nothing to prove). Lambda is closed (proof of F3(b)), so C is a
+closed subset of the compact space of probability measures on B, hence compact. B is lower semicontinuous (F8), so it
+attains its minimum m on C, and m > pi/2 by the above (m = +infinity allowed). Pick a with pi/2 < a < m. The set
+U = {nu : B(nu) > a} is open (lsc) and contains the compact set C, so it contains {nu : d(nu, C) < eps} for some
+eps > 0. QED
+
+Proof of (b). Bang term. sigma_eps has no atoms, so (nu x nu)(diagonal) = (1 - f)^2. nu x nu is invariant under
+(x, y) -> (Rx, Ry) for every rotation R, and |<u(Rx,Ry), Rv>| = |<u(x,y), v>|, so G_nu(Rv) = G_nu(v): G_nu is constant.
+Averaging over v in the unit circle, (1/2pi) integral |<u, v>| dv = 2/pi for each unit u, so
+  G_nu = (1 - f)^2 + (1 - (1 - f)^2)(2/pi) > 2/pi   (as f < 1 and 2/pi < 1),
+and the Bang term 1/max_v G_nu(v) is < pi/2.
+Test term. For psi in [0, 2pi) and s >= 0 let L(psi, s) = {x : <x, e(psi)> = s}, e(psi) = (cos psi, sin psi), and for a
+closed S in B let X(psi, s) = |L(psi, s) cap S|.
+Claim: for 0 <= s < 1, integral_0^{2pi} X(psi, s) dpsi = 2 integral_{S cap {|y| > s}} dA(y) / sqrt(|y|^2 - s^2).
+Indeed y(psi, tau) = s e(psi) + tau e(psi)^perp has Jacobian |det(s e^perp - tau e, e^perp)| = |tau|; every y with
+|y| > s has exactly two preimages in [0, 2pi) x R, both with |tau| = sqrt(|y|^2 - s^2) (the two lines through y at
+distance s from 0 if s > 0; psi and psi + pi if s = 0); points with |y| < s have none, and |y| = s is a null set.
+Tonelli (1_S is Borel) and integral_R 1_S(y(psi, tau)) dtau = X(psi, s) give the claim.
+Write D_S(nu) = (1-f)^2 W(0,S) + 2f(1-f) integral |l(0,x) cap S| dsigma(x) + f^2 integral |l(x,y) cap S| d(sigma x sigma)
+(sigma x sigma gives the diagonal measure 0). Then:
+ - W(0,S) = sup_psi X(psi, 0) >= (1/2pi) integral_0^{2pi} X(psi, 0) dpsi = (1/pi) integral_S dA/|y|.
+ - For x = eps e(theta), l(0,x) = L(theta + pi/2, 0); theta is uniform, so the middle integral is (1/pi) integral_S dA/|y|.
+ - For x = eps e(theta_1), y = eps e(theta_2), theta_1 != theta_2, write theta_1 = theta_2 + delta; then l(x,y) = L(psi, s)
+   with s = s(delta) = eps |cos(delta/2)|. Under sigma x sigma, (theta_2, delta) is uniform on the torus; rotating both
+   points by theta fixes delta and shifts psi by theta, so psi = theta_2 + c(delta) mod 2pi is uniform given delta.
+   So the last integral is
+   (1/2pi) integral_0^{2pi} (1/pi) integral_{S cap {|y| > s(delta)}} dA/sqrt(|y|^2 - s(delta)^2) ddelta.
+Hence D_S(nu) >= (1/pi) integral_S Kfun(|y|) dA with
+  Kfun(r) = (1 - f^2)/r + f^2 (1/2pi) integral_0^{2pi} 1_{r > s(delta)} (r^2 - s(delta)^2)^{-1/2} ddelta,
+using (1-f)^2 + 2f(1-f) = 1 - f^2. For eps <= r <= 1, s(delta) <= eps <= r, so (r^2 - s^2)^{-1/2} >= (1 - s^2)^{-1/2}
+and Kfun(r) >= 1 - f^2 + f^2 E_eps, E_eps = (1/2pi) integral_0^{2pi} (1 - eps^2 cos^2(delta/2))^{-1/2} ddelta > 1
+(the integrand is >= 1 with equality only at delta = pi). For 0 < r < eps, Kfun(r) >= (1 - f^2)/r > (1 - f^2)/eps > 1.
+So Kfun >= k_0 := min(1 + f^2 (E_eps - 1), (1 - f^2)/eps) > 1 on (0, 1], and area(S) <= (pi/k_0) D_S(nu) for every
+closed S in B. For area(S) > 0 this gives D_S > 0 and area(S)/(2 D_S(nu)) <= (pi/2)/k_0 < pi/2.
+Both terms of B(nu) are therefore < pi/2 (the supremum over S is <= (pi/2)/k_0), so B(nu) < pi/2 and
+kappa_* = min B <= B(nu) < pi/2. Finally d(nu, delta_0) <= eps: the coupling X = 0, Y ~ nu has |X - Y| <= eps a.s. QED
+More generally, for every f in [0,1] and eps in (0,1] the proof gives sup_S area(S)/(2 D_S(nu)) <= (pi/2)/inf_{(0,1]} Kfun
+(at eps = 1, s(delta) = 1 only on a null set); the hypothesis eps < 1 - f^2 only makes inf Kfun > 1 evident. For an
+annulus W(0,S) equals its average, so thin annuli at the minimising radius show this bound is sharp on the family.
+
+Numerics (FLOATING POINT, `mixture_upper.py`; a minimum over r of Kfun on a grid, so the test bound is approximate):
+using the general bound above (not the hypothesis of (b)), the best upper bound for B on this family is about 1.34:
+1.3395 at f = 0.45, eps = 0.975 to 0.99 (Bang term 1/G = 1.3395, test bound 1.33 at eps = 0.99; min Kfun = 1.18 > 1);
+at eps = 1 it is 1.341. Near delta_0 the drop is small (eps = 0.1: 1.567). So kappa_* is at most
+about 1.34 (floating point; other families may give less): the F8 method cannot prove the conjecture pi/2, though it
+may still beat Paper I's target 181/180.
+
+## F11. Joint bound: one line measure for Bang, test regions and local Bang (PROVED; refereed 2026-12-06: correct with fixes, applied)
+
+Uses F6 (usc of X_S) and the sign argument of Paper I's lem:bang.
+
+Lines. Let Lspace be the set of lines meeting B, L = {x : <x,u> = c} with |u| = 1, |c| <= 1, i.e. the quotient of
+S^1 x [-1,1] by (u,c) ~ (-u,-c): a compact metric space. The functions L -> |<u_L, v>| (v fixed) and
+L -> dist(z, L) = |<z,u> - c| (z fixed) are well defined and continuous. For a closed S in B, X_S(L) = |L cap S|; we also use lines with |c| <= 2, setting X_S = 0 on lines missing B (X_S stays
+upper semicontinuous: lines with |c| > 1 form an open set where X_S = 0, and limits at tangent lines are 0).
+For P_n (n distinct points in B), K = C(n,2), the line measure is lambda_n = (1/K) sum_{pairs {p,q}} delta_{l(p,q)}, a
+probability measure on Lspace. Lines spanned by several pairs (collinear triples) are counted with multiplicity;
+Lemma A and the covering sums allow repeated lines.
+
+Lemma A (local Bang). If the closed eps-planks around lines L_1..L_k (unit normals u_i) cover a closed disc
+D = D(z,R) in R^2, R > 0, then eps * max_{|v|=1} sum_{i in I} |<u_i, v>| >= R, where I = {i : dist(z, L_i) <= R + eps}.
+Proof. A plank with i not in I misses D, so the planks with i in I cover D; in particular I is nonempty. Write
+L_i = {<x,u_i> = m_i} and m_i' = m_i - <z,u_i>. For eps' > eps choose signs xi_i (i in I) maximising
+|y_xi|^2 - 2 eps' sum xi_i m_i', y_xi = eps' sum_{i in I} xi_i u_i. Flipping xi_l changes this by
+-4 eps' [xi_l(<y_xi,u_l> - m_l') - eps'] <= 0, so |<z + y_xi, u_l> - m_l| = |<y_xi,u_l> - m_l'| >= eps' > eps for every
+l in I. So z + y_xi is in no plank with index in I, hence not in D: |y_xi| > R. With w = y_xi/|y_xi|,
+R < <y_xi, w> <= eps' sum_I |<u_i, w>|. Let eps' -> eps. QED
+(For D = B, z = 0, R = 1 this is Paper I's lem:bang, whose proof is the same.)
+
+Proposition F11. Suppose lambda_n -> lambda weakly along a subsequence. Then, along that subsequence,
+liminf K rho(P_n) >= B(lambda), where
+B(lambda) is the largest of
+ (i)   1 / max_v integral |<u_L, v>| dlambda(L)                                   (Bang),
+ (ii)  sup_S area(S) / (2 integral X_S dlambda), S closed in B, area(S) > 0          (test regions),
+ (iii) sup over closed discs D(z,R) in B, R > 0, of R / max_v integral_{dist(z,L) <= R} |<u_L, v>| dlambda(L)
+                                                                                 (local Bang),
+each ratio read as +infinity when its denominator is 0. (The denominator in (i) is never 0: the max over v is at
+least the average over v, 2/pi.)
+If moreover nu_n -> nu (empirical point measures), with atoms c_j of masses f_j, then
+  lambda = T_#((nu x nu) restricted to {x != y}) + sum_j f_j^2 lambda_j,
+where T(x,y) = l(x,y) and each lambda_j is a probability measure on lines through c_j.
+
+Proof. Let l be the liminf along the given subsequence; we may assume l < infinity and pass to a further subsequence
+realising it, so K rho is bounded and, as K -> infinity, rho -> 0. A derived inequality area(S) <= 2 l * 0 or
+R <= l * 0 below is impossible, which is why a zero denominator gives +infinity.
+(i) The planks cover B, so by Lemma A with D = B: K rho max_v integral |<u_L,v>| dlambda_n >= 1. The integrand is
+continuous on Lspace and 1-Lipschitz in v, so max_v integral ... dlambda_n -> max_v integral ... dlambda (finite net in
+v). Hence liminf K rho >= (i).
+(ii) For a line L and its parallel translates L_s at signed distance s, area(plank_rho(L) cap S) =
+integral_{-rho}^{rho} X_S(L_s) ds <= 2 rho Psi_r0(L) for rho <= r0, Psi_r0(L) = sup_{|s| <= r0} X_S(L_s). X_S is upper
+semicontinuous on Lspace (F6), so Psi_r0 is usc (sup over a compact parameter of a jointly usc function), bounded by 2,
+and Psi_r0 decreases to X_S as r0 -> 0 (take maximising s_m -> 0 and use usc). Here L_s may miss B (then X_S = 0);
+the signed translate is not defined on the quotient, but Psi_r0 is, since the range |s| <= r0 is symmetric. The planks cover S, so
+area(S) <= 2 rho K integral Psi_r0 dlambda_n; limsup_n integral Psi_r0 dlambda_n <= integral Psi_r0 dlambda
+(portmanteau, usc bounded); let r0 -> 0 (monotone convergence). So area(S) <= 2 (liminf K rho) integral X_S dlambda.
+(iii) By Lemma A with D = D(z,R) (contained in B, so covered): K rho max_v h_n(v) >= R with
+h_n(v) = integral_{dist(z,L) <= R + rho} |<u_L,v>| dlambda_n <= integral g_{r0,v} dlambda_n for rho <= r0, where
+g_{r0,v}(L) = 1_{dist(z,L) <= R + r0} |<u_L,v>| is usc (closed indicator times continuous, nonnegative) and bounded.
+Portmanteau gives limsup_n integral g_{r0,v} dlambda_n <= integral g_{r0,v} dlambda =: H_r0(v) for each v. The maps
+v -> integral g_{r0,v} dlambda_n and H_r0 are 1-Lipschitz, so (finite net) limsup_n max_v h_n <= max_v H_r0. As r0
+decreases to 0, H_r0 decreases pointwise to H(v) = integral_{dist(z,L) <= R} |<u_L,v>| dlambda (dominated convergence);
+the H_r0 are 1-Lipschitz on the compact circle, so the convergence is uniform (Dini) and max H_r0 -> max H. Hence
+R <= (liminf K rho) max_v H(v).
+Structure. Let Z = {(x, y, L) in B x B x Lspace : x in L, y in L}, a closed set. Put
+Gamma_n = (1/(n(n-1))) sum over ordered pairs (p, q), p != q, of delta_{(p, q, l(p,q))}, a probability measure on Z.
+Its Lspace-marginal is lambda_n (each unordered pair occurs twice), and its B x B-marginal is
+(n/(n-1)) (nu_n x nu_n - (1/n^2) sum_p delta_{(p,p)}), which converges weakly to nu x nu (the subtracted part has mass
+1/n). Pass to a further subsequence with Gamma_n -> Gamma; Gamma is a probability measure carried by Z (closed), with
+marginals nu x nu and lambda (projections are continuous).
+Off the diagonal: for x != y the fibre {L : (x, y, L) in Z} is the single line T(x, y), and T is continuous on the open
+set {x != y}. So Gamma restricted to {x != y} x Lspace is carried by the graph of T and has first marginal
+(nu x nu) restricted to {x != y}; a measure carried by the graph of a Borel map with first marginal m equals (id, T)_# m.
+On the diagonal: (nu x nu)(diagonal) = sum_j f_j^2, carried by the points (c_j, c_j). Put
+lambda_j = Gamma({(c_j, c_j)} x .)/f_j^2, a probability measure, carried by {L : c_j in L} because Gamma(Z^c) = 0.
+Projecting Gamma = Gamma|{x != y} + sum_j Gamma|{(c_j,c_j)} x Lspace to Lspace gives
+lambda = T_#((nu x nu)|{x != y}) + sum_j f_j^2 lambda_j. QED
+
+Remark (comparison with F8). Call lambda admissible for nu if it has the form T_#((nu x nu)|{x != y}) +
+sum_j f_j^2 lambda_j with lambda_j probability measures on lines through c_j. For every admissible lambda, B(lambda) >= B(nu) of F8: the Bang integrand satisfies
+integral |<u_L,v>| dlambda_j <= 1 = phi_v(c_j, c_j), and integral X_S dlambda_j <= W(c_j, S); the local Bang term (iii)
+is new. So the joint bound kappa_joint := inf over nu and admissible lambda of B(lambda) satisfies
+kappa >= kappa_joint >= kappa_* (kappa = liminf_n K min rho over n-point sets: take near-minimisers, a subsequence
+realising the liminf, and a further one along which nu_n and lambda_n converge; the limit is admissible).
+
+On the F10 family (FLOATING POINT, `joint_bound.py`; grids eps in {0.1, 0.3, ..., 0.99, 1}, f in [0.02, 0.98] step
+0.04, cluster direction law with density >= p/pi and the rest on one direction (the adversary's best), p step 0.025,
+local Bang on small discs at radius r in [0.5, 1], v on a 46-point grid): min over (f, p) of
+max((i), rotation-invariant (ii), small-disc (iii)) is pi/2 for every eps, attained at p = 1 (uniform cluster
+directions, where (i) = pi/2); for p < 1 the small-disc term near the boundary exceeds pi/2. So on this family the joint
+bound reaches the conjectured constant, where F8 gives only about 1.34 (F10).
+Heuristic (unrefereed): for small discs at boundary points e, take v = the tangent t_e in (iii). A line crossing the
+circle at angle phi is met by the discs along an arc of length about 2R/sin(phi) at each end and contributes
+|<u_L, t_e>| = sin(phi), so the average over e of sum_{L meets D(e,R)} |<u_L, t_e>| is about (2R/pi) times the total
+mass, independent of the crossing angles. This is the source of pi/2; the obstruction to a general argument is the
+max over v (lines crossing nearly tangentially have |<u_L, radial>| near 1), which thin ellipses along the boundary
+instead of discs might control.
+
 ## Where this leaves the asymptotic problem
 
 Proved: in the limit, Bang alone gives pi/2 when the spanned directions are equidistributed (op:stability) and is
 weak only near line measures (F3); on lines, atomless limits are impossible (F4), and every measure on a line gives
->= pi/2 (F9; it contains F7). Remaining:
-- measures near but not on a line, and spread measures whose directions are not equidistributed (e.g. uniform on a
-  square: Bang gives 1.568, just below pi/2 = 1.571, in floating point): an explicit lower bound for kappa_* needs a
-  quantitative combination of the Bang term and test regions.
-An explicit kappa_* >= c with c > 181/180 would improve Paper I's asymptotic bound; F5' and F7 suggest c well above 1.
+>= pi/2 (F9; it contains F7), strictly except delta_0, and so does a neighbourhood of the line measures away from
+delta_0 (F10(a)). But kappa_* < pi/2 (F10(b); about 1.34 or less, floating point): the two kinds of bound taken
+separately (F8) cannot prove the conjecture. Remaining:
+- real configurations shaped like the F10 measures (FLOATING POINT, `mixture_configs.py`): a small cluster (polygon or
+  segment) at the centre plus points on |x| = eps gives K rho >= 5.38 (n = 30) and 6.72 (n = 20) over a scan of shapes;
+  a crude local search (single-point random moves) from the best n = 20 shape reaches 6.21, from a random start 7.31.
+  No sign of K rho < pi/2: the cluster-to-circle lines come in only k directions and nearly coincide, a loss the limit
+  bound does not see. (Paper I's constructions, centre clusters with spread directions, give about 9 pi/14 = 2.02.)
+- combined bounds: F11 puts Bang, test regions and local Bang on one limiting line measure; on the F10 family it reaches
+  pi/2 (floating point). Open: whether kappa_joint >= pi/2 in general (that would be the conjecture's limit form for
+  this method), and a rigorous (exact-arithmetic) version on the F10 family;
+- an explicit kappa_* >= c with c > 181/180 would still improve Paper I's asymptotic bound.
 
 ## Exploration (FLOATING POINT, `fourier_check.py`, n = 144)
 
@@ -323,3 +488,6 @@ modes, as F1-F3 predict.
 - `layer_bound.py`: E(t) + t of F5' and a finite-layer check (floating point). `python3 -I -B layer_bound.py`
 - `line_atoms_lp.py`: limit covering LP for atoms on a line (floating point). `python3 -I -B line_atoms_lp.py`
 - `taper_weight.py`: F9 candidate bound, distance and angle tapers (floating point). `python3 -I -B taper_weight.py`
+- `mixture_upper.py`: upper bound for B(nu) on the F10 family (floating point). `python3 -I -B mixture_upper.py`
+- `mixture_configs.py`: K rho of finite cluster-plus-circle configurations, crude local search (floating point).
+- `joint_bound.py`: the F11 joint bound on the F10 family (floating point). `python3 -I -B joint_bound.py`
