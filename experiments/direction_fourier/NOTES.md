@@ -156,14 +156,149 @@ The middle ground where neither kind is near pi/2 is open (see below).
 F5' is in Paper I as prop:cluster (finite-n form, all but o(n) points within delta_i -> 0 of c; the usc step of F6 is
 done directly for the layer).
 
+## Line measures with a dominant atom (exploration, 2026-12-06; FLOATING POINT; now superseded by F9)
+
+Setting: nu on a line l (here a diameter), atoms c_j with masses f_j, max f_j = f > 1/2 (the case F7 misses).
+Off-diagonal pairs span l, so away from l the circle is covered by lines through the atoms, sum_j f_j^2 K of them
+through c_j. Limit model (`line_atoms_lp.py`): liminf K rho >= 1/(2 t*), with t* = max over angular densities mu_j
+(int mu_j = f_j^2) of min over circle points theta of sum_j mu_j(psi_j(theta)) / r_j(theta); the rigorous form is the
+dual (circle weights w, as in F5'/F6): K rho >= int w / (2 sum_j f_j^2 M_j(w)), M_j(w) = sup over chords through c_j
+of the sum over its ends of w / sin(crossing angle).
+Numerics (LP on a 360 x 180 grid; it reads about 1% low, e.g. 1.553 for a single central atom, exact pi/2):
+- two atoms, f in {0.55,...,0.9}, positions on a grid: minimum 1.89 (f = 0.9, atoms at 0 and 0.2);
+- 60 random configurations of 2-4 atoms with f > 1/2: minimum 1.91; f = 0.99 at the centre: 1.585.
+So the limit model stays above pi/2, approaching it only for a single central atom (F5', t = 0).
+Structure: a line through a point of l has one end on each side of l, so the covering splits into two coupled
+problems on the two arcs. Obstacle to a proof: the far-end weight of F5' for the dominant atom c_0 gives other atoms
+c_j near the boundary a large cost M_j (about 4.5 for c_j = -0.9, t = 0.3, growing as the strip around l narrows,
+because chords from c_j near the endpoint of l cross the circle at small angles). The universal weight
+w(theta) = min(|theta - q_1|, |theta - q_2|)/2 (q_i the endpoints of l; it satisfies w <= sin(phi_c) for every c on l)
+gives only 0.586 / sum f_j^2. A proof needs weights adapted to all atoms at once (e.g. F5' weight cut off near the
+endpoints of l, plus a separate weight for atoms near the boundary).
+
+## F9. Measures on a line satisfy the conjecture (PROVED; refereed 2026-12-06: correct with fixes, applied)
+
+Uses F6 (and F5' for a tangent line). The final one-variable inequality is checked in exact arithmetic:
+`certificates/line_measures/check_endpoint.py` (log `check_endpoint.log.txt`, N = 200, CERTIFIED).
+How it was found: the limit covering LP (`line_atoms_lp.py`), the dual circle weights tapered towards l
+(`taper_weight.py`), and the transport view (a weight good for every point of l at once is a pair of Kantorovich
+potentials between the two arcs; for a diameter the optimum is dist(., l), which is the S' of Lemma 1 below and gives
+(a)). The set S' turns the circle weight into a region with an exact power-of-a-point estimate.
+
+Proposition F9. Suppose nu is supported on a line l. Write its atoms as c_j with masses f_j (possibly none, possibly
+countably many; sum f_j <= 1) and F = sum_j f_j^2.
+(a) liminf_n K rho(P_n) >= 1/F (+infinity if F = 0).
+(b) If c_0 is an atom of mass f, t = |c_0|, g = sum_{j != 0} f_j^2, then for every beta in [0,1] (with beta = 0 if t = 0
+    and beta = 1 if t = 1) and mu > 0,
+      liminf_n K rho(P_n) >= [E(t) + beta t - (pi/mu)(c_f a_f^2 + c_n a_n^2)] / (f^2 + mu g),
+    a_f = (1+beta)/2, a_n = (1-beta)/2, c_f = 1/2 + ln(1+t)/4, c_n = 1/2 + ln(1/(1-t))/4 (the term c_n a_n^2 is 0 if
+    beta = 1).
+(c) Consequently liminf_n K rho(P_n) >= pi/2.
+
+Proof.
+
+If l cap B is a single point q (l tangent), then nu = delta_q, so F = f = 1, g = 0, t = 1, beta = 1: (a) claims >= 1,
+(b) claims 2 - (pi/mu)(1/2 + ln2/4) < 2 and (c) claims pi/2, all implied by F5' (single cluster, bound E(1) + 1 = 2).
+So assume h := dist(0, l) < 1. Write d(x) = dist(x, l).
+
+Lemma 1 (power of a point). For W' > 0 let S' = {x in B : 1 - |x|^2 <= W' d(x)} (closed). Let c in l cap B, let L be a
+line through c at angle a to l, e a unit vector along L, and L cap B = {c + s e : -r' <= s <= r}, r, r' >= 0,
+D = r + r'. Put sigma = W' sin a. Then
+ (i) S' cap {c + s e : 0 <= s <= r} = {c + s e : r - b <= s <= r} (up to the single point s = 0), where
+     b = [(D + sigma) - sqrt((D + sigma)^2 - 4 sigma r)]/2, and b >= sigma r/(D + sigma); likewise on the other side
+     with r' in place of r (length b'). (If D = 0, i.e. c on the circle and L tangent there, then b = b' = 0.)
+ (ii) |L cap S'| <= b + b' <= sigma <= W'. In particular W(c, S') <= W', and |l cap S'| = 0.
+Proof. 1 - |c + s e|^2 is a quadratic in s with leading coefficient -1 vanishing at s = r and s = -r', so it equals
+(r - s)(r' + s); and d(c + s e) = |s| sin a. If sigma = 0 (L = l) the set is {s : (r - s)(r' + s) <= 0} cap [-r', r],
+two points. Let sigma > 0. On [0, r], q(s) = (r - s)(r' + s) - sigma s is concave with q(0) = r r' >= 0 and
+q(r) = -sigma r <= 0, so {q > 0} is an interval (containing 0 if q(0) > 0) and {q <= 0} cap [0, r] = [s_+, r] (plus
+possibly {0}), s_+ the larger root; r - s_+ = [(D + sigma) - sqrt((r - r' - sigma)^2 + 4 r r')]/2 and
+(r - r' - sigma)^2 + 4 r r' = (D + sigma)^2 - 4 sigma r (>= (D - sigma)^2 >= 0 as r <= D). Rationalizing,
+b = 2 sigma r/((D + sigma) + sqrt(...)) >= sigma r/(D + sigma). For (ii) let X = D + sigma, u = sqrt(X^2 - 4 sigma r),
+v = sqrt(X^2 - 4 sigma r'); b + b' = X - (u + v)/2, so it suffices that u + v >= 2D. Now (u + v)^2 =
+2X^2 - 4 sigma D + 2uv = 2D^2 + 2 sigma^2 + 2uv, so we need uv >= D^2 - sigma^2; trivial if sigma >= D, otherwise
+square: (uv)^2 = X^2 (X^2 - 4 sigma D) + 16 sigma^2 r r' = X^2 (D - sigma)^2 + 16 sigma^2 r r' >= (D - sigma)^2 X^2 =
+(D^2 - sigma^2)^2. QED
+
+Polar coordinates. For c in l cap B and a direction psi let r(psi) be the distance from c to the circle along e(psi),
+D(psi) = r(psi) + r(psi + pi) (the chord), and s_psi = |sin(psi - gamma)|, gamma the direction of l; the end point
+x(psi) = c + r(psi) e(psi), with polar angle theta(psi), has d(x(psi)) = r(psi) s_psi. The chord through c in direction psi meets the circle
+at equal angles phi at both ends, sin phi = D/2, and d theta / d psi = r / sin phi = 2r/D.
+
+Lemma 2. liminf_{W' -> 0} area(S')/W' >= 2.
+Proof. Take c = c* the foot of the perpendicular from 0 to l (|c*| = h < 1). By Lemma 1(i), area(S') =
+integral_0^{2 pi} (r b - b^2/2) d psi with b >= W' s_psi r/(D + W') and b <= sigma <= W', so area(S')/W' >=
+integral r^2 s_psi/(D + W') d psi - pi W', which increases to integral_0^{2 pi} r^2 s_psi / D d psi as W' -> 0. By the
+change of variables theta = theta(psi), this is (1/2) integral_0^{2 pi} d(e(theta)) d theta = (1/2) integral_0^{2 pi}
+|sin theta - h| d theta (coordinates with l = {y = h}); as a function of h this is even (theta -> -theta) and convex,
+so it is >= its value 4/2 = 2 at h = 0. QED
+
+Proof of (a). Apply F6 to S' (area > 0 for small W' by Lemma 2). Off the diagonal, nu x nu lives on pairs of distinct
+points of l, for which phi_{S'} = |l cap S'| = 0. The diagonal has nu x nu-mass F, carried by the atoms, and
+phi_{S'}(c_j, c_j) = W(c_j, S') <= W' (Lemma 1). So D_{S'}(nu) <= F W', and liminf K rho >= area(S')/(2 F W'); let
+W' -> 0 and use Lemma 2. If F = 0, D_{S'} = 0. QED
+
+Proof of (b). Polar coordinates around c_0, psi measured from the direction of c_0 (any if t = 0); r' = r(psi + pi).
+Then r r' = 1 - t^2, D = 2 sqrt(1 - t^2 sin^2 psi), r - r' = -2t cos psi, and p := r/D = r^2/(r^2 + 1 - t^2) is
+increasing in r in [1 - t, 1 + t], so p in [(1-t)/2, (1+t)/2]; p(psi + pi) = 1 - p(psi).
+(If t = 0, then beta = 0 by assumption.) Fix eta in (0, 1/4) and
+  alpha(psi) = 1/2 + (beta/2) k((p(psi) - 1/2)/eta),  k(x) = max(-1, min(1, x)),
+alpha(psi) + alpha(psi + pi) = 1 (k odd), alpha = a_f where p >= 1/2 + eta, a_n where p <= 1/2 - eta.
+For W > 0 let a = min(W alpha, r) (a = 0 where r = 0). Then a is continuous in psi: for t < 1, D > 0 and p, alpha are
+continuous; for t = 1, a = min(W, r) where cos psi < 0 and a = 0 otherwise, continuous as r -> 0 at psi = +-pi/2.
+So L_0 = {c_0 + s e(psi) : r - a <= s <= r}, the continuous image of {(psi, lambda) : lambda in [0, 1]} under
+(psi, lambda) -> c_0 + (r - lambda a) e(psi), is closed (and in B). Let S = L_0 cap S'
+with W' = mu W. Rays from c_0 meet only at c_0, so a line through c_0 in direction psi meets L_0 in length
+a(psi) + a(psi + pi) <= W: W(c_0, S) <= W. By Lemma 1, W(c, S) <= mu W for every c in l cap B, and |l cap S| = 0.
+So, as in (a), D_S(nu) <= f^2 W + g mu W.
+Area: on the ray in direction psi, S is {r - m <= s <= r} with m = min(a, b) = min(W alpha, b) (b <= r), so
+area(S) = integral_0^{2 pi} (r m - m^2/2) d psi, and m >= W min(alpha, mu s_psi r/(D + mu W)), m <= W. Hence
+area(S)/W >= integral r min(alpha, mu s_psi r/(D + mu W)) d psi - pi W, which increases, as W -> 0, to
+2 J_eta, J_eta := (1/2) integral_0^{2 pi} r min(alpha, mu p s_psi) d psi. By F6, liminf K rho >= J_eta/(f^2 + mu g) (if J_eta <= 0 there
+is nothing to prove; otherwise area(S) > 0 for small W, as F6 requires).
+Now J_eta = (1/2) integral r alpha - (1/2) Loss, Loss = integral_0^{2 pi} r (alpha - mu p s_psi)_+ d psi.
+Main term: r alpha + r' alpha' = D/2 + (beta/2) k(.) (r - r'), and k(.)(r - r') >= |r - r'| - 2 eta D (k has the sign of
+r - r'; if |p - 1/2| < eta then |r - r'| = D |2p - 1| < 2 eta D). With integral_0^pi D/2 = 2E(t) and
+integral_0^pi |r - r'| = 4t: (1/2) integral_0^{2 pi} r alpha >= E(t) + beta t - beta pi eta.
+Loss: Loss = integral_0^pi D [p (alpha - mu p s)_+ + p' (alpha' - mu p' s)_+] d psi with s = s_psi (the same for psi and
+psi + pi), p' = 1 - p, alpha' = 1 - alpha. By symmetry of the bracket assume p >= 1/2. Then alpha <= a_f and
+p in [1/2, (1+t)/2]; if p >= 1/2 + eta then alpha' = a_n and p' in [(1-t)/2, 1/2]. So the bracket is at most
+G_f(s) + G_n(s), with G_f(s) = max_{p in [1/2,(1+t)/2]} p (a_f - mu p s)_+ and G_n(s) = max_{p in [(1-t)/2, 1/2]}
+p (a_n - mu p s)_+, except on T = {psi : |p - 1/2| < eta}, where it is at most G_f(s) + 1/4. As |p - 1/2| =
+t |cos psi|/D >= t |cos psi|/2, T has measure <= 2 pi eta/t (t > 0; for t = 0, beta = 0 and alpha = 1/2 = a_f = a_n,
+so no exception). G_f, G_n are nonincreasing in s, D <= 2, s_psi has period pi, and |sin u| >= 2|u|/pi on
+[-pi/2, pi/2], so
+  Loss <= 2 integral_{-pi/2}^{pi/2} (G_f + G_n)(|sin u|) du + pi eta/t <= 2 pi integral_0^inf (G_f + G_n) + pi eta/t.
+Lemma 3. For 0 < p1 <= p2, A >= 0, mu > 0: integral_0^inf max_{p in [p1,p2]} p (A - mu p s)_+ ds =
+(A^2/mu)(1/2 + (1/4) ln(p2/p1)).
+Proof. Substitute s = A x/mu (A > 0): (A^2/mu) integral_0^inf max_p p (1 - p x)_+ dx. For x <= 1/(2 p2) the max is
+p2 (1 - p2 x); for 1/(2 p2) <= x <= 1/(2 p1) it is 1/(4x) (at p = 1/(2x)); for x >= 1/(2 p1) it is p1 (1 - p1 x)_+.
+The three integrals are 3/8, (1/4) ln(p2/p1), 1/8. QED
+Hence (G_n = 0 if a_n = 0, also when t = 1) integral_0^inf G_f = c_f a_f^2/mu, integral_0^inf G_n = c_n a_n^2/mu, and
+J_eta >= E(t) + beta t - (pi/mu)(c_f a_f^2 + c_n a_n^2) - pi eta - pi eta/(2t) (the last term absent if
+t = 0). Let eta -> 0. QED
+
+Proof of (c). Let f be the largest atom mass (if there are no atoms, (a) gives +infinity).
+If f <= 1/2, then F <= f sum f_j <= 1/2. If 1/2 <= f <= 7/10, then F <= f^2 + (1 - f)^2 <= 29/50 (convex in f; the
+values at 1/2 and 7/10 are 1/2 and 29/50). In both cases (a) gives >= 50/29 > pi/2 (as 29 pi < 100).
+Let f > 7/10, so g <= (sum_{j != 0} f_j)^2 <= (1 - f)^2. Apply (b) with beta = t. E is concave in m = t^2 (the
+integrand sqrt(1 - m sin^2) is), with E = pi/2 at m = 0 and 1 at m = 1, so E(t) >= pi/2 - (pi/2 - 1) t^2 and the
+numerator in (b) is >= A - B/mu with A = pi/2 + (2 - pi/2) t^2, B = pi (c_f a_f^2 + c_n a_n^2), a_f = (1+t)/2,
+a_n = (1-t)/2. If g = 0 let mu -> infinity: the bound is >= A/f^2 >= pi/2. If g > 0 take mu = sqrt(2B/(pi g)):
+A - B/mu - (pi/2)(f^2 + mu g) = A - (pi/2) f^2 - sqrt(2 pi B g) >= M(f) := A - (pi/2) f^2 - sqrt(2 pi B)(1 - f).
+M is concave in f, M(1) = (2 - pi/2) t^2 >= 0, and M(7/10) > 0 for all t in [0,1] by an exact-arithmetic check
+(certificates/line_measures/check_endpoint.py: interval subdivision of [0,1] into 200 parts, monotonicity of A, of
+c_f a_f^2 and of c_n a_n^2 = phi(1 - t), phi(x) = (1/2 + ln(1/x)/4) x^2/4 increasing on (0,1]; 333/106 < pi < 355/113;
+upper bounds for ln from the atanh series with tail bound; smallest slack in the squared inequality 0.143; in
+floating point, min_t M(7/10) is about 0.086, at t about 0.53). So M >= 0 on [7/10, 1], i.e. the
+bound in (b) is >= pi/2. QED
+
+
 ## Where this leaves the asymptotic problem
 
 Proved: in the limit, Bang alone gives pi/2 when the spanned directions are equidistributed (op:stability) and is
-weak only near line measures (F3); on lines, atomless limits are impossible (F4), and clusters all of mass <= 1/2
-(F7) or a single cluster anywhere (F5') give >= pi/2. Remaining:
-- a line measure with one atom of mass > 1/2 plus other mass on the line (expected >= pi/2 by combining the layer of
-  F5' with F7; the other atoms' lines meet the layer at angles bounded below once the layer is cut near the endpoints of
-  l, but the constants are not yet worked out);
+weak only near line measures (F3); on lines, atomless limits are impossible (F4), and every measure on a line gives
+>= pi/2 (F9; it contains F7). Remaining:
 - measures near but not on a line, and spread measures whose directions are not equidistributed (e.g. uniform on a
   square: Bang gives 1.568, just below pi/2 = 1.571, in floating point): an explicit lower bound for kappa_* needs a
   quantitative combination of the Bang term and test regions.
@@ -186,3 +321,5 @@ modes, as F1-F3 predict.
 - `fourier_check.py`: direction modes and max g for sample sets (floating point). `python3 -I -B fourier_check.py`
 - `atom_bound.py`: beta(t) of the superseded F5 (floating point). `python3 -I -B atom_bound.py`
 - `layer_bound.py`: E(t) + t of F5' and a finite-layer check (floating point). `python3 -I -B layer_bound.py`
+- `line_atoms_lp.py`: limit covering LP for atoms on a line (floating point). `python3 -I -B line_atoms_lp.py`
+- `taper_weight.py`: F9 candidate bound, distance and angle tapers (floating point). `python3 -I -B taper_weight.py`
