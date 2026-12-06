@@ -43,10 +43,12 @@ def sqrt_down(q, k=64):
 _K = 100
 R2L = Fr(isqrt(2 << (2 * _K)), 1 << _K)
 R2H = R2L + Fr(1, 1 << _K)
-assert R2L * R2L <= 2 <= R2H * R2H
+if not (R2L * R2L <= 2 <= R2H * R2H):
+    raise RuntimeError('sqrt 2 bracket')
 S_LO = sqrt_down((2 - R2H) / 4)
 S_HI = sqrt_up((2 - R2L) / 4)
-assert S_LO * S_LO <= (2 - R2H) / 4 and S_HI * S_HI >= (2 - R2L) / 4 and 0 < S_LO < S_HI
+if not (S_LO * S_LO <= (2 - R2H) / 4 and S_HI * S_HI >= (2 - R2L) / 4 and 0 < S_LO < S_HI):
+    raise RuntimeError('s bracket')
 
 
 def minsq(lo, hi):
@@ -102,7 +104,8 @@ def check_ord(C):
        m_0 >= |m_1|, |m_2| >= |m_3|."""
     lo, hi = C.lo, C.hi
     a2h = hi[4]
-    assert lo[4] >= 0
+    if lo[4] < 0:                                        # a2 >= 0 is needed for monotonicity below
+        return False
     c01lo = (1 - a2h * a2h) / (1 + a2h * a2h)          # <u_0,u_1> = (1-a2^2)/(1+a2^2), decreasing for a2 >= 0
     for i, j in PAIRS_ORD:
         up = abs(dot(C.U0[i], C.U0[j])) + C.r[i] + C.r[j]
@@ -170,7 +173,8 @@ def check_win(C, perm, sg, ab):
     for i in range(4):
         if C.lo[i] < -THREE_FIFTHS or C.hi[i] > THREE_FIFTHS:
             return False
-    assert sorted(perm) == [0, 1, 2, 3] and all(z in (1, -1) for z in sg)
+    if not (sorted(perm) == [0, 1, 2, 3] and len(sg) == 4 and all(z in (1, -1) for z in sg)):
+        return False
     for n, (k, mid) in enumerate(WINDOWS):
         a, b = ab[n]
         if a < 0 or b < 0:

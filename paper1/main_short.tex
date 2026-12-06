@@ -28,7 +28,8 @@ points of $\ball^d$. Let $\lambda_d(n)$ be the infimum of their half-width. Bang
 $\binom nd\lambda_d(n)\ge1$; we prove $\binom nd\lambda_d(n)\ge1+\frac1{600}$ for all $n>d\ge2$, so Bang's bound is
 never sharp. We conjecture that, as $n\to\infty$ and for simplices ($n=d+1$), spanned hyperplanes do no better than
 equally many hyperplanes through the centre, whose optimum is given by the zone theorem. For simplices this value,
-$\sin(\pi/(2(d+1)))$, is an upper bound in every dimension, and it is exact in the plane: $\lambda_2(3)=\frac12$. By a
+$\sin(\pi/(2(d+1)))$, is an upper bound in every dimension, and it is exact in dimensions two and three:
+$\lambda_2(3)=\frac12$, and, by a computer-assisted proof in exact arithmetic, $\lambda_3(4)=\sin(\pi/8)$. By a
 theorem of Glazyrin, Karasev and Polyanskii, both conjectured bounds hold for configurations whose spanned hyperplanes
 approach the centre, so any improvement must use hyperplanes far from the centre. A moment-curve construction reduces
 the asymptotic upper bounds to restricted additive bases of cyclic groups, and random bases give
@@ -133,12 +134,14 @@ Let $d\ge2$.
   \item $\limsup_{n\to\infty}n^d\lambda_d(n)\le\pi/(2\sigma_d)$, where $\pi/(2\sigma_d)\le\frac\pi2(d+1)^{d-1}$,
     $\pi/(2\sigma_2)\le9\pi/7$, and $\pi/(2\sigma_d)\le(\pi+o(1))\,d!\,d\log d$ as $d\to\infty$.
   \item $\lambda_d(d+1)\le\sin(\pi/(2(d+1)))$.
-  \item $\lambda_2(3)=\frac12$; that is, Conjecture~\ref{conj:simplex} holds for $d=2$.
+  \item $\lambda_2(3)=\frac12$ and $\lambda_3(4)=\sin(\pi/8)$; that is, Conjecture~\ref{conj:simplex} holds for $d=2$ and
+    $d=3$.
 \end{enumerate}
 \end{thmM}
 
 Part (a) is Proposition~\ref{prop:alld}, (b) is proved at the end of Section~\ref{sec:pd}, (c) is
-Corollary~\ref{cor:simplex}, and (d) is Proposition~\ref{prop:three}. For $d\ge3$,
+Corollary~\ref{cor:simplex}, and (d) is Proposition~\ref{prop:three} and Theorem~\ref{thm:tetra}; the proof for $d=3$ is
+computer-assisted. For $d\ge3$,
 Proposition~\ref{prop:uniform} improves (a) to $\binom nd\lambda_d(n)\ge1+\frac1{300}$, and for $d\ge11$ to
 $\binom nd\lambda_d(n)\ge1+\frac1{50}$. Part (a) shows that, for spanned hyperplanes, Bang's bound
 always falls short by at least the factor $1+\frac1{600}$, independent of $d$ and $n$ (though far from $\frac\pi2$). Even the
@@ -185,16 +188,18 @@ conjectured asymptotic constant $\pi$ (Remark~\ref{rem:square}).
 Conjecture~\ref{conj:simplex} holds for $d=2$ (Main Theorem~(d)); there $\rho=\frac12$ is reached in three
 ways: in the limit by near-central triangles (Corollary~\ref{cor:simplex}), by the inscribed equilateral triangle, whose
 side lines are at distance $\frac12$ from the centre, and in the limit by tiny triangles at a boundary point
-(Remark~\ref{rem:boundary}), and the proof of (d) handles all of them at once.
+(Remark~\ref{rem:boundary}), and the proof of Proposition~\ref{prop:three} handles all of them at once.
 
-For $d\ge3$, the upper bound of Conjecture~\ref{conj:simplex} holds (Main Theorem~(c)), and its lower bound holds for
-simplices whose facet hyperplanes tend to the centre (the near-central barrier). For $d=3$ the lower bound also holds for all simplices whose facet planes lie in an explicit
-neighbourhood of the extremal pencil, which includes planes away from the centre (Proposition~\ref{prop:window}).
-Otherwise we have only Main Theorem~(a), Proposition~\ref{prop:uniform} for $d\ge3$ and, for $d=3$,
-$\lambda_3(4)\ge0.27$ (Proposition~\ref{prop:d3global}). For $d=3,4$ a floating-point search over simplices
-(Section~\ref{sec:comp}) found nothing below $\sin(\pi/(2(d+1)))$, and its best simplices are near a central line or
-$2$-plane, as in Corollary~\ref{cor:simplex}; for $d\ge3$ these nearly flat simplices are the only ones known to
-approach the conjectured value. One reason to expect simplices to behave differently from the square: the four side
+For $d=3$ the conjecture holds: $\lambda_3(4)=\sin(\pi/8)$ (Theorem~\ref{thm:tetra}). By hand we prove the lower bound
+for all tetrahedra whose facet planes lie in an explicit neighbourhood of the extremal pencil, which includes planes
+away from the centre (Proposition~\ref{prop:window}), and $\lambda_3(4)\ge0.27$ in general
+(Proposition~\ref{prop:d3global}); the full bound combines a robust form of the first argument with an exact
+computer search over the remaining configurations. For $d\ge4$, the upper bound of Conjecture~\ref{conj:simplex} holds
+(Main Theorem~(c)), and its lower bound holds for simplices whose facet hyperplanes tend to the centre (the near-central
+barrier); otherwise we have only Main Theorem~(a) and Proposition~\ref{prop:uniform}. For $d=3,4$ a floating-point
+search over simplices (Section~\ref{sec:comp}) found nothing below $\sin(\pi/(2(d+1)))$, and its best simplices are near
+a central line or $2$-plane, as in Corollary~\ref{cor:simplex}; for $d\ge3$ these nearly flat simplices are the only
+ones known to approach the conjectured value. One reason to expect simplices to behave differently from the square: the four side
 lines of the square form two parallel pairs, which share no vertex, whereas any two facet hyperplanes of a simplex share
 $d-1$ vertices and so meet in the ball (Proposition~\ref{prop:d3global} uses this).
 
@@ -223,7 +228,7 @@ $n^d\lambda_d(n)/d!$, $n\to\infty$ & \begin{tabular}[t]{@{}l@{}}$\frac{181}{180}
 \midrule
 \multicolumn{4}{@{}l}{\emph{Simplices}, $n=d+1$ (unnormalised)}\\
 \addlinespace
-$\lambda_d(d+1)$ & \begin{tabular}[t]{@{}l@{}}$\frac12$ if $d=2$\\ $0.27$ if $d=3$\\ $\frac{301/300}{d+1}$ if $4\le d\le10$\\
+$\lambda_d(d+1)$ & \begin{tabular}[t]{@{}l@{}}$\frac12$ if $d=2$\\ $\sin\frac\pi8$ if $d=3$\\ $\frac{301/300}{d+1}$ if $4\le d\le10$\\
   $\frac{51/50}{d+1}$ if $d\ge11$\\ ($\frac1{d+1}$)\end{tabular} & $\sin\frac\pi{2(d+1)}$ &
   $=\sin\frac\pi{2(d+1)}$\\
 \bottomrule
@@ -232,8 +237,8 @@ $\lambda_d(d+1)$ & \begin{tabular}[t]{@{}l@{}}$\frac12$ if $d=2$\\ $0.27$ if $d=
 (top) and for simplices (bottom). Row~1 is the case $d=2$ of row~2, multiplied by $2!$. ``$(\pi+o(1))\,d\log d$'' is as $d\to\infty$; in the near-central row,
 $P_n$ are sequences whose spanned hyperplanes all tend to the centre; the lower bound holds for every such sequence
 (the Barrier Theorem), and the upper bound for suitable sequences built by the construction of
-Section~\ref{sec:intro-upper}. The lower bounds for $\lambda_d(d+1)$ are Propositions~\ref{prop:three} ($d=2$),
-\ref{prop:d3global} ($d=3$) and~\ref{prop:uniform} with $n=d+1$ ($d\ge4$).}\label{tab:bounds}
+Section~\ref{sec:intro-upper}. The lower bounds for $\lambda_d(d+1)$ are Proposition~\ref{prop:three} ($d=2$),
+Theorem~\ref{thm:tetra} ($d=3$, computer-assisted) and Proposition~\ref{prop:uniform} with $n=d+1$ ($d\ge4$).}\label{tab:bounds}
 \end{table}
 
 
@@ -347,7 +352,8 @@ one-dimensional Helly theorem. Near the extremal pencil, the bound $\sin(\pi/8)$
 least $\sin(\pi/8)$ from two of the facet planes, and closeness to the pencil puts it at that distance from the other
 two. Globally, the poles $\pm v$ themselves are witnesses: any two facet
 planes share a point of the ball (a vertex), which limits how far apart the planes cross the axis $\R v$, and this gives
-$\lambda_3(4)\ge0.27$ (Proposition~\ref{prop:d3global}).
+$\lambda_3(4)\ge0.27$ (Proposition~\ref{prop:d3global}). The exact value (Theorem~\ref{thm:tetra}) combines the
+first argument, in a form that can be checked on a box of configurations, with exact computer checks elsewhere.
 % TODO (author): Theorem A of the long version (test measures; 1 + c_d with c_2 > 0.0535, c_d ~ 1/(2 sqrt(2 pi d)),
 % liminf n^d lambda_d(n) >= d!(1 + q_d)) and the results on small n > 6 and points anywhere are not in this version
 % (other bodies are: thm:flats); decide where they go, and whether to tell the editor.
@@ -412,9 +418,9 @@ new.
     Theorem~(b) and~(c) for $d\ge3$; the blow-up of seeds (Proposition~\ref{prop:B-blowup}(b)), which gives the
     existence of $\sigma_d$; and random seeds giving $1/(\sigma_dd!)\le(2+o(1))\,d\log d$.
   \item The uniform improvement of Bang's bound (Main Theorem~(a) and Proposition~\ref{prop:uniform}).
-  \item The value $\lambda_2(3)=\frac12$ for triangles anywhere in the disc (Main Theorem~(d)); the lower bound
-    $\sin(\pi/8)$ for $d=3$ near the extremal pencil (Proposition~\ref{prop:window}); and
-    $\lambda_3(4)\ge0.27$ (Proposition~\ref{prop:d3global}).
+  \item The value $\lambda_2(3)=\frac12$ for triangles anywhere in the disc; the value $\lambda_3(4)=\sin(\pi/8)$
+    (Theorem~\ref{thm:tetra}, computer-assisted); and, by hand, the lower bound $\sin(\pi/8)$ for $d=3$ near the
+    extremal pencil (Proposition~\ref{prop:window}) and $\lambda_3(4)\ge0.27$ (Proposition~\ref{prop:d3global}).
   \item Theorem~\ref{thm:flats}(b) and the upper bound of Theorem~\ref{thm:flats}(c).
 \end{itemize}
 The near-central barrier (Proposition~\ref{prop:nearcentral} and
@@ -1371,8 +1377,9 @@ planes of $P$ are its spanned planes, and $x\in\Sph^2\subset\ball^3$.
 
 \subsection{A global lower bound for \texorpdfstring{$d=3$}{d=3}}\label{sec:d3global}
 
-Away from the extremal pencil we have only a weaker bound, which still improves the bound $(1+\frac1{300})/4$ of
-Proposition~\ref{prop:uniform} for tetrahedra.
+Away from the extremal pencil, a proof by hand gives a weaker bound, which still improves the bound
+$(1+\frac1{300})/4$ of Proposition~\ref{prop:uniform} for tetrahedra; the exact value needs a computer
+(Section~\ref{sec:tetra}).
 
 \begin{proposition}[A global bound for $d=3$]\label{prop:d3global}
 Every $4$-point set $P\subset\ball^3$ has $\rho(P)\ge\frac{27}{100}$. Hence $\lambda_3(4)\ge0.27$.
@@ -1390,6 +1397,22 @@ or about $0.28$ if all points of the axis $\R v$ and the spherical-segment bound
 are also used; going further needs witnesses off the axis.
 % Source: experiments/simplex_d3/analytic_bound.md (proof refereed twice, 2026-12-03); limits of the method:
 % analytic_bound.py (floating point).
+
+\subsection{The exact value for \texorpdfstring{$d=3$}{d=3}}\label{sec:tetra}
+
+\begin{theorem}\label{thm:tetra}
+Every $4$-point set $P\subset\ball^3$ has $\rho(P)\ge\sin(\pi/8)$. Hence $\lambda_3(4)=\sin(\pi/8)$, and
+Conjecture~\ref{conj:simplex} holds for $d=3$.
+\end{theorem}
+
+The proof is computer-assisted. After normalisation, a tetrahedron is a point of a box $D\subset\R^9$ (offsets and
+stereographic coordinates of the four facet normals). We cover $D$ by boxes and certify each box in exact rational
+arithmetic by one of five tests: three show that the box contains no normalised tetrahedron, and two show
+$\rho\ge\sin(\pi/8)$ on the whole box, by an explicit witness point or by a robust form of the argument of
+Proposition~\ref{prop:window} (Lemma~\ref{lem:caps}). The second is what makes a finite search possible: at the
+extremal pencil $\rho=\sin(\pi/8)$ exactly, so no box around it can be certified by a witness, whereas the condition of
+Lemma~\ref{lem:caps} holds there with slack. No region is set aside for a separate argument. The proof, the tests and
+the computation are in Appendix~\ref{app:tetra}.
 
 \section{Lower-dimensional flats and other bodies}\label{sec:flats}
 
@@ -1502,9 +1525,11 @@ case $j=d-1$ is that of Table~\ref{tab:bounds}.
 centre.
 Even $\liminf_nn^2\lambda_2(n)>2\cdot\frac{181}{180}$ would be progress; in the plane one might try the caps of the proof of
 Proposition~\ref{prop:three} and the covering of the circle by the arcs of the slabs.
-\item\label{op:simplex} Conjecture~\ref{conj:simplex} for $d\ge3$ (status in Section~\ref{sec:intro-results}). The
-inscribed regular simplex is not extremal for $d\ge3$ (Section~\ref{sec:intro-results}). The planar proof uses the cyclic order of
-the side lines and the one-dimensional Helly theorem, neither of which is available for $d\ge3$.
+\item\label{op:simplex} Conjecture~\ref{conj:simplex} for $d\ge4$ (status in Section~\ref{sec:intro-results}), and a
+proof by hand for $d=3$. The inscribed regular simplex is not extremal for $d\ge3$ (Section~\ref{sec:intro-results}).
+The planar proof uses the cyclic order of the side lines and the one-dimensional Helly theorem, neither of which is
+available for $d\ge3$. The computer-assisted proof for $d=3$ searches a $9$-dimensional space; for $d=4$ the analogous
+space of five facet hyperplanes has dimension $14$, out of reach of the same method.
 % Source: experiments/simplex_d3/NOTES.md (search.py, log_d3_seeds0-63.txt, log_d4_seeds0-39.txt; floating point;
 % not in certificates/); earlier local search: experiments/generalise/NOTES.md, Section 7.
 \end{enumerate}
@@ -1558,11 +1583,14 @@ Karasev and Petrov~\cite[Conjecture~8.4]{AKP}, which restates a problem of Bezde
 \subsection{Computations}\label{sec:comp}
 
 \begin{sloppypar}
-No proof depends on a computer: all proofs, including their numerical steps, are done by hand. The one exception is the
-bound $\lambda_2(5)\le0.1705$ (Section~\ref{sec:intro-upper}), a computer check in exact rational arithmetic, with an
+Two results depend on a computer; all other proofs, including their numerical steps, are done by hand. The first is
+the bound $\lambda_2(5)\le0.1705$ (Section~\ref{sec:intro-upper}), a computer check in exact rational arithmetic, with an
 independent second check, in
 \href{https://github.com/michael-werman/planks/tree/main/certificates/lambda2_five}{\nolinkurl{certificates/lambda2_five/}};
-nothing else uses it. The following
+nothing else uses it. The second is Theorem~\ref{thm:tetra} (the case $d=3$ of Main Theorem~(d)), an exact branch and
+bound with an independent second implementation, in
+\href{https://github.com/michael-werman/planks/tree/main/certificates/lambda3_four}{\nolinkurl{certificates/lambda3_four/}}
+(Appendix~\ref{app:tetra}). The following
 scripts use exact integer and rational arithmetic and only confirm the arithmetic of hand proofs:
 \href{https://github.com/michael-werman/planks/blob/main/certificates/uniform_bang/check_alld_ball.py}{\nolinkurl{certificates/uniform_bang/check_alld_ball.py}},
 \href{https://github.com/michael-werman/planks/blob/main/certificates/uniform_bang/check_uniform_small_d.py}{\nolinkurl{certificates/uniform_bang/check_uniform_small_d.py}},
@@ -1726,6 +1754,135 @@ $\Psi>0.280$, $0.280$, $0.281$, $0.288$ there. All exceed $\frac{27}{100}$, a co
 \end{proof}
 % Source: experiments/simplex_d3/analytic_bound.md (proof refereed twice, 2026-12-03); moved here from
 % Section sec:d3global (2026-12-03 reorganisation).
+
+
+\section{Proof of Theorem~\ref{thm:tetra}}\label{app:tetra}
+
+Let $s=\sin(\pi/8)$. Planes are written $H=\{y:\ip yu=m\}$ with $|u|=1$, so that $\dist(x,H)=|\ip xu-m|$.
+
+\emph{Degenerate sets.} If $P$ is affinely dependent, it lies in a plane $E=\{\ip yu=m\}$, and every affinely independent
+triple of $P$ spans $E$. So $\rho(P)=\max_{|x|\le1}|\ip xu-m|=1+|m|>s$, or $P$ is collinear, spans no plane, and
+$\rho(P)=+\infty$ (with $\min\emptyset=+\infty$). Let now $P$ be a tetrahedron. Its spanned planes are its four facet planes $H_1,\dots,H_4$; since
+$H_i$ contains a vertex, $|m_i|\le1$; and
+\begin{itemize}
+  \item[(F)] any three of the facet planes have a common point in $\ball^3$ (the vertex they share).
+\end{itemize}
+
+\emph{Normalisation.} Relabel so that $|\ip{u_1}{u_2}|\le|\ip{u_i}{u_j}|$ for all $i\ne j$ (the normal lines of $H_1$
+and $H_2$ make the largest angle), $|m_1|\ge|m_2|$ and $|m_3|\ge|m_4|$. Replacing $(u_i,m_i)$ by $(-u_i,-m_i)$ does not
+change $H_i$, and orthogonal maps fix $\ball^3$ and send $\{\ip yu=m\}$ to $\{\ip y{Qu}=m\}$; so, without changing
+$\rho(P)$ or~(F), we may assume that $m_1\ge0$, $u_1=e_3$, $u_2=(x_2,0,z_2)$ with $x_2,z_2\ge0$, that $u_3$ and $u_4$
+have nonnegative third coordinate, and (applying $(x,y,z)\mapsto(x,-y,z)$, which fixes $e_3$, $u_2$ and the offsets)
+that $u_3$ has nonnegative second coordinate. A unit vector with nonnegative third coordinate is
+$\operatorname{St}(a,b)=(2a,2b,1-a^2-b^2)/(1+a^2+b^2)$ for exactly one $(a,b)$ with $a^2+b^2\le1$. So $P$ gives a point
+$p=(m_1,m_2,m_3,m_4,a_2,a_3,b_3,a_4,b_4)$ of the box
+\[
+  D=[0,1]\times[-1,1]^3\times[0,1]\times[-1,1]\times[0,1]\times[-1,1]^2,
+\]
+with $u_2=\operatorname{St}(a_2,0)$, $u_3=\operatorname{St}(a_3,b_3)$, $u_4=\operatorname{St}(a_4,b_4)$, which satisfies
+(F), that is, for each triple of indices the three equations $\ip x{u_l}=m_l$ have a common solution $x\in\ball^3$, and
+\begin{itemize}
+  \item[(N)] $a_3^2+b_3^2\le1$ and $a_4^2+b_4^2\le1$;
+  \item[(O1)] $|\ip{u_i}{u_j}|\ge\ip{u_1}{u_2}=(1-a_2^2)/(1+a_2^2)$ for all $i\ne j$;
+  \item[(O2)] $m_1\ge|m_2|$; \quad (O3) $|m_3|\ge|m_4|$.
+\end{itemize}
+Moreover $\rho(P)=\rho(p):=\max_{x\in\ball^3}\min_i|\ip x{u_i}-m_i|$. So it suffices to show $\rho(p)\ge s$ for every
+$p\in D$ that satisfies (F), (N) and (O1)--(O3). Boundary cases such as $a_2=1$, $m_1=0$, equality in (O1)--(O3) and
+$a^2+b^2=1$ do occur, so below these conditions are excluded only by strict inequalities.
+
+\emph{Boxes.} Let $Q\subset D$ be a closed box with centre $p^0$ and half-widths $h$; a superscript $0$ denotes a
+quantity at $p^0$, and $h_{m_i}$, $h_a$, $h_b$ the half-widths in the coordinates $m_i$, $a$, $b$. For $p\in Q$ we have
+$|m_i-m_i^0|\le h_{m_i}$ and $|u_i-u_i^0|\le r_i$, where $r_1=0$ and, for $i=2,3,4$ with stereographic coordinates
+$(a_i,b_i)$ (for $i=2$, $b_2=0$ and $h_{b_2}=0$),
+\[
+  r_i=\frac{2\sqrt{h_{a_i}^2+h_{b_i}^2}}{1+\min_Qa_i^2+\min_Qb_i^2}.
+\]
+Indeed $\operatorname{St}$ is conformal, with $|d\operatorname{St}|=2|d(a,b)|/(1+a^2+b^2)$; integrate along the segment
+from $(a^0,b^0)$ to $(a,b)$, which lies in the projection of $Q$, has length at most $\sqrt{h_a^2+h_b^2}$, and on which
+$a^2\ge\min_Qa^2$ and $b^2\ge\min_Qb^2$.
+
+\emph{Tests.} A box $Q$ is \emph{certified} if one of the following holds.
+\begin{itemize}
+  \item[DOM:] $\min_Qa_3^2+\min_Qb_3^2>1$, or the same for $(a_4,b_4)$. Then (N) fails on $Q$.
+  \item[ORD:] $|\ip{u_i^0}{u_j^0}|+r_i+r_j<(1-\bar a^2)/(1+\bar a^2)$ for some pair $\{i,j\}\ne\{1,2\}$, where
+    $\bar a=\max_Qa_2$; or $\min_Q|m_2|>\max_Qm_1$; or $\max_Q|m_3|<\min_Q|m_4|$. Then (O1), (O2) or (O3) fails on
+    $Q$: for unit vectors, $\bigl||\ip uv|-|\ip{u^0}{v^0}|\bigr|\le|\ip{u-u^0}v|+|\ip{u^0}{v-v^0}|\le|u-u^0|+|v-v^0|$, and
+    $(1-a^2)/(1+a^2)$ decreases on $[0,1]$.
+  \item[INF:] for some triple $T$ of indices and some reals $\lambda_l$ ($l\in T$),
+    $\sum_{l\in T}(\lambda_lm_l^0-|\lambda_l|h_{m_l})>|\sum_{l\in T}\lambda_lu_l^0|+\sum_{l\in T}|\lambda_l|r_l$. Then
+    (F) fails on $Q$: a common point $y\in\ball^3$ of the three planes would give
+    $\sum\lambda_lm_l=\ip y{\sum\lambda_lu_l}\le|\sum\lambda_lu_l|$, whereas the left side is larger than the right.
+    (One $\lambda_l$ may vanish; then two of the planes have no common point in $\ball^3$.)
+  \item[WIT:] for some $x\in\ball^3$, $|\ip x{u_i^0}-m_i^0|-h_{m_i}-|x|r_i\ge s$ for $i=1,\dots,4$. Then
+    $\dist(x,H_i)\ge s$ for all $i$ at every point of $Q$, so $\rho\ge s$ on $Q$.
+  \item[WIN:] $\max_Q|m_i|\le\frac35$ for all $i$, and for some labelling $(\pi,\zeta)$ as in Lemma~\ref{lem:caps} below
+    and every $k\in\Z_8$ and $j\in\{k+1,k+2\}$ there are $\gamma,\gamma'\ge0$ with
+    \[
+      \gamma(t_k^0-\tilde h_k-\tilde r_k)+\gamma'(t_{k+3}^0-\tilde h_{k+3}-\tilde r_{k+3})-|c_j^0-\gamma c_k^0-\gamma'c_{k+3}^0|
+      \ \ge\ t_j^0+\tilde h_j+\tilde r_j ,
+    \]
+    where $\tilde h_k=h_{m_{\pi(k)}}$, $\tilde r_k=r_{\pi(k)}$, and $c_k^0,t_k^0$ are $c_k,t_k$ at $p^0$. As
+    $t_k\ge t_k^0-\tilde h_k$, $t_j\le t_j^0+\tilde h_j$ and
+    $|c_j-\gamma c_k-\gamma'c_{k+3}|\le|c_j^0-\gamma c_k^0-\gamma'c_{k+3}^0|+\tilde r_j+\gamma\tilde r_k+\gamma'\tilde r_{k+3}$,
+    condition~\eqref{eq:caps-G} of Lemma~\ref{lem:caps} then holds at every point of $Q$ (with the same $\gamma,\gamma'$),
+    so $\rho\ge s$ on $Q$.
+\end{itemize}
+
+\begin{lemma}\label{lem:caps}
+Let $H_i=\{y:\ip y{u_i}=m_i\}$, $i=1,2,3,4$, be planes with $|u_i|=1$ and $\max_i|m_i|\le\frac35$. Let
+$\pi:\{0,1,2,3\}\to\{1,2,3,4\}$ be a bijection and $\zeta_0,\dots,\zeta_3\in\{1,-1\}$; for $k\in\Z_8$ write $\pi(k)$
+for the value of $\pi$ at the residue of $k$ mod $4$, and put $\zeta_{k+4}=-\zeta_k$, $c_k=\zeta_ku_{\pi(k)}$ and
+$t_k=s+\zeta_km_{\pi(k)}$. Suppose that for every $k\in\Z_8$ and $j\in\{k+1,k+2\}$ there are $\gamma,\gamma'\ge0$ with
+\begin{equation}\label{eq:caps-G}
+  \gamma t_k+\gamma't_{k+3}-|c_j-\gamma c_k-\gamma'c_{k+3}|\ \ge\ t_j .
+\end{equation}
+Then some $x\in\Sph^2$ has $\dist(x,H_i)\ge s$ for $i=1,2,3,4$.
+\end{lemma}
+
+\begin{proof}
+Renumber the planes so that $\pi(k)=k+1$ ($k=0,1,2,3$) and call $H_{k+1}$ the plane $H_k$ of
+Proposition~\ref{prop:window}; then $c_k$, $t_k$ and the caps $C_k=C(c_k,t_k)$ are those of its proof, and $x\in C_k$
+gives $\dist(x,H_{\pi(k)})\ge s$. Step~1 of that proof, up to and including the bound $\max_j\Phi_j\ge\frac14W(\mu)$
+with $\mu=\max_i|m_i|$, uses only $c_{k+4}=-c_k$, the form of $t_k$, and $\mu<1-s$ (equivalently $|t_k|<1$ for all
+$k\in\Z_8$; this gives the caps and the monotonicity of $\Delta$ and $\chi$ used there). Here $\mu\le\frac35<1-s=0.617\ldots$,
+and the bound $\Lambda\ge\pi$ holds for any unit vectors. The rest of Step~1, which uses $\mu\le\bar t$, is replaced by
+the following. We have $W\ge0$ on $[0,\frac35]$: $W(0)=0$, and with $f(y)=(1-y^2)^{-1/2}$, $W'(t)=5f(s-t)-3f(s+t)$ for
+$0\le t<1-s$, which is $\ge0$ if and only if $25(1-(s+t)^2)\ge9(1-(s-t)^2)$, that is, $16t^2+68st-16(1-s^2)\le0$. So $W$
+increases up to the positive root $\tau=(\sqrt{64+225s^2}-17s)/8=0.4175\ldots$ of this quadratic and decreases on
+$[\tau,1-s)$, hence $W\ge\min(W(0),W(\frac35))$ on $[0,\frac35]$; and $W(\frac35)>0$: since
+$\arcsin y=\frac\pi2-\arcsin\sqrt{1-y^2}$ for $y\in[0,1]$ and $\arcsin z\ge z$ for $z\in[0,1]$,
+$W(\frac35)=-\frac\pi2+3\arcsin\sqrt{1-(s+\frac35)^2}+5\arcsin(\frac35-s)\ge-\frac\pi2+3\sqrt{1-(s+\frac35)^2}+5(\frac35-s)>0.07$,
+using $0.382683<s<0.382684$. So $C_j$ and $C_{j+5}$ meet for some $j$. Put $k=j+5$, so that $k+3=j$, and take
+$x\in C_k\cap C_{k+3}$. For $j'\in\{k+1,k+2\}$ and $\gamma,\gamma'\ge0$ as in~\eqref{eq:caps-G}, as $|x|=1$,
+\[
+  \ip x{c_{j'}}=\gamma\ip x{c_k}+\gamma'\ip x{c_{k+3}}+\ip x{c_{j'}-\gamma c_k-\gamma'c_{k+3}}
+  \ \ge\ \gamma t_k+\gamma't_{k+3}-|c_{j'}-\gamma c_k-\gamma'c_{k+3}|\ \ge\ t_{j'} .
+\]
+So $x$ lies in $C_k,\dots,C_{k+3}$, which belong to the four distinct planes $H_{\pi(k)},\dots,H_{\pi(k+3)}$.
+\end{proof}
+
+\emph{Remark} (not used in the proof). At the extremal pencil ($M=\alpha=0$ in Proposition~\ref{prop:window})
+$\rho=s$, so WIT has no margin there. With $\pi(k)=k+1$, $\zeta=1$, $c_k=q_k$ and $t_k=s$, \eqref{eq:caps-G} holds with
+slack $\sqrt2\,s$ for $(\gamma,\gamma')=(\sqrt2,1)$, $j=k+1$, and $(1,\sqrt2)$, $j=k+2$; Step~2 of that proof shows that
+its hypotheses imply~\eqref{eq:caps-G} with these coefficients. By continuity, the WIN inequality holds, with rational
+coefficients near these, on every sufficiently small box near the pencil. This is why the bisection terminates.
+
+\emph{The computation.} The program bisects $D$ at exact dyadic midpoints (coordinates in $2^{-50}\Z$) until every
+box is certified. Floating-point arithmetic only proposes which test to try and its data ($x$, $\lambda$, the
+labelling and $\gamma,\gamma'$); every test is then checked in exact rational arithmetic (Python integers and fractions), with
+square roots replaced by rational bounds in the safe direction and $s$ by rational bounds less than $10^{-30}$ apart. A
+proposal that fails the exact check leads to a further bisection. The run processed $27\,066\,615$ boxes, of which
+$13\,533\,308$ were certified (DOM $137\,686$, ORD $2\,272\,016$, INF $2\,923\,504$, WIN $68\,782$, WIT $8\,131\,320$);
+the certified boxes are the leaves of the bisection tree of $D$ (so they cover $D$, with disjoint interiors), and as a
+check their exact volumes add up to the volume of $D$. It takes about half an hour on four cores. An
+independent implementation of the tests, with a different bisection, also certifies all of $D$ ($13\,372\,144$ boxes).
+Programs and logs are in
+\href{https://github.com/michael-werman/planks/tree/main/certificates/lambda3_four}{\nolinkurl{certificates/lambda3_four/}}.
+
+\emph{Conclusion.} Every $p\in D$ satisfying (F), (N) and (O1)--(O3) lies in a certified box. DOM, ORD and INF boxes
+violate one of these conditions strictly at every point, so $p$ lies in a WIT or WIN box, and $\rho(p)\ge s$. With
+Main Theorem~(c), $\lambda_3(4)=\sin(\pi/8)$.\qed
+% Source: certificates/lambda3_four/NOTES.md (proof refereed in four parts 2026-12-05/06, fixes applied).
 
 
 \section{The grid construction for flats}\label{app:flats}

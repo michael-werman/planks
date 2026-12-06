@@ -38,20 +38,32 @@ def asin_lo(z, N=40):
     return S
 
 
-a5lo, a5hi = arctan_bounds(Fr(1, 5))
-a239lo, a239hi = arctan_bounds(Fr(1, 239))
-PI_HI = 16 * a5hi - 4 * a239lo
-PI_LO = 16 * a5lo - 4 * a239hi
-assert PI_LO < PI_HI
-M = Fr(3, 5)
-if not E.S_HI + M < 1:
-    sys.exit('FAIL: s + 3/5 >= 1')
-z1lo = E.sqrt_down(1 - (E.S_HI + M) ** 2)
-z2lo = M - E.S_HI
-assert z1lo > 0 and z2lo > 0
-hlo = -PI_HI / 2 + 3 * asin_lo(z1lo) + 5 * asin_lo(z2lo)
-print('pi in [%.15f, %.15f]' % (PI_LO, PI_HI))
-print('h(3/5) >= %s = %.12f' % ('(exact rational lower bound)', float(hlo)))
-if hlo <= 0:
-    sys.exit('FAIL')
-print('OK: h(3/5) > 0 (exact)')
+def h35_lower():
+    """an exact rational lower bound for h(3/5); raises if s + 3/5 >= 1 or a bound fails."""
+    a5lo, a5hi = arctan_bounds(Fr(1, 5))
+    a239lo, a239hi = arctan_bounds(Fr(1, 239))
+    pi_hi = 16 * a5hi - 4 * a239lo
+    pi_lo = 16 * a5lo - 4 * a239hi
+    if not pi_lo < pi_hi:
+        raise RuntimeError('pi bracket')
+    M = Fr(3, 5)
+    if not E.S_HI + M < 1:
+        raise RuntimeError('s + 3/5 >= 1')
+    z1lo = E.sqrt_down(1 - (E.S_HI + M) ** 2)
+    z2lo = M - E.S_HI
+    if not (z1lo > 0 and z2lo > 0):
+        raise RuntimeError('z bounds')
+    return -pi_hi / 2 + 3 * asin_lo(z1lo) + 5 * asin_lo(z2lo), (pi_lo, pi_hi)
+
+
+def main():
+    hlo, (pi_lo, pi_hi) = h35_lower()
+    print('pi in [%.15f, %.15f]' % (pi_lo, pi_hi))
+    print('h(3/5) >= %s = %.12f' % ('(exact rational lower bound)', float(hlo)))
+    if hlo <= 0:
+        sys.exit('FAIL')
+    print('OK: h(3/5) > 0 (exact)')
+
+
+if __name__ == '__main__':
+    main()
