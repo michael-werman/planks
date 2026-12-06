@@ -1,6 +1,6 @@
 # Asymptotic lower bounds in the plane: Bang in the limit, and where it is weak
 
-Status (2026-12-06): F1-F5 PROVED (refereed: accept with fixes, applied). Numerics FLOATING POINT (exploration only).
+Status (2026-12-06): F1-F5 PROVED (refereed: accept with fixes, applied); F5', F6, F7, F8 PROVED (refereed 2026-12-06: F7 correct; F5', F6, F8 correct with fixes, applied). Numerics FLOATING POINT (exploration only).
 Archive results are not used. Related: the long version's Theorem A (test measures) is not assumed here; F5 is a
 test-measure argument of the same kind, done from scratch in the limit.
 
@@ -67,49 +67,107 @@ and by the portmanteau theorem (closed sets) the limsup is <= 2 nu({dist >= eps}
 = nu x nu({|x-y| <= delta}). Hence liminf K rho >= min(lim K/8, 1/(4 nu x nu({|x-y| <= delta}))) for every delta, and
 nu x nu({|x-y| <= delta}) -> nu x nu(diagonal) = 0 as delta -> 0 (no atoms), so K rho -> infinity. QED
 
-## F5. A single shrinking cluster (PROVED)
+## F5. A single shrinking cluster: annulus bound (PROVED, refereed; superseded by F5')
 
-If nu = delta_c, then liminf K rho(P_n) >= beta(|c|), where
+If nu = delta_c, liminf K rho >= 1.12 (annuli centred at c; numerics in `atom_bound.py`, floating point). The full
+statement and proof are in commit b21ad18; F5' below is stronger and simpler.
 
-    beta(t) = max( (pi/2)(1 - t),  sup { L(t,R)/2 : R^2 > 1 - t^2 } ),
-    L(t,R) = length of the circle C(c,R) inside B = 2R (pi - arccos gamma), gamma = (1 - t^2 - R^2)/(2Rt) clipped to [-1,1]
-    for t > 0; L(0,R) = 2 pi R for R <= 1 and 0 for R > 1.
-(For t > 0 the first term of the max is redundant: R = sqrt(1-t^2) gives L/2 = (pi/2) sqrt(1-t^2) >= (pi/2)(1-t).)
+## F6. Test regions in the limit (PROVED; refereed 2026-12-06: correct with fixes, applied)
 
-Proof. We may assume K rho bounded along the sequence, so rho -> 0. Choose r_n -> 0 with nu_n(D(c,r_n)) -> 1 (possible
-by weak convergence). Lines through two points of D(c,r_n) ("tame") pass within r_n of c; the number of other lines is
-o(K). We use areas, not arc lengths (a plank near-tangent to a circle covers an arc of length about sqrt(rho), not rho).
-Fix 0 < R1 < R2 and let A = {R1 <= |y - c| <= R2} (annulus around c). Any plank of half-width rho meets A in area
-<= 2 rho (2 R2 + 2 rho) = O(rho), so the o(K) non-tame planks cover area o(K rho) = o(1). A tame plank (line within r_n
-of c) meets A in two pieces, around the two rays from (near) c, each of area <= 2 rho (R2 - R1)(1 + o(1)).
-(i) If R2 <= 1 - t, A lies in B and must be covered: pi (R2^2 - R1^2) <= 4 rho (R2 - R1) K (1 + o(1)) + o(1), so
-liminf K rho >= (pi/4)(R1 + R2); letting R1, R2 -> 1 - t gives (pi/2)(1 - t).
-(ii) Let R1^2 > 1 - t^2. The two pieces of a tame plank with direction e consist of points c + a e + b e' and
-c - a' e + b' e' (e' perpendicular to e) with |b|, |b'| <= s_n := r_n + rho and a, a' in [a0, R2], a0 = sqrt(R1^2 - s_n^2).
-Write p = <c,e>, q = <c,e'>, |q| <= t. If c + a e + b e' is in B, then t^2 + a^2 + 2ap + 2bq + b^2 <= 1, so
-p <= -(a0^2 - (1 - t^2) - 2 s_n - s_n^2)/(2 R2); if c - a' e + b' e' is in B, then likewise p >= +(the same quantity).
-Since R1^2 > 1 - t^2, this quantity is positive once s_n is small, uniformly in e and over all tame planks; so only one of
-the two pieces of a tame plank meets B. Covering A cap B gives
-integral_{R1}^{R2} L(t,R) dR = area(A cap B) <= 2 rho (R2 - R1) K (1 + o(1)) + o(1), so liminf K rho is at least the
-average of L(t,R)/2 over [R1, R2]; as L is continuous in R, letting R1, R2 -> R gives liminf K rho >= L(t,R)/2 for every
-R with R^2 > 1 - t^2. QED
+For a closed set S in B and a line L let |L cap S| be the length of L cap S. Put phi_S(x,y) = |l(x,y) cap S| for x != y
+(l(x,y) the line xy) and phi_S(x,x) = W(x,S) := sup over lines L through x of |L cap S|, and D_S(nu) = integral of phi_S
+d(nu x nu). Claim: area(S) <= 2 D_S(nu) liminf K rho(P_n); so if area(S) > 0, then liminf K rho(P_n) >= area(S) / (2 D_S(nu))
+(= +infinity if D_S(nu) = 0).
 
-Numerics (FLOATING POINT, `atom_bound.py`): beta(0) = pi/2, beta(0.5) = 1.360, beta(0.9) = 1.145, and
-min_t beta(t) = beta(1) = 1.1222 (R about 1.3). So single-cluster limits have liminf K rho >= 1.12, far above 181/180.
+Proof. We may assume K rho bounded, so rho -> 0. L -> |L cap S| is upper semicontinuous on lines meeting B (S closed:
+project L_m cap S orthogonally onto L; the image lies in S^eps and has length cos(angle) |L_m cap S|, so
+limsup |L_m cap S| <= |L cap S^eps| for every eps, and |L cap S^eps| decreases to |L cap S|). For rho0 > 0 put
+Psi_rho0(x,y) = sup{ |L cap S| : dist(x,L) <= rho0, dist(y,L) <= rho0 } on all of B x B. The constraint set is closed
+and the lines meeting B form a compact set, so Psi_rho0 is usc; it is bounded by 2; and it decreases to phi_S as
+rho0 -> 0, including W(x,S) on the diagonal (take maximising lines, pass to a convergent subsequence, use usc).
+For a line L and its translates L_s at signed distance s, area(plank_rho(L) cap S) = integral_{-rho}^{rho} |L_s cap S| ds.
+If rho <= rho0, every line l(p,q)_s with |s| <= rho is admissible for Psi_rho0(p,q), so this area is <= 2 rho Psi_rho0(p,q).
+The planks cover B, hence S, so area(S) <= 2 rho sum_pairs Psi_rho0(p,q) <= 2 rho K (n/(n-1)) integral Psi_rho0 d(nu_n x nu_n)
+(Psi_rho0 >= 0, so adding the diagonal only increases the right side). By the portmanteau theorem (usc, bounded),
+limsup_n integral Psi_rho0 d(nu_n x nu_n) <= integral Psi_rho0 d(nu x nu). Let rho0 -> 0 (dominated convergence,
+bound 2). QED
+F4 is the case of S a disc away from the line (D_S = 0, area(S) > 0). F5' below is F6 for a layer along the circle.
+
+## F5'. A single shrinking cluster satisfies the conjecture (PROVED; refereed 2026-12-06: correct with fixes, applied; supersedes F5)
+
+If nu = delta_c, |c| = t, then liminf K rho(P_n) >= E(t) + t >= pi/2, where E(t) = integral_0^{pi/2}
+sqrt(1 - t^2 sin^2 theta) d theta is the complete elliptic integral of the second kind. (t = 0 is the barrier case,
+Paper I cor:barrier for d = 2.) The bound is tight for exact clusters (lines exactly through c need angular density
+r(psi)/(2 rho), which gives the same integral).
+
+Proof. Polar coordinates (s, psi) around c, psi measured from the direction of c; r(psi) = distance from c to the unit
+circle in direction psi = -t cos psi + sqrt(1 - t^2 sin^2 psi), so r(psi) + r(psi+pi) = 2 sqrt(1 - t^2 sin^2 psi) (chord
+through c) and |r(psi) - r(psi+pi)| = 2t|cos psi|. For small W > 0 let a: [0, 2pi) -> [0, infinity) be continuous with
+a(psi) <= r(psi), a(psi) + a(psi+pi) <= W, and
+  integral_0^pi [r(psi) a(psi) + r(psi+pi) a(psi+pi)] dpsi >= W integral_0^pi max(r(psi), r(psi+pi)) dpsi - o(W).
+Choices: for t < 1 and W <= 1 - t, a = W chi with chi(psi) = clamp(1/2 - cos(psi)/(2 delta), 0, 1) (so chi(psi) +
+chi(psi+pi) = 1, a <= W <= min r), delta -> 0 slowly; for t = 1, a(psi) = min(W, r(psi)) (near the tangent direction the
+chord is shorter than W, and the loss is o(W)). Let S = {c + s e(psi) : r(psi) - a(psi) <= s <= r(psi)}, a closed layer
+along the circle (continuous image of a compact set; r is continuous, also at t = 1). Rays in distinct directions meet
+only at c, so a line through c in direction psi meets S in length a(psi) + a(psi+pi) <= W; hence D_S(delta_c) =
+W(c,S) <= W. area(S) = integral_0^{2pi} (r a - a^2/2) dpsi >= W integral_0^pi max(r(psi), r(psi+pi)) dpsi - o(W). By F6,
+liminf K rho >= (1/2) integral_0^pi max(r(psi), r(psi+pi)) dpsi - o(1) = (1/2) integral_0^pi (sqrt(1 - t^2 sin^2 psi)
++ t|cos psi|) dpsi - o(1) = E(t) + t - o(1); let W -> 0. Finally sqrt(1 - t^2 sin^2 theta) >= 1 - t sin theta (square:
+t sin theta <= 1), so E(t) >= pi/2 - t and E(t) + t >= pi/2. QED
+Numerics (FLOATING POINT, `layer_bound.py`; reproduced independently by the referee): E(t) + t = 1.571, 1.796, 1.967,
+2.068, 2.072, 2.000 at t = 0, 0.25, 0.5, 0.75, 0.9, 1; maximum about 2.078 near t = 0.84. A finite layer W = 0.02 at
+t = 0.6 gives 2.002 (limit 2.018); W = 0.001 gives 2.017.
+(F5, with annuli centred at c, gave only >= 1.12; the layer along the far boundary is much better.)
+
+## F7. Clusters on a line (PROVED; refereed 2026-12-06: correct)
+
+If nu is supported on a line l, with atoms c_j of masses f_j (and possibly an atomless part on l), then
+liminf K rho >= pi / (4 sum_j f_j^2). In particular, if every atom has mass <= 1/2, then sum f_j^2 <= max f_j <= 1/2 and
+liminf K rho >= pi/2.
+Proof. F6 with S = B minus the open strip of width eta around l: off-diagonal pairs of nu lie on l, so phi_S = 0 there;
+diagonal mass is sum f_j^2 with W(c_j,S) <= 2 (a chord); area(S) -> pi as eta -> 0. QED
+
+## F8. A variational lower bound for the asymptotic constant (PROVED; refereed 2026-12-06: correct, cosmetic fixes applied)
+
+Let lambda_2(n) = inf over n-point P in B of rho(P), kappa = liminf_n K lambda_2(n), and, for probability measures nu on B,
+B(nu) = max( 1/max_v G_nu(v),  sup_S area(S)/(2 D_S(nu)) )   (S over closed subsets of B of positive area).
+Then kappa >= kappa_* := min_nu B(nu), and the minimum is attained.
+Proof. Along a subsequence realising the liminf choose P_n with K rho(P_n) <= K lambda_2(n) + 1/n, and pass to a weakly
+convergent subsequence; F2 and F6 give kappa >= B(nu). nu -> max_v G_nu(v) is usc (F3(b)) and >= 2/pi > 0; nu -> D_S(nu)
+is usc (portmanteau; phi_S = inf_rho0 Psi_rho0 is usc by F6). x -> area(S)/(2x) is continuous and decreasing from
+[0, infinity] to (0, infinity], so both terms are lsc in nu, and so is B (a max of sups of lsc functions). The space of
+probability measures on B is compact (Prokhorov). QED
+Also kappa_* <= pi/2, in fact B(delta_0) = pi/2. For nu = delta_0 the Bang term is 1, and for any S,
+W(0,S) >= (1/pi) integral_0^pi |L_psi cap S| dpsi = (1/pi) integral_S dA/|y| >= area(S)/pi (psi -> |L_psi cap S| is usc,
+hence measurable), so the test term is <= pi/2; the boundary annulus {1 - W <= |y| <= 1} (area 2 pi W - pi W^2,
+W(0,S) = 2W) shows it equals pi/2 (also F5' at t = 0).
+So the method can give at most the conjectured constant; Conjecture conj:asymp for d = 2 would follow from
+B(nu) >= pi/2 for every nu. We do not know whether kappa_* = pi/2.
+
+## One principle (unrefereed remarks)
+
+All lower bounds here are of two kinds. (i) Bang (F1-F3): strong for spread configurations, equal to pi/2 when the
+spanned directions are equidistributed. (ii) Test measures (F6): for a measure tau on B with X-ray transform
+X_tau(L) = lim tau(plank_rho(L))/(2 rho), in the limit K rho >= tau(B) / (2 integral X_tau d(nu x nu)), the diagonal
+weighted by the worst line through the point. F4 (disc off the line), F5' (layer along the far boundary) and F7 (disc
+minus a strip) are instances; mixing test measures never helps (the bound for a mixture is a mediant). F8 packages both
+kinds: Conjecture conj:asymp for d = 2 would follow from max(Bang term, sup over test measures) >= pi/2 for every nu.
+The middle ground where neither kind is near pi/2 is open (see below).
+F5' is in Paper I as prop:cluster (finite-n form, all but o(n) points within delta_i -> 0 of c; the usc step of F6 is
+done directly for the layer).
 
 ## Where this leaves the asymptotic problem
 
-By F2-F5, near-optimal sequences (liminf K rho close to the true asymptotic constant kappa) have limits nu with
-1/max G_nu <= kappa. If kappa < 1/(1 - delta(eta)) their limits are eta-close to a line measure (F3); exactly on a
-line, atomless limits are impossible (F4) and one atom gives >= 1.12 (F5). The remaining limits are measures on (or
-near) a line with at least two atoms, possibly plus an atomless part on the line, and measures near but not on a line.
-- Two or more atoms on a line: intra-atom pairs (mass sum f_j^2) span lines with arbitrary directions through the atoms;
-  the other lines are near l. A circle/test-measure argument as in F5, with test curves away from l, should give
-  K rho >= c / sum f_j^2 (cf. near-pencil P2: n^2 rho >= 2/sum f_j^2 - o(1)) - not yet done.
-- Near a line but not on it: F3 gives only a non-explicit delta(eta). An explicit bound needs a quantitative version
-  of F3 (Bang term) combined with a quantitative F4 (thin-strip term); this is the real open step.
-Program: show min over limit measures nu of max(1/max G_nu, test-measure bounds) >= kappa_0 for an explicit
-kappa_0 > 181/180. F5 suggests kappa_0 near 1.1 might be within reach; the conjecture is pi/2.
+Proved: in the limit, Bang alone gives pi/2 when the spanned directions are equidistributed (op:stability) and is
+weak only near line measures (F3); on lines, atomless limits are impossible (F4), and clusters all of mass <= 1/2
+(F7) or a single cluster anywhere (F5') give >= pi/2. Remaining:
+- a line measure with one atom of mass > 1/2 plus other mass on the line (expected >= pi/2 by combining the layer of
+  F5' with F7; the other atoms' lines meet the layer at angles bounded below once the layer is cut near the endpoints of
+  l, but the constants are not yet worked out);
+- measures near but not on a line, and spread measures whose directions are not equidistributed (e.g. uniform on a
+  square: Bang gives 1.568, just below pi/2 = 1.571, in floating point): an explicit lower bound for kappa_* needs a
+  quantitative combination of the Bang term and test regions.
+An explicit kappa_* >= c with c > 181/180 would improve Paper I's asymptotic bound; F5' and F7 suggest c well above 1.
 
 ## Exploration (FLOATING POINT, `fourier_check.py`, n = 144)
 
@@ -126,4 +184,5 @@ modes, as F1-F3 predict.
 
 ## Files
 - `fourier_check.py`: direction modes and max g for sample sets (floating point). `python3 -I -B fourier_check.py`
-- `atom_bound.py`: beta(t) of F5 (floating point). `python3 -I -B atom_bound.py`
+- `atom_bound.py`: beta(t) of the superseded F5 (floating point). `python3 -I -B atom_bound.py`
+- `layer_bound.py`: E(t) + t of F5' and a finite-layer check (floating point). `python3 -I -B layer_bound.py`
