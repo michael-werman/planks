@@ -22,7 +22,7 @@ Two results depend on a computer. All other proofs, including their numerical st
 | Proposition `prop:three` (three points) | two independent exact checks, not used in the proof | `certificates/lambda2_three/`, `certificates/lambda2_three_independent/` |
 | Propositions `prop:alld`, `prop:uniform`, Corollary `cor:bang-large-n` | exact arithmetic checks of hand proofs | `certificates/uniform_bang/` |
 | Lemma `lem:B-seed` | exact arithmetic check of a hand proof | `certificates/blowup_bases/` |
-| Constants quoted after Proposition `prop:uniform` | floating point | `experiments/uniform_threshold/` |
+| Optimised constants for Propositions `prop:alld`, `prop:uniform` (not quoted in the paper) | floating point | `experiments/uniform_threshold/` |
 | Simplices, Conjecture `conj:simplex` for d = 3, 4 | floating point; evidence only | `experiments/simplex_d3/` |
 
 ## The bound λ₂(5) ≤ 0.1705
@@ -101,12 +101,12 @@ Paper: Section "Additive bases" (`sec:pd`). Exact arithmetic check of the hand p
 
 ## Constants after Proposition `prop:uniform` (floating point)
 
-Paper: the paragraph after the proof of Propositions `prop:alld`, `prop:uniform` and
-Corollary `cor:bang-large-n`.
+Paper: no longer quoted. This paragraph was removed from the paper after the proof of
+Propositions `prop:alld`, `prop:uniform` and Corollary `cor:bang-large-n`; the record is kept here.
 
 - Script: `experiments/uniform_threshold/eta_max_small_d.py`
 - Method: a grid search over s₀ and r, with bisection on η₀; floating point.
-- Result quoted in the paper: the constants improve only to about 1/524 (Proposition
+- Result (formerly quoted in the paper): the constants improve only to about 1/524 (Proposition
   `prop:alld`), and to about 1/267 for d = 3 and 1/49 for d = 11 (Proposition `prop:uniform`).
 
 ## Simplices: Conjecture `conj:simplex` for d = 3, 4 (floating point; evidence only)
