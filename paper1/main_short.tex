@@ -156,7 +156,7 @@ Conjecture~\ref{conj:simplex} holds for $d=2,3$; for $d=2$, $\rho=\frac12$ is re
 triangles: near-central ones and tiny ones at a boundary point, both in the limit (Corollary~\ref{cor:simplex},
 Remark~\ref{rem:boundary}), and the inscribed equilateral one. For $d\ge4$ its upper bound holds, and its lower bound
 holds for near-central simplices (the Barrier Theorem) and near the extremal pencil
-(Proposition~\ref{prop:window-all}), but in general only in the weaker form of
+(Proposition~\ref{prop:window}), but in general only in the weaker form of
 Table~\ref{tab:bounds}. For $j$-flats through $j+1$ affinely independent points among $n$ points of a compact
 $\Omega\subset\R^d$ with nonempty interior, the covering radius in $\Omega$ has optimal order $n^{-(j+1)/(d-j)}$; for
 $j=d-1$ the Construction Theorem transfers to $\Omega$, and Bang's bound to convex $\Omega$ (Theorem~\ref{thm:flats};
@@ -1072,203 +1072,194 @@ $0<2\theta-\frac\pi6\le\frac{5\pi}6$).
 \end{remark}
 \subsection{Near the extremal pencil}\label{sec:window}
 
-For $d=3$, $\sin(\pi/8)$ is a lower bound not only for planes tending to the centre (the Barrier Theorem~(a))
-but in an explicit neighbourhood of the extremal pencil of Figure~\ref{fig:d3} (Proposition~\ref{prop:window}); the
-same argument gives $\sin(\pi/(2(d+1)))$ near the extremal pencil in every dimension
-(Proposition~\ref{prop:window-all}). The main tool is Lemma~\ref{lem:caps}, which the proof of Theorem~\ref{thm:tetra} also uses. Neither the conditions nor the
-proofs use that the planes are spanned by four points. Throughout this subsection $s=\sin(\pi/8)$. The first step of
-the proof of Lemma~\ref{lem:caps}, the averaging over pairs of nearly opposite caps, uses only their radii and angular
-gaps; it is the following lemma.
+The bound $\sin(\pi/(2(d+1)))$ holds not only for hyperplanes tending to the centre (the Barrier Theorem~(a)) but in
+an explicit neighbourhood of the extremal pencil (Proposition~\ref{prop:window}; Figure~\ref{fig:d3} shows the pencil
+for $d=3$). Neither the conditions nor the proofs use that the hyperplanes are spanned by points. The main tool is
+Lemma~\ref{lem:caps}, which the proof of Theorem~\ref{thm:tetra} also uses.
 
-\begin{lemma}\label{lem:opposite-caps}
-Let $m_1,\dots,m_4\in[-\frac35,\frac35]$, let $\iota:\{0,1,2,3\}\to\{1,2,3,4\}$ be a bijection and
-$\zeta_0,\dots,\zeta_3\in\{1,-1\}$; for $k\in\Z_8$ write $\iota(k)$ for the value of $\iota$ at the residue of $k$ mod
-$4$, and put $\zeta_{k+4}=-\zeta_k$ and $\beta_k=\arcsin(s+\zeta_km_{\iota(k)})$. Let $\ell_0,\dots,\ell_3$ be real
-numbers with $\ell_0+\ell_1+\ell_2+\ell_3\ge\pi$, and put $\ell_{j+4}=\ell_j$ for $j=0,1,2,3$, so that $\ell_j$ is defined for $j\in\Z_8$. Then
-$\Phi_j:=\ell_j-\beta_j-\beta_{j+5}\ge0$ for some $j\in\Z_8$.
+Throughout this subsection $d\ge2$, $K=d+1$ and $s=\sin(\pi/(2K))$, so that $2K\arcsin s=\pi$; for $d=3$,
+$s=\sin(\pi/8)$. The idea is as follows. A hyperplane $H=\{\ip yu=m\}$ gives two caps of the sphere, one on each side,
+of points at distance at least $s$ from $H$. The $K$ hyperplanes give $2K$ caps, which we number cyclically by
+$\Z_{2K}$ so that $K$ consecutive caps (a \emph{window}) belong to $K$ distinct hyperplanes; a point common to the caps
+of one window is at distance at least $s$ from every hyperplane. Near the pencil, the caps of a window are spread
+along a half great circle. We show that the two extreme caps of some window meet (Step~1, an averaging argument,
+Lemma~\ref{lem:opposite-caps}), and that the middle caps then contain any common point of these two (Step~2, a linear
+condition~\eqref{eq:caps-G}).
+
+For $|t|\le1-s$ put $\Delta(t)=\arcsin(s+t)-\arcsin(s-t)$, $\chi(t)=\arcsin(s+t)+\arcsin(s-t)-2\arcsin s$ and
+\[
+  W_K(t)=\Delta(t)-K\chi(t)=\pi-(K-1)\arcsin(s+t)-(K+1)\arcsin(s-t),
+\]
+using $2K\arcsin s=\pi$. Let $f(y)=(1-y^2)^{-1/2}=\arcsin'(y)$ for $|y|<1$; $f$ is even, $f\ge1$, and $f$ is
+increasing on $[0,1)$. Call $\mu\ge0$ \emph{admissible} if $\mu<1-s$ and $W_K\ge0$ on $[0,\mu]$.
+
+\begin{lemma}\label{lem:W}
+\begin{enumerate}[label=(\alph*)]
+  \item If $\mu\ge0$ and $s+\mu\le2\sqrt K/(K+1)$, then $\mu$ is admissible.
+  \item For $K=4$, $\mu=\frac35$ is admissible.
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
-Let $\mu=\max_i|m_i|$. As $|s+\zeta_km_{\iota(k)}|\le s+\mu\le s+\frac35<1$ (as $s=\sin(\pi/8)<\frac25$), the
-$\beta_k$ are defined.
-Let $\Delta(t)=\arcsin(s+t)-\arcsin(s-t)$, $\chi(t)=\arcsin(s+t)+\arcsin(s-t)-2\arcsin s$ and
-$A_i=\arcsin(s+m_i)+\arcsin(s-m_i)$, and put $\delta_k=\beta_k-\beta_{k+4}$. Then $\beta_k+\beta_{k+4}=A_{\iota(k)}$,
-$\delta_{k+4}=-\delta_k$ and $\delta_k=\Delta(\zeta_km_{\iota(k)})$ (as $\beta_{k+4}=\arcsin(s-\zeta_km_{\iota(k)})$), so $|\delta_k|=\Delta(|m_{\iota(k)}|)$ as $\Delta$ is odd
-and increasing on $[s-1,1-s]$ (its derivative is $\arcsin'(s+t)+\arcsin'(s-t)>0$). Hence $\Phi_j+\Phi_{j+4}=2\ell_j-A_{\iota(j)}-A_{\iota(j+1)}$ and $\Phi_j-\Phi_{j+4}=\delta_{j+1}-\delta_j$, so
-$\max(\Phi_j,\Phi_{j+4})=\ell_j-\frac12(A_{\iota(j)}+A_{\iota(j+1)})+\frac12|\delta_{j+1}-\delta_j|$. Averaging over
-$j=0,1,2,3$,
+(a) As $(K+1)^2-4K=(K-1)^2>0$, $s+\mu<1$. Let $0\le t\le\mu$. Writing $\pi=(K+1)\arcsin s+(K-1)\arcsin s$,
 \[
-  \max_{j\in\Z_8}\Phi_j\ \ge\ \frac14\Bigl[\Lambda-\sum_{i=1}^4A_i+\frac12\sum_{j=0}^3|\delta_{j+1}-\delta_j|\Bigr],
-  \qquad\Lambda=\ell_0+\ell_1+\ell_2+\ell_3 .
+  W_K(t)=(K+1)\int_{s-t}^{s}f-(K-1)\int_s^{s+t}f\ \ge\ t\bigl[(K+1)-(K-1)f(s+t)\bigr]\ \ge\ 0,
 \]
-Here $\Lambda\ge\pi$ by hypothesis;
-$\sum_iA_i=8\arcsin s+\sum_i\chi(m_i)=\pi+\sum_i\chi(m_i)$; and the summands $|\delta_{j+1}-\delta_j|$ are $4$-periodic
-in $j$, so for every $a$ their sum over $j=0,\dots,3$ equals the sum over $j=a,\dots,a+3$, which is at least
-$|\delta_{a+4}-\delta_a|=2|\delta_a|$; choosing $a\in\{0,1,2,3\}$ with $|\delta_a|$ maximal gives
-$\frac12\sum_j|\delta_{j+1}-\delta_j|\ge\max_i\Delta(|m_i|)$. Therefore
-\begin{equation}\label{eq:window-W}
-  \max_{j\in\Z_8}\Phi_j\ \ge\ \frac14\Bigl[\max_i\Delta(|m_i|)-\sum_i\chi(m_i)\Bigr].
-\end{equation}
-By definition $\chi$ is even, and as $\arcsin'(y)=(1-y^2)^{-1/2}$ is even and increasing in $|y|$,
-$\chi'(t)=\arcsin'(s+t)-\arcsin'(s-t)\ge0$ for $0\le t<1-s$. As $\mu\le\frac35<1-s=0.617\ldots$,
-$\max_i\Delta(|m_i|)=\Delta(\mu)$ and $\sum_i\chi(m_i)\le4\chi(\mu)$, and the right side of~\eqref{eq:window-W} is at
-least $\frac14W(\mu)$, where, as $8\arcsin s=\pi$,
-\[
-  W(t)=\Delta(t)-4\chi(t)=\pi-3\arcsin(s+t)-5\arcsin(s-t).
-\]
-We have $W\ge0$ on $[0,\frac35]$: $W(0)=0$, and with $f(y)=(1-y^2)^{-1/2}$, $W'(t)=5f(s-t)-3f(s+t)$ for
-$0\le t<1-s$, which is $\ge0$ if and only if $25(1-(s+t)^2)\ge9(1-(s-t)^2)$, that is, $16t^2+68st-16(1-s^2)\le0$. So $W$
-increases up to the positive root $\tau=(\sqrt{64+225s^2}-17s)/8=0.4175\ldots$ of this quadratic and decreases on
-$[\tau,1-s)$, hence $W\ge\min(W(0),W(\frac35))$ on $[0,\frac35]$; and $W(\frac35)>0$: since
-$\arcsin y=\frac\pi2-\arcsin\sqrt{1-y^2}$ for $y\in[0,1]$ and $\arcsin z\ge z$ for $z\in[0,1]$,
+as $f\ge1$, $f$ is increasing on $[s,s+t]\subset[0,1)$, and $f(s+t)\le\frac{K+1}{K-1}$ is equivalent to
+$(s+t)^2\le1-(\frac{K-1}{K+1})^2=\frac{4K}{(K+1)^2}$.
+
+(b) Here $s=\sin(\pi/8)<0.382684<\frac25$, so $\frac35<1-s=0.617\ldots$, and $W(t)=W_4(t)=\pi-3\arcsin(s+t)-5\arcsin(s-t)$.
+$W(0)=0$, and $W'(t)=5f(s-t)-3f(s+t)$ for $0\le t<1-s$, which is $\ge0$ if and only if
+$25(1-(s+t)^2)\ge9(1-(s-t)^2)$, that is, $16t^2+68st-16(1-s^2)\le0$. So $W$ increases up to the positive root
+$\tau=(\sqrt{64+225s^2}-17s)/8=0.4175\ldots$ of this quadratic and decreases on $[\tau,1-s)$, hence
+$W\ge\min(W(0),W(\frac35))$ on $[0,\frac35]$; and $W(\frac35)>0$: since $\arcsin y=\frac\pi2-\arcsin\sqrt{1-y^2}$ for
+$y\in[0,1]$ and $\arcsin z\ge z$ for $z\in[0,1]$,
 $W(\frac35)=-\frac\pi2+3\arcsin\sqrt{1-(s+\frac35)^2}+5\arcsin(\frac35-s)\ge-\frac\pi2+3\sqrt{1-(s+\frac35)^2}+5(\frac35-s)>0.07$,
-using $s<0.382684$ and $\pi<3.1416$. So $\Phi_j\ge0$ for some $j\in\Z_8$.
+using $s<0.382684$ and $\pi<3.1416$.
 \end{proof}
 
-\begin{lemma}\label{lem:caps}
-Let $H_i=\{y\in\R^3:\ip y{u_i}=m_i\}$, $i=1,2,3,4$, be planes with $|u_i|=1$ and $\max_i|m_i|\le\frac35$. Let
-$\iota:\{0,1,2,3\}\to\{1,2,3,4\}$ be a bijection and $\zeta_0,\dots,\zeta_3\in\{1,-1\}$; for $k\in\Z_8$ write $\iota(k)$
-for the value of $\iota$ at the residue of $k$ mod $4$, and put $\zeta_{k+4}=-\zeta_k$, $c_k=\zeta_ku_{\iota(k)}$ and
-$t_k=s+\zeta_km_{\iota(k)}$. Suppose that for every $k\in\Z_8$ and $j\in\{k+1,k+2\}$ there are $\gamma,\gamma'\ge0$ with
-\begin{equation}\label{eq:caps-G}
-  \gamma t_k+\gamma't_{k+3}-|c_j-\gamma c_k-\gamma'c_{k+3}|\ \ge\ t_j .
-\end{equation}
-Then some $x\in\Sph^2$ has $\dist(x,H_i)\ge s$ for $i=1,2,3,4$.
+A \emph{labelling} is a pair $(\iota,\zeta)$ of a bijection $\iota:\{0,\dots,K-1\}\to\{1,\dots,K\}$ and signs
+$\zeta_0,\dots,\zeta_{K-1}\in\{1,-1\}$; for $k\in\Z_{2K}$ we write $\iota(k)$ for the value of $\iota$ at the residue
+of $k$ mod $K$, and put $\zeta_{k+K}=-\zeta_k$.
+
+\begin{lemma}[Two nearly opposite caps]\label{lem:opposite-caps}
+Let $(\iota,\zeta)$ be a labelling and $m_1,\dots,m_K\in[-\mu,\mu]$ for an admissible $\mu$, and put $\beta_k=\arcsin(s+\zeta_km_{\iota(k)})$ for
+$k\in\Z_{2K}$. Let $\ell_0,\dots,\ell_{K-1}$ be real numbers with $\ell_0+\dots+\ell_{K-1}\ge\pi$, and put
+$\ell_{j+K}=\ell_j$, so that $\ell_j$ is defined for $j\in\Z_{2K}$. Then $\Phi_j:=\ell_j-\beta_j-\beta_{j+K+1}\ge0$
+for some $j\in\Z_{2K}$.
 \end{lemma}
 
 \begin{proof}
-For $c\in\Sph^2$ and $-1<t<1$ let $C(c,t)=\{x\in\Sph^2:\ip xc\ge t\}$, a closed cap of angular radius
-$\arccos t=\frac\pi2-\arcsin t$. Let $\mu=\max_i|m_i|$. Then $c_{k+4}=-c_k$, and as $|t_k|\le s+\mu\le s+\frac35<1$ (as $s=\sin(\pi/8)<\frac25$),
-the cap $C_k=C(c_k,t_k)$ is defined for $k\in\Z_8$; write $\beta_k=\arcsin t_k$. If $x\in C_k$, then
-$\zeta_k(\ip x{u_{\iota(k)}}-m_{\iota(k)})\ge s$, so $\dist(x,H_{\iota(k)})\ge s$. The caps $C_k,\dots,C_{k+3}$ belong to the
-four distinct planes $H_{\iota(k)},\dots,H_{\iota(k+3)}$, so it suffices to find a common point of four consecutive caps.
-
-\emph{Step 1 (two nearly opposite caps meet).} Let $\ell_j=\angle(c_j,c_{j+1})$ for $j\in\Z_8$; then $\ell_{j+4}=\ell_j$.
-The caps $C_j$ and $C_{j+5}$ have centres $c_j$ and $c_{j+5}=-c_{j+1}$, at angle $\pi-\ell_j$, and radii adding up to
-$\pi-\beta_j-\beta_{j+5}$. Two closed caps whose centres are at angle $\omega$ at most the sum of their radii meet: the
-point at angle $\min(r,\omega)$ from the first centre, $r$ its radius, on a shortest great-circle arc to the second
-centre lies in both (if $\omega=0$ this is the common centre, and if $\omega=\pi$ any half great circle will do). So
-$C_j$ and $C_{j+5}$ meet if
+Let $\mu_0=\max_i|m_i|\le\mu<1-s$; then $|s+\zeta_km_{\iota(k)}|\le s+\mu_0<1$, so the $\beta_k$ are defined. Put
+$A_i=\arcsin(s+m_i)+\arcsin(s-m_i)$ and $\delta_k=\beta_k-\beta_{k+K}$. Then $\beta_k+\beta_{k+K}=A_{\iota(k)}$,
+$\delta_{k+K}=-\delta_k$ and $\delta_k=\Delta(\zeta_km_{\iota(k)})$ (as $\beta_{k+K}=\arcsin(s-\zeta_km_{\iota(k)})$),
+so $|\delta_k|=\Delta(|m_{\iota(k)}|)$, as $\Delta$ is odd and increasing on $[s-1,1-s]$ (its derivative is
+$f(s+t)+f(s-t)>0$). Hence $\Phi_j+\Phi_{j+K}=2\ell_j-A_{\iota(j)}-A_{\iota(j+1)}$ and
+$\Phi_j-\Phi_{j+K}=\delta_{j+1}-\delta_j$, so
+$\max(\Phi_j,\Phi_{j+K})=\ell_j-\frac12(A_{\iota(j)}+A_{\iota(j+1)})+\frac12|\delta_{j+1}-\delta_j|$. As $j$ runs over
+$0,\dots,K-1$, both $\iota(j)$ and $\iota(j+1)$ run over $\{1,\dots,K\}$; averaging over these $j$,
 \[
-  \Phi_j:=\ell_j-\beta_j-\beta_{j+5}\ \ge\ 0 .
+  \max_{j\in\Z_{2K}}\Phi_j\ \ge\ \frac1K\Bigl[\Lambda-\sum_{i=1}^KA_i+\frac12\sum_{j=0}^{K-1}|\delta_{j+1}-\delta_j|\Bigr],
+  \qquad\Lambda=\ell_0+\dots+\ell_{K-1} .
 \]
-Here $\ell_0+\ell_1+\ell_2+\ell_3\ge\pi$, being the length of a path from $c_0$ to $c_4=-c_0$; $|m_i|\le\frac35$ for
-every $i$; and $\beta_k=\arcsin(s+\zeta_km_{\iota(k)})$ with $\iota$ and the $\zeta_k$ as in Lemma~\ref{lem:opposite-caps}.
-So, by Lemma~\ref{lem:opposite-caps}, $\Phi_j\ge0$, and $C_j$ and $C_{j+5}$ meet, for some $j\in\Z_8$.
-
-\emph{Step 2 (the middle caps contain the meeting point).} Take such a $j$, put $k=j+5$, so that $k+3=j$ in $\Z_8$, and
-take $x\in C_k\cap C_{k+3}$. For $j'\in\{k+1,k+2\}$ and $\gamma,\gamma'\ge0$ as in~\eqref{eq:caps-G}, as $|x|=1$,
-\[
-  \ip x{c_{j'}}=\gamma\ip x{c_k}+\gamma'\ip x{c_{k+3}}+\ip x{c_{j'}-\gamma c_k-\gamma'c_{k+3}}
-  \ \ge\ \gamma t_k+\gamma't_{k+3}-|c_{j'}-\gamma c_k-\gamma'c_{k+3}|\ \ge\ t_{j'} .
-\]
-So $x$ lies in $C_k,\dots,C_{k+3}$.
+Here $\Lambda\ge\pi$ by hypothesis; $\sum_iA_i=2K\arcsin s+\sum_i\chi(m_i)=\pi+\sum_i\chi(m_i)$; and the summands
+$|\delta_{j+1}-\delta_j|$ are $K$-periodic in $j$, so for every $a$ their sum over $j=0,\dots,K-1$ equals the sum over
+$j=a,\dots,a+K-1$, which is at least $|\delta_{a+K}-\delta_a|=2|\delta_a|$; choosing $a\in\{0,\dots,K-1\}$ with
+$|\delta_a|$ maximal gives $\frac12\sum_j|\delta_{j+1}-\delta_j|\ge\max_i\Delta(|m_i|)=\Delta(\mu_0)$. Finally $\chi$ is
+even, and $\chi'(t)=f(s+t)-f(s-t)\ge0$ for $0\le t<1-s$ (as $|s-t|\le s+t$), so $\sum_i\chi(m_i)\le K\chi(\mu_0)$.
+Therefore
+\begin{equation}\label{eq:window-W}
+  \max_{j\in\Z_{2K}}\Phi_j\ \ge\ \frac1K\bigl[\Delta(\mu_0)-K\chi(\mu_0)\bigr]=\frac1KW_K(\mu_0)\ \ge\ 0,
+\end{equation}
+as $0\le\mu_0\le\mu$ and $\mu$ is admissible.
 \end{proof}
 
-% Source: experiments/simplex_d3/local_lemma.md (proof refereed 2026-12-03; floating-point check window_check.py;
-% Step 1 for M <= 3/5: addendum there, interval check step1_interval.py).
+\begin{lemma}[Caps]\label{lem:caps}
+Let $(\iota,\zeta)$ be a labelling, and let $H_i=\{y\in\R^d:\ip y{u_i}=m_i\}$, $i=1,\dots,K$, be hyperplanes with
+$|u_i|=1$ and $\max_i|m_i|\le\mu$ for an admissible $\mu$. For $k\in\Z_{2K}$ put $c_k=\zeta_ku_{\iota(k)}$ and $t_k=s+\zeta_km_{\iota(k)}$. Suppose that for
+every $k\in\Z_{2K}$ and $j\in\{k+1,\dots,k+K-2\}$ there are $\gamma,\gamma'\ge0$ with
+\begin{equation}\label{eq:caps-G}
+  \gamma t_k+\gamma't_{k+K-1}-|c_j-\gamma c_k-\gamma'c_{k+K-1}|\ \ge\ t_j .
+\end{equation}
+Then some $x\in\Sph^{d-1}$ has $\dist(x,H_i)\ge s$ for $i=1,\dots,K$.
+\end{lemma}
+
+\begin{proof}
+For $c\in\Sph^{d-1}$ and $-1<t<1$ let $C(c,t)=\{x\in\Sph^{d-1}:\ip xc\ge t\}$, a closed cap of angular radius
+$\arccos t=\frac\pi2-\arcsin t$. Then $c_{k+K}=-c_k$, and as $|t_k|\le s+\mu<1$, the cap $C_k=C(c_k,t_k)$ is defined
+for $k\in\Z_{2K}$; write $\beta_k=\arcsin t_k$. If $x\in C_k$, then $\zeta_k(\ip x{u_{\iota(k)}}-m_{\iota(k)})\ge s$, so
+$\dist(x,H_{\iota(k)})\ge s$. The caps $C_k,\dots,C_{k+K-1}$ belong to the $K$ distinct hyperplanes
+$H_{\iota(k)},\dots,H_{\iota(k+K-1)}$, so it suffices to find a common point of $K$ consecutive caps.
+
+\emph{Step 1 (two nearly opposite caps meet).} Let $\ell_j=\angle(c_j,c_{j+1})$ for $j\in\Z_{2K}$; then
+$\ell_{j+K}=\ell_j$. The caps $C_j$ and $C_{j+K+1}$ have centres $c_j$ and $c_{j+K+1}=-c_{j+1}$, at angle
+$\pi-\ell_j$, and radii adding up to $\pi-\beta_j-\beta_{j+K+1}$. Two closed caps whose centres are at angle $\omega$
+at most the sum of their radii meet: the point at angle $\min(r,\omega)$ from the first centre, $r$ its radius, on a
+shortest great-circle arc to the second centre lies in both (if $\omega=0$ this is the common centre, and if
+$\omega=\pi$ any half great circle will do). So $C_j$ and $C_{j+K+1}$ meet if
+\[
+  \Phi_j:=\ell_j-\beta_j-\beta_{j+K+1}\ \ge\ 0 .
+\]
+Here $\ell_0+\dots+\ell_{K-1}\ge\pi$, being the length of a path from $c_0$ to $c_K=-c_0$; and
+$\beta_k=\arcsin(s+\zeta_km_{\iota(k)})$. So, by Lemma~\ref{lem:opposite-caps}, $\Phi_j\ge0$, and $C_j$ and
+$C_{j+K+1}$ meet, for some $j\in\Z_{2K}$.
+
+\emph{Step 2 (the middle caps contain the meeting point).} Take such a $j$, put $k=j+K+1$, so that $k+K-1=j$ in
+$\Z_{2K}$, and take $x\in C_k\cap C_{k+K-1}$. For $j'\in\{k+1,\dots,k+K-2\}$ and $\gamma,\gamma'\ge0$ as
+in~\eqref{eq:caps-G}, as $|x|=1$,
+\[
+  \ip x{c_{j'}}=\gamma\ip x{c_k}+\gamma'\ip x{c_{k+K-1}}+\ip x{c_{j'}-\gamma c_k-\gamma'c_{k+K-1}}
+  \ \ge\ \gamma t_k+\gamma't_{k+K-1}-|c_{j'}-\gamma c_k-\gamma'c_{k+K-1}|\ \ge\ t_{j'} .
+\]
+So $x$ lies in $C_k,\dots,C_{k+K-1}$.
+\end{proof}
+
+% Sources: experiments/simplex_d3/local_lemma.md (d = 3; proof refereed 2026-12-03; floating-point check
+% window_check.py; Step 1 for M <= 3/5: addendum there, interval check step1_interval.py) and
+% experiments/simplex_d4/proof.md, Proposition 3 (all d; refereed 2026-12-07; exact constants: exact_checks.py).
 
 \begin{proposition}[Near the extremal pencil]\label{prop:window}
-Let $s=\sin(\pi/8)$ and let $H_k=\{y\in\R^3:\ip y{u_k}=m_k\}$, $k=0,1,2,3$, be planes with $|u_k|=1$ and $|m_k|\le M$.
-Suppose that there are signs $\zeta_k\in\{1,-1\}$, orthonormal vectors $e_1,e_2\in\R^3$ and $\alpha\ge0$ such that, with
-$q_k=\cos(k\pi/4)\,e_1+\sin(k\pi/4)\,e_2$,
-\[
-  |\zeta_ku_k-q_k|\le\alpha\quad(k=0,1,2,3)\qquad\text{and}\qquad M+\alpha\le s\tan\frac\pi8=(\sqrt2-1)\,s=0.1585\ldots.
-\]
-Then some $x\in\Sph^2$ has $\dist(x,H_k)\ge s$ for $k=0,1,2,3$. In particular, $\rho(P)\ge\sin(\pi/8)$ for every
-affinely independent $4$-point set $P\subset\ball^3$ whose facet planes, suitably numbered, satisfy these conditions.
-\end{proposition}
-
-That is, the normals are within $\alpha$ of those of the extremal pencil (whose planes contain $\R(e_1\times e_2)$),
-and each plane passes within $M\le0.1585$ of the centre. At $M=\alpha=0$ the planes form the pencil, where
-$\max_{x\in\Sph^2}\min_k\dist(x,H_k)=s$; so the constant $s$ is sharp for planes. (A pencil is not the set of
-facet planes of a tetrahedron, but tetrahedra approach it; see Corollary~\ref{cor:simplex}.)
-
-\begin{proof}
-Apply Lemma~\ref{lem:caps} to $H_0,\dots,H_3$, taken as its $H_1,\dots,H_4$ in this order, with $\iota(k)=k+1$
-($k=0,1,2,3$) and the given signs. Reading the indices of $u$ and $m$ mod $4$, this gives $c_k=\zeta_ku_k$ and
-$t_k=s+\zeta_km_k$ for $k\in\Z_8$. Here $\max_k|m_k|\le M\le(\sqrt2-1)s<\frac35$, and $s-M\le t_k\le s+M$; it remains
-to check~\eqref{eq:caps-G}. Define $q_k$ as in the statement for all integers $k$; then $q_{k+4}=-q_k$,
-$q_{k+1}=\sqrt2\,q_k+q_{k+3}$ and $q_{k+2}=q_k+\sqrt2\,q_{k+3}$ (check at $k=0$; the rotation by $\pi/4$ in the plane of
-$e_1,e_2$ maps $q_k$ to $q_{k+1}$). As $c_{k+4}=-c_k$, the hypothesis gives $|c_k-q_k|\le\alpha$ for all $k\in\Z_8$.
-Let $k\in\Z_8$. For $j=k+1$ take $(\gamma,\gamma')=(\sqrt2,1)$: then
-$\nu=c_{k+1}-\sqrt2\,c_k-c_{k+3}=(c_{k+1}-q_{k+1})-\sqrt2(c_k-q_k)-(c_{k+3}-q_{k+3})$ has $|\nu|\le(2+\sqrt2)\alpha$, and
-\[
-  \sqrt2\,t_k+t_{k+3}-|\nu|\ \ge\ (1+\sqrt2)(s-M)-(2+\sqrt2)\alpha .
-\]
-The right side minus $s+M$ is $\sqrt2\,s-(2+\sqrt2)(M+\alpha)\ge0$, as $\sqrt2\,s/(2+\sqrt2)=(\sqrt2-1)s$. So the left
-side is at least $s+M\ge t_{k+1}$, which is~\eqref{eq:caps-G}. For $j=k+2$, the same computation with
-$(\gamma,\gamma')=(1,\sqrt2)$ and $q_{k+2}=q_k+\sqrt2\,q_{k+3}$ gives~\eqref{eq:caps-G}. So Lemma~\ref{lem:caps} gives
-$x\in\Sph^2$ with $\dist(x,H_k)\ge s$ for $k=0,1,2,3$. For the last claim, the facet planes of $P$ are its spanned
-planes, and $x\in\Sph^2\subset\ball^3$.
-\end{proof}
-
-In the rest of this subsection, $K=d+1$ and $s=\sin(\pi/(2K))$; for $d=3$ this is $\sin(\pi/8)$ as before.
-
-% Source: experiments/simplex_d4/proof.md, Proposition 3 (refereed 2026-12-07; exact constants: exact_checks.py).
-\begin{proposition}[Near the extremal pencil, all dimensions]\label{prop:window-all}
-Let $d\ge2$, $K=d+1$, $s=\sin(\pi/(2K))$ and $r_K=s\cos(\pi/K)/(1+\cos(\pi/K))$, and let
-$H_k=\{y\in\R^d:\ip y{u_k}=m_k\}$, $k=0,\dots,K-1$, be hyperplanes with $|u_k|=1$ and $|m_k|\le M$. Suppose that there
-are signs $\zeta_k\in\{1,-1\}$, orthonormal vectors $e_1,e_2\in\R^d$ and $\alpha\ge0$ such that, with
+Let $d\ge2$, $K=d+1$ and $s=\sin(\pi/(2K))$, and let $H_k=\{y\in\R^d:\ip y{u_k}=m_k\}$, $k=0,\dots,K-1$, be hyperplanes with $|u_k|=1$ and $|m_k|\le M$. Suppose
+that there are signs $\zeta_k\in\{1,-1\}$, orthonormal vectors $e_1,e_2\in\R^d$ and $\alpha\ge0$ such that, with
 $q_k=\cos(k\pi/K)\,e_1+\sin(k\pi/K)\,e_2$,
 \[
-  |\zeta_ku_k-q_k|\le\alpha\quad(k=0,\dots,K-1)\qquad\text{and}\qquad M+\alpha\le r_K .
+  |\zeta_ku_k-q_k|\le\alpha\quad(k=0,\dots,K-1)\qquad\text{and}\qquad M+\alpha\le\frac{s\cos(\pi/K)}{1+\cos(\pi/K)} .
 \]
 Then some $x\in\Sph^{d-1}$ has $\dist(x,H_k)\ge s$ for $k=0,\dots,K-1$. In particular, $\rho(P)\ge\sin(\pi/(2(d+1)))$
 for every affinely independent $(d+1)$-point set $P\subset\ball^d$ whose facet hyperplanes, suitably numbered, satisfy
 these conditions.
 \end{proposition}
 
-For $d=3$, $r_4=(\sqrt2-1)s$ and this is Proposition~\ref{prop:window}; for $d=2$, $r_3=\frac16$; for $d=4$,
-$r_5=s/\sqrt5=(5-\sqrt5)/20=0.1381\ldots$ with $s=\sin(\pi/10)$. The constant $s$ is sharp for hyperplanes: at
-$M=\alpha=0$, if $y$ is the orthogonal projection of $x\in\ball^d$ to the plane of $e_1,e_2$, then
-$\dist(x,H_k)=|\ip y{q_k}|$; the $K$ lines $q_k^\perp$ cut this plane into $2K$ sectors of angle $\pi/K$, so
-$\min_k|\ip y{q_k}|\le|y|\sin(\pi/(2K))\le s$, with equality for unit vectors $y$ bisecting a sector.
+That is, the normals are within $\alpha$ of those of the extremal pencil (whose hyperplanes contain the
+$(d-2)$-flat $\{e_1,e_2\}^\perp$), and each hyperplane passes within $M$ of the centre. The bound on $M+\alpha$ is $\frac16$ for $d=2$,
+$(\sqrt2-1)\sin(\pi/8)=0.1585\ldots$ for $d=3$, and $\sin(\pi/10)/\sqrt5=(5-\sqrt5)/20=0.1381\ldots$ for $d=4$. The
+constant $s$ cannot be increased: for the pencil itself ($M=\alpha=0$),
+$\max_{x\in\ball^d}\min_k\dist(x,H_k)=s$. Indeed, if $y$ is the orthogonal projection of $x\in\ball^d$ to the plane of
+$e_1,e_2$, then $\dist(x,H_k)=|\ip y{q_k}|$; the $K$ lines in this plane orthogonal to the $q_k$ cut it into $2K$
+sectors of angle $\pi/K$, so $\min_k|\ip y{q_k}|\le|y|\sin(\pi/(2K))\le s$, with equality for unit vectors $x=y$
+bisecting a sector. (A pencil is not the set of facet hyperplanes of a simplex, but simplices approach it; see
+Corollary~\ref{cor:simplex}.)
 
 \begin{proof}
-We follow the proofs of Lemmas~\ref{lem:opposite-caps} and~\ref{lem:caps} and Proposition~\ref{prop:window}, with $4$
-and $\Z_8$ replaced by $K$ and $\Z_{2K}$. For $k\in\Z_{2K}$, read the indices of $u$ and $m$ mod $K$, put
-$\zeta_{k+K}=-\zeta_k$, $c_k=\zeta_ku_k$, $t_k=s+\zeta_km_k$, $\beta_k=\arcsin t_k$ and $C_k=C(c_k,t_k)$ (notation of
-the proof of Lemma~\ref{lem:caps}, now in $\Sph^{d-1}$). As there, $x\in C_k$ implies $\dist(x,H_k)\ge s$, and the $K$
-consecutive caps $C_k,\dots,C_{k+K-1}$ belong to the $K$ distinct hyperplanes; we find a common point of such caps.
+Apply Lemma~\ref{lem:caps} to $H_0,\dots,H_{K-1}$, taken as its $H_1,\dots,H_K$ in this order, with $\iota(k)=k+1$
+($k=0,\dots,K-1$), the given signs and $\mu=M$. Reading the indices of $u$ and $m$ mod $K$, this gives
+$c_k=\zeta_ku_k$ and $t_k=s+\zeta_km_k$ for $k\in\Z_{2K}$, and $s-M\le t_k\le s+M$.
 
-\emph{Offsets.} $M\le r_K<\frac s2$, and $s\le\frac\pi{2K}$, so $s+M<\frac32s\le\frac{3\pi}{4K}\le\frac{2\sqrt K}{K+1}<1$;
-the third inequality, $3\pi(K+1)\le8K^{3/2}$, holds for $K=3$ ($12\pi<41$) and its right side minus its left side
-increases in $K$ (derivative $12\sqrt K-3\pi>0$). So $\mu=\max_k|m_k|\le M$ has $s+\mu\le2\sqrt K/(K+1)<1$, the caps are
-defined, and $s-M\le t_k\le s+M$.
+\emph{$M$ is admissible.} $M\le s\cos(\pi/K)/(1+\cos(\pi/K))<\frac s2$ and $s\le\frac\pi{2K}$, so
+$s+M<\frac32s\le\frac{3\pi}{4K}\le\frac{2\sqrt K}{K+1}$; the last inequality, $3\pi(K+1)\le8K^{3/2}$, holds for $K=3$
+($12\pi<41$), and its right side minus its left side increases in $K$ (derivative $12\sqrt K-3\pi>0$). So $M$ is
+admissible by Lemma~\ref{lem:W}(a).
 
-\emph{Step 1.} With $\ell_j=\angle(c_j,c_{j+1})$, Step~1 of the proof of Lemma~\ref{lem:caps} shows that $C_j$ and
-$C_{j+K+1}$ (centre $-c_{j+1}$) meet if $\Phi_j=\ell_j-\beta_j-\beta_{j+K+1}\ge0$, and that
-$\ell_0+\dots+\ell_{K-1}\ge\pi$. The proof of Lemma~\ref{lem:opposite-caps}, with $j+5$ replaced by $j+K+1$, averaging
-over $j=0,\dots,K-1$ and using $2K\arcsin s=\pi$ and $\mu<1-s$, gives
-$\max_{j\in\Z_{2K}}\Phi_j\ge\frac1KW_K(\mu)$, where
-$W_K(t)=\pi-(K-1)\arcsin(s+t)-(K+1)\arcsin(s-t)$. With $f(y)=(1-y^2)^{-1/2}$, which is at least $1$ and increasing on
-$[0,1)$, and $\pi=(K-1)\arcsin s+(K+1)\arcsin s$,
+\emph{The pencil directions.} Define $q_k$ by the formula in the statement for all integers $k$; then $q_{k+K}=-q_k$,
+and as $c_{k+K}=-c_k$, the hypothesis gives $|c_k-q_k|\le\alpha$ for all $k\in\Z_{2K}$. For
+$v(\theta)=\cos\theta\,e_1+\sin\theta\,e_2$ and reals $a,b,c$ with $\sin(b-a)\ne0$,
 \[
-  W_K(\mu)=(K+1)\int_{s-\mu}^{s}f-(K-1)\int_s^{s+\mu}f\ \ge\ \mu\bigl[(K+1)-(K-1)f(s+\mu)\bigr]\ \ge\ 0,
+  \sin(b-a)\,v(c)=\sin(b-c)\,v(a)+\sin(c-a)\,v(b):
 \]
-as $f(s+\mu)\le\frac{K+1}{K-1}$ is equivalent to $(s+\mu)^2\le\frac{4K}{(K+1)^2}$. So $C_j$ and $C_{j+K+1}$ meet for
-some $j$.
-
-\emph{Step 2.} Take such a $j$, put $k=j+K+1$, so that $k+K-1=j$ in $\Z_{2K}$, and take $x\in C_k\cap C_{k+K-1}$.
-Define $q_k$ for all integers $k$; then $q_{k+K}=-q_k$, so $|c_k-q_k|\le\alpha$ for all $k\in\Z_{2K}$. For
-$v(\theta)=\cos\theta\,e_1+\sin\theta\,e_2$ and reals $a,b,c$, $\sin(b-a)\,v(c)=\sin(b-c)\,v(a)+\sin(c-a)\,v(b)$ (both
-sides are linear in $(\cos c,\sin c)$; if $\sin(b-a)\ne0$, check at $c=a$ and $c=b$, which suffices as $v(a),v(b)$ are then independent). With $a=k\pi/K$, $b=(k+K-1)\pi/K$, $c=(k+i)\pi/K$
-(so $\sin(b-a)=\sin(\pi/K)\ne0$) this gives, for $1\le i\le K-2$,
+both sides are linear in $(\cos c,\sin c)$ and agree at $c=a$ and $c=b$, and $v(a),v(b)$ are independent as
+$\sin(b-a)\ne0$. With
+$a=k\pi/K$, $b=(k+K-1)\pi/K$ (so $\sin(b-a)=\sin(\pi/K)$) and $c=(k+i)\pi/K$ this gives, for $1\le i\le K-2$,
 \[
   q_{k+i}=\gamma_iq_k+\gamma'_iq_{k+K-1},\qquad \gamma_i=\frac{\sin((i+1)\pi/K)}{\sin(\pi/K)}>0,\quad
-  \gamma'_i=\frac{\sin(i\pi/K)}{\sin(\pi/K)}>0,
+  \gamma'_i=\frac{\sin(i\pi/K)}{\sin(\pi/K)}>0 .
 \]
-and $g_i=\gamma_i+\gamma'_i=\sin((2i+1)\pi/(2K))/\sin(\pi/(2K))\ge\sin(3\pi/(2K))/s=3-4s^2=1+2\cos(\pi/K)=:g$, as
-$(2i+1)\pi/(2K)\in[\frac{3\pi}{2K},\pi-\frac{3\pi}{2K}]$. Then $\nu=c_{k+i}-\gamma_ic_k-\gamma'_ic_{k+K-1}=
-(c_{k+i}-q_{k+i})-\gamma_i(c_k-q_k)-\gamma'_i(c_{k+K-1}-q_{k+K-1})$ has $|\nu|\le(1+g_i)\alpha$, and
+(For $K=4$: $q_{k+1}=\sqrt2\,q_k+q_{k+3}$ and $q_{k+2}=q_k+\sqrt2\,q_{k+3}$.) Their sum is
+$g_i=\gamma_i+\gamma'_i=\sin((2i+1)\pi/(2K))/\sin(\pi/(2K))$ (sum-to-product, and
+$\sin(\pi/K)=2\sin(\pi/(2K))\cos(\pi/(2K))$). As $(2i+1)\pi/(2K)\in[\frac{3\pi}{2K},\pi-\frac{3\pi}{2K}]$,
 \[
-  \ip x{c_{k+i}}=\gamma_i\ip x{c_k}+\gamma'_i\ip x{c_{k+K-1}}+\ip x\nu\ \ge\ g_i(s-M)-(1+g_i)\alpha
-  =s+M+\bigl[(g_i-1)s-(g_i+1)(M+\alpha)\bigr].
+  g_i\ \ge\ g:=\frac{\sin(3\pi/(2K))}{\sin(\pi/(2K))}=3-4s^2=1+2\cos(\pi/K).
 \]
-The bracket is $\ge0$, as $(g_i-1)/(g_i+1)\ge(g-1)/(g+1)=\cos(\pi/K)/(1+\cos(\pi/K))$ and $M+\alpha\le r_K$. So
-$\ip x{c_{k+i}}\ge s+M\ge t_{k+i}$, and $x$ lies in $C_k,\dots,C_{k+K-1}$. The last claim follows as for
-Proposition~\ref{prop:window}.
+
+\emph{Condition~\eqref{eq:caps-G}.} Let $k\in\Z_{2K}$ and $j=k+i$ with $1\le i\le K-2$, and take
+$(\gamma,\gamma')=(\gamma_i,\gamma'_i)$. Then
+$\nu=c_j-\gamma c_k-\gamma'c_{k+K-1}=(c_j-q_j)-\gamma(c_k-q_k)-\gamma'(c_{k+K-1}-q_{k+K-1})$ has
+$|\nu|\le(1+g_i)\alpha$, and
+\[
+  \gamma t_k+\gamma't_{k+K-1}-|\nu|-t_j\ \ge\ g_i(s-M)-(1+g_i)\alpha-(s+M)=(g_i-1)s-(g_i+1)(M+\alpha)\ \ge\ 0,
+\]
+as $(g_i-1)/(g_i+1)\ge(g-1)/(g+1)=\cos(\pi/K)/(1+\cos(\pi/K))$, so that $(g_i-1)s/(g_i+1)\ge s\cos(\pi/K)/(1+\cos(\pi/K))\ge M+\alpha$. This
+is~\eqref{eq:caps-G}, so Lemma~\ref{lem:caps} gives $x\in\Sph^{d-1}$ with $\dist(x,H_k)\ge s$ for all $k$. For the
+last claim, the facet hyperplanes of $P$ are its spanned hyperplanes, and $x\in\Sph^{d-1}\subset\ball^d$.
 \end{proof}
 
 \subsection{The exact value for \texorpdfstring{$d=3$}{d=3}}\label{sec:tetra}
@@ -1282,8 +1273,9 @@ The proof (Appendix~\ref{app:tetra}) is computer-assisted. A normalised tetrahed
 $D\subset\R^9$ (offsets and stereographic coordinates of the facet normals). We cover $D$ by boxes, each certified in
 exact rational arithmetic by one of five tests: three exclude points of $D$ violating (F), (N) or (O1)--(O3) of Appendix~\ref{app:tetra}, and two show $\rho\ge\sin(\pi/8)$,
 by a witness point or by Lemma~\ref{lem:caps}. The latter makes the search finite: witness points have no margin at the
-extremal pencil, where $\rho=\sin(\pi/8)$, but~\eqref{eq:caps-G} holds there with slack $\sqrt2\sin(\pi/8)$ for the
-coefficients of the proof of Proposition~\ref{prop:window}, so, by continuity, Lemma~\ref{lem:caps} applies on every
+extremal pencil, where $\rho=\sin(\pi/8)$, but~\eqref{eq:caps-G} holds there with slack $\sqrt2\sin(\pi/8)$ for
+$(\gamma,\gamma')=(\sqrt2,1)$ if $j=k+1$ and $(1,\sqrt2)$ if $j=k+2$, as in the proof of Proposition~\ref{prop:window}
+with $K=4$; so, by continuity, Lemma~\ref{lem:caps} applies on every
 small enough box near the pencil. No region needs a separate argument.
 \section{Lower-dimensional flats and other bodies}\label{sec:flats}
 
@@ -1652,7 +1644,7 @@ $a^2\ge\min_Qa^2$ and $b^2\ge\min_Qb^2$.
   \item[WIT:] for some $x\in\ball^3$, $|\ip x{u_i^0}-m_i^0|-h_{m_i}-|x|r_i\ge s$ for $i=1,\dots,4$. Then
     $\dist(x,H_i)\ge s$ for all $i$ at every point of $Q$, so $\rho\ge s$ on $Q$.
   \item[WIN:] $\max_Q|m_i|\le\frac35$ for all $i$, and for some labelling $(\iota,\zeta)$ as in Lemma~\ref{lem:caps}
-    and every $k\in\Z_8$ and $j\in\{k+1,k+2\}$ there are $\gamma,\gamma'\ge0$ with
+    (with $K=4$; $\mu=\frac35$ is admissible by Lemma~\ref{lem:W}(b)) and every $k\in\Z_8$ and $j\in\{k+1,k+2\}$ there are $\gamma,\gamma'\ge0$ with
     \[
       \gamma(t_k^0-\tilde h_k-\tilde r_k)+\gamma'(t_{k+3}^0-\tilde h_{k+3}-\tilde r_{k+3})-|c_j^0-\gamma c_k^0-\gamma'c_{k+3}^0|
       \ \ge\ t_j^0+\tilde h_j+\tilde r_j ,
