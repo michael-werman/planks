@@ -21,14 +21,14 @@
 
 \begin{abstract}
 We study coverings of the unit ball $\ball^d$ by equal planks centred on the hyperplanes spanned by $d$-subsets of $n$
-points of $\ball^d$, with $\lambda_d(n)$ the infimum of their half-width. Bang's plank theorem gives
+points of $\ball^d$, with $\lambda_d(n)$ the infimum of the half-width needed. Bang's plank theorem gives
 $\binom nd\lambda_d(n)\ge1$; we prove $\binom nd\lambda_d(n)\ge1+\frac1{45}$ for all $n>d\ge2$, so Bang's bound is
 never sharp. We conjecture that, as $n\to\infty$ and for simplices ($n=d+1$), spanned hyperplanes do no better than
 equally many hyperplanes through the centre, whose optimum is given by the zone theorem. For simplices this value,
 $\sin(\pi/(2(d+1)))$, is an upper bound for all $d$ and is exact for $d=2,3$: $\lambda_2(3)=\frac12$ and, by a
-computer-assisted proof in exact arithmetic, $\lambda_3(4)=\sin(\pi/8)$. By a theorem of Glazyrin, Karasev and
-Polyanskii, both conjectured bounds hold when the spanned hyperplanes approach the centre, so any improvement must
-use hyperplanes far from it. A moment-curve construction reduces the asymptotic upper bounds
+computer-assisted proof in exact arithmetic, $\lambda_3(4)=\sin(\pi/8)$. By the zone theorem and a theorem of Glazyrin,
+Karasev and Polyanskii, both conjectured bounds hold when the spanned hyperplanes approach the centre, so a
+configuration beating either bound must use hyperplanes far from it. A moment-curve construction reduces the asymptotic upper bounds
 to restricted additive bases of cyclic groups; random bases give
 $\limsup_nn^d\lambda_d(n)\le(\pi+o(1))\,d!\,d\log d$ as $d\to\infty$. We also determine the optimal order of magnitude
 for spanned lower-dimensional flats and for other bodies.
@@ -67,16 +67,17 @@ spanned, $K\lambda_d(n)\ge1$ (\emph{Bang's bound}); as $K\sim n^d/d!$ for fixed 
 Bang's bound gives $n^d\lambda_d(n)\ge d!$.
 
 Spanned hyperplanes are all parallel only if the points lie in a hyperplane: replacing one of $d$ independent points by
-a point off their hyperplane gives a spanned hyperplane meeting theirs. A \emph{$j$-flat} is a $j$-dimensional affine
+a point off their hyperplane gives a spanned hyperplane meeting theirs. So spanned hyperplanes cannot imitate the
+parallel slabs that attain Bang's bound. A \emph{$j$-flat} is a $j$-dimensional affine
 subspace. The natural alternative is a \emph{pencil}: hyperplanes through a common $(d-2)$-flat through the centre. A
 pencil of $k$ hyperplanes is \emph{regular} if consecutive ones meet at angle $\pi/k$. A hyperplane, or a slab, is
-\emph{central} if it, or its middle hyperplane, passes through the centre. Since $\dist(tx,H)=t\dist(x,H)$ for central
+\emph{central} if it, or its middle hyperplane, passes through the centre. Since $\dist(tx,H)=t\dist(x,H)$ for $t\ge0$ and central
 $H$, central slabs cover $\ball^d$ if and only if they cover the sphere. A \emph{zone} is the part of the sphere between
 two parallel hyperplanes symmetric about the centre; a central slab of half-width $\eps$ meets the sphere in a zone of
 angular width $2\arcsin\eps$. Zones covering the sphere have total width at least $\pi$: this is Fejes T\'oth's zone
 conjecture~\cite{FT}, proved by Jiang and Polyanskii~\cite[Theorem~1]{JP}, which we call the \emph{zone theorem} (for
 equal zones see also~\cite{OM,Zhao}). So $k$ central hyperplanes have covering radius at least
-$\sin(\pi/(2k))\approx\pi/(2k)$, attained by the regular pencil: a factor $\pi/2$ worse than parallel slabs.
+$\sin(\pi/(2k))\approx\pi/(2k)$, attained by the regular pencil: asymptotically a factor $\pi/2$ worse than parallel slabs.
 
 \subsection{Pencils, two conjectures, and results}\label{sec:intro-results}
 
@@ -92,7 +93,7 @@ For every $d\ge2$, $\liminf_{n\to\infty}n^d\lambda_d(n)\ge\frac\pi2\,d!$.
 For every $d\ge2$, $\lambda_d(d+1)=\sin(\pi/(2(d+1)))$.
 \end{conjecture}
 
-We call the regular pencil of $d+1$ hyperplanes the \emph{extremal pencil} (extremal for $d=2,3$, and
+We call the regular pencil of $d+1$ hyperplanes the \emph{extremal pencil} (extremal, as a limit of simplices, for $d=2,3$, and
 conjecturally for all $d$). Why only $n\to\infty$ and $n=d+1$? For fixed
 $n>d+1$, $\sin(\pi/(2\binom nd))$ is not in general a lower bound: for $d=2$ and $n=4$, a centred square has
 $\rho<\sin(\pi/12)$ (Remark~\ref{rem:square}). For $d\ge3$ the inscribed regular simplex, extremal for $d=2$, is not
@@ -123,9 +124,9 @@ $n$, though far from $\frac\pi2$; for large $n$, Corollary~\ref{cor:bang-large-n
 and (d) is Proposition~\ref{prop:three} and Theorem~\ref{thm:tetra} (computer-assisted), in Section~\ref{sec:simplices}
 on simplices. Table~\ref{tab:bounds} summarises the bounds for hyperplanes.
 
-Even $K\lambda_d(n)>1$ is not automatic: points may merge in the limit, and then $\lambda_d(n)$ is not attained. It is
-attained for $(d,n)=(2,3)$ (Proposition~\ref{prop:three}) and in no other case we know, including $(2,4)$
-(Remark~\ref{rem:square}).
+Even $K\lambda_d(n)>1$ is not automatic: points may merge in the limit, so $\lambda_d(n)$ need not be attained. We know
+that it is attained only for $(d,n)=(2,3)$ (Proposition~\ref{prop:three}); for $(2,4)$ we do not even know
+$\lambda_2(4)$ (Remark~\ref{rem:square}).
 
 \paragraph{The near-central barrier.} The conjectured bounds hold for \emph{near-central} sequences of point sets,
 whose spanned hyperplanes all tend to the centre.
@@ -143,21 +144,22 @@ Let $d\ge2$.
 \end{enumerate}
 \end{thmNC}
 
-The Barrier Theorem follows from a covering theorem of Glazyrin, Karasev and Polyanskii~\cite[Corollary~1.15]{GKP} via
-Proposition~\ref{prop:nearcentral} (Section~\ref{sec:barrier}); so a configuration below either conjectured bound needs
-spanned hyperplanes far from the centre.
+Part~(a) follows from the zone theorem by compactness; we derive both parts from a covering theorem of Glazyrin,
+Karasev and Polyanskii~\cite[Corollary~1.15]{GKP} via Proposition~\ref{prop:nearcentral} (Section~\ref{sec:barrier}). So
+a configuration below either conjectured bound needs spanned hyperplanes far from the centre.
 
 \paragraph{Status, flats and other bodies.} Conjecture~\ref{conj:asymp} is open even for $d=2$
 ($\liminf_nn^2\lambda_2(n)\ge\pi$): we do not know whether spanned hyperplanes far from the centre help for large $n$.
 For $d=2$, $\rho=\frac12$ is reached by three quite different
 triangles: near-central ones and tiny ones at a boundary point, both in the limit (Corollary~\ref{cor:simplex},
 Remark~\ref{rem:boundary}), and the inscribed equilateral one. For $d\ge4$, the lower bound of Conjecture~\ref{conj:simplex}
-holds for near-central simplices (the Barrier Theorem) and near the extremal pencil
+holds in the limit for near-central sequences of simplices (the Barrier Theorem~(a)) and near the extremal pencil
 (Proposition~\ref{prop:window}), but in general only in the weaker form of
 Table~\ref{tab:bounds}. For $j$-flats through $j+1$ affinely independent points among $n$ points of a compact
 $\Omega\subset\R^d$ with nonempty interior, the covering radius in $\Omega$ has optimal order $n^{-(j+1)/(d-j)}$; for
 $j=d-1$ the Construction Theorem transfers to $\Omega$, and Bang's bound to convex $\Omega$ (Theorem~\ref{thm:flats};
-explicit constants for the ball in~\eqref{eq:flats-bounds}, Section~\ref{sec:flats}).
+explicit constants for the ball in~\eqref{eq:flats-bounds}, Section~\ref{sec:flats}; ellipsoids in
+Remark~\ref{rem:ellipsoid}).
 
 \begin{table}[t]
 \centering\small
@@ -183,7 +185,7 @@ $\lambda_d(d+1)$ & \begin{tabular}[t]{@{}l@{}}$\frac12$ if $d=2$\\ $\sin\frac\pi
 \bottomrule
 \end{tabular}
 \caption{Hyperplanes: what is proved and conjectured about $\lambda_d(n)$ and $\rho(P)$ in $\ball^d$, for large $n$
-(top) and for simplices (bottom). Row~1 is the case $d=2$ of row~2, times $2!$; the large-$n$ lower bounds are
+(top) and for simplices (bottom). Row~1 is the case $d=2$ of row~2, times $2!$, with $\sigma_2\ge7/18$ (Lemma~\ref{lem:B-seed}); the large-$n$ lower bounds are
 Corollary~\ref{cor:bang-large-n}, with $\kappa_d$ as there, and ``$(\pi+o(1))\,d\log d$'' is as $d\to\infty$. For near-central $P_n$ the lower bound holds for every
 sequence, the upper bound for suitable ones.}\label{tab:bounds}
 \end{table}
@@ -198,10 +200,11 @@ $G$ of these $\binom nd$ angles is the length of the longest arc into which the 
 $\R/\pi\Z$ ($G=\pi$ if all agree). The near-pencil has covering radius about $\sin(G/2)$
 (Lemma~\ref{lem:B-lemma2-flats}). Our construction makes the hyperplane through a $d$-subset $F$ tend to the one
 containing $E$ with normal direction $\frac\pi2-\sum_{k\in F}\theta_k$ in $E^\perp$, for any prescribed distinct
-$\theta_1,\dots,\theta_n\in(0,\pi)$; a common shift or a change of sign leaves the gaps unchanged. For $d=2$ this rests
-on the \emph{chord rule}: the chord between the points at angles $\alpha$ and $\beta$ on a circle about the centre has
-direction $\frac{\alpha+\beta}2+\frac\pi2$ mod $\pi$ (Figure~\ref{fig:sums}). The points of Lemma~\ref{lem:B-moment} lie
-on a circle through the centre, and the chord rule gives these directions directly. For parallel chords and equal sums
+$\theta_1,\dots,\theta_n\in(0,\pi)$; a common shift or a change of sign leaves the gaps unchanged. For $d=2$ this is
+the \emph{chord rule}: on any circle, the chord between the points at angles $\alpha$ and $\beta$, measured about the
+circle's own centre, has direction $\frac{\alpha+\beta}2+\frac\pi2$ mod $\pi$ (Figure~\ref{fig:sums}). For $d=2$ the
+points of Lemma~\ref{lem:B-moment} lie on a circle through the centre of the ball, and the chord rule gives these
+directions directly. For parallel chords and equal sums
 of angles on conics, see~\cite[Proposition~2.2]{Pilatte}.
 
 By Proposition~\ref{prop:B-blowup}(a), $n\le p_d(n)\le\binom nd$. An $n_0$-subset of $\Z_{N_0}$ whose sums of $d$
@@ -209,8 +212,7 @@ distinct elements cover $\Z_{N_0}$ is a \emph{seed} $(n_0,N_0)$; if $n_0>d$, the
 $\sigma_d\ge N_0/n_0^d$. Haanp\"a\"a's seed $(12,56)$~\cite{Haanpaa} gives $\sigma_2\ge7/18$ (Lemma~\ref{lem:B-seed}),
 hence the $9\pi/7$ of the Main Theorem~(b). As $\sigma_d\le1/d!$, the bound in (b) is the conjectured constant
 $\frac\pi2\,d!$ times $1/(\sigma_d\,d!)\ge1$; if $\sigma_d=1/d!$ and Conjecture~\ref{conj:asymp} holds, then
-$\lim_nn^d\lambda_d(n)=\frac\pi2\,d!$. We do not know whether other angles do better (Open problems~\ref{op:limit}
-and~\ref{op:sigma}).
+$\lim_nn^d\lambda_d(n)=\frac\pi2\,d!$. We do not know whether other angles do better.
 
 \begin{thmK}
 Let $d\ge2$, $n\ge d$, and let $\theta_1,\dots,\theta_n\in(0,\pi)$ be distinct. If the sums $\sum_{k\in F}\theta_k$ over the
@@ -218,16 +220,13 @@ $d$-subsets $F$ have largest gap $G$ mod $\pi$, then $\lambda_d(n)\le\sin(G/2)$.
 $\lambda_d(n)\le\sin(\pi/(2p_d(n)))$ for $n>d$.
 \end{thmK}
 
-Clusters on a circle are not always best. For $n=5$ the Construction Theorem gives
+Clusters on a circle built from additive bases are not always best. For $n=5$ the Construction Theorem gives
 $\lambda_2(5)\le\sin(\pi/18)\approx0.1736$, as $p_2(5)=9$ (the sums of two distinct elements of $\{0,1,2,4,7\}$ cover
 $\Z_9$, and $p_2(5)\le9$ by~\cite[Theorem~5]{GS}). A tiny cluster of five points not on a circle does better: the set
 $10^{-12}\{(0,0),(10^6,0),(686808,111689),(134167,-477248),(619207,-873598)\}$ has covering radius at most $0.1705$,
 checked in exact rational arithmetic
 (\href{https://github.com/michael-werman/planks/blob/main/certificates/lambda2_five/cert_lambda2_five.py}{\nolinkurl{certificates/lambda2_five/cert_lambda2_five.py}}),
 so $\lambda_2(5)\le0.1705$.
-% Source: certificates/lambda2_five/NOTES.md (exact quadtree certificate, refereed 2026-12-04, with an independent exact
-% checker). Floating point: rho(P) = 0.1704421; the cluster limit has largest direction gap about 1.0904*pi/10.
-% n=6,7: experiments/stability/NOTES.md Section 2.8 (B4, floating point); p_2(6), p_2(7): experiments/stability/p2_small.py (exact).
 
 \begin{figure}[t]
 \centering
@@ -284,23 +283,26 @@ for covers by neighbourhoods of arbitrary flats (cylinders) are due to Bezdek an
 and Petrov~\cite{AKP}; Theorem~\ref{thm:flats}(a) is the elementary volume form of such bounds.
 
 \paragraph{Additive bases and covering codes.} The number $p_2(n)$ is Graham and Sloane's $n_\gamma(n)$~\cite{GS}, Haanp\"a\"a's $n'_{ss}(n)$~\cite{Haanpaa} and OEIS A004131~\cite{OEIS}
-(values for $n\le11$; it cites~\cite{FM}).
+(values for $n\le11$; the OEIS entry cites~\cite{FM}).
 % [GS] checked 2026-11-30 against the scan at neilsloane.com/doc/RLG/073.pdf: n_gamma (subsets {0=a_1<...<a_k} of Z_n,
 % every r a_i+a_j with i<j) defined p. 382; Theorem 1(2), p. 385: (5/18)(k-1)^2 < n_gamma(k).
 See also~\cite{HHO} (the packing counterpart) and~\cite{Mrose,Kohonen} (additive $2$-bases of $\Z$). The explicit bases
 $A$ of order $d$ of $\Z_N$ we found~\cite[Proposition~B.11]{Bajnok},~\cite{Jia} have $|A|^d/(d!\,N)$ exponential in $d$.
 Seeds are analogues of parity-check matrices of linear covering codes~\cite{GS85,CHLL}, and
-Proposition~\ref{prop:B-random} is the additive analogue of the random covering codes of Krivelevich, Sudakov and
-Vu~\cite{KSV}, not known to be linear~\cite[Problem~40]{Green} (Open problem~\ref{op:sigma}).
+Lemma~\ref{lem:B-random} is the additive analogue of the random covering codes of Krivelevich, Sudakov and
+Vu~\cite{KSV}, which are not known to be linear~\cite[Problem~40]{Green} (Open problem~\ref{op:sigma}).
 
-\paragraph{Contributions.} To our knowledge, and apart from what~\cite{FM} may contain, the following are new: the
+\paragraph{Contributions.} To our knowledge the following are new: the improvement of Bang's bound (Main
+Theorem~(a), Proposition~\ref{prop:alld} and Corollary~\ref{cor:bang-large-n}), the value of $\lambda_3(4)$
+(Theorem~\ref{thm:tetra}), the bound near the extremal pencil (Proposition~\ref{prop:window}) and the order of
+magnitude for flats (Theorem~\ref{thm:flats}); and, apart from what~\cite{FM} may contain, the
 moment-curve construction for hyperplanes in all dimensions (Lemma~\ref{lem:B-moment}), with the Construction Theorem
 and the Main Theorem~(b) and~(c) for $d\ge3$; and the blow-up of seeds (Proposition~\ref{prop:B-blowup}(b); we found no
 analogue for $\Z_N$ with distinct summands), giving the existence of $\sigma_d$. Random seeds with the blow-up
-(Propositions~\ref{prop:B-random} and~\ref{prop:B-blowup}(c)) give $(2+o(1))\,d\log d$ for the ratio $|A|^d/(d!\,N)$,
+(Lemma~\ref{lem:B-random}, Propositions~\ref{prop:B-random} and~\ref{prop:B-blowup}(c)) give $(2+o(1))\,d\log d$ for the ratio $|A|^d/(d!\,N)$,
 the first polynomial bound we know of, though only for $N=p_d(n)$ and large $d$ (so it does not
 answer~\cite[Problem~B.16]{Bajnok}). The near-central barrier (Proposition~\ref{prop:nearcentral} and
-Corollary~\ref{cor:barrier}) is a short consequence of~\cite[Corollary~1.15]{GKP}, and Proposition~\ref{prop:B-random}
+Corollary~\ref{cor:barrier}) is a short consequence of~\cite[Corollary~1.15]{GKP}, and Lemma~\ref{lem:B-random}
 is a variant of S\'andor's random bases~\cite[Theorem~1.2]{Sandor}, which concern fixed $d$ and $N\to\infty$ and allow
 repeated summands; we need distinct summands and explicit dependence on $d$.
 \section{Geometric constructions}\label{sec:upper}
@@ -327,18 +329,18 @@ $y_i=(t_i,sa_i)$. Then:
     $\Omega\subset\R^d$ be nonempty and compact, and $R_{E_0}(\Omega)=\max_{x\in\Omega}\dist(x,E_0)$.
     Then, as $s\to0$, the covering radius $\max_{x\in\Omega}\min_F\dist(x,\mathcal M^F_s)$ tends to a limit
     that is at most $R_{E_0}(\Omega)\sin\phi_*$ and equals $\sin\phi_*$ for $\Omega=\ball^d$; here
-    $\phi_*=\max_{y\in\Sph^{m-1}}\min_F\angle(y,\R w_F)\in[0,\pi/2]$. For $j=d-1$, $\phi_*=G/2$, where $G$ is the
+    $\phi_*=\max_{v\in\Sph^{m-1}}\min_F\angle(v,\R w_F)\in[0,\pi/2]$, a maximum of a continuous function on $\Sph^{m-1}$. For $j=d-1$, $\phi_*=G/2$, where $G$ is the
     largest gap of the directions of the $w_F$ mod $\pi$ ($G=\pi$ if the $w_F$ are all parallel).
 \end{enumerate}
 \end{lemma}
 
 \begin{proof}
-(i) Let $\Lambda=\{\lambda\in\R^{j+1}:\sum_i\lambda_i=0\}$. For $\lambda\in\Lambda$,
-$\sum_i\lambda_iy_i=\sum_{i\ge1}\lambda_i(y_i-y_0)$, so these vectors form the direction space of the affine hull of the
-$y_i$, and likewise $\sum_i\lambda_it_i=\sum_{i\ge1}\lambda_i(t_i-t_0)$. Hence $\lambda\mapsto\sum_i\lambda_it_i$ maps
+(i) Let $\Lambda=\{\beta\in\R^{j+1}:\sum_i\beta_i=0\}$. For $\beta\in\Lambda$,
+$\sum_i\beta_iy_i=\sum_{i\ge1}\beta_i(y_i-y_0)$, so these vectors form the direction space of the affine hull of the
+$y_i$, and likewise $\sum_i\beta_it_i=\sum_{i\ge1}\beta_i(t_i-t_0)$. Hence $\beta\mapsto\sum_i\beta_it_i$ maps
 $\Lambda$ onto $\R^{j-1}$, with kernel $\R c$; let $T:\R^{j-1}\to\Lambda$ be a linear right inverse, and put
-$C(u)=\sum_iT(u)_ia_i\in\R^m$. Every $\lambda\in\Lambda$ is $T(u)+\kappa c$ with $u=\sum_i\lambda_it_i$, and then
-$\sum_i\lambda_iy_i=(u,sC(u)+s\kappa w)$. Putting $\mu=s\kappa$, the direction space is the image of the linear map
+$C(u)=\sum_iT(u)_ia_i\in\R^m$. Every $\beta\in\Lambda$ is $T(u)+\kappa c$ with $u=\sum_i\beta_it_i$, and then
+$\sum_i\beta_iy_i=(u,sC(u)+s\kappa w)$. Putting $\mu=s\kappa$, the direction space is the image of the linear map
 \[
   B_s:\R^{j-1}\times\R\to\R^d,\qquad B_s(u,\mu)=(u,\mu w+sC(u)),
 \]
@@ -361,14 +363,12 @@ $(g_F)_F\mapsto\max_\Omega\min_Fg_F$ is $1$-Lipschitz in the sup norm, the cover
 $\max_{x\in\Omega}\min_Ff_F(x)$. Let $x=(z_1,z_2)\in\Omega\subset\R^{j-1}\times\R^m$, so $|z_2|=\dist(x,E_0)\le
 R_{E_0}(\Omega)$. As $L_{w_F}=\R^{j-1}\times\R w_F$, $f_F(x)=\dist(z_2,\R w_F)$. This is $0$ if $z_2=0$, and otherwise
 $|z_2|\sin\angle(z_2,\R w_F)$ with the angle in $[0,\pi/2]$, where $\sin$ is increasing. So for $z_2\ne0$,
-$\min_Ff_F(x)=|z_2|\sin\min_F\angle(z_2,\R w_F)\le R_{E_0}(\Omega)\sin\phi_*$ (take $y=z_2/|z_2|\in\Sph^{m-1}$), and this also holds for $z_2=0$.
-For $\Omega=\ball^d$, $R_{E_0}(\Omega)=1$, and the bound is attained at $x=(0,y)$ for a unit vector $y$ attaining $\phi_*$; this maximum exists, as
-$y\mapsto\min_F\angle(y,\R w_F)$ is continuous on $\Sph^{m-1}$. For $j=d-1$, the angle from $y\in\Sph^1$ to $\R w_F$ is the distance in
+$\min_Ff_F(x)=|z_2|\sin\min_F\angle(z_2,\R w_F)\le R_{E_0}(\Omega)\sin\phi_*$ (take $v=z_2/|z_2|\in\Sph^{m-1}$), and this also holds for $z_2=0$.
+For $\Omega=\ball^d$, $R_{E_0}(\Omega)=1$, and the bound is attained at $x=(0,v)$ for a unit vector $v$ attaining $\phi_*$; this maximum exists, as
+$v\mapsto\min_F\angle(v,\R w_F)$ is continuous on $\Sph^{m-1}$. For $j=d-1$, the angle from $v\in\Sph^1$ to $\R w_F$ is the distance in
 $\R/\pi\Z$ between their directions. So $\phi_*$ is the largest distance in $\R/\pi\Z$ from a point to the finite set of directions of the $w_F$, which is $G/2$: a point in a gap of length $g$ is within $g/2$
 of an end of that gap, and the gap's midpoint is at distance exactly $g/2$.
 \end{proof}
-% 2026-12-07: (i) and (ii) rewritten with the parametrisation B_s; the earlier proof chose a basis y_i - y_{i0},
-% (0,w) of the direction space (see the git history and experiments/lemma21_simplify/).
 
 \subsection{Hyperplanes: moment curves}\label{sec:hyperplanes}
 
@@ -400,13 +400,14 @@ If the sums $\sum_{k\in F}\theta_k$ over the $d$-subsets $F$ have largest gap $G
 $\pi$, then $\rho(P_s)\to\sin(G/2)$ as $s\to0$; in particular $\lambda_d(n)\le\sin(G/2)$.
 \end{lemma}
 
-By Lemma~\ref{lem:B-lemma2-flats}(ii), as $s\to0$ the hyperplane through the $y_k(s)$, $k\in F$, tends to
+By Lemma~\ref{lem:B-lemma2-flats}(ii), as $s\to0$ the hyperplane through the $y_k(s)$, $k\in F$ (affinely independent
+by the proof below), tends, uniformly on bounded sets in the sense of distance functions, to
 $L_{w_F}=E_0\oplus\R(0,w_F)$, where $E_0=\R^{d-2}\times\{0\}$: the hyperplane containing $E_0$ with normal direction
 $\frac\pi2-\sum_{k\in F}\theta_k$ in $\{0\}\times\R^2$, as described in Section~\ref{sec:intro-upper}.
 
 \begin{proof}
 The $x_k$ are distinct, as $\cot$ is injective on $(0,\pi)$, so the last components $s/(\mathrm i-x_k)$ are; and as $|1/(\mathrm i-x_k)|=\sin\theta_k\le1$,
-the choice of $\eta$ gives $|y_k(s)|\le1$ for $s^2\le\frac12$. Fix a $d$-subset $F$, listed in any order; we apply
+the choice of $\eta$ gives $|y_k(s)|\le1$ for $s^2\le\frac12$. Fix a $d$-subset $F$ and index its elements $0,\dots,d-1$ in any order; we apply
 Lemma~\ref{lem:B-lemma2-flats} with $j=d-1$, base points $t^F_k=\eta(x_k,\dots,x_k^{d-2})$ and lifts $a^F_k=a_k$,
 $k\in F$, and with the weights $c^F_k$ ($k\in F$) above. By partial fractions (the first equality holds for
 $z\notin\{x_k\}$, the second for $|z|>\max_k|x_k|$),
@@ -450,10 +451,9 @@ $\mathcal H_{P_s}=\{H_0\}$ and $\rho(P_s)=1+\dist(0,H_0)\ge1$. So it is affinely
 \section{Additive bases}\label{sec:pd}
 
 This section bounds $p_d(n)$ and $\sigma_d$ below, using seeds (Section~\ref{sec:intro-upper}), and proves the
-Main Theorem~(b). The three levels are as follows. $p_d(n)$ is the order of the largest cyclic group all of whose
+Main Theorem~(b). There are three levels: $p_d(n)$ is the order of the largest cyclic group all of whose
 residues are sums of $d$ distinct elements of an $n$-subset; $\sigma_d$ measures how efficient such restricted bases
-can be as $n\to\infty$; and the Construction Theorem turns this efficiency into geometry, giving
-$\lambda_d(n)\le\sin(\pi/(2p_d(n)))$ for $n>d$ and hence $\limsup_nn^d\lambda_d(n)\le\pi/(2\sigma_d)$.
+can be as $n\to\infty$; and the Construction Theorem turns this efficiency into geometry.
 
 \begin{proposition}\label{prop:B-blowup}
 \leavevmode
@@ -510,9 +510,11 @@ The bound on $\sigma_2$ follows from Proposition~\ref{prop:B-blowup}(c).
 
 The set $\mathcal A_{56}$ is Haanp\"a\"a's example with $12$ elements~\cite[Table~4]{Haanpaa}, where $p_2(12)=56$ is
 shown~\cite[Table~1]{Haanpaa}.
+% Checked 2026-12-07: Haanpaa's n'_ss(k) is the largest n such that Z_n has a k-element strict sum cover (sums of two
+% distinct elements); Table 1 gives n'_ss(12) = 56 (non-strict: 63), Table 4 lists A_56.
 
 \begin{lemma}[Random seeds]\label{lem:B-random}
-Let $d\ge3$ and $0<\delta\le\frac14$, and let $n_0,N$ be integers with $\mu:=\binom{n_0}d/N\ge(1+2\delta)\log(2N)$,
+Let $d\ge2$ and $0<\delta\le\frac14$, and let $n_0,N$ be integers with $\mu:=\binom{n_0}d/N\ge(1+2\delta)\log(2N)$,
 $\mu d^2\le\delta(n_0-d+1)$ and $n_0^2\le N$. Then some $n_0$-subset of $\Z_N$ is a seed $(n_0,N)$ (for this $d$).
 \end{lemma}
 
@@ -526,7 +528,7 @@ $\sigma_d\,d!\ge(1+o(1))/(2d\log d)$ as $d\to\infty$, with $o(1)=O(\log\log d/\l
 \end{proposition}
 
 \begin{proof}
-\emph{Step 1 (parameters).} Let $\delta=1/\log d$ ($\le\frac14$ for $d\ge55$), $n_0=\lceil d^3(\log d)^3\rceil$,
+\emph{Step 1 (parameters).} Let $\delta=1/\log d$ ($\le\frac14$ for $d\ge55$; the other hypotheses hold only for larger $d$, which suffices), $n_0=\lceil d^3(\log d)^3\rceil$,
 and $N\ge1$ the largest integer with $\mu:=\binom{n_0}d/N\ge(1+2\delta)\log(2N)$, the first hypothesis of
 Lemma~\ref{lem:B-random}. $N=1$ satisfies it, as $\binom{n_0}d\ge n_0>\frac32\log2$, and every $N$ satisfying it has
 $N\le\binom{n_0}d$ (trivially if $N=1$, and as $\log(2N)>1$ otherwise); so a largest $N$ exists, and $N\le n_0^d/d!\le(\frac{en_0}d)^d$.
@@ -548,14 +550,9 @@ with the same $o(1)$, as $1-\frac{d^2}{2n_0}$ is closer to $1$.
 \end{proof}
 
 
-% Referees (2026-12-01, accept with fixes): first version (theta = 1/4) and sharpened version (theta = 1/log d).
-% Referee numerics (exact/interval arithmetic, not in the repository's certificates): with theta = 1/log d and
-% m = ceil(d^3 (log d)^3), the hypotheses hold for d = 98, 99, 100, 150, 200, 500, 1000, 2000 and fail for 55 <= d <= 97;
-% N d!/m^d * 2 d log d = 0.44 (d = 100), 0.54 (d = 2000). Random sets with mu = 2 log N covered Z_N in all exact tests
-% (e.g. d = 3, m = 1147, N = 7893667). Details: experiments/random_seeds/NOTES.md.
 
 \begin{remark}[Origin of the factor $2$]
-This factor gives $\pi$ in place of $\frac\pi2$ in the Main Theorem~(b). Heuristically, within the method of
+The factor $2$ in Proposition~\ref{prop:B-random} gives $\pi$ in place of $\frac\pi2$ in the Main Theorem~(b). Heuristically, within the method of
 Lemma~\ref{lem:B-random}: as $\mu\gtrsim\log N\approx d\log(n_0/d)$,
 the second hypothesis of Lemma~\ref{lem:B-random} forces $n_0\ge d^{3+o(1)}$, so $\mu\gtrsim(2+o(1))d\log d$, while
 $\sigma_d\,d!\gtrsim\binom{n_0}d\frac{d!}{n_0^d}/\mu\approx e^{-d^2/(2n_0)}/\mu$. Removing it by this method would need
@@ -586,7 +583,7 @@ Section~\ref{sec:barrier} treats near-central configurations.
 \subsection{Bang's sign argument and the tilt budget}\label{sec:bang}
 
 \begin{lemma}[Bang's sign argument]\label{lem:bang}
-If the closed $\eps$-slabs $\{x:\dist(x,H_i)\le\eps\}$ around hyperplanes $H_i=\{\ip{x}{u_i}=m_i\}$, $i=1,\dots,k$ (not necessarily distinct), with $|u_i|=1$, cover $\ball^d$,
+If the closed $\eps$-slabs $\{x:\dist(x,H_i)\le\eps\}$ around hyperplanes $H_i=\{\ip{x}{u_i}=m_i\}$, $i=1,\dots,k$ with $k\ge1$ (not necessarily distinct), with $|u_i|=1$, cover $\ball^d$,
 then $\eps\cdot\max_{|v|=1}\sum_i|\ip{u_i}{v}|\ge1$ (the maximum exists by continuity and compactness). In particular, $\eps\ge1/k$.
 \end{lemma}
 
@@ -611,7 +608,7 @@ $H\in\mathcal H_P$ write $H=\{\ip x{u_H}=m_H\}$ with $|u_H|=1$.
 
 \begin{lemma}[Tilt budget]\label{lem:tilt}
 For $P$ and $\eps$ as above, $\eps>0$, and there is a unit vector $v$ with $\sum_{F\text{ indep}}|\ip{u_{H(F)}}v|\ge1/\eps$. For such a $v$,
-orient each $H$, replacing $(u_H,m_H)$ by $(-u_H,-m_H)$ if needed, so that $\cos\psi_H:=\ip{u_H}v\ge0$ with $\psi_H\in[0,\pi/2]$, call $\gamma_H=1-\cos\psi_H\in[0,1]$
+orient each $H$, replacing $(u_H,m_H)$ by $(-u_H,-m_H)$ if needed, so that $\cos\psi_H:=\ip{u_H}v\ge0$ (either orientation if $\ip{u_H}v=0$) with $\psi_H\in[0,\pi/2]$, call $\gamma_H=1-\cos\psi_H\in[0,1]$
 the \emph{tilt} of $H$, and put $\gamma_F=\gamma_{H(F)}$ if $F$ is independent and $\gamma_F=1$ if $F$ is dependent.
 Then
 \begin{equation}\label{eq:tilt}
@@ -631,7 +628,8 @@ $F$ and $\gamma_F=1$ for dependent $F$, $\sum_F\gamma_F=K-\sum_{F\text{ indep}}|
 The last claim holds as $|\ip u{-v}|=|\ip uv|$.
 \end{proof}
 
-In the same range, $v$ is as in Lemma~\ref{lem:tilt}, the \emph{height} of $x$ is $t(x)=\ip{x}{v}$, and $t_p=t(p)$ for $p\in P$.
+In the same range, fix $v$ as in Lemma~\ref{lem:tilt} (Lemma~\ref{lem:two-caps} below holds for every unit vector $v$);
+the \emph{height} of $x$ is $t(x)=\ip{x}{v}$, and $t_p=t(p)$ for $p\in P$.
 
 \subsection{Two second moments}\label{sec:alld}
 
@@ -639,9 +637,8 @@ Let $m_0$ be the mean of the heights $t_p$. For $H\in\mathcal H_P$ put $s_H=\sin
 $\tau_H=m_H\cos\psi_H$ (the \emph{level} of $H$: the height of its point nearest the centre), and
 $\delta_H=m_0-\tau_H$. For a $d$-subset $F$ put $(s_F,\tau_F)=(s_{H(F)},\tau_{H(F)})$ if $F$ is independent and
 $(s_F,\tau_F)=(1,0)$ if $F$ is dependent, and $\delta_F=m_0-\tau_F$. Below, $\sum_F$ runs over all
-$K$ $d$-subsets, dependent ones included. We bound $\sum_H(s_H^2+\delta_H^2)$ from below by covering two caps
-(Lemma~\ref{lem:two-caps}), and the larger sum $\sum_F(s_F^2+\delta_F^2)$ from above through the points on the
-hyperplanes (Lemma~\ref{lem:incidences}); the tilt budget then gives Lemma~\ref{lem:second-moment}.
+$K$ $d$-subsets, dependent ones included. Lemmas~\ref{lem:two-caps} and~\ref{lem:incidences} bound $\sum_H(s_H^2+\delta_H^2)$ below and the larger
+$\sum_F(s_F^2+\delta_F^2)$ above.
 
 \emph{Localisation.} Let $H\in\mathcal H_P$. If $y\in\ball^d$ and $\dist(y,H)\le\eps$, then
 $|t(y)-\tau_H|\le s_H+\eps$; and $|t_p-\tau_F|\le s_F$ for every $d$-subset $F$ and $p\in F$. Indeed, write $u=u_H$,
@@ -774,13 +771,6 @@ $g$; for $d=2$, $g=\frac1{18}$, and $\frac{1+\sqrt{1297}}{36}>\frac{37}{36}$ as 
 $\frac{1+\sqrt{577}}{24}>\frac{25}{24}$ as $\sqrt{577}>24$.
 \end{proof}
 
-% Second-moment proof (2026-12-07): experiments/bang_second_moment/ (first version 1/134, refereed) and
-% experiments/bang_second_moment/improved/ (two caps, refereed). It replaces the earlier pole-ball criteria
-% (Lemmas pole and criteria, Table of parameter rows, Figure fig7_pole; constants 1/600, 1/300, 1/50, 1/180, 1/90, 1/40).
-% Lemma second-moment was then split into Lemmas two-caps and incidences, with a shorter proof of the latter
-% (experiments/bang_second_moment/simplified/, refereed).
-% Proposition prop:alld was first stated with seven rational cases (1/36 for d>=2, 1/30 for d>=3, 1/26 for d>=8,
-% 1/25 for d>=11; certificates/second_moment/check_second_moment.py) and then simplified to one case (1/45).
 
 
 \subsection{Near-central configurations: a barrier}\label{sec:barrier}
@@ -837,7 +827,12 @@ $\mathcal H_{P_i}$ and split its sum according to the distances of the hyperplan
 \emph{Barrier Theorem~(a).} Pass to a subsequence with $\eps_i\to\eps_*=\liminf\eps_i$, and assume
 $\eps_*<1$ (otherwise there is nothing to prove). For large $i$, $\eps_i<1-\delta_i$, so each of the at most $K$
 terms is at most $f_i(\delta_i)\ge0$, and $Kf_i(\delta_i)=K[\arccos(\delta_i-\eps_i)-\arccos(\delta_i+\eps_i)]\ge\pi$. The
-bracket tends to $\arccos(-\eps_*)-\arccos\eps_*=2\arcsin\eps_*$, so $\eps_*\ge\sin(\pi/(2K))$.
+bracket tends to $\arccos(-\eps_*)-\arccos\eps_*=2\arcsin\eps_*$, so $\eps_*\ge\sin(\pi/(2K))$. (Alternatively, by
+compactness: for large $i$, $\eps_i<1$, so $\mathcal H_{P_i}\ne\emptyset$; list its hyperplanes with repetitions to make
+$K$, as $\{\ip xu=m\}$ with $|u|=1$ and $|m|\le\delta_i$. Along a further subsequence the pairs $(u,m)$ converge, to
+central hyperplanes $H_1,\dots,H_K$, and as $\bigl||\ip xu-m|-|\ip x{u'}-m'|\bigr|\le|u-u'|+|m-m'|$ on $\ball^d$, the
+distance functions converge uniformly; so $\eps_*=\max_{x\in\ball^d}\min_k\dist(x,H_k)\ge\sin(\pi/(2K))$ by the zone
+theorem, applied to the distinct $H_k$.)
 
 \emph{Barrier Theorem~(b).} Let $K_i=\binom{n_i}d$, let $h_i$ be the number of spanned hyperplanes of $P_i$
 farther than $\delta$ from the centre, and let $C_*=\liminf_in_i^d\eps_i$, assumed finite; along a subsequence
@@ -885,8 +880,8 @@ This section proves lower bounds for simplices, $n=d+1$; the matching upper boun
 \subsection{Three points in the plane}\label{sec:three}
 
 The side lines cut the unit circle into at most six arcs, and we show that the midpoint of one of them is far from
-all three lines. The distances are products of sines, and a one-variable inequality reduces the claim to linear
-inequalities between the arc lengths.
+all three lines. The distances are products of sines, and an inequality for products of two sines, on a hexagon in the plane of
+their arguments, reduces the claim to linear inequalities between the arc lengths.
 
 \begin{proposition}[Three points]\label{prop:three}
 Every triangle with vertices in $\ball^2$ has a point of the unit circle at distance at least $\frac12$ from all three
@@ -1005,22 +1000,19 @@ inscribed equilateral triangle with vertices $a_1,a_2,a_3$ the side lines are $\
 $x\in\ball^2$ some $\ip x{a_i}$ lies in $[-1,0]$, as $\sum_i\ip x{a_i}=0$ and $|\ip x{a_i}|\le1$, so
 $|\ip x{a_i}+\frac12|\le\frac12$ and $\rho\le\frac12$.
 \end{proof}
-% 2026-12-07: six-arc proof. It replaces the earlier proof by caps and the one-dimensional Helly theorem (see the git
-% history). The vertex-enumeration version of the last step (certificates/lambda2_three_sixarc/) was replaced the
-% same day by the hand argument "Sine products" / "A linear condition" / "The four pieces".
-% Later the same day "Sine products" was shortened: convex hexagon in the (c,s)-plane plus log-concavity of sigma
-% (experiments/three_points_simplify/).
 
 \begin{remark}[Equality cases]\label{rem:boundary}
-Three points of the pieces correspond to the extremal configurations: $t=(\frac13,0,\frac13,0,\frac13,0)$ (in II)
+Three points of the pieces correspond to extremal configurations: $t=(\frac13,0,\frac13,0,\frac13,0)$ (in II)
 to the inscribed equilateral triangle, $t=(\frac16,\dots,\frac16)$ (in I and II) to three lines through the centre at
 angles $\frac\pi3$ (the limit of small equilateral triangles at the centre), and
-$t=(\frac13,\frac16,\frac16,\frac13,0,0)$ (in II, III and IV) to three lines through $q=(1,0)$ of directions $0,\pm\frac\pi6$. The last
-are the limit of the tiny triangles $T_\ell=\{(1-\ell,0),q,(1-\frac\ell2,\frac\ell{2\sqrt3})\}$ at the boundary (angles
+$t=(\frac13,\frac16,\frac16,\frac13,0,0)$ (in II, III and IV) to three lines through $b=(1,0)$ of directions $0,\pm\frac\pi6$. The last
+are the limit of the tiny triangles $T_\ell=\{(1-\ell,0),b,(1-\frac\ell2,\frac\ell{2\sqrt3})\}$ at the boundary (angles
 $\frac\pi6,\frac\pi6,\frac{2\pi}3$; in $\ball^2$ for $0<\ell\le2$, as the apex has squared norm $1-\ell+\frac{\ell^2}3$):
-two of their side lines are limit lines, and the third is parallel to one at distance $\frac\ell2$. So
-$\frac12\le\rho(T_\ell)\to\frac12$, by Proposition~\ref{prop:three} and the following bound. For
-$x=q+s(-\cos\theta,\sin\theta)\in\ball^2$ with $s\ge0$ and $0\le\theta\le\frac\pi2$ (by the reflection in the first axis) we have $s\le2\cos\theta$, and the
+two of their side lines are limit lines, and the third is parallel to one at distance $\frac\ell2$. The three limit
+lines have covering radius at most $\frac12$ (shown below), so $\rho(T_\ell)\le\frac12+\frac\ell2$, while
+$\rho(T_\ell)\ge\frac12$ by Proposition~\ref{prop:three}; hence $\rho(T_\ell)\to\frac12$. For the limit lines, take
+$x=b+s(-\cos\theta,\sin\theta)\in\ball^2$ with $s\ge0$ and $0\le\theta\le\frac\pi2$ (every point of $\ball^2$ has this form with $|\theta|\le\frac\pi2$, as its
+first coordinate is at most $1$, and the reflection in the first axis gives $\theta\ge0$); then $s\le2\cos\theta$, and the
 distances to the lines of directions $0$ and $-\frac\pi6$ are $s\sin\theta\le\sin2\theta$ and $s|\sin(\theta-\frac\pi6)|\le|\sin(2\theta-\frac\pi6)-\frac12|$;
 the first is at most $\frac12$ if $\theta\le\frac\pi{12}$, the second otherwise (as then
 $0<2\theta-\frac\pi6\le\frac{5\pi}6$). In all three cases the largest
@@ -1090,8 +1082,8 @@ for some $j\in\Z_{2K}$.
 Let $\mu_0=\max_i|m_i|\le\mu<1-s$; then $|s+\zeta_km_{\iota(k)}|\le s+\mu_0<1$, so the $\beta_k$ are defined. Put
 $A_i=\arcsin(s+m_i)+\arcsin(s-m_i)$ and $\delta_k=\beta_k-\beta_{k+K}$. Then $\beta_k+\beta_{k+K}=A_{\iota(k)}$,
 $\delta_{k+K}=-\delta_k$ and $\delta_k=\Delta(\zeta_km_{\iota(k)})$ (as $\beta_{k+K}=\arcsin(s-\zeta_km_{\iota(k)})$),
-so $|\delta_k|=\Delta(|m_{\iota(k)}|)$, as $\Delta$ is odd and increasing on $[s-1,1-s]$ (its derivative is
-$f(s+t)+f(s-t)>0$). Hence $\Phi_j+\Phi_{j+K}=2\ell_j-A_{\iota(j)}-A_{\iota(j+1)}$ and
+so $|\delta_k|=\Delta(|m_{\iota(k)}|)$, as $\Delta$ is odd and increasing on $[s-1,1-s]$ (its derivative
+$f(s+t)+f(s-t)$ is positive on the open interval). Hence $\Phi_j+\Phi_{j+K}=2\ell_j-A_{\iota(j)}-A_{\iota(j+1)}$ and
 $\Phi_j-\Phi_{j+K}=\delta_{j+1}-\delta_j$, so
 $\max(\Phi_j,\Phi_{j+K})=\ell_j-\frac12(A_{\iota(j)}+A_{\iota(j+1)})+\frac12|\delta_{j+1}-\delta_j|$. As $j$ runs over
 $0,\dots,K-1$, both $\iota(j)$ and $\iota(j+1)$ run over $\{1,\dots,K\}$; averaging over these $j$,
@@ -1105,9 +1097,9 @@ $j=a,\dots,a+K-1$, which is at least $|\delta_{a+K}-\delta_a|=2|\delta_a|$; choo
 $|\delta_a|$ maximal gives $\frac12\sum_j|\delta_{j+1}-\delta_j|\ge\max_i\Delta(|m_i|)=\Delta(\mu_0)$. Finally $\chi$ is
 even, and $\chi'(t)=f(s+t)-f(s-t)\ge0$ for $0\le t<1-s$ (as $|s-t|\le s+t$), so $\sum_i\chi(m_i)\le K\chi(\mu_0)$.
 Therefore
-\begin{equation}\label{eq:window-W}
+\begin{equation*}
   \max_{j\in\Z_{2K}}\Phi_j\ \ge\ \frac1K\bigl[\Delta(\mu_0)-K\chi(\mu_0)\bigr]=\frac1KW_K(\mu_0)\ \ge\ 0,
-\end{equation}
+\end{equation*}
 as $0\le\mu_0\le\mu$ and $\mu$ is admissible.
 \end{proof}
 
@@ -1151,9 +1143,6 @@ in~\eqref{eq:caps-G}, as $|x|=1$,
 So $x$ lies in $C_k,\dots,C_{k+K-1}$.
 \end{proof}
 
-% Sources: experiments/simplex_d3/local_lemma.md (d = 3; proof refereed 2026-12-03; floating-point check
-% window_check.py; Step 1 for M <= 3/5: addendum there, interval check step1_interval.py) and
-% experiments/simplex_d4/proof.md, Proposition 3 (all d; refereed 2026-12-07; exact constants: exact_checks.py).
 
 \begin{proposition}[Near the extremal pencil]\label{prop:window}
 Let $d\ge2$, $K=d+1$ and $s=\sin(\pi/(2K))$, and let $H_k=\{y\in\R^d:\ip y{u_k}=m_k\}$, $k=0,\dots,K-1$, be hyperplanes with $|u_k|=1$ and $|m_k|\le M$. Suppose
@@ -1170,11 +1159,9 @@ these conditions.
 That is, the normals are within $\alpha$ of those of the extremal pencil (whose hyperplanes contain the
 $(d-2)$-flat $\{e_1,e_2\}^\perp$), and each hyperplane passes within $M$ of the centre. The bound on $M+\alpha$ is $\frac16$ for $d=2$,
 $(\sqrt2-1)\sin(\pi/8)=0.1585\ldots$ for $d=3$, and $\sin(\pi/10)/\sqrt5=(5-\sqrt5)/20=0.1381\ldots$ for $d=4$. The
-constant $s$ cannot be increased: for the pencil itself ($M=\alpha=0$),
-$\max_{x\in\ball^d}\min_k\dist(x,H_k)=s$. Indeed, if $y$ is the orthogonal projection of $x\in\ball^d$ to the plane of
-$e_1,e_2$, then $\dist(x,H_k)=|\ip y{q_k}|$; the $K$ lines in this plane orthogonal to the $q_k$ cut it into $2K$
-sectors of angle $\pi/K$, so $\min_k|\ip y{q_k}|\le|y|\sin(\pi/(2K))\le s$, with equality for unit vectors $x=y$
-bisecting a sector. (A pencil is not the set of facet hyperplanes of a simplex, but simplices approach it; see
+constant $s$ cannot be increased: for the pencil itself ($M=\alpha=0$), $\dist(x,H_k)=|\ip y{q_k}|$ with $y$ the
+projection of $x$ to the plane of $e_1,e_2$, and the lines orthogonal to the $q_k$ cut this plane into sectors of angle
+$\pi/K$; so $\max_{x\in\ball^d}\min_k\dist(x,H_k)=s$, attained at unit vectors bisecting a sector. (A pencil is not the set of facet hyperplanes of a simplex, but simplices approach it; see
 Corollary~\ref{cor:simplex}.)
 
 \begin{proof}
@@ -1231,7 +1218,7 @@ given by a unit normal and an offset (three parameters), and rotations remove th
 tetrahedron is a point of a box $D\subset\R^9$ (offsets and stereographic coordinates of the facet normals). We cover
 $D$ by boxes, each certified in exact rational arithmetic by one of five tests: three exclude points of $D$ violating
 (F), (N) or (O1)--(O3) of Appendix~\ref{app:tetra}, and two show $\rho\ge\sin(\pi/8)$, by a witness point or by
-Lemma~\ref{lem:caps}. The latter makes the search finite. At the extremal pencil $\rho=\sin(\pi/8)$ exactly, so a
+Lemma~\ref{lem:caps}. The latter is what lets the search terminate near the pencil (this is not used in the proof). At the extremal pencil $\rho=\sin(\pi/8)$ exactly, so a
 witness point has no margin there to absorb the variation of the planes over a box. But
 Lemma~\ref{lem:caps} asks for linear inequalities between the planes, not for a point, and~\eqref{eq:caps-G} holds
 there with slack $\sqrt2\sin(\pi/8)$ for
@@ -1240,8 +1227,8 @@ with $K=4$; so, by continuity, Lemma~\ref{lem:caps} applies on every
 small enough box near the pencil. No region needs a separate argument.
 \section{Lower-dimensional flats and other bodies}\label{sec:flats}
 
-For spanned $j$-flats in a compact body $\Omega$ the covering radius has a universal order of magnitude,
-$\lambda^{(j)}_\Omega(n)=\Theta(n^{-(j+1)/(d-j)})$ for fixed $d$, $j$ and $\Omega$ (Theorem~\ref{thm:flats}). The exponent
+For spanned $j$-flats in a compact body $\Omega$, the least covering radius over $n$-point sets has a universal order
+of magnitude, $n^{-(j+1)/(d-j)}$ for fixed $d$, $j$ and $\Omega$ (Theorem~\ref{thm:flats}). The exponent
 comes from counting: there are at most $\binom n{j+1}\le n^{j+1}$ spanned $j$-flats, and the $\rho$-neighbourhood of a
 $j$-flat meets $\Omega$ in volume $O(\rho^{d-j})$, so covering $\Omega$ needs $n^{j+1}\rho^{d-j}$ bounded below. Part~(a)
 of the theorem makes this precise, and parts~(b) and~(c) give constructions of this order. For $j<d-1$ we determine
@@ -1280,7 +1267,7 @@ $\Psi(E_0)=o+E$, $r_0R_{E_0}(\Omega')=R_{o,E}(\Omega)$, with $R_{E_0}$ as in Lem
       \limsup_nn^d\lambda^{(d-1)}_\Omega(n)\le\frac{\pi R_{d-1}(\Omega)}{2\sigma_d}.
     \]
     If $\Omega$ is a convex body of minimal width $W$, then also
-    $\lambda^{(d-1)}_\Omega(n)\ge W/(2\binom nd)$, and hence $n^d\lambda^{(d-1)}_\Omega(n)\ge d!\,W/2$ for all $n>d$.
+    $\lambda^{(d-1)}_\Omega(n)\ge W/(2\binom nd)$, and hence $n^d\lambda^{(d-1)}_\Omega(n)\ge d!\,W/2$; these lower bounds hold for all $n\ge d$.
 \end{enumerate}
 Hence, for fixed $d$, $j$ and $\Omega$, $\lambda^{(j)}_\Omega(n)=\Theta(n^{-(j+1)/(d-j)})$ as $n\to\infty$.
 \end{theorem}
@@ -1324,8 +1311,11 @@ $U_{d,d-1}=(2d)^d$.
 
 \begin{proof}[Proof of Theorem~\ref{thm:flats}(c)]
 \emph{Upper bound.} Let $N=p_d(n)$, let $o$, $E$, $r_0$, $\Psi$, $\Omega'$ be as above ($j=d-1$), and let
-$P_s\subset\ball^d\subseteq\Omega'$ be the $n$-point sets of Lemma~\ref{lem:B-moment} for the $\theta_k$ of the proof of
-the Construction Theorem, for which $G=\pi/N$. By Lemma~\ref{lem:B-moment}, any $d$ of these points are affinely
+$l_1,\dots,l_n\in\{0,\dots,N-1\}$ be distinct such that every residue mod $N$ is $\sum_{k\in F}l_k$ for some $d$-subset
+$F$ (they exist by the definition of $p_d(n)$), and put $\theta_k=\pi(l_k+\frac12)/N$. These are distinct points of $(0,\pi)$, and the sums
+$\sum_{k\in F}\theta_k=\pi(\sum_{k\in F}l_k+\frac d2)/N$ are, mod $\pi$, the $N$ equally spaced points
+$\pi(r+\frac d2)/N$, so $G=\pi/N$. Let $P_s\subset\ball^d\subseteq\Omega'$ be the $n$-point sets of
+Lemma~\ref{lem:B-moment} for these $\theta_k$. By Lemma~\ref{lem:B-moment}, any $d$ of these points are affinely
 independent, so $\mathcal H_{P_s}$ consists of the hyperplanes $\mathcal M^F_s$ of the $d$-subsets $F$, which have the
 form of Lemma~\ref{lem:B-lemma2-flats}(iii) with directions of the $w_F$ of largest gap $\pi/N$. As
 $\Psi(P_s)\subset\Omega$, Lemma~\ref{lem:B-lemma2-flats}(iii) for $\Omega'$ gives $\lambda^{(d-1)}_\Omega(n)\le\lim_{s\to0}\rho_{\Omega,d-1}(\Psi(P_s))
@@ -1342,7 +1332,7 @@ $n^d\ge d!\binom nd$.
 \paragraph{The ball.} $R_j(\ball^d)=1$: for $o=0$, $\dist(x,E)\le|x|\le1$; conversely, for any $o$ and $E$ some unit
 $x\perp E$ has $\ip xo\le0$, and then $\dist(x,o+E)\ge\ip x{x-o}=1-\ip xo\ge1$.
 
-\begin{remark}[Better constants for the ball]\label{prop:flats-lower}
+\begin{remark}[Better constants for the ball]\label{rem:flats-lower}
 Known bounds for coverings by neighbourhoods of arbitrary flats~\cite{Bang,BL,AKP} improve Theorem~\ref{thm:flats}(a)
 for the ball: if the closed $\rho$-neighbourhoods of $k$ $j$-flats cover $\ball^d$, then $k\rho^{d-j}\ge\beta_{d,j}$,
 where $\beta_{d,1}=\beta_{d,d-1}=1$ and $\beta_{d,j}=\Gamma(\frac j2)\Gamma(\frac{d-j}2+1)/\Gamma(\frac d2)$ for
@@ -1361,10 +1351,12 @@ $\omega_d/(\omega_j\omega_{d-j})=\frac jd\,\beta_{d,j}$, so the bound $k\rho^{d-
 in~\eqref{eq:flats-bounds} by $(d/j)^{1/(d-j)}$).
 
 Sources: $j=1$, the ellipsoid (``moreover'') part of \cite[Theorem~3.1]{BL}; $j=d-1$, Bang's bound
-(Lemma~\ref{lem:bang}); $2\le j\le d-2$, equal-weight tubes in~\cite[Theorem~8.2]{AKP} (for $j=2$,
+(Lemma~\ref{lem:bang}); $2\le j\le d-2$, \cite[Theorem~8.2]{AKP} with all weights $1$ (for $j=2$,
 \cite[Corollary~8.3]{AKP}, extending a proof of Moese~\cite{Moese}).
 % BL numbering checked in arXiv:0903.4842v1, AKP numbering in arXiv:1404.0871v3 (2026-11-30); journal versions not seen.
-% TODO verify ref: AKP Thm 8.2 vs Cor 8.3 for j=2
+% Checked 2026-12-07 in the same versions: BL Thm 3.1 allows cylinders l + B with B any measurable set (so tubes
+% around arbitrary lines), and AKP Thm 8.2 (m >= 2) allows cylinders congruent to X x R^m; with X a (d-j)-ball of
+% radius rho and unit weights both give exactly k rho^(d-j) >= beta_{d,j}; Cor 8.3 is the case m = 2.
 \end{remark}
 
 \begin{remark}[Ellipsoids]\label{rem:ellipsoid}
@@ -1388,15 +1380,13 @@ depends on $e$ unless $C$ is a ball.
 \paragraph{The conjectures.}
 \begin{enumerate}
 \item\label{op:dim} Conjecture~\ref{conj:asymp} (bounds in Table~\ref{tab:bounds}; true for near-central
-configurations by the Barrier Theorem, in particular for clusters shrinking towards the centre). Even
+configurations by the Barrier Theorem, in particular for the clusters of Section~\ref{sec:upper} as $s\to0$). Even
 $\liminf_nn^2\lambda_2(n)>2\kappa_2$ (Corollary~\ref{cor:bang-large-n}) would be progress; in the plane one might try the arcs and the chord identity of the proof of
 Proposition~\ref{prop:three}, or the covering of the circle by the arcs of the slabs.
 \item\label{op:simplex} Conjecture~\ref{conj:simplex} for $d\ge4$ (status in Section~\ref{sec:intro-results}), and a
 proof by hand for $d=3$. The planar proof uses the cyclic order of the chord endpoints on the circle and the chord
 identity $\dist(X,PQ)=\frac12|XP|\,|XQ|$, neither available for $d\ge3$; the computer-assisted proof for $d=3$ searches a $9$-dimensional space, and for
 $d=4$ the $14$-dimensional space of five facet hyperplanes is out of reach of the same method.
-% Source: experiments/simplex_d3/NOTES.md (search.py, log_d3_seeds0-63.txt, log_d4_seeds0-39.txt; floating point;
-% not in certificates/); earlier local search: experiments/generalise/NOTES.md, Section 7.
 \end{enumerate}
 \paragraph{Structure of near-optimal configurations.}
 \begin{enumerate}[resume]
@@ -1433,7 +1423,7 @@ below $\frac12$ for $\sigma_2$.
 \begin{enumerate}[resume]
 \item\label{op:flats} For $1\le j\le d-2$, does $\lim_nn^{(j+1)/(d-j)}\lambda^{(j)}_{\ball^d}(n)$ exist, and what is it?
 The bounds of~\eqref{eq:flats-bounds} are far apart, and the grid construction uses only a small fraction of the
-spanned flats. The inequality $k\rho^{d-j}\ge1$ of Remark~\ref{prop:flats-lower} holds for $j\in\{1,2,d-1\}$
+spanned flats. The inequality $k\rho^{d-j}\ge1$ (that of Remark~\ref{rem:flats-lower} with $\beta_{d,j}$ replaced by $1$) holds for $j\in\{1,2,d-1\}$
 ($\beta_{d,j}=1$) but is open for $3\le j\le d-2$ ($\beta_{d,j}<1$, by strict log-convexity of $\Gamma$). There it is the
 case of equal round tubes in a conjecture of Akopyan, Karasev and Petrov~\cite[Conjecture~8.4]{AKP}, which restates a
 problem of Bezdek~\cite{Bezdek}.
@@ -1444,20 +1434,20 @@ problem of Bezdek~\cite{Bezdek}.
 \begin{sloppypar}
 Two results depend on a computer; all other proofs, including their numerical steps, are by hand.
 \begin{itemize}[nosep,leftmargin=*]
-\item \emph{Computer-dependent results.} The bound $\lambda_2(5)\le0.1705$ (Section~\ref{sec:intro-upper}), checked in exact rational arithmetic with an independent second check, which nothing else uses,
+\item \emph{Computer-dependent results.} The bound $\lambda_2(5)\le0.1705$ (Section~\ref{sec:intro-upper}), which nothing else uses, checked in exact rational arithmetic with an independent second check,
 and Theorem~\ref{thm:tetra} (the case $d=3$ of the Main Theorem~(d); Appendix~\ref{app:tetra}), an exact branch and
 bound with an independent second implementation.
 \item \emph{Confirmation only.} Exact rational arithmetic confirms the arithmetic of the hand proofs of
 Proposition~\ref{prop:alld}, Corollary~\ref{cor:bang-large-n} and Lemma~\ref{lem:B-seed}. For
 Proposition~\ref{prop:three}, an exact enumeration of the vertices of the four pieces of its proof, with the sine
-products checked at them, confirms the last step, and two independent exact branch-and-bound checks away from the
+products checked at them, confirms that each piece lies in the set where its candidate arc works, and two independent exact branch-and-bound checks away from the
 equality cases (the second also with interval arithmetic) confirm the statement; none is used in the proof.
 \item \emph{Evidence only (floating point).} All the rest, such as the search for simplices below.
 \end{itemize}
 Programs and logs are in
 \href{https://github.com/michael-werman/planks/tree/main/certificates}{\nolinkurl{certificates/}}, and every script,
 path, parameter and runtime is listed in
-\href{https://github.com/michael-werman/planks/blob/main/paper1/COMPUTATIONS.md}{\nolinkurl{https://github.com/michael-werman/planks/blob/main/paper1/COMPUTATIONS.md}}.
+\href{https://github.com/michael-werman/planks/blob/main/paper1/COMPUTATIONS.md}{\nolinkurl{paper1/COMPUTATIONS.md}}.
 \end{sloppypar}
 
 \emph{Simplices (floating point; evidence only).} For Conjecture~\ref{conj:simplex} with $d=3,4$ we minimised $\rho$
@@ -1507,8 +1497,8 @@ $g_j\equiv(u_j)_k\pmod{a_k}$ for every $k$, and for $J\in\mathcal J$ let $\chi_J
 whose $k$-th component is $(V_Jz)_k\bmod a_k$. As $\det V_J$ is invertible mod $M$, for any $y\in\Z^d$ the vector
 $z\equiv(\det V_J)^{-1}\adj(V_J)\,y\pmod M$, with $(\det V_J)^{-1}$ an inverse mod $M$, has $V_Jz\equiv y\pmod M$; so $\chi_J$ is onto.
 
-\emph{A sublattice of the kernel.} With $\Delta=\operatorname{diag}(0,\dots,d-1)$ and $a=(a_1,\dots,a_d)$ we have
-$\operatorname{diag}(a)=\nu I+W_0\Delta$, and $\Theta_J=V_J^{-1}\operatorname{diag}(a)V_J=\nu I+W_0V_J^{-1}\Delta V_J$ is
+\emph{A sublattice of the kernel.} With $\Upsilon=\operatorname{diag}(0,\dots,d-1)$ and $a=(a_1,\dots,a_d)$ we have
+$\operatorname{diag}(a)=\nu I+W_0\Upsilon$, and $\Theta_J=V_J^{-1}\operatorname{diag}(a)V_J=\nu I+W_0V_J^{-1}\Upsilon V_J$ is
 integral, as $V_J^{-1}=\adj(V_J)/\det V_J$ and $D_J\mid W_0$. Coordinate $k$ of $V_J\Theta_Jz=\operatorname{diag}(a)V_Jz$
 is $\equiv0\pmod{a_k}$, so $\Theta_J\Z^d\subseteq\ker\chi_J$.
 
@@ -1516,7 +1506,7 @@ is $\equiv0\pmod{a_k}$, so $\Theta_J\Z^d\subseteq\ker\chi_J$.
 and $B_T=\{0,\dots,T-1\}^d$. For $J\in\mathcal J$, $\chi_J$ is onto, $\Theta_J$ is integral with $\det\Theta_J=M\ne0$
 and $\Theta_J\Z^d\subseteq\ker\chi_J$, and $T\ge1+\max_kT_{J,k}$; so Lemma~\ref{lem:box-cosets} (with $\chi=\chi_J$ and
 $\Theta=\Theta_J$) gives $\chi_J(B_T)=\Z_M$; that is, with $X_j=\{i\,g_j:0\le i<T\}\subset\Z_M$, $X_{j_1}+\dots+X_{j_d}=\Z_M$ for every
-$J\in\mathcal J$. Also $T\le\nu+C_0$ with $C_0=1+W_0\max_{J,k}\sum_s\abs{(V_J^{-1}\Delta V_J)_{ks}}$ independent of $\nu$.
+$J\in\mathcal J$. Also $T\le\nu+C_0$ with $C_0=1+W_0\max_{J,k}\sum_s\abs{(V_J^{-1}\Upsilon V_J)_{ks}}$ independent of $\nu$.
 
 \emph{Lift.} As $\gcd(N_0,M)=1$, $\Z_{N_0}\times\Z_M\cong\Z_{N_0M}$. Let $S=\{(l_j,x):1\le j\le n_0,\ x\in X_j\}$, so
 $\abs S\le n_0T$. Given $(r,w)$, write $w=x_1+\dots+x_d$ with $x_s\in X_{j_s}$, where $J_r=\{j_1<\dots<j_d\}$; then
@@ -1568,8 +1558,7 @@ $D\subset\R^9$ (the four offsets and stereographic coordinates of three facet no
 (N) and (O1)--(O3) below. Boxes $Q\subset D$ are certified by one of five tests: DOM, ORD and INF show that no point of
 $Q$ satisfies (N), all of (O1)--(O3), or (F), respectively, and WIT (a witness point) and WIN (Lemma~\ref{lem:caps}) show
 $\rho\ge s$ at every point of $Q$. The program bisects $D$ until every box is certified; floating point only proposes the
-data of each test, and every test is checked in exact rational arithmetic. Why the bisection terminates is not part of
-the proof (Section~\ref{sec:tetra}). The certified boxes cover $D$, which gives $\rho(P)\ge s$ for every tetrahedron.
+data of each test, and every test is checked in exact rational arithmetic. The certified boxes cover $D$, which gives $\rho(P)\ge s$ for every tetrahedron.
 
 \emph{Degenerate sets.} If $P$ is collinear, it spans no plane, so $\rho(P)=\infty$.
 If $P$ is affinely dependent but not collinear, it lies in a plane $H_0=\{\ip yu=m\}$, and every affinely independent
@@ -1582,10 +1571,10 @@ planes $H_1,\dots,H_4$; as $H_i$ contains a vertex, $|m_i|\le1$; and
 \emph{Normalisation.} Relabel so that $|\ip{u_1}{u_2}|\le|\ip{u_i}{u_j}|$ for all $i\ne j$ (the normal lines of $H_1$
 and $H_2$ make the largest angle), $|m_1|\ge|m_2|$ and $|m_3|\ge|m_4|$. Replacing $(u_i,m_i)$ by $(-u_i,-m_i)$ does not
 change $H_i$, and an orthogonal map $g$ fixes $\ball^3$ and sends $\{\ip yu=m\}$ to $\{\ip y{gu}=m\}$; neither changes
-$\rho(P)$ or~(F). So we may first fix the sign of $(u_1,m_1)$ and rotate $u_1$ to $e_3$, then fix the signs of
-$u_2,u_3,u_4$, then rotate about $e_3$, and finally apply $(x,y,z)\mapsto(x,-y,z)$, which fixes $e_3$, $u_2$ and the
-offsets. Afterwards $m_1\ge0$, $u_1=e_3$, $u_2=(x_2,0,z_2)$ with $x_2,z_2\ge0$, $u_3$ and $u_4$ have nonnegative third
-coordinate, and $u_3$ has nonnegative second coordinate. A unit vector with nonnegative third coordinate is
+$\rho(P)$ or~(F). So we may first fix the sign of $(u_1,m_1)$ so that $m_1\ge0$, and rotate $u_1$ to $e_3$; then fix the signs of
+$u_2,u_3,u_4$ so that their third coordinates are nonnegative; then rotate about $e_3$ so that $u_2=(x_2,0,z_2)$ with
+$x_2\ge0$ (and $z_2\ge0$); and finally, if needed, apply $(x,y,z)\mapsto(x,-y,z)$, which fixes $e_3$, $u_2$, the offsets
+and third coordinates, so that $u_3$ has nonnegative second coordinate. A unit vector with nonnegative third coordinate is
 $\operatorname{St}(a,b)=(2a,2b,1-a^2-b^2)/(1+a^2+b^2)$ for exactly one $(a,b)$ with $a^2+b^2\le1$. So $P$ gives a point
 $p=(m_1,m_2,m_3,m_4,a_2,a_3,b_3,a_4,b_4)$ of the box
 \[
@@ -1628,7 +1617,7 @@ $a^2\ge\min_Qa^2$ and $b^2\ge\min_Qb^2$.
   \item[WIT:] for some $x\in\ball^3$, $|\ip x{u_i^0}-m_i^0|-h_{m_i}-|x|r_i\ge s$ for $i=1,\dots,4$. Then
     $\dist(x,H_i)\ge s$ for all $i$ at every point of $Q$, so $\rho\ge s$ on $Q$.
   \item[WIN:] $\max_Q|m_i|\le\frac35$ for all $i$, and for some labelling $(\iota,\zeta)$ as in Lemma~\ref{lem:caps}
-    (with $K=4$; $\mu=\frac35$ is admissible by Lemma~\ref{lem:W}(b)) and every $k\in\Z_8$ and $j\in\{k+1,k+2\}$ there are $\gamma,\gamma'\ge0$ with
+    (with $K=4$ and $s=\sin(\pi/8)$; $\mu=\frac35$ is admissible by Lemma~\ref{lem:W}(b); the labelling is fixed for the whole box) and every $k\in\Z_8$ and $j\in\{k+1,k+2\}$ there are $\gamma,\gamma'\ge0$ with
     \[
       \gamma(t_k^0-\tilde h_k-\tilde r_k)+\gamma'(t_{k+3}^0-\tilde h_{k+3}-\tilde r_{k+3})-|c_j^0-\gamma c_k^0-\gamma'c_{k+3}^0|
       \ \ge\ t_j^0+\tilde h_j+\tilde r_j ,
@@ -1659,16 +1648,14 @@ bisection, also certifies all of $D$ ($13\,372\,144$ boxes). Programs and logs a
 \emph{Conclusion.} Every $p\in D$ satisfying (F), (N) and (O1)--(O3) lies in a certified box. DOM, ORD and INF boxes
 contain no point satisfying all these conditions (each test excludes the whole closed box), so $p$ lies in a WIT or WIN box, and $\rho(p)\ge s$. With
 the Main Theorem~(c), $\lambda_3(4)=\sin(\pi/8)$.\qed
-% Source: certificates/lambda3_four/NOTES.md (proof refereed in four parts 2026-12-05/06, fixes applied).
 \section{The grid construction for flats}\label{app:flats}
 
-By Lemma~\ref{lem:B-lemma2-flats}(iii), only the directions of the $w_F$ enter the bound. For lines in $\R^m$ we use
-grids of directions in place of the additive bases of $\Z_N$ used for the circle $\R/\pi\Z$ (Section~\ref{sec:pd}). A
+We use grids of directions (Section~\ref{sec:flats}). A
 direction $(x',x_m)\in\R^{m-1}\times\R$ with $|x_h|\le x_m$ for all $h<m$ has the chart coordinate
 $x'/x_m\in[-1,1]^{m-1}$. If $w=\sum_lb_l$, one $b_l$ from each of $j+1$ groups, with last coordinates summing to a fixed
 $\nu>0$ and $|\sum_lb_l'|_\infty\le\nu$, its chart coordinate is $\frac1\nu\sum_lb_l'$, a sum with one term from each
-group. Base-$M$ digits make these sums a box grid (Lemma~\ref{lem:chart-sumset}). With $S$ the cyclic shift of
-coordinates of $\R^m$, the $m$ charts obtained by $S^i$ cover all directions up to sign.
+group. Base-$M$ digits make these sums a box grid (Lemma~\ref{lem:chart-sumset}). With $\mathcal S$ the cyclic shift of
+coordinates of $\R^m$, the $m$ charts obtained by $\mathcal S^i$ cover all directions up to sign.
 
 \begin{lemma}[Chart sumset]\label{lem:chart-sumset}
 For integers $j\ge1$, $m\ge2$, $M\ge2$ let $\mathcal G=\{0,\dots,M-1\}^{m-1}$, $\nu=(M^{j+1}-1)/2$ and
@@ -1706,14 +1693,14 @@ $b\in\mathcal B_l$. Choose $\eta$ with all $|t_l|<1$ (no condition if $j=1$) and
 $0<s\le s_*$ all points lie in $\ball^d$; some of them may coincide.
 
 \emph{Transversals.} One point from each group of block $i$, with $b_l\in\mathcal B_l$, gives a transversal $T$, which
-plays the role of $F$ in Lemma~\ref{lem:B-lemma2-flats}(iii) (we write $w_T$ for $w_F$), with $a_l=S^ib_l/c_l$, so
-$w_T=S^i\sum_lb_l$. By Lemma~\ref{lem:chart-sumset}, the $w_T$ of block $i$ are exactly the $S^i(\xi,\nu)$,
+plays the role of $F$ in Lemma~\ref{lem:B-lemma2-flats}(iii) (we write $w_T$ for $w_F$), with $a_l=\mathcal S^ib_l/c_l$, so
+$w_T=\mathcal S^i\sum_lb_l$. By Lemma~\ref{lem:chart-sumset}, the $w_T$ of block $i$ are exactly the $\mathcal S^i(\xi,\nu)$,
 $\xi\in X^{m-1}$. So $w_T\ne0$ ($\nu>0$), and $T$ spans a flat of $\mathcal F_j(P_s)$ (Lemma~\ref{lem:B-lemma2-flats}(i)).
 
-\emph{$\sin\phi_*\le\vartheta_M$.} Let $y\in\Sph^{m-1}$. For some $i$ and some sign, $u=\pm S^{-i}y$ has
+\emph{$\sin\phi_*\le\vartheta_M$.} Let $v\in\Sph^{m-1}$. For some $i$ and some sign, $u=\pm \mathcal S^{-i}v$ has
 $|u_h|\le u_m$ for $h<m$ (so $u_m=\max_h|u_h|>0$), and $u$ is a positive multiple of $q=(p,1)$ with $p\in[-1,1]^{m-1}$. Take $\xi$ as in
 Lemma~\ref{lem:chart-sumset} and $q'=(\xi/\nu,1)$. As $|q|\ge1$ and $2\nu=M^{j+1}-1$,
-$\sin\angle(y,\R S^iq')=\sin\angle(q,\R q')=\dist(q,\R q')/|q|\le|q-q'|\le\sqrt{m-1}/(2\nu)=\vartheta_M$, and $S^iq'$ is a
+$\sin\angle(v,\R \mathcal S^iq')=\sin\angle(q,\R q')=\dist(q,\R q')/|q|\le|q-q'|\le\sqrt{m-1}/(2\nu)=\vartheta_M$, and $\mathcal S^iq'$ is a
 positive multiple of one of the $w_T$. As $\sin$ is increasing on $[0,\pi/2]$, this gives $\sin\phi_*\le\vartheta_M$.
 
 \emph{Covering.} The transversal flats form a subfamily of $\mathcal F_j(P_s)$, and enlarging a family does not increase
@@ -1796,7 +1783,7 @@ Zbl 0847.51023.
 % d >= 2) checked 2026-11-30 in arXiv:2112.05382v5 and the accepted manuscript (NSF PAR 10437425); typeset IMRN not seen.
 \bibitem{GKP} A.~Glazyrin, R.~Karasev and A.~Polyanskii, Covering by planks and avoiding zeros of polynomials, Int. Math.
 Res. Not. IMRN 2023, no.~13, 11684--11700, \url{https://doi.org/10.1093/imrn/rnac259};
-arXiv:2112.05382.
+arXiv:2112.05382v5 (the numbering cited).
 \bibitem{GKP2} A.~Glazyrin, R.~Karasev and A.~Polyanskii, Extensions of polynomial plank covering theorems, Bull. Lond.
 Math. Soc. 56 (2024), no.~3, 1014--1028, \url{https://doi.org/10.1112/blms.12979};
 arXiv:2211.10886.
