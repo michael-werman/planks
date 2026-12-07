@@ -979,6 +979,11 @@ Write such a block as $w=\tau+u$, and let $v=1-w$ be the sum of the three $t_i$ 
 conditions say $v\le2\tau+u$ and $v\le3\tau$, that is, $v\le2\tau+\min(\tau,u)$. Given $6\tau\ge1$, they hold if
 $w\ge\frac12$, as then $v\le\frac12\le3\tau$ and $v\le\frac12\le w=\tau+u\le2\tau+u$.
 
+\emph{A large arc.} Suppose first that $\tau=\max_it_i\ge\frac13$, and choose $k$ with $t_k=\tau$. Then $6\tau\ge2$,
+every block satisfies $3w\le3\le6\tau+1$, and each of the three blocks containing $t_k$ satisfies $w\ge\tau\ge\frac13$,
+so $v=1-w\le\frac23\le2\tau\le2\tau+\min(\tau,u)$. So $t\in\mathcal G_k$ by~\eqref{eq:sixarc-G}. From now on
+$t_i<\frac13$ for all $i$.
+
 \emph{Normalisation.} Shifting and reversing the indices of $t$ permutes the sets $\mathcal G_k$ (it permutes the
 $F^j_k$; the reversal $t_i\mapsto t_{2-i}$ sends $\mathcal G_k$ to $\mathcal G_{2-k}$). So we may assume $w_0\ge w_i$ for all $i$, and, applying $(t_i)\mapsto(t_{2-i})$, which maps $w_i$ to $w_{-i}$ and
 exchanges $t_0$ and $t_2$, also $t_0\ge t_2$. Write $(t_0,\dots,t_5)=(p,q,r,x,y,z)$ and $h=3p+2(y+z)-1$. The
@@ -987,28 +992,29 @@ normalised $t$ form the union of the four pieces
   \text{I: }q\ge p;\qquad\text{II: }p\ge q,\ h\ge0;\qquad\text{III: }p\ge q\ge r,\ h\le0;\qquad
   \text{IV: }p\ge r\ge q,\ h\le0
 \]
-(each also defined by $t\in\mathcal T$, $w_0\ge w_1,\dots,w_5$ and $p\ge r$), and we show that I and III lie in $\mathcal G_1$, II
+(each also defined by $t\in\mathcal T$, $w_0\ge w_1,\dots,w_5$, $p\ge r$ and $t_i<\frac13$), and we show that I and III lie in $\mathcal G_1$, II
 in $\mathcal G_0$ and IV in $\mathcal G_2$. In this notation the conditions $w_0\ge w_i$ read $p\ge x$, $p+q\ge x+y$,
-$p+q+r\ge\frac12\ge x+y+z$, $q+r\ge y+z$ and $r\ge z$. Every block satisfies $w\le w_0$, so in \eqref{eq:sixarc-G}
-the conditions $3w\le6\tau+1$ follow from $3w_0\le6\tau+1$. For $k\in\{0,1,2\}$, $w_0$ is one of the three blocks
-containing $t_k$, and $w_0\ge\frac12$, so once $6\tau\ge1$ its remaining two conditions hold.
+$p+q+r\ge\frac12\ge x+y+z$, $q+r\ge y+z$ and $r\ge z$.
 
-\emph{The four pieces.} We check \eqref{eq:sixarc-G}, with $k$ as stated, in each piece.
+In I and II let $\tau=\max(p,q,r)$ ($\tau=q$ in I, $\tau=p$ in II). Then $3\tau\ge w_0\ge\frac12$, so $6\tau\ge1$, and
+every block satisfies $3w\le3w_0\le9\tau<6\tau+1$. In III and IV let $\tau=\max(q,r)$ ($\tau=q$ in III, $\tau=r$ in
+IV). Here $h\le0$, which reads $q+r+x\ge2p+y+z$. Hence $1-w_1=p+y+z\le w_1-p$, so $w_1\ge\frac12$; and, as $x\le p$,
+$q+r\ge p+y+z\ge x+y+z$. So $1-p=(q+r)+(x+y+z)\le2(q+r)\le4\tau$, and $p<\frac13$ gives $6\tau>1$; and every block
+satisfies $3w\le3w_0\le3p+6\tau<6\tau+1$. In each piece $\tau=t_k$ with $k$ as stated, and $w_0$ (in III and IV also
+$w_1$) is a block containing $t_k$ with $w\ge\frac12$ ($w_0$ contains $t_0,t_1,t_2$ and $w_1$ contains $t_1,t_2$). So it remains to check $v\le2\tau+\min(\tau,u)$ for the other
+blocks containing $t_k$.
 
-\emph{I and II.} Here $\tau=t_k$ is the largest of $p,q,r$ (in I, $q\ge p\ge r$; in II, $p\ge q$ and $p\ge r$), so
-$3\tau\ge w_0\ge\frac12$ and $3w_0-6\tau\le w_0\le1$. It remains to show $v\le2\tau+\min(\tau,u)$ for the two
-blocks other than $w_0$. In I ($k=1$): for $w_1=q+(r+x)$, $v=p+y+z\le q+(q+r)$ and $r\le\min(q,r+x)$; for
-$w_5=q+(z+p)$, $v=r+x+y\le p+(p+q)\le2q+p$ and $p\le\min(q,z+p)$. In II ($k=0$): for $w_4=p+(y+z)$,
-$v=q+r+x\le3p$, and $v\le2p+y+z$ is $h\ge0$; for $w_5=p+(z+q)$, $v=r+x+y\le p+(p+q)$ and $q\le\min(p,z+q)$.
-
-\emph{III and IV.} Here $h\le0$. Then $3p\le1-2(y+z)\le1$, and $h\le0$ also reads $q+r+x\ge2p+y+z$. Hence
-$1-w_1=p+y+z\le w_1-p$, so $w_1\ge\frac12$; and, as $x\le p$, $q+r\ge p+y+z\ge x+y+z$. Let $\tau=t_k=\max(q,r)$
-($k=1$ in III, $k=2$ in IV). Then $1-p=(q+r)+(x+y+z)\le2(q+r)\le4\tau$, so $6\tau\ge\frac32(1-p)\ge1$; and
-$w_0-2\tau\le p\le\frac13$, so $3w_0\le6\tau+3p\le6\tau+1$. The blocks $w_0$ and $w_1$ are at least $\frac12$, which leaves one block. In III
-($k=1$, $q\ge r$): $w_5=q+(z+p)$ with $z+p\ge q$, and $v=r+x+y\le r+(q+r)\le3q$ (as $x+y\le x+y+z\le q+r$). In IV ($k=2$, $r\ge q$):
-$w_2=r+(x+y)$ and $v=p+q+z$; from $q+r\ge p+y+z$ we get $v\le2q+r-y\le3r$, and from $q+r+x\ge2p+y+z$ we get
-$v\le2q+r+x-p-y\le2r+x+y$, as $2q\le p+r$.
-
+\emph{The four pieces.}
+\begin{itemize}
+\item I ($k=1$, $\tau=q\ge p\ge r$): for $w_1=q+(r+x)$, $v=p+y+z\le q+(q+r)$ and $r\le\min(q,r+x)$; for
+$w_5=q+(z+p)$, $v=r+x+y\le p+(p+q)\le2q+p$ and $p\le\min(q,z+p)$.
+\item II ($k=0$, $\tau=p$): for $w_4=p+(y+z)$, $v=q+r+x\le3p$, and $v\le2p+y+z$ is $h\ge0$; for $w_5=p+(z+q)$,
+$v=r+x+y\le p+(p+q)$ and $q\le\min(p,z+q)$.
+\item III ($k=1$, $\tau=q\ge r$): the remaining block is $w_5=q+(z+p)$, where $z+p\ge q$ and
+$v=r+x+y\le r+(q+r)\le3q$ (as $x+y\le x+y+z\le q+r$).
+\item IV ($k=2$, $\tau=r\ge q$): the remaining block is $w_2=r+(x+y)$, and $v=p+q+z$. From $q+r\ge p+y+z$ we get
+$v\le2q+r-y\le3r$ (as $q\le r$ and $y\ge0$), and from $q+r+x\ge2p+y+z$ we get $v\le2q+r+x-p-y\le2r+x+y$, as $2q\le p+r$.
+\end{itemize}
 So I and III lie in $\mathcal G_1$, II in $\mathcal G_0$ and IV in $\mathcal G_2$, which proves the claim.
 
 Finally, for non-collinear points the spanned lines are the side lines, so $\rho\ge\frac12$; three collinear points
@@ -1019,10 +1025,10 @@ $|\ip x{a_i}+\frac12|\le\frac12$ and $\rho\le\frac12$.
 \end{proof}
 
 \begin{remark}[Equality cases]\label{rem:boundary}
-Three points of the pieces correspond to extremal configurations: $t=(\frac13,0,\frac13,0,\frac13,0)$ (in II)
+Three points of $\mathcal T$ correspond to extremal configurations: $t=(\frac13,0,\frac13,0,\frac13,0)$ (a large arc)
 to the inscribed equilateral triangle, $t=(\frac16,\dots,\frac16)$ (in I and II) to three lines through the centre at
 angles $\frac\pi3$ (the limit of small equilateral triangles at the centre), and
-$t=(\frac13,\frac16,\frac16,\frac13,0,0)$ (in II, III and IV) to three lines through $b=(1,0)$ of directions $0,\pm\frac\pi6$. The last
+$t=(\frac13,\frac16,\frac16,\frac13,0,0)$ (a large arc) to three lines through $b=(1,0)$ of directions $0,\pm\frac\pi6$. The last
 are the limit of the tiny triangles $T_\ell=\{(1-\ell,0),b,(1-\frac\ell2,\frac\ell{2\sqrt3})\}$ at the boundary (angles
 $\frac\pi6,\frac\pi6,\frac{2\pi}3$; in $\ball^2$ for $0<\ell\le2$, as $|1-\ell|\le1$ and the apex has squared norm $1-\ell+\frac{\ell^2}3$):
 two of their side lines are limit lines, and the third is parallel to one at distance $\frac\ell2$. The three limit
@@ -1459,7 +1465,7 @@ rational arithmetic with an independent second check; Theorem~\ref{thm:tetra} (t
 Appendix~\ref{app:tetra}) is an exact branch and bound with an independent second implementation.
 \item \emph{Confirmation only.} Exact rational arithmetic confirms the arithmetic of the hand proofs of
 Proposition~\ref{prop:alld}, Corollary~\ref{cor:bang-large-n} and Lemma~\ref{lem:B-seed}. For
-Proposition~\ref{prop:three}, an exact enumeration of the vertices of the four pieces of its proof, with the sine
+Proposition~\ref{prop:three}, an exact enumeration of the vertices of the four pieces of its proof (taken without the condition $t_i<\frac13$), with the sine
 products checked at them, confirms that each piece lies in the set where its candidate arc works, and two independent exact branch-and-bound checks away from the
 equality cases (the second also with interval arithmetic) confirm the statement; none is used in the proof.
 \item \emph{Evidence only (floating point).} All the rest, such as the search for simplices below.
