@@ -901,7 +901,7 @@ XQP$ by the law of sines, and $\dist(X,PQ)=|XQ|\sin\angle XQP$; if $X\in\{P,Q\}$
 the three chords meet, at a common vertex. If chords $[A,A']$ and $[C,C']$ meet, then $C$ and $C'$ do not both lie in
 one open arc of the circle minus $\{A,A'\}$, as the two open arcs lie on opposite sides of the line $AA'$. So, for one
 chord $[A,A']$, each other chord has an endpoint on each of the closed counter-clockwise arcs from $A$ to $A'$ and from
-$A'$ to $A$; call them $D,D'$ and $E,E'$, where $D$ does not come after $E$ on the first arc, and, if $D=E$, $D'$ does not
+$A'$ to $A$; call them $D,D'$ and $E,E'$ (they may equal $A$ or $A'$), where $D$ does not come after $E$ on the first arc, and, if $D=E$, $D'$ does not
 come after $E'$ on the second. If $D\ne E$, then $D'$ does not come after $E'$ either, as otherwise $E$ and $E'$ both
 lie in the open counter-clockwise arc from $D$ to $D'$ and the two chords would not meet. So $(P_0,\dots,P_5)=(A,D,E,A',D',E')$, indices mod~$6$, lie
 on the circle in weak counter-clockwise order, and the chords are $[P_k,P_{k+3}]$ (Figure~\ref{fig:sixarc}). Let
@@ -934,42 +934,37 @@ It therefore suffices to show that every $t\in\Delta$ lies in one of the sets
 (Then $t_k>0$, as $F^1_k(t)>0$, so $M_k$ is the midpoint
 of an arc of positive length.)
 
-\emph{Sine products.} If $0\le c\le\frac s2$, $s\le1$ and
+\emph{Sine products.} If $c\le\frac s2$, $s\le1$ and
 \begin{equation}\label{eq:sixarc-star}
   12c\ge1,\qquad 2c+2s\ge1,\qquad 6c+s\ge1,\qquad 3s\le12c+1,
 \end{equation}
-then $\sigma(c)\sigma(s-c)\ge\frac14$. Indeed, $\sigma(c)\sigma(s-c)=\frac12(\cos\pi(s-2c)-\cos\pi s)$ does not
-decrease as $c$ increases to $\frac s2$, since $0\le s-2c\le1$. By \eqref{eq:sixarc-star},
-$c\ge\varphi(s)=\max\{\frac1{12},\frac12-s,\frac{1-s}6,\frac{3s-1}{12}\}$; so $\frac12-s\le\varphi(s)\le\frac s2$,
-whence $s\ge\frac13$, and we may replace $c$ by $\varphi(s)$. On $[\frac13,\frac25]$, $[\frac25,\frac12]$,
-$[\frac12,\frac23]$ and $[\frac23,1]$ the maximum is $\frac12-s$, $\frac{1-s}6$, $\frac1{12}$ and $\frac{3s-1}{12}$,
-respectively (compare the four affine functions at the ends), so $(a,b)=(\varphi(s),s-\varphi(s))$ runs along the
-segments joining consecutive points of
+then $\sigma(c)\sigma(s-c)\ge\frac14$. Indeed, these conditions define the convex polygon in the $(c,s)$-plane
+with vertices
 \[
-  (\tfrac16,\tfrac16),\quad(\tfrac1{10},\tfrac3{10}),\quad(\tfrac1{12},\tfrac5{12}),\quad(\tfrac1{12},\tfrac7{12}),
-  \quad(\tfrac16,\tfrac56).
+  (\tfrac16,\tfrac13),\quad(\tfrac1{10},\tfrac25),\quad(\tfrac1{12},\tfrac12),\quad(\tfrac1{12},\tfrac23),
+  \quad(\tfrac16,1),\quad(\tfrac12,1),
 \]
-At these points $\sigma(a)\sigma(b)=\frac14$: as $\sigma(u)=\sigma(1-u)$, the pairs reduce to $\{\frac16,\frac16\}$,
-$\{\frac1{10},\frac3{10}\}$ and $\{\frac1{12},\frac5{12}\}$, and $\sin\frac\pi6=\frac12$,
-$\sin\frac\pi{10}\sin\frac{3\pi}{10}=\frac{\sqrt5-1}4\cdot\frac{\sqrt5+1}4$ and
-$\sin\frac\pi{12}\sin\frac{5\pi}{12}=\frac12\sin\frac\pi6$. Along each segment, $a$ and $b$ are affine with values in
-$(0,1)$, where $\log\sigma$ is concave (its second derivative is $-\pi^2/\sin^2(\pi u)$); so $\log(\sigma(a)\sigma(b))$
-is concave there, hence at least $\log\frac14$, its value at the ends.
+on which $0<c\le s-c<1$. At the last vertex $\sigma(c)\sigma(s-c)=1$. At the others, as $\sigma(u)=\sigma(1-u)$, the
+pairs $\{c,s-c\}$ reduce to $\{\frac16,\frac16\}$, $\{\frac1{10},\frac3{10}\}$ and $\{\frac1{12},\frac5{12}\}$, and
+$\sin\frac\pi6=\frac12$, $\sin\frac\pi{10}\sin\frac{3\pi}{10}=\frac{\sqrt5-1}4\cdot\frac{\sqrt5+1}4$ and
+$\sin\frac\pi{12}\sin\frac{5\pi}{12}=\frac12\sin\frac\pi6$, so $\sigma(c)\sigma(s-c)=\frac14$. As $\log\sigma$ is
+concave on $(0,1)$ (its second derivative is $-\pi^2/\sin^2(\pi u)$), $\log\sigma(c)+\log\sigma(s-c)$ is a concave
+function of $(c,s)$ on the polygon, so it is at least $\log\frac14$ there.
 
 \emph{A linear condition.} Let $w_i=t_i+t_{i+1}+t_{i+2}$. The two arguments of $F^1_k$, $F^2_k$ and $F^3_k$ have
 sums $w_k$, $w_{k-2}$ and $w_{k-1}$, the three windows containing $t_k$, and both arguments are at least
 $\frac{t_k}2$. As \eqref{eq:sixarc-star} persists when $c$ increases, the above, applied with $c$ the smaller argument
-and $s$ the window, shows: $t\in G_k$ if $\tau=t_k$ satisfies
+and $s$ the window (which satisfy $c\le\frac s2$ and $s\le1$), shows: $t\in G_k$ if $\tau=t_k$ satisfies
 \begin{equation}\label{eq:sixarc-G}
   6\tau\ge1\quad\text{and}\quad 3w\le6\tau+1,\quad \tau+2w\ge1,\quad 3\tau+w\ge1\qquad
   \text{for }w=w_{k-2},w_{k-1},w_k.
 \end{equation}
 Write such a window as $w=\tau+u$, and let $v=1-w$ be the sum of the three $t_i$ outside it. Then the last two
 conditions say $v\le2\tau+u$ and $v\le3\tau$, that is, $v\le2\tau+\min(\tau,u)$. Given $6\tau\ge1$, they hold if
-$w\ge\frac12$, as then $v\le\frac12\le\min(3\tau,w)$ and $w\le2\tau+u$.
+$w\ge\frac12$, as then $v\le\frac12\le3\tau$ and $v\le\frac12\le w=\tau+u\le2\tau+u$.
 
 \emph{Normalisation.} Shifting and reversing the indices of $t$ permutes the sets $G_k$ (it permutes the
-$F^j_k$). So we may assume $w_0\ge w_i$ for all $i$, and, applying $(t_i)\mapsto(t_{2-i})$, which maps $w_i$ to $w_{-i}$ and
+$F^j_k$; the reversal $t_i\mapsto t_{2-i}$ sends $G_k$ to $G_{2-k}$). So we may assume $w_0\ge w_i$ for all $i$, and, applying $(t_i)\mapsto(t_{2-i})$, which maps $w_i$ to $w_{-i}$ and
 exchanges $t_0$ and $t_2$, also $t_0\ge t_2$. Write $(t_0,\dots,t_5)=(p,q,r,x,y,z)$ and $h=3p+2(y+z)-1$. The
 normalised $t$ form the union of the four pieces
 \[
@@ -994,14 +989,14 @@ $v=q+r+x\le3p$, and $v\le2p+y+z$ is $h\ge0$; for $w_5=p+(z+q)$, $v=r+x+y\le p+(p
 $1-w_1=p+y+z\le w_1-p$, so $w_1\ge\frac12$; and, as $x\le p$, $q+r\ge p+y+z\ge x+y+z$. Let $\tau=t_k=\max(q,r)$
 ($k=1$ in III, $k=2$ in IV). Then $1-p=(q+r)+(x+y+z)\le2(q+r)\le4\tau$, so $6\tau\ge\frac32(1-p)\ge1$; and
 $w_0-2\tau\le p\le\frac13$, so $3w_0\le6\tau+3p\le6\tau+1$. The windows $w_0$ and $w_1$ are at least $\frac12$, which leaves one window. In III
-($k=1$, $q\ge r$): $w_5=q+(z+p)$ with $z+p\ge q$, and $v=r+x+y\le r+(q+r)\le3q$. In IV ($k=2$, $r\ge q$):
+($k=1$, $q\ge r$): $w_5=q+(z+p)$ with $z+p\ge q$, and $v=r+x+y\le r+(q+r)\le3q$ (as $x+y\le x+y+z\le q+r$). In IV ($k=2$, $r\ge q$):
 $w_2=r+(x+y)$ and $v=p+q+z$; from $q+r\ge p+y+z$ we get $v\le2q+r-y\le3r$, and from $q+r+x\ge2p+y+z$ we get
 $v\le2q+r+x-p-y\le2r+x+y$, as $2q\le p+r$.
 
 So I and III lie in $G_1$, II in $G_0$ and IV in $G_2$, which proves the claim.
 
 Finally, for non-collinear points the spanned lines are the side lines, so $\rho\ge\frac12$; three collinear points
-span one line, at distance at least $1$ from a point of the circle. Hence $\lambda_2(3)\ge\frac12$. For the
+span one line $L$, and the midpoint of the larger arc cut off by $L\cap\ball^2$ is at distance $1+\dist(0,L)\ge1$ from it. Hence $\lambda_2(3)\ge\frac12$. For the
 inscribed equilateral triangle with vertices $a_1,a_2,a_3$ the side lines are $\{\ip x{a_i}=-\frac12\}$; for
 $x\in\ball^2$ some $\ip x{a_i}$ lies in $[-1,0]$, as $\sum_i\ip x{a_i}=0$ and $|\ip x{a_i}|\le1$, so
 $|\ip x{a_i}+\frac12|\le\frac12$ and $\rho\le\frac12$.
@@ -1009,6 +1004,8 @@ $|\ip x{a_i}+\frac12|\le\frac12$ and $\rho\le\frac12$.
 % 2026-12-07: six-arc proof. It replaces the earlier proof by caps and the one-dimensional Helly theorem (see the git
 % history). The vertex-enumeration version of the last step (certificates/lambda2_three_sixarc/) was replaced the
 % same day by the hand argument "Sine products" / "A linear condition" / "The four pieces".
+% Later the same day "Sine products" was shortened: convex hexagon in the (c,s)-plane plus log-concavity of sigma
+% (experiments/three_points_simplify/).
 
 \begin{remark}[Equality cases]\label{rem:boundary}
 Three points of the pieces correspond to the extremal configurations: $t=(\frac13,0,\frac13,0,\frac13,0)$ (in II)
