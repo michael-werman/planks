@@ -906,11 +906,9 @@ This section proves lower bounds for simplices, $n=d+1$; the matching upper boun
 
 \subsection{Three points in the plane}\label{sec:three}
 
-Three quite different configurations reach $\rho=\frac12$, two of them only as limits of triangles
-(Section~\ref{sec:intro-results}), so we follow no extremal shape. Instead, the side lines cut the unit circle into
-at most six arcs, and we show that the midpoint of one of them is far from all three lines. A chord identity turns the distances into products of sines of linear functions of the arc
-lengths. Three exact values of such products and their log-concavity reduce the claim to linear inequalities between
-the arc lengths, which a case split into four pieces settles.
+The side lines cut the unit circle into at most six arcs, and we show that the midpoint of one of them is far from
+all three lines. The distances are products of sines, and a one-variable inequality reduces the claim to linear
+inequalities between the arc lengths.
 
 \begin{proposition}[Three points]\label{prop:three}
 Every triangle with vertices in $\ball^2$ has a point of the unit circle at distance at least $\frac12$ from all three
@@ -925,17 +923,15 @@ unit circle with $P\ne Q$. If either arc from $X$ to $P$ has angle $2\pi u$, the
 $\dist(X,PQ)=\frac12|XP|\,|XQ|$: if $X\notin\{P,Q\}$, the triangle $XPQ$ has circumradius $1$, so $|XP|=2\sin\angle
 XQP$ by the law of sines, and $\dist(X,PQ)=|XQ|\sin\angle XQP$; if $X\in\{P,Q\}$, both sides are $0$.
 
-\emph{Six arcs.} Each side line contains two points of $\ball^2$, so it meets $\ball^2$ in a chord with two distinct
-endpoints on the circle. Any two of the three chords meet, at the common vertex of their lines. If chords $[A,A']$ and
-$[C,C']$ meet, then $C$ and $C'$ do not lie in the same open arc of the circle minus $\{A,A'\}$, as the two open arcs
-lie in the two open half-planes bounded by the line $AA'$. Let $[A,A']$ be one of the chords, let $\alpha$ be the
-closed counter-clockwise arc from $A$ to $A'$ and $\alpha'$ that from $A'$ to $A$, and order $\alpha$ by the angle from
-$A$ and $\alpha'$ by the angle from $A'$ (we write $\preceq$ and $\prec$ for these orders). Then the other two chords can be written $[D,D']$ and $[E,E']$ with
-$D,E\in\alpha$ and $D',E'\in\alpha'$, and, after exchanging them, $D\preceq E$, with $D'\preceq E'$ if $D=E$. Then
-$D'\preceq E'$ also if $D\prec E$: otherwise $E$ and $E'$ both lie in the open counter-clockwise arc from $D$ to $D'$,
-and the chords $[D,D']$ and $[E,E']$ do not meet. So the points $(P_0,\dots,P_5)=(A,D,E,A',D',E')$, indices mod~$6$,
-lie on the circle in weak counter-clockwise order, and the chords are $[P_k,P_{k+3}]$ (Figure~\ref{fig:sixarc}). Let $2\pi t_k\ge0$ be the angle
-of the arc from $P_k$ to $P_{k+1}$ in this order (so $t_k=0$ if $P_k=P_{k+1}$). Then $t=(t_0,\dots,t_5)$ lies in the
+\emph{Six arcs.} Each side line contains two vertices, so it meets $\ball^2$ in a chord with two distinct endpoints on the circle, and any two of
+the three chords meet, at a common vertex. If chords $[A,A']$ and $[C,C']$ meet, then $C$ and $C'$ do not both lie in
+one open arc of the circle minus $\{A,A'\}$, as the two open arcs lie on opposite sides of the line $AA'$. So, for one
+chord $[A,A']$, each other chord has an endpoint on each of the closed counter-clockwise arcs from $A$ to $A'$ and from
+$A'$ to $A$; call them $D,D'$ and $E,E'$, where $D$ does not come after $E$ on the first arc, and, if $D=E$, $D'$ does not
+come after $E'$ on the second. If $D\ne E$, then $D'$ does not come after $E'$ either, as otherwise $E$ and $E'$ both
+lie in the open counter-clockwise arc from $D$ to $D'$ and the two chords would not meet. So $(P_0,\dots,P_5)=(A,D,E,A',D',E')$, indices mod~$6$, lie
+on the circle in weak counter-clockwise order, and the chords are $[P_k,P_{k+3}]$ (Figure~\ref{fig:sixarc}). Let
+$2\pi t_k\ge0$ be the angle of the arc from $P_k$ to $P_{k+1}$ in this order ($0$ if $P_k=P_{k+1}$). Then $t=(t_0,\dots,t_5)$ lies in the
 simplex $\Delta=\{t\in\R^6:t\ge0,\ t_0+\dots+t_5=1\}$.
 
 \begin{figure}[t]
@@ -998,13 +994,10 @@ Write such a window as $w=\tau+u$, and let $v=1-w$ be the sum of the three $t_i$
 conditions say $v\le2\tau+u$ and $v\le3\tau$, that is, $v\le2\tau+\min(\tau,u)$. Given $6\tau\ge1$, they hold if
 $w\ge\frac12$, as then $v\le\frac12\le\min(3\tau,w)$ and $w\le2\tau+u$.
 
-\emph{Normalisation.} The shift $(t_i)\mapsto(t_{i+1})$ and the reversal $(t_i)\mapsto(t_{-i})$ permute the sets
-$G_k$: with $t'_i=t_{i+1}$ we have $F^j_k(t')=F^j_{k+1}(t)$, and the reversal maps $(F^1_k,F^2_k,F^3_k)$ to
-$(F^2_{-k},F^1_{-k},F^3_{-k})$. So we may apply them. After a shift, $w_0\ge w_i$ for
-all $i$; the map $(t_i)\mapsto(t_{2-i})$ keeps $w_0$ (it maps $w_i$ to $w_{-i}$) and exchanges $t_0$ and $t_2$, so we
-may also assume $t_0\ge t_2$. Write $(t_0,\dots,t_5)=(p,q,r,x,y,z)$ and $h=3p+2(y+z)-1$; for $p\ge q$, the cut $h=0$
-separates the part where the arc $k=0$ is used ($h\ge0$ is one of its conditions below) from the part where $k=1$ or
-$k=2$ is used. The normalised $t$ form the union of the four pieces
+\emph{Normalisation.} Shifting and reversing the indices of $t$ permutes the sets $G_k$ (it permutes the
+$F^j_k$). So we may assume $w_0\ge w_i$ for all $i$, and, applying $(t_i)\mapsto(t_{2-i})$, which maps $w_i$ to $w_{-i}$ and
+exchanges $t_0$ and $t_2$, also $t_0\ge t_2$. Write $(t_0,\dots,t_5)=(p,q,r,x,y,z)$ and $h=3p+2(y+z)-1$. The
+normalised $t$ form the union of the four pieces
 \[
   \text{I: }q\ge p;\qquad\text{II: }p\ge q,\ h\ge0;\qquad\text{III: }p\ge q\ge r,\ h\le0;\qquad
   \text{IV: }p\ge r\ge q,\ h\le0
@@ -1033,9 +1026,8 @@ $v\le2q+r+x-p-y\le2r+x+y$, as $2q\le p+r$.
 
 So I and III lie in $G_1$, II in $G_0$ and IV in $G_2$, which proves the claim.
 
-Finally, for non-collinear points the spanned lines are the side lines, and $M_k$ lies on the unit circle, so
-$\rho\ge\frac12$. Three collinear points lie in a line $H_0=\{\ip xu=m\}$ with $|u|=1$ and $m\ge0$ (replace
-$(u,m)$ by $(-u,-m)$ if needed); every spanned line is $H_0$, at distance $1+m\ge1$ from $-u$, so $\rho\ge1$. Hence $\lambda_2(3)\ge\frac12$. For the
+Finally, for non-collinear points the spanned lines are the side lines, so $\rho\ge\frac12$; three collinear points
+span one line, at distance at least $1$ from a point of the circle. Hence $\lambda_2(3)\ge\frac12$. For the
 inscribed equilateral triangle with vertices $a_1,a_2,a_3$ the side lines are $\{\ip x{a_i}=-\frac12\}$; for
 $x\in\ball^2$ some $\ip x{a_i}$ lies in $[-1,0]$, as $\sum_i\ip x{a_i}=0$ and $|\ip x{a_i}|\le1$, so
 $|\ip x{a_i}+\frac12|\le\frac12$ and $\rho\le\frac12$.
@@ -1044,22 +1036,21 @@ $|\ip x{a_i}+\frac12|\le\frac12$ and $\rho\le\frac12$.
 % history). The vertex-enumeration version of the last step (certificates/lambda2_three_sixarc/) was replaced the
 % same day by the hand argument "Sine products" / "A linear condition" / "The four pieces".
 
-Three points of the pieces correspond to the extremal configurations: $t=(\frac13,0,\frac13,0,\frac13,0)$ (in II) to
-the inscribed equilateral triangle, $t=(\frac16,\dots,\frac16)$ (in I and II) to the limit of small equilateral
-triangles at the centre (three lines through the centre at angles $\frac\pi3$), and
-$t=(\frac13,\frac16,\frac16,\frac13,0,0)$ (in II, III and IV) to the limit, up to the symmetries above, of the tiny
-triangles at the boundary of Remark~\ref{rem:boundary}. In all three the largest distance from a point of the circle to the nearest of the three
-lines (the limiting lines, for the two limits) is exactly $\frac12$.
-
-\begin{remark}[Tiny triangles at the boundary]\label{rem:boundary}
-Write $e(\theta)=(\cos\theta,\sin\theta)$ and let $q=e(0)$ and $T_\ell=\{(1-\ell,0),q,(1-\frac\ell2,\frac\ell{2\sqrt3})\}$ (angles $\frac\pi6,\frac\pi6,\frac{2\pi}3$;
-in $\ball^2$ for small $\ell>0$, as the apex has squared norm $1-\ell+\frac{\ell^2}3\le1$). As $\ell\to0$, the side
-lines tend, uniformly in distance on $\ball^2$, to the lines through $q$ of directions $0,\pm\frac\pi6$, so
-$\rho(T_\ell)\to\frac12$, the largest distance from $x\in\ball^2$ to the nearest of them, attained at
-$q+e(\frac{2\pi}3)$ (distances $\frac{\sqrt3}2,1,\frac12$). Indeed, let $x=q+s\,e(\pi-\theta)$ with $0\le\theta\le\frac\pi2$ (by
-symmetry); then $s\le2\cos\theta$, so $s\sin\theta\le\sin2\theta\le\frac12$ if $\theta\le\frac\pi{12}$, and otherwise
-$s|\sin(\theta-\frac\pi6)|\le2\cos\theta|\sin(\theta-\frac\pi6)|=|\sin(2\theta-\frac\pi6)-\frac12|\le\frac12$ (as
-$0<2\theta-\frac\pi6\le\frac{5\pi}6$).
+\begin{remark}[Equality cases]\label{rem:boundary}
+Three points of the pieces correspond to the extremal configurations: $t=(\frac13,0,\frac13,0,\frac13,0)$ (in II)
+to the inscribed equilateral triangle, $t=(\frac16,\dots,\frac16)$ (in I and II) to three lines through the centre at
+angles $\frac\pi3$ (the limit of small equilateral triangles at the centre), and
+$t=(\frac13,\frac16,\frac16,\frac13,0,0)$ (in II, III and IV) to three lines through $q=(1,0)$ of directions $0,\pm\frac\pi6$. The last
+are the limit of the tiny triangles $T_\ell=\{(1-\ell,0),q,(1-\frac\ell2,\frac\ell{2\sqrt3})\}$ at the boundary (angles
+$\frac\pi6,\frac\pi6,\frac{2\pi}3$; in $\ball^2$ for $0<\ell\le2$, as the apex has squared norm $1-\ell+\frac{\ell^2}3$):
+two of their side lines are limit lines, and the third is parallel to one at distance $\frac\ell2$. So
+$\frac12\le\rho(T_\ell)\to\frac12$, by Proposition~\ref{prop:three} and the following bound. For
+$x=q+s(-\cos\theta,\sin\theta)\in\ball^2$ with $s\ge0$ and $0\le\theta\le\frac\pi2$ (by the reflection in the first axis) we have $s\le2\cos\theta$, and the
+distances to the lines of directions $0$ and $-\frac\pi6$ are $s\sin\theta\le\sin2\theta$ and $s|\sin(\theta-\frac\pi6)|\le|\sin(2\theta-\frac\pi6)-\frac12|$;
+the first is at most $\frac12$ if $\theta\le\frac\pi{12}$, the second otherwise (as then
+$0<2\theta-\frac\pi6\le\frac{5\pi}6$). In all three cases the largest
+distance from a point of the circle to the nearest of the three lines is exactly $\frac12$; for the last it is attained
+at $(\frac12,\frac{\sqrt3}2)$, at distances $\frac{\sqrt3}2,1,\frac12$.
 \end{remark}
 \subsection{Near the extremal pencil}\label{sec:window}
 
