@@ -1,0 +1,51 @@
+# Part 1: RIGOROUS interval arithmetic (mpmath iv, prec 120)
+box alpha <= 0.060, M <= 0.10: PASS
+    ok H1 M1 <= 3/5
+    ok H2 2a1 + b1 <= R0
+    ok H2 2a1 < pi/5
+    ok b1 <= pi/10 (concavity range)
+    ok H3 i=1 at M=[0.0576,0.0576]: S >= 0.07454
+    ok H3 i=1 at M=[0.1000,0.1000]: S >= 0.00545
+    ok H3 i=2 at M=[0.0576,0.0576]: S >= 0.19285
+    ok H3 i=2 at M=[0.1000,0.1000]: S >= 0.14967
+    ok H3 i=3 at M=[0.0576,0.0576]: S >= 0.07454
+    ok H3 i=3 at M=[0.1000,0.1000]: S >= 0.00545
+box alpha <= 0.044, M <= 0.15: PASS
+    ok H1 M1 <= 3/5
+    ok H2 2a1 + b1 <= R0
+    ok H2 2a1 < pi/5
+    ok b1 <= pi/10 (concavity range)
+    ok H3 i=1 at M=[0.0421,0.0421]: S >= 0.18836
+    ok H3 i=1 at M=[0.1500,0.1500]: S >= 0.01058
+    ok H3 i=2 at M=[0.0421,0.0421]: S >= 0.32611
+    ok H3 i=2 at M=[0.1500,0.1500]: S >= 0.21298
+    ok H3 i=3 at M=[0.0421,0.0421]: S >= 0.18836
+    ok H3 i=3 at M=[0.1500,0.1500]: S >= 0.01058
+box alpha <= 0.029, M <= 0.20: PASS
+    ok H1 M1 <= 3/5
+    ok H2 2a1 + b1 <= R0
+    ok H2 2a1 < pi/5
+    ok b1 <= pi/10 (concavity range)
+    ok H3 i=1 at M=[0.0277,0.0277]: S >= 0.29483
+    ok H3 i=1 at M=[0.2000,0.2000]: S >= 0.00737
+    ok H3 i=2 at M=[0.0277,0.0277]: S >= 0.45077
+    ok H3 i=2 at M=[0.2000,0.2000]: S >= 0.26442
+    ok H3 i=3 at M=[0.0277,0.0277]: S >= 0.29483
+    ok H3 i=3 at M=[0.2000,0.2000]: S >= 0.00737
+box alpha <= 0.012, M <= 0.25: PASS
+    ok H1 M1 <= 3/5
+    ok H2 2a1 + b1 <= R0
+    ok H2 2a1 < pi/5
+    ok b1 <= pi/10 (concavity range)
+    ok H3 i=1 at M=[0.0114,0.0114]: S >= 0.41521
+    ok H3 i=1 at M=[0.2500,0.2500]: S >= 0.01170
+    ok H3 i=2 at M=[0.0114,0.0114]: S >= 0.59171
+    ok H3 i=2 at M=[0.2500,0.2500]: S >= 0.32483
+    ok H3 i=3 at M=[0.0114,0.0114]: S >= 0.41521
+    ok H3 i=3 at M=[0.2500,0.2500]: S >= 0.01170
+ALL BOXES PASS
+# Part 2: FLOATING POINT random sanity check, N = 3000 per box
+box alpha <= 0.060, M <= 0.10: min V2 slack over meeting windows = 0.3084 (>= 0), min sphere max-min - s = 0.0162
+box alpha <= 0.044, M <= 0.15: min V2 slack over meeting windows = 0.2370 (>= 0), min sphere max-min - s = 0.0214
+box alpha <= 0.029, M <= 0.20: min V2 slack over meeting windows = 0.1516 (>= 0), min sphere max-min - s = 0.0284
+box alpha <= 0.012, M <= 0.25: min V2 slack over meeting windows = 0.0736 (>= 0), min sphere max-min - s = 0.0206
