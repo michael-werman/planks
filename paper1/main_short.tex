@@ -374,11 +374,17 @@ of an end of that gap, and the gap's midpoint is at distance exactly $g/2$.
 
 By Lemma~\ref{lem:B-lemma2-flats}, the limiting hyperplane of a $d$-subset $F$ of a cluster is determined by one vector
 $w_F\in\R^2$: the affine dependency $c^F$ of the base points of $F$, applied to their lifts. To prescribe the directions
-of all the $w_F$ at once, we put the base points on a moment curve, whose affine dependencies are spanned by the
-divided-difference weights, and take the lifts $1/(\mathrm i-x_k)$ in $\mathbb C=\R^2$. By partial fractions, these weights turn the lifts
-into the product $1/\prod_{k\in F}(\mathrm i-x_k)$, whose argument is $-\sum_{k\in F}\theta_k$ when $x_k=-\cot\theta_k$.
-So the direction of each $w_F$ is, mod $\pi$, minus a sum of $d$ chosen angles, and good constructions come from
-angles whose $d$-sums are spread evenly mod $\pi$.
+of all the $w_F$ at once, we put the base points at $(x_k,\dots,x_k^{d-2})$ on the moment curve, with
+$x_k=-\cot\theta_k$. For a $d$-set $F$ of indices their affine dependencies are spanned by the divided-difference
+weights $c^F_k=1/\prod_{l\in F,\,l\ne k}(x_k-x_l)$, which we take as $c^F$, and we take the lifts $1/(\mathrm i-x_k)$ in
+$\mathbb C=\R^2$. The whole construction rests on the partial-fraction identity
+\begin{equation}\label{eq:pf}
+  \sum_{k\in F}\frac{c^F_k}{\mathrm i-x_k}=\frac1{\prod_{k\in F}(\mathrm i-x_k)}
+  =\Bigl(\prod_{k\in F}\sin\theta_k\Bigr)\,e^{-\mathrm i\sum_{k\in F}\theta_k}\qquad(0<\theta_k<\pi),
+\end{equation}
+where the second equality holds as $\mathrm i-x_k=\mathrm i+\cot\theta_k=e^{\mathrm i\theta_k}/\sin\theta_k$. So the
+direction of each $w_F$ is, mod $\pi$, minus a sum of $d$ chosen angles, and good constructions come from angles whose
+$d$-sums are spread evenly mod $\pi$.
 
 \begin{lemma}[Moment-curve clusters]\label{lem:B-moment}
 Let $d\ge2$, $n\ge d$, and let $\theta_1,\dots,\theta_n\in(0,\pi)$ be distinct; put $x_k=-\cot\theta_k$. Identify
@@ -399,26 +405,22 @@ $L_{w_F}=E_0\oplus\R(0,w_F)$, where $E_0=\R^{d-2}\times\{0\}$: the hyperplane co
 $\frac\pi2-\sum_{k\in F}\theta_k$ in $\{0\}\times\R^2$, as described in Section~\ref{sec:intro-upper}.
 
 \begin{proof}
-The $x_k$ are distinct, so the last components $s/(\mathrm i-x_k)$ are; and as $|1/(\mathrm i-x_k)|=\sin\theta_k\le1$,
+The $x_k$ are distinct, as $\cot$ is injective on $(0,\pi)$, so the last components $s/(\mathrm i-x_k)$ are; and as $|1/(\mathrm i-x_k)|=\sin\theta_k\le1$,
 the choice of $\eta$ gives $|y_k(s)|\le1$ for $s^2\le\frac12$. Fix a $d$-subset $F$, listed in any order; we apply
 Lemma~\ref{lem:B-lemma2-flats} with $j=d-1$, base points $t^F_k=\eta(x_k,\dots,x_k^{d-2})$ and lifts $a^F_k=a_k$,
-$k\in F$. Let $c^F_k=1/\prod_{l\in F,\,l\ne k}(x_k-x_l)$ for $k\in F$ (the divided-difference weights at the nodes
-$x_k$, $k\in F$). By partial fractions (the first equality holds for $z\notin\{x_k\}$, the second for
-$|z|>\max_k|x_k|$),
+$k\in F$, and with the weights $c^F_k$ ($k\in F$) above. By partial fractions (the first equality holds for
+$z\notin\{x_k\}$, the second for $|z|>\max_k|x_k|$),
 \[
 \frac1{\prod_{k\in F}(z-x_k)}=\sum_{k\in F}\frac{c^F_k}{z-x_k}=\sum_{e\ge0}\Bigl(\sum_{k\in F}c^F_kx_k^e\Bigr)z^{-e-1}.
 \]
 The left side is $O(|z|^{-d})$, so $\sum_kc^F_kx_k^e=0$ for $0\le e\le d-2$: $c^F$ is an affine dependency of the
-$t^F_k$, which affinely span $\R^{d-2}$ (Vandermonde; trivially if $d=2$), so it spans their dependencies. Setting $z=\mathrm i$ and using
-$\mathrm i-x_k=\mathrm i+\cot\theta_k=e^{\mathrm i\theta_k}/\sin\theta_k$ gives
-\[
-  w_F=\sum_{k\in F}c^F_ka_k=\frac1{\prod_{k\in F}(\mathrm i-x_k)}=\Bigl(\prod_{k\in F}\sin\theta_k\Bigr)\,e^{-\mathrm i\sum_{k\in F}\theta_k}\ne0,
-\]
-whose argument is $-\sum_{k\in F}\theta_k$ as $\prod_{k\in F}\sin\theta_k>0$. So, by Lemma~\ref{lem:B-lemma2-flats}(i),
+$t^F_k$, which affinely span $\R^{d-2}$ (Vandermonde; trivially if $d=2$), and $c^F\ne0$, so it spans their dependencies. As the $x_k$ are real, the first
+equality holds at $z=\mathrm i$; with $\mathrm i-x_k=e^{\mathrm i\theta_k}/\sin\theta_k$ this gives~\eqref{eq:pf}, so $w_F=\sum_{k\in F}c^F_ka_k\ne0$ has argument $-\sum_{k\in F}\theta_k$, as
+$\prod_{k\in F}\sin\theta_k>0$. So, by Lemma~\ref{lem:B-lemma2-flats}(i),
 any $d$ of the $y_k(s)$ are affinely independent; hence $\mathcal H_{P_s}$ is the set of the $\mathcal M^F_s$
 (repetitions do not affect $\rho$), and $\rho(P_s)$ is the covering radius of Lemma~\ref{lem:B-lemma2-flats}(iii) with
 $\Omega=\ball^d$. The directions of the $w_F$ have largest gap $G$ mod $\pi$ (negation preserves gaps), so
-$\rho(P_s)\to\sin(G/2)$, and $\lambda_d(n)\le\rho(P_s)$ gives the last claim.
+$\rho(P_s)\to\sin(G/2)$, and letting $s\to0$ in $\lambda_d(n)\le\rho(P_s)$ gives the last claim.
 \end{proof}
 
 \begin{proof}[Proof of the Construction Theorem]
