@@ -122,7 +122,7 @@ Let $d\ge2$.
 \end{thmM}
 
 Part~(a) is Proposition~\ref{prop:alld} in Section~\ref{sec:lower}; its factor $1+\frac1{600}$ is independent of $d$ and
-$n$, though far from $\frac\pi2$, and Proposition~\ref{prop:uniform} improves it for $d\ge3$. Part~(b) is proved at the end of Section~\ref{sec:pd}; (c) is Corollary~\ref{cor:simplex};
+$n$, though far from $\frac\pi2$, and the same proposition improves it for $d\ge3$. Part~(b) is proved at the end of Section~\ref{sec:pd}; (c) is Corollary~\ref{cor:simplex};
 and (d) is Proposition~\ref{prop:three} and Theorem~\ref{thm:tetra} (computer-assisted), in Section~\ref{sec:simplices}
 on simplices. Table~\ref{tab:bounds} summarises the bounds for hyperplanes.
 
@@ -174,7 +174,7 @@ Quantity & \begin{tabular}[t]{@{}l@{}}Lower bound\\ (Bang's in parentheses)\end{
 $n^2\lambda_2(n)$, $n\to\infty$ & $\frac{181}{90}$ \ ($2$) & $\frac{9\pi}7\approx4.04$ & $\ge\pi$\\
 \addlinespace
 $n^d\lambda_d(n)/d!$, $n\to\infty$ & \begin{tabular}[t]{@{}l@{}}$\frac{181}{180}$ (all $d$)\\ $\frac{91}{90}$ if $d\ge3$\\
-  $\frac{41}{40}$ if $d\ge11$\\ ($1$)\end{tabular} &
+  $\frac{41}{40}$ if $d\ge8$\\ ($1$)\end{tabular} &
   \begin{tabular}[t]{@{}l@{}}$\frac\pi{2\sigma_d\,d!}\le\frac{\pi(d+1)^{d-1}}{2\,d!}$\\ $(\pi+o(1))\,d\log d$\end{tabular} &
   $\ge\frac\pi2$\\
 \addlinespace
@@ -347,7 +347,7 @@ multiples of $(c_i)_{i\ne i_0}$, whose $i_1$-entry is nonzero; so dropping $i_1$
 vectors $y_i-y_{i_0}$ ($i\notin\{i_0,i_1\}$) and $(0,w)$ are linearly independent (their $\R^{j-1}$-parts are the
 $t_i-t_{i_0}$ and $0$, and $w\ne0$), so they form a basis of $D_s$, which has dimension $j$ by (i). As
 $s\to0$ this basis tends to the basis $(t_i-t_{i_0},0)$, $(0,w)$ of the direction space of $L_w$, and orthogonal
-projectors depend continuously on a basis ($A(A^{\top}A)^{-1}A^{\top}$ for a matrix $A$ with the basis as columns); so the projector $\Pi_s$ onto $D_s$ tends to the projector $\Pi$
+projectors depend continuously on a basis; so the projector $\Pi_s$ onto $D_s$ tends to the projector $\Pi$
 onto that space. Let $p=(t_{i_0},0)\in L_w$. As $(I-\Pi_s)(x-y_{i_0})-(I-\Pi)(x-p)=(\Pi-\Pi_s)(x-y_{i_0})+(I-\Pi)(p-y_{i_0})$
 and $\norm{I-\Pi}\le1$, for $|x|\le R$ we have
 $|\dist(x,\mathcal M_s)-\dist(x,L_w)|=\bigl||(I-\Pi_s)(x-y_{i_0})|-|(I-\Pi)(x-p)|\bigr|
@@ -384,11 +384,14 @@ y_k(s)=\bigl(\eta\cdot(x_k,\dots,x_k^{d-2}),\,s/(\mathrm i-x_k)\bigr)\in\R^{d-2}
 (the factor $\R^{d-2}$ is absent if $d=2$). For $0<s\le1/\sqrt2$ the $y_k(s)$ are $n$ distinct points of $\ball^d$; let
 $P_s$ be the set of these points. Any $d$ of them are affinely independent, and for each $d$-subset
 $F$, with base points $\eta(x_k,\dots,x_k^{d-2})$ and lifts $a_k=1/(\mathrm i-x_k)$ ($k\in F$) in
-Lemma~\ref{lem:B-lemma2-flats}, the direction of $w_F$ is $-\sum_{k\in F}\theta_k$ mod $\pi$ (so, by Lemma~\ref{lem:B-lemma2-flats}(ii), the limiting hyperplane has normal direction
-$\frac\pi2-\sum_{k\in F}\theta_k$ in $\{0\}\times\R^2$).
+Lemma~\ref{lem:B-lemma2-flats}, the direction of $w_F$ is $-\sum_{k\in F}\theta_k$ mod $\pi$.
 If the sums $\sum_{k\in F}\theta_k$ over the $d$-subsets $F$ have largest gap $G$ mod
 $\pi$, then $\rho(P_s)\to\sin(G/2)$ as $s\to0$; in particular $\lambda_d(n)\le\sin(G/2)$.
 \end{lemma}
+
+By Lemma~\ref{lem:B-lemma2-flats}(ii), as $s\to0$ the hyperplane through the $y_k(s)$, $k\in F$, tends to
+$L_{w_F}=E_0\oplus\R(0,w_F)$, where $E_0=\R^{d-2}\times\{0\}$: the hyperplane containing $E_0$ with normal direction
+$\frac\pi2-\sum_{k\in F}\theta_k$ in $\{0\}\times\R^2$, as described in Section~\ref{sec:intro-upper}.
 
 \begin{proof}
 The $x_k$ are distinct, so the last components $s/(\mathrm i-x_k)$ are; and as $|1/(\mathrm i-x_k)|=\sin\theta_k\le1$,
@@ -572,8 +575,8 @@ are, in total, nearly parallel to $v$: their tilts, summed over $d$-subsets, are
 height at least some $t_*>0$; the same holds at $-v$ with heights at most $-t_*$ (Lemma~\ref{lem:pole}).
 (4) Lemma~\ref{lem:criteria} gives two sufficient conditions for a contradiction: (i) the two large groups from (3)
 cannot coexist, or (ii) they contain many points far from the mean, contradicting (2).
-(5) Explicit parameters (Table~\ref{tab:rows}) make one of these contradictions apply, so $K\eps>1+\eta_0$. Criterion~(ii) gives $\frac1{600}$ for every $d$ (Proposition~\ref{prop:alld}); for $d\ge3$,
-criterion~(i) does better (Proposition~\ref{prop:uniform}). Section~\ref{sec:barrier} treats near-central configurations.
+(5) Explicit parameters (Table~\ref{tab:rows}) make one of these contradictions apply, so $K\eps>1+\eta_0$. Criterion~(ii) gives $\frac1{600}$ for every $d$; for $d\ge3$,
+criterion~(i) does better (Proposition~\ref{prop:alld}). Section~\ref{sec:barrier} treats near-central configurations.
 
 \subsection{Bang's sign argument and the tilt budget}\label{sec:bang}
 
@@ -597,7 +600,7 @@ $\eps$-slab, and $|x|>1$. With $y=x/|x|$,
 Let $\eps'\downarrow\eps$. The last claim holds as $\sum_i|\ip{u_i}v|\le k$.
 \end{proof}
 
-From now on, up to the end of Section~\ref{sec:uniform}, $d\ge2$ and $P\subset\ball^d$ is an $n$-point set with
+From now on, up to the end of Section~\ref{sec:alld}, $d\ge2$ and $P\subset\ball^d$ is an $n$-point set with
 $\eps=\rho(P)<\infty$; $F$ ranges over the $d$-subsets of $P$, and $H(F)$ is the hyperplane of an independent $F$. For
 $H\in\mathcal H_P$ write $H=\{\ip x{u_H}=m_H\}$ with $|u_H|=1$.
 
@@ -622,7 +625,7 @@ as $\kappa_F\ge0$; this is the second bound.
 The last claim holds as $|\ip u{-v}|=|\ip uv|$.
 \end{proof}
 
-Up to the end of Section~\ref{sec:uniform}, $v$ is as in Lemma~\ref{lem:tilt}, and $\pm v$ are the \emph{poles}. The \emph{height} of $x$ is $t(x)=\ip{x}{v}$. For $p\in P$ write $t_p=t(p)$.
+Up to the end of Section~\ref{sec:alld}, $v$ is as in Lemma~\ref{lem:tilt}, and $\pm v$ are the \emph{poles}. The \emph{height} of $x$ is $t(x)=\ip{x}{v}$. For $p\in P$ write $t_p=t(p)$.
 
 \begin{lemma}[A ball near a pole]\label{lem:pole}
 With $P$, $\eps$ and $v$ as above, let $\eta_0\ge0$ and $s_0,r\in(0,1)$, and put $c_0=\sqrt{1-s_0^2}$, $t_*=(1-r)c_0-r-s_0-\eps$ and
@@ -657,13 +660,13 @@ every height and leaves $t_*$ and $\gamma$ unchanged, so it gives the second bou
 \includegraphics[width=0.6\textwidth]{figures/fig7_pole.pdf}
 \caption{Lemma~\ref{lem:pole}, schematically (a planar section, not to scale; the arrow is $v$): the ball $D$ at the
 pole $v$, steep hyperplanes (dotted; normal more than $\arcsin s_0$ from $v$), and a shallow hyperplane $H$ whose
-$\eps$-slab meets $D$; the points of $P\cap H$ (red) lie above the line $t=t_*$ (dashed). In
-Proposition~\ref{prop:alld} most heights are close to their mean $m_0$ (grey band; Lemma~\ref{lem:heights}), and a
+$\eps$-slab meets $D$; the points of $P\cap H$ (red) lie above the line $t=t_*$ (dashed). Under
+criterion~(ii) of Lemma~\ref{lem:criteria}, most heights are close to their mean $m_0$ (grey band; Lemma~\ref{lem:heights}), and a
 shallow hyperplane through points of the band (dash-dotted) misses $D$.}%
 \label{fig:pole}
 \end{figure}
 
-\subsection{All dimensions}\label{sec:alld}
+\subsection{Two criteria and the bounds}\label{sec:alld}
 
 \begin{lemma}[Heights concentrate]\label{lem:heights}
 Let $\eta_0\ge0$, suppose $K\eps\le1+\eta_0$, and let $m_0$ be the mean of the heights $t_p$. Then
@@ -729,25 +732,25 @@ $\gamma$ and $q$ are exact rationals.
 \centering
 \small
 \caption{Parameter rows for Lemma~\ref{lem:criteria}. Top: the parameters. Bottom: the quantities the criteria compare.
-All entries are exact, except the column headed $q^2<$, which gives a decimal upper bound for $q^2$.}%
+Here $d_0$ is the least $d$ the row is used for. All entries are exact, except the column headed $q^2<$, which gives a decimal upper bound for $q^2$.}%
 \label{tab:rows}
 \begin{tabular}{@{}cccccccc@{}}
 \toprule
 Row & Used for & Criterion & $\eta_0$ & $s_0$ & $c_0$ & $r$ & $K_0$\\
 \midrule
 A & Prop.~\ref{prop:alld}, $d\ge2$ & (ii) & $1/600$ & $16/65$ & $63/65$ & $1/10$ & $3$\\
-B & Prop.~\ref{prop:uniform}, $d\ge3$ & (i) & $1/300$ & $7/25$ & $24/25$ & $21/100$ & $4$\\
-C & Prop.~\ref{prop:uniform}, $d\ge11$ & (i) & $1/50$ & $189/389$ & $340/389$ & $4/25$ & $12$\\
+B & Prop.~\ref{prop:alld}, $d\ge3$ & (i) & $1/300$ & $7/25$ & $24/25$ & $21/100$ & $4$\\
+C & Prop.~\ref{prop:alld}, $d\ge11$ & (i) & $1/50$ & $189/389$ & $340/389$ & $4/25$ & $12$\\
 D & Cor.~\ref{cor:bang-large-n}, $d\ge2$ & (ii) & $1/180$ & $12/37$ & $35/37$ & $7/50$ & $1000$\\
 E & Cor.~\ref{cor:bang-large-n}, $d\ge3$ & (i) & $1/90$ & $36/85$ & $77/85$ & $1/4$ & $1000$\\
-F & Cor.~\ref{cor:bang-large-n}, $d\ge11$ & (i) & $1/40$ & $28/53$ & $45/53$ & $17/100$ & $1000$\\
+F & Cor.~\ref{cor:bang-large-n}, $d\ge8$ & (i) & $1/40$ & $28/53$ & $45/53$ & $17/100$ & $1000$\\
 \bottomrule
 \end{tabular}
 
 \medskip
 \begin{tabular}{@{}ccccccc@{}}
 \toprule
-Row & $\tau$ & $\bar t$ & $\gamma$ & $2^{-d}$, least $d$ & $q$ & $q^2<$\\
+Row & $\tau$ & $\bar t$ & $\gamma$ & $2^{-d_0}$ & $q$ & $q^2<$\\
 \midrule
 A & $9/50$ & $4499/23400$ & $55/1202$ & -- & $10000/48681$ & $0.0423$\\
 B & -- & $527/30000$ & $38/301$ & $1/8$ & -- & --\\
@@ -760,45 +763,36 @@ F & -- & $11427/2120000$ & $7/1640$ & $1/2048$ & -- & --\\
 \end{table}
 
 \begin{proposition}\label{prop:alld}
-For all $d\ge2$ and $n>d$, $\binom nd\lambda_d(n)\ge1+\frac1{600}$.
-\end{proposition}
-
-\subsection{Larger dimensions}\label{sec:uniform}
-
-For $d\ge3$ we use both poles (criterion~(i)) instead of the concentration of heights.
-
-\begin{proposition}\label{prop:uniform}
-Let $n>d$. Then $\binom nd\lambda_d(n)\ge1+\frac1{300}$ if $d\ge3$, and $\binom nd\lambda_d(n)\ge1+\frac1{50}$ if
-$d\ge11$. Hence, as $n^d\ge d!\binom nd$, $n^d\lambda_d(n)\ge\frac{301}{300}\,d!$ for $d\ge3$ and
-$n^d\lambda_d(n)\ge\frac{51}{50}\,d!$ for $d\ge11$.
+Let $n>d\ge2$. Then $\binom nd\lambda_d(n)$ is at least $1+\frac1{600}$, at least $1+\frac1{300}$ if $d\ge3$, and at
+least $1+\frac1{50}$ if $d\ge11$. Hence, as $n^d\ge d!\binom nd$, $n^d\lambda_d(n)/d!$ satisfies the same bounds.
 \end{proposition}
 
 Rows A--C use only $K\ge d+1$; for large $K$, $\eps$ is smaller, which leaves more room in $t_*$:
 
 \begin{corollary}\label{cor:bang-large-n}
 Let $n>d\ge2$ with $\binom nd\ge1000$. Then $\binom nd\lambda_d(n)$ is at least $1+\frac1{180}$, at least
-$1+\frac1{90}$ if $d\ge3$, and at least $1+\frac1{40}$ if $d\ge11$. Hence $\liminf_nn^d\lambda_d(n)/d!$ is at least
+$1+\frac1{90}$ if $d\ge3$, and at least $1+\frac1{40}$ if $d\ge8$. Hence $\liminf_nn^d\lambda_d(n)/d!$ is at least
 $\frac{181}{180}$, $\frac{91}{90}$ and $\frac{41}{40}$, respectively.
 \end{corollary}
 
-\begin{proof}[Proof of Propositions~\ref{prop:alld} and~\ref{prop:uniform} and Corollary~\ref{cor:bang-large-n}]
+\begin{proof}[Proof of Proposition~\ref{prop:alld} and Corollary~\ref{cor:bang-large-n}]
 Each bound $\binom nd\lambda_d(n)\ge1+\eta_0$ uses the row of Table~\ref{tab:rows} listed for it. Its $K_0$ is a
 lower bound for $K$: $K_0=3$ in row A, as $K\ge d+1\ge3$; $K_0=d_0+1$ in rows B and C, for $d_0=3$, respectively
 $d_0=11$, as $K\ge d+1\ge d_0+1$; and $K_0=1000$ in rows D, E and F, as $K\ge1000$. Rows A and D satisfy
 criterion~(ii) of Lemma~\ref{lem:criteria} because $\bar t\ge\tau$ and $q^2<\gamma$. Rows B and E satisfy criterion~(i)
-for every $d\ge3$ because $\bar t>0$ and $\gamma>2^{-3}\ge2^{-d}$. Rows C and F satisfy it for every $d\ge11$ because $\bar t>0$ and $\gamma>2^{-11}\ge2^{-d}$.
+for every $d\ge3$ because $\bar t>0$ and $\gamma>2^{-3}\ge2^{-d}$. Row C satisfies it for every $d\ge11$ because $\bar t>0$ and $\gamma>2^{-11}\ge2^{-d}$, and row F for every $d\ge8$ because $\bar t>0$ and $\gamma>2^{-8}\ge2^{-d}$.
 Each of these inequalities compares entries of the table. The arithmetic, including $s_0^2+c_0^2=1$ and the values of
-$\bar t$, $\gamma$ and $q$, is confirmed by \nolinkurl{check_rows.py} in
+$\bar t$, $\gamma$ and $q$, is confirmed by \nolinkurl{check_rows_v2.py} in
 \href{https://github.com/michael-werman/planks/tree/main/certificates/table_rows_rational}{\nolinkurl{certificates/table_rows_rational/}}
 (Section~\ref{sec:comp}).
 
 Now let $P\subset\ball^d$ be an $n$-point set; we show $K\rho(P)>1+\eta_0$. If $\rho(P)=\infty$ there is nothing to
 prove; so let $\rho(P)<\infty$. Then Lemma~\ref{lem:criteria} gives $K\rho(P)>1+\eta_0$. Taking the infimum over $P$ gives $\binom nd\lambda_d(n)\ge1+\eta_0$.
-The bounds on $n^d\lambda_d(n)$ in Proposition~\ref{prop:uniform} follow as $n^d\ge d!\binom nd$. For the $\liminf$ in
+The bounds on $n^d\lambda_d(n)/d!$ in Proposition~\ref{prop:alld} follow as $n^d\ge d!\binom nd$. For the $\liminf$ in
 Corollary~\ref{cor:bang-large-n}, fix $d$; then $\binom nd\ge1000$ for all large $n$, so $n^d\lambda_d(n)/d!\ge\frac{n^d}{d!\binom nd}(1+\eta_0)\ge1+\eta_0$, hence the $\liminf$ is at least $1+\eta_0$.
 \end{proof}
 
-The threshold $d\ge11$ in Proposition~\ref{prop:uniform} is, by a floating-point search over $s_0$ and $r$ with
+The threshold $d\ge11$ in Proposition~\ref{prop:alld} is, by a floating-point search over $s_0$ and $r$ with
 $K_0=d+1$, just where $t_*>0$ and $\gamma>2^{-d}$ become compatible for $\eta_0=\frac1{50}$; it marks no geometric
 transition.
 
@@ -1383,6 +1377,22 @@ Sources: $j=1$, the ellipsoid (``moreover'') part of \cite[Theorem~3.1]{BL}; $j=
 % TODO verify ref: AKP Thm 8.2 vs Cor 8.3 for j=2
 \end{remark}
 
+\begin{remark}[Ellipsoids]\label{rem:ellipsoid}
+The \emph{relative width} of a plank in a convex body $C$ is its width divided by the width of $C$ in the normal
+direction of the plank. Let $C=\Phi(\ball^d)$ for an invertible affine map $\Phi(y)=c+Ay$. Then $\lambda_d(n)$
+is also the infimum, over $n$-point sets $P\subset C$, of the least $\eps$ such that the planks of relative width $\eps$
+centred on the hyperplanes through the independent $d$-subsets of $P$ cover $C$ (with value $\infty$ if there are no
+such hyperplanes). Indeed, $P\mapsto\Phi^{-1}(P)$ is a bijection from the $n$-point subsets of $C$ to those of
+$\ball^d$; we show that this least $\eps$ is $\rho(\Phi^{-1}(P))$. Let $H=\{x:\ip ux=h\}$ with
+$|u|=1$, and put $u'=A^{\top}u\ne0$. Then $\Phi^{-1}(H)=\{y:\ip{u'}y=h-\ip uc\}$,
+$\dist(\Phi(y),H)=|u'|\dist(y,\Phi^{-1}(H))$, and $C$ has width $2|u'|$ in the direction $u$. So $\Phi$ maps the slab
+of half-width $\eps$ around $\Phi^{-1}(H)$ onto the plank of relative width $\eps$ around $H$; and $\Phi$ maps
+$\ball^d$ onto $C$ and the hyperplanes through the independent $d$-subsets of $Q\subset\ball^d$ onto those of
+$\Phi(Q)$, as $\Phi$ is affine and invertible. With equal Euclidean widths instead, the problem in $C$ becomes one in
+$\ball^d$ whose slab around a hyperplane with unit normal $e$ has half-width proportional to $|A^{-\top}e|$; this
+depends on $e$ unless $C$ is a ball.
+\end{remark}
+
 \section{Open problems and numerical evidence}\label{sec:open}
 
 \paragraph{The conjectures.}
@@ -1447,7 +1457,7 @@ Two results depend on a computer; all other proofs, including their numerical st
 and Theorem~\ref{thm:tetra} (the case $d=3$ of the Main Theorem~(d); Appendix~\ref{app:tetra}), an exact branch and
 bound with an independent second implementation.
 \item \emph{Confirmation only.} Exact rational arithmetic confirms the arithmetic of the hand proofs of
-Propositions~\ref{prop:alld} and~\ref{prop:uniform}, Corollary~\ref{cor:bang-large-n} and Lemma~\ref{lem:B-seed}. For
+Proposition~\ref{prop:alld}, Corollary~\ref{cor:bang-large-n} and Lemma~\ref{lem:B-seed}. For
 Proposition~\ref{prop:three}, an exact enumeration of the vertices of the four pieces of its proof, with the sine
 products checked at them, confirms the last step, and two independent exact branch-and-bound checks away from the
 equality cases (the second also with interval arithmetic) confirm the statement; none is used in the proof.

@@ -21,9 +21,9 @@ Two results depend on a computer. All other proofs, including their numerical st
 | Theorem `thm:tetra`: λ₃(4) = sin(π/8) (Appendix `app:tetra`) | exact branch and bound, with an independent second implementation | `certificates/lambda3_four/` |
 | Proposition `prop:three`: λ₂(3) = 1/2 (Section `sec:three`) | proof by hand; exact vertex enumeration of its last step, not used in the proof | `certificates/lambda2_three_sixarc/` |
 | Proposition `prop:three` (statement) | two independent exact branch-and-bound checks, not used in the proof | `certificates/lambda2_three/`, `certificates/lambda2_three_independent/` |
-| Propositions `prop:alld`, `prop:uniform`, Corollary `cor:bang-large-n` | exact arithmetic checks of hand proofs | `certificates/uniform_bang/` |
+| Proposition `prop:alld`, Corollary `cor:bang-large-n` | exact arithmetic checks of hand proofs | `certificates/uniform_bang/` |
 | Lemma `lem:B-seed` | exact arithmetic check of a hand proof | `certificates/blowup_bases/` |
-| Optimised constants for Propositions `prop:alld`, `prop:uniform` (not quoted in the paper) | floating point | `experiments/uniform_threshold/` |
+| Optimised constants for Proposition `prop:alld` (not quoted in the paper) | floating point | `experiments/uniform_threshold/` |
 | Simplices, Conjecture `conj:simplex` for d = 3, 4 | floating point; evidence only | `experiments/simplex_d3/` |
 
 ## The bound λ₂(5) ≤ 0.1705
@@ -96,9 +96,11 @@ statement are independent and not used in the proof:
 - `certificates/lambda2_three_independent/`: a second, independent branch-and-bound check,
   in exact rational arithmetic and also with interval arithmetic.
 
-## Propositions `prop:alld`, `prop:uniform` and Corollary `cor:bang-large-n`
+## Proposition `prop:alld` and Corollary `cor:bang-large-n`
 
-Paper: Sections "All dimensions" (`sec:alld`) and "Larger dimensions" (`sec:uniform`). Scripts
+Paper: Section "Two criteria and the bounds" (`sec:alld`). Proposition `prop:alld` now contains the
+former Proposition `prop:uniform` (d >= 3 and d >= 11); scripts and certificate READMEs written
+before the merge still use the old label. Scripts
 in exact integer and rational arithmetic that only confirm the arithmetic of the hand proofs
 (the inequalities between entries of Table `tab:rows`).
 
@@ -107,6 +109,8 @@ Directory: `certificates/table_rows_rational/` (since 2026-12-07)
 - `check_rows.py`: all rows A–F. Each row takes (s0, c0) from a Pythagorean triple, so c0 = sqrt(1 - s0^2) is
   rational; the script checks s0^2 + c0^2 = 1, recomputes t_bar, gamma and q exactly, compares them with the table,
   and checks each row's criterion. Log: `check_rows.log.txt`.
+- `check_rows_v2.py` (cited by the paper): the same checks with the labels after the merge of `prop:uniform` into
+  `prop:alld`, and row F used for d >= 8 (gamma > 2^-8) instead of d >= 11. Log: `check_rows_v2.log.txt`.
 
 Earlier rows (irrational c0, bracketed by rational c0^- < c0 < c0^+), kept for the record in
 `certificates/uniform_bang/`:
@@ -124,15 +128,15 @@ Paper: Section "Additive bases" (`sec:pd`). Exact arithmetic check of the hand p
 
 - `certificates/blowup_bases/check_seed56.py`
 
-## Constants after Proposition `prop:uniform` (floating point)
+## Constants after Proposition `prop:alld` (floating point)
 
 Paper: no longer quoted. This paragraph was removed from the paper after the proof of
-Propositions `prop:alld`, `prop:uniform` and Corollary `cor:bang-large-n`; the record is kept here.
+Proposition `prop:alld` and Corollary `cor:bang-large-n`; the record is kept here.
 
 - Script: `experiments/uniform_threshold/eta_max_small_d.py`
 - Method: a grid search over s₀ and r, with bisection on η₀; floating point.
 - Result (formerly quoted in the paper): the constants improve only to about 1/524 (Proposition
-  `prop:alld`), and to about 1/267 for d = 3 and 1/49 for d = 11 (Proposition `prop:uniform`).
+  `prop:alld`, d >= 2), and to about 1/267 for d = 3 and 1/49 for d = 11 (the same proposition).
 
 ## Simplices: Conjecture `conj:simplex` for d = 3, 4 (floating point; evidence only)
 

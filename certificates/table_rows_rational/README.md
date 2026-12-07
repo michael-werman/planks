@@ -21,4 +21,12 @@ B, C, E, F).
 - Command: `python3 ../run_logged.py --log check_rows.log.txt --params TEXT check_rows.py` from this folder; exit status 0
   means all checks passed. Log: `check_rows.log.txt`.
 
+**v2 (2026-12-07).** `check_rows_v2.py` is `check_rows.py` with two changes: labels after the merge of Proposition
+`prop:uniform` into `prop:alld` (rows B, C), and row F used for d >= 8 instead of d >= 11 (it checks gamma > 2^-8; row F
+has K0 = 1000, which does not depend on d). The paper now cites `check_rows_v2.py`; `check_rows.py` and its log are kept
+unchanged.
+
+- Command: `python3 ../run_logged.py --log check_rows_v2.log.txt --params TEXT check_rows_v2.py` from this folder; exit
+  status 0 means all checks passed. Log: `check_rows_v2.log.txt`.
+
 The earlier scripts in `../uniform_bang/` certify the previous (irrational c0) rows and are kept for the record.
