@@ -336,20 +336,28 @@ $y_i=(t_i,sa_i)$. Then:
 \end{lemma}
 
 \begin{proof}
-(i) An affine dependency of the $y_i$ is also one of the $t_i$, hence equal to $\kappa c$ for some $\kappa$; its
-$\R^m$-part $s\kappa w$ is $0$ only if $\kappa=0$.
+(i) Let $\Lambda=\{\lambda\in\R^{j+1}:\sum_i\lambda_i=0\}$. For $\lambda\in\Lambda$,
+$\sum_i\lambda_iy_i=\sum_{i\ge1}\lambda_i(y_i-y_0)$, so these vectors form the direction space of the affine hull of the
+$y_i$, and likewise $\sum_i\lambda_it_i=\sum_{i\ge1}\lambda_i(t_i-t_0)$. Hence $\lambda\mapsto\sum_i\lambda_it_i$ maps
+$\Lambda$ onto $\R^{j-1}$, with kernel $\R c$; let $T:\R^{j-1}\to\Lambda$ be a linear right inverse, and put
+$C(u)=\sum_iT(u)_ia_i\in\R^m$. Every $\lambda\in\Lambda$ is $T(u)+\kappa c$ with $u=\sum_i\lambda_it_i$, and then
+$\sum_i\lambda_iy_i=(u,sC(u)+s\kappa w)$. Putting $\mu=s\kappa$, the direction space is the image of the linear map
+\[
+  B_s:\R^{j-1}\times\R\to\R^d,\qquad B_s(u,\mu)=(u,\mu w+sC(u)),
+\]
+which is injective, as $w\ne0$. So it has dimension $j$, and the $j+1$ points $y_i$ are affinely independent.
 
-(ii) As $\sum c_i=0$, the direction space $D_s$ of $\mathcal M_s$ contains $\sum c_iy_i=(0,sw)$. Pick $i_1$ with
-$c_{i_1}\ne0$ and $i_0\ne i_1$. The vectors $t_i-t_{i_0}$ ($i\ne i_0$) span $\R^{j-1}$, and their linear relations are the
-multiples of $(c_i)_{i\ne i_0}$, whose $i_1$-entry is nonzero; so dropping $i_1$ leaves a basis of $\R^{j-1}$. Hence the
-vectors $y_i-y_{i_0}$ ($i\notin\{i_0,i_1\}$) and $(0,w)$ are linearly independent (their $\R^{j-1}$-parts are the
-$t_i-t_{i_0}$ and $0$, and $w\ne0$), so they form a basis of $D_s$, which has dimension $j$ by (i). As
-$s\to0$ this basis tends to the basis $(t_i-t_{i_0},0)$, $(0,w)$ of the direction space of $L_w$, and orthogonal
-projectors depend continuously on a basis; so the projector $\Pi_s$ onto $D_s$ tends to the projector $\Pi$
-onto that space. Let $p=(t_{i_0},0)\in L_w$. As $(I-\Pi_s)(x-y_{i_0})-(I-\Pi)(x-p)=(\Pi-\Pi_s)(x-y_{i_0})+(I-\Pi)(p-y_{i_0})$
-and $\norm{I-\Pi}\le1$, for $|x|\le R$ we have
-$|\dist(x,\mathcal M_s)-\dist(x,L_w)|=\bigl||(I-\Pi_s)(x-y_{i_0})|-|(I-\Pi)(x-p)|\bigr|
-\le\norm{\Pi_s-\Pi}(R+|y_{i_0}|)+|y_{i_0}-p|\to0$.
+(ii) By (i), $\mathcal M_s=y_0+B_s(\R^{j-1}\times\R)$, and $L_w=p+B_0(\R^{j-1}\times\R)$ with $p=(t_0,0)$. Each
+$B_s$, $s\ge0$, is injective, and $B_s\to B_0$ as $s\to0$; so the orthogonal projector
+$\Pi_s=B_s(B_s^{\mathsf T}B_s)^{-1}B_s^{\mathsf T}$ onto the image of $B_s$ tends to $\Pi_0$. As
+$(I-\Pi_s)(x-y_0)-(I-\Pi_0)(x-p)=(\Pi_0-\Pi_s)(x-y_0)+(I-\Pi_0)(p-y_0)$, $\norm{I-\Pi_0}\le1$ and
+$|y_0-p|=s|a_0|$, for $|x|\le R$
+\[
+\begin{aligned}
+  |\dist(x,\mathcal M_s)-\dist(x,L_w)|&=\bigl||(I-\Pi_s)(x-y_0)|-|(I-\Pi_0)(x-p)|\bigr|\\
+  &\le\norm{\Pi_s-\Pi_0}(R+|t_0|+s|a_0|)+s|a_0|\to0 .
+\end{aligned}
+\]
 
 (iii) By (ii), $g_F=\dist(\cdot,\mathcal M^F_s)$ tends uniformly on $\Omega$ to $f_F=\dist(\cdot,L_{w_F})$; as
 $(g_F)_F\mapsto\max_\Omega\min_Fg_F$ is $1$-Lipschitz in the sup norm, the covering radius tends to
@@ -362,6 +370,8 @@ $y\mapsto\min_F\angle(y,\R w_F)$ is continuous on $\Sph^{m-1}$. For $j=d-1$, the
 $\R/\pi\Z$ between their directions. So $\phi_*$ is the largest distance in $\R/\pi\Z$ from a point to the finite set of directions of the $w_F$, which is $G/2$: a point in a gap of length $g$ is within $g/2$
 of an end of that gap, and the gap's midpoint is at distance exactly $g/2$.
 \end{proof}
+% 2026-12-07: (i) and (ii) rewritten with the parametrisation B_s; the earlier proof chose a basis y_i - y_{i0},
+% (0,w) of the direction space (see the git history and experiments/lemma21_simplify/).
 
 \subsection{Hyperplanes: moment curves}\label{sec:hyperplanes}
 

@@ -1,0 +1,25 @@
+% Proposed replacement for parts (i) and (ii) of the proof of Lemma lem:B-lemma2-flats (Paper I). Draft, 2026-12-07;
+% not in the paper. (iii) unchanged. The basis y_i - y_{i0}, (0,w) and the indices i0, i1 are replaced by an
+% explicit parametrisation of the direction space. Referee's cosmetic fixes C1-C6 applied.
+(i) Let $\Lambda=\{\lambda\in\R^{j+1}:\sum_i\lambda_i=0\}$. For $\lambda\in\Lambda$,
+$\sum_i\lambda_iy_i=\sum_{i\ge1}\lambda_i(y_i-y_0)$, so these vectors form the direction space of the affine hull of the
+$y_i$, and likewise $\sum_i\lambda_it_i=\sum_{i\ge1}\lambda_i(t_i-t_0)$. Hence $\lambda\mapsto\sum_i\lambda_it_i$ maps
+$\Lambda$ onto $\R^{j-1}$, with kernel $\R c$; let $T:\R^{j-1}\to\Lambda$ be a linear right inverse, and put
+$C(u)=\sum_iT(u)_ia_i\in\R^m$. Every $\lambda\in\Lambda$ is $T(u)+\kappa c$ with $u=\sum_i\lambda_it_i$, and then
+$\sum_i\lambda_iy_i=(u,sC(u)+s\kappa w)$. Putting $\mu=s\kappa$, the direction space is the image of the linear map
+\[
+  B_s:\R^{j-1}\times\R\to\R^d,\qquad B_s(u,\mu)=(u,\mu w+sC(u)),
+\]
+which is injective, as $w\ne0$. So it has dimension $j$, and the $j+1$ points $y_i$ are affinely independent.
+
+(ii) By (i), $\mathcal M_s=y_0+B_s(\R^{j-1}\times\R)$, and $L_w=p+B_0(\R^{j-1}\times\R)$ with $p=(t_0,0)$. Each
+$B_s$, $s\ge0$, is injective, and $B_s\to B_0$ as $s\to0$; so the orthogonal projector
+$\Pi_s=B_s(B_s^{\mathsf T}B_s)^{-1}B_s^{\mathsf T}$ onto the image of $B_s$ tends to $\Pi_0$. As
+$(I-\Pi_s)(x-y_0)-(I-\Pi_0)(x-p)=(\Pi_0-\Pi_s)(x-y_0)+(I-\Pi_0)(p-y_0)$, $\norm{I-\Pi_0}\le1$ and
+$|y_0-p|=s|a_0|$, for $|x|\le R$
+\[
+\begin{aligned}
+  |\dist(x,\mathcal M_s)-\dist(x,L_w)|&=\bigl||(I-\Pi_s)(x-y_0)|-|(I-\Pi_0)(x-p)|\bigr|\\
+  &\le\norm{\Pi_s-\Pi_0}(R+|t_0|+s|a_0|)+s|a_0|\to0 .
+\end{aligned}
+\]
