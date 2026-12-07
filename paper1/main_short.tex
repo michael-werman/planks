@@ -1184,7 +1184,7 @@ Throughout, $\Omega\subset\R^d$ is compact with nonempty interior and $1\le j\le
 $\mathcal F_j(P)$ be the set of $j$-flats ($j$-dimensional affine subspaces) through $j+1$ affinely independent points of
 $P$, let $\rho_{\Omega,j}(P)=\max_{x\in\Omega}\min_{\Lambda\in\mathcal F_j(P)}\dist(x,\Lambda)$ ($=\infty$ if
 $\mathcal F_j(P)$ is empty), and let $\lambda^{(j)}_\Omega(n)=\inf\{\rho_{\Omega,j}(P):P\subset\Omega,\ |P|=n\}$ for
-$n\ge j+1$; so $\lambda^{(d-1)}_{\ball^d}=\lambda_d$. Adding a point (possible, as $\Omega$ has nonempty interior) only adds
+$n\ge j+1$; so $\lambda^{(d-1)}_{\ball^d}(n)=\lambda_d(n)$ for $n\ge d$. Adding a point (possible, as $\Omega$ has nonempty interior) only adds
 flats, so $\lambda^{(j)}_\Omega$ is nonincreasing in $n$. Let $m=d-j+1$, let $|\Omega|$ be the volume of $\Omega$ and $\omega_k$ that of the unit ball of $\R^k$, and let
 $R_j(\Omega)$ be the infimum of $R_{o,E}(\Omega)=\max_{x\in\Omega}\dist(x,o+E)$ over $o\in\inter\Omega$ and
 $(j-1)$-dimensional linear subspaces $E$.
@@ -1215,7 +1215,7 @@ Hence, for fixed $d$, $j$ and $\Omega$, $\lambda^{(j)}_\Omega(n)=\Theta(n^{-(j+1
 \end{theorem}
 
 \begin{proof}[Proof of Theorem~\ref{thm:flats}(a)]
-Let $\rho=\rho_{\Omega,j}(P)<\infty$ and let $\Lambda$ be a $j$-flat. The orthogonal projection onto $\Lambda$ is
+Let $\rho=\rho_{\Omega,j}(P)$. If $\rho=\infty$ the inequality is trivial, as $\binom n{j+1}\ge1$; so let $\rho<\infty$, and let $\Lambda$ be a $j$-flat. The orthogonal projection onto $\Lambda$ is
 $1$-Lipschitz, so it maps $\Omega$ onto a compact set of diameter at most $\operatorname{diam}\Omega$, whose $j$-volume
 is at most $\omega_j(\frac12\operatorname{diam}\Omega)^j$ by the isodiametric inequality. By Fubini's theorem, the closed
 $\rho$-neighbourhood of $\Lambda$ meets $\Omega$ in a set of volume at most
@@ -1228,7 +1228,7 @@ $|\Omega|\le\binom n{j+1}\omega_j(\frac12\operatorname{diam}\Omega)^j\omega_{d-j
 Proposition~\ref{prop:flats-constr} in Appendix~\ref{app:flats} gives $\lambda^{(j)}_\Omega(n_M)\le R_j(\Omega)\,\vartheta_M$
 for $M\ge2$, with $n_M$ and $\vartheta_M$ as defined there. For large $n$ let
 $M=\lfloor(n/(m(j+1)))^{1/(m-1)}\rfloor\ge2$; then $n_M\le n$, so $\lambda^{(j)}_\Omega(n)\le R_j(\Omega)\vartheta_M$, as
-$\lambda^{(j)}_\Omega$ is nonincreasing. As $M\sim(n/(m(j+1)))^{1/(m-1)}$ and $m-1=d-j$,
+$\lambda^{(j)}_\Omega$ is nonincreasing. As $M\sim(n/(m(j+1)))^{1/(m-1)}$ (as $\lfloor y\rfloor/y\to1$ for $y\to\infty$) and $m-1=d-j$,
 $n^{(j+1)/(d-j)}\vartheta_M\to\sqrt{d-j}\,(m(j+1))^{(j+1)/(d-j)}=U_{d,j}$.
 With (a) and $\binom n{j+1}\le n^{j+1}/(j+1)!$ this gives $\lambda^{(j)}_\Omega(n)=\Theta(n^{-(j+1)/(d-j)})$.
 \end{proof}
@@ -1244,11 +1244,13 @@ independent, so $\mathcal F_{d-1}(P_s)$ consists of the hyperplanes $\mathcal M^
 form of Lemma~\ref{lem:B-lemma2-flats}(iii) with directions of the $w_F$ of largest gap $\pi/N$. As
 $\Psi(P_s)\subset\Omega$, Lemma~\ref{lem:B-lemma2-flats}(iii) for $\Omega'$ gives $\lambda^{(d-1)}_\Omega(n)\le\lim_{s\to0}\rho_{\Omega,d-1}(\Psi(P_s))
 =r_0\lim_{s\to0}\rho_{\Omega',d-1}(P_s)\le r_0R_{E_0}(\Omega')\sin\frac\pi{2N}=R_{o,E}(\Omega)\sin\frac\pi{2N}$. Take the
-infimum over $o$ and $E$, and use $\sin x\le x$ and $p_d(n)/n^d\to\sigma_d$.
+infimum over $o$ and $E$, and use $\sin x\le x$ and $p_d(n)/n^d\to\sigma_d>0$ (Proposition~\ref{prop:B-blowup}(a),(c)).
 
-\emph{Lower bound.} If $\rho=\rho_{\Omega,d-1}(P)<\infty$, the closed $\rho$-neighbourhoods of the at most $\binom nd$
-hyperplanes of $\mathcal F_{d-1}(P)$ are planks of width $2\rho$ covering $\Omega$, so by Bang's
-theorem~\cite{Bang50,Bang} $2\rho\binom nd\ge W$; and $n^d\ge d!\binom nd$.
+\emph{Lower bound.} Let $P\subset\Omega$ have $n$ points and $\rho=\rho_{\Omega,d-1}(P)$; if $\rho=\infty$ there is
+nothing to prove. Otherwise $\rho>0$, as finitely many hyperplanes cannot cover $\Omega$, and the closed
+$\rho$-neighbourhoods of the at most $\binom nd$ hyperplanes of $\mathcal F_{d-1}(P)$ are planks of width $2\rho$
+covering $\Omega$, so by Bang's theorem~\cite{Bang50,Bang} $2\rho\binom nd\ge W$. Take the infimum over $P$, and use
+$n^d\ge d!\binom nd$.
 \end{proof}
 
 \paragraph{The ball.} $R_j(\ball^d)=1$: for $o=0$, $\dist(x,E)\le|x|\le1$; conversely, for any $o$ and $E$ some unit
@@ -1258,14 +1260,16 @@ $x\perp E$ has $\ip xo\le0$, and then $\dist(x,o+E)\ge\ip x{x-o}=1-\ip xo\ge1$.
 Known bounds for coverings by neighbourhoods of arbitrary flats~\cite{Bang,BL,AKP} improve Theorem~\ref{thm:flats}(a)
 for the ball: if the closed $\rho$-neighbourhoods of $k$ $j$-flats cover $\ball^d$, then $k\rho^{d-j}\ge\beta_{d,j}$,
 where $\beta_{d,1}=\beta_{d,d-1}=1$ and $\beta_{d,j}=\Gamma(\frac j2)\Gamma(\frac{d-j}2+1)/\Gamma(\frac d2)$ for
-$2\le j\le d-2$. Sources: $j=1$, the ellipsoid (``moreover'') part of \cite[Theorem~3.1]{BL}; $j=d-1$, Bang's bound
+$2\le j\le d-2$ (for $j=1$ the Gamma expression exceeds $1$, which one line through the centre rules out, and for
+$j=d-1$, $d\ge4$, it is below Bang's constant $1$). Sources: $j=1$, the ellipsoid (``moreover'') part of \cite[Theorem~3.1]{BL}; $j=d-1$, Bang's bound
 (Lemma~\ref{lem:bang}); $2\le j\le d-2$, equal-weight tubes in~\cite[Theorem~8.2]{AKP} (for $j=2$,
 \cite[Corollary~8.3]{AKP}, extending a proof of Moese~\cite{Moese}).
 % BL numbering checked in arXiv:0903.4842v1, AKP numbering in arXiv:1404.0871v3 (2026-11-30); journal versions not seen.
 % TODO verify ref: AKP Thm 8.2 vs Cor 8.3 for j=2
 For $2\le j\le d-2$ the constant of (a) for the ball is $\omega_d/(\omega_j\omega_{d-j})=\frac jd\,\beta_{d,j}$, so this
-is better by the factor $d/j$. Applied to the at most $\binom n{j+1}$ flats of $\mathcal F_j(P)$, with covering radius
-$\rho_{\ball^d,j}(P)$, it gives $\binom n{j+1}\lambda^{(j)}_{\ball^d}(n)^{d-j}\ge\beta_{d,j}$; with
+is better by the factor $d/j$. The covering bound, applied to the closed $\rho_{\ball^d,j}(P)$-neighbourhoods of the at most $\binom n{j+1}$
+flats of $\mathcal F_j(P)$, gives $\binom n{j+1}\rho_{\ball^d,j}(P)^{d-j}\ge\beta_{d,j}$ for every $n$-point $P$ (trivially if $\rho_{\ball^d,j}(P)=\infty$), so
+$\binom n{j+1}\lambda^{(j)}_{\ball^d}(n)^{d-j}\ge\beta_{d,j}$ for all $n\ge j+1$; with
 $\binom n{j+1}\le n^{j+1}/(j+1)!$ and Theorem~\ref{thm:flats}(b) (with $R_j(\ball^d)=1$) this gives, for $1\le j\le d-2$,
 \begin{equation}\label{eq:flats-bounds}
   ((j+1)!\,\beta_{d,j})^{1/(d-j)}\le\liminf_nn^{\frac{j+1}{d-j}}\lambda^{(j)}_{\ball^d}(n)
