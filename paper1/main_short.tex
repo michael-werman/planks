@@ -25,8 +25,8 @@ points of $\ball^d$, with $\lambda_d(n)$ the infimum of their half-width. Bang's
 $\binom nd\lambda_d(n)\ge1$; we prove $\binom nd\lambda_d(n)\ge1+\frac1{600}$ for all $n>d\ge2$, so Bang's bound is
 never sharp. We conjecture that, as $n\to\infty$ and for simplices ($n=d+1$), spanned hyperplanes do no better than
 equally many hyperplanes through the centre, whose optimum is given by the zone theorem. For simplices this value,
-$\sin(\pi/(2(d+1)))$, is an upper bound for all $d$ and is exact for $d=2,3$: $\lambda_2(3)=\frac12$ and, by a
-computer-assisted proof in exact arithmetic, $\lambda_3(4)=\sin(\pi/8)$. By a theorem of Glazyrin, Karasev and
+$\sin(\pi/(2(d+1)))$, is an upper bound for all $d$ and is exact for $d=2,3$: $\lambda_2(3)=\frac12$ and
+$\lambda_3(4)=\sin(\pi/8)$, by computer-assisted proofs in exact arithmetic. By a theorem of Glazyrin, Karasev and
 Polyanskii, both conjectured bounds hold when the spanned hyperplanes approach the centre, so any improvement must
 use hyperplanes far from it. A moment-curve construction reduces the asymptotic upper bounds
 to restricted additive bases of cyclic groups; random bases give
@@ -123,7 +123,7 @@ Let $d\ge2$.
 
 Part~(a) is Proposition~\ref{prop:alld} in Section~\ref{sec:lower}; its factor $1+\frac1{600}$ is independent of $d$ and
 $n$, though far from $\frac\pi2$, and Proposition~\ref{prop:uniform} improves it for $d\ge3$. Part~(b) is proved at the end of Section~\ref{sec:pd}; (c) is Corollary~\ref{cor:simplex};
-and (d) is Proposition~\ref{prop:three} and Theorem~\ref{thm:tetra} (computer-assisted), in Section~\ref{sec:simplices}
+and (d) is Proposition~\ref{prop:three} and Theorem~\ref{thm:tetra} (both computer-assisted), in Section~\ref{sec:simplices}
 on simplices. Table~\ref{tab:bounds} summarises the bounds for hyperplanes.
 
 Even $K\lambda_d(n)>1$ is not automatic: points may merge in the limit, and then $\lambda_d(n)$ is not attained. It is
@@ -906,168 +906,135 @@ This section proves lower bounds for simplices, $n=d+1$; the matching upper boun
 
 \subsection{Three points in the plane}\label{sec:three}
 
-Three quite different triangles reach $\rho=\frac12$ (Section~\ref{sec:intro-results}), so we follow no extremal
-shape. We find a point of the unit circle in arcs (\emph{caps}) at distance at least $\frac12$ from the three side lines; the vertices couple the caps to the angles between the lines (constraints (V)
-below), and a case analysis using the one-dimensional Helly theorem does the rest.
+Three quite different configurations reach $\rho=\frac12$, two of them only as limits of triangles
+(Section~\ref{sec:intro-results}), so we follow no extremal shape. Instead, the side lines cut the unit circle into
+at most six arcs, and we show that the midpoint of one of them is far from all three lines. A chord identity turns the distances into products of sines of linear functions of the arc
+lengths. These products are log-concave, so it suffices to check them at the vertices of four polytopes; listing the
+vertices and the sine arguments at them is the only step done by computer.
 
 \begin{proposition}[Three points]\label{prop:three}
-Every triangle with vertices in $\ball^2$ has a point of the unit circle at distance at least $\frac12$ from all three of its
-side lines. Hence $\rho(P)\ge\frac12$ for every set $P$ of three points of $\ball^2$, and $\lambda_2(3)=\frac12$, attained by the
-inscribed equilateral triangle.
+Every triangle with vertices in $\ball^2$ has a point of the unit circle at distance at least $\frac12$ from all three
+of its side lines; one such point is the midpoint of one of the arcs into which the endpoints of the chords
+$L\cap\ball^2$, $L$ a side line, cut the circle. Hence $\rho(P)\ge\frac12$ for every set $P$ of three points of
+$\ball^2$, and $\lambda_2(3)=\frac12$, attained by the inscribed equilateral triangle.
 \end{proposition}
 
 \begin{proof}
-First let the vertices be non-collinear, and write $e(\theta)=(\cos\theta,\sin\theta)$. The side lines are pairwise
-non-parallel, so they are $L_j=\{\ip x{u_j}=m_j\}$ with $u_j=e(\psi_j)$, $\psi_1<\psi_2<\psi_3<\psi_1+\pi$. As $L_j$
-contains the midpoint of two distinct points of $\ball^2$, which lies in the open disc, $|m_j|<1$ and
-$m_j=-\sin\tau_j$ with $\tau_j\in(-\pi/2,\pi/2)$. For $j\in\Z$ put $\psi_{j+3}=\psi_j+\pi$, $m_{j+3}=-m_j$,
-$\tau_{j+3}=-\tau_j$ and $\alpha_j=\psi_{j+1}-\psi_j$. Then $u_{j+3}=-u_j$, so $L_{j+3}=L_j$ (seen from the opposite
-side), and $u_j,m_j,\tau_j$ depend only on $j\bmod6$; $\alpha_j>0$, $\alpha_{j+3}=\alpha_j$ and
-$\alpha_j+\alpha_{j+1}+\alpha_{j+2}=\pi$ for all $j$ (so $\sum\alpha_i=\pi$).
+First let the vertices be non-collinear. Write $\sigma(u)=\sin(\pi u)$. We use two facts about points $X,P,Q$ of the
+unit circle with $P\ne Q$. If either arc from $X$ to $P$ has angle $2\pi u$, then $|XP|=2\sigma(u)$. And
+$\dist(X,PQ)=\frac12|XP|\,|XQ|$: if $X\notin\{P,Q\}$, the triangle $XPQ$ has circumradius $1$, so $|XP|=2\sin\angle
+XQP$ by the law of sines, and $\dist(X,PQ)=|XQ|\sin\angle XQP$; if $X\in\{P,Q\}$, both sides are $0$.
 
-\emph{Vertex constraints.} For all $j$, (V)~$|\tau_{j+1}-\tau_j|\le\alpha_j$. Indeed, $L_j$ and $L_{j+1}$ meet at a
-vertex $V$ with $|V|\le1$. The function $h(\theta)=\arccos\ip V{e(\theta)}$ is continuous and $1$-Lipschitz (by the mean value theorem on each interval between consecutive exceptional points below, and continuity), as
-$|h'(\theta)|=|\ip V{e(\theta+\frac\pi2)}|/\sqrt{1-\ip V{e(\theta)}^2}\le1$ wherever $|\ip V{e(\theta)}|<1$ (for all but
-at most two $\theta$ mod $2\pi$), because $\ip V{e(\theta)}^2+\ip V{e(\theta+\frac\pi2)}^2=|V|^2\le1$. As
-$\ip V{u_j}=m_j=\cos(\pi/2+\tau_j)$, $h(\psi_j)=\pi/2+\tau_j$ (as $\pi/2+\tau_j\in(0,\pi)$), and likewise $h(\psi_{j+1})=\pi/2+\tau_{j+1}$, as
-$V\in L_{j+1}$. Hence $|\tau_{j+1}-\tau_j|\le\psi_{j+1}-\psi_j=\alpha_j$.
+\emph{Six arcs.} Each side line contains two points of $\ball^2$, so it meets $\ball^2$ in a chord with two distinct
+endpoints on the circle. Any two of the three chords meet, at the common vertex of their lines. If chords $[A,A']$ and
+$[C,C']$ meet, then $C$ and $C'$ do not lie in the same open arc of the circle minus $\{A,A'\}$, as the two open arcs
+lie in the two open half-planes bounded by the line $AA'$. Let $[A,A']$ be one of the chords, let $\alpha$ be the
+closed counter-clockwise arc from $A$ to $A'$ and $\alpha'$ that from $A'$ to $A$, and order $\alpha$ by the angle from
+$A$ and $\alpha'$ by the angle from $A'$ (we write $\preceq$ and $\prec$ for these orders). Then the other two chords can be written $[D,D']$ and $[E,E']$ with
+$D,E\in\alpha$ and $D',E'\in\alpha'$, and, after exchanging them, $D\preceq E$, with $D'\preceq E'$ if $D=E$. Then
+$D'\preceq E'$ also if $D\prec E$: otherwise $E$ and $E'$ both lie in the open counter-clockwise arc from $D$ to $D'$,
+and the chords $[D,D']$ and $[E,E']$ do not meet. So the points $(P_0,\dots,P_5)=(A,D,E,A',D',E')$, indices mod~$6$,
+lie on the circle in weak counter-clockwise order, and the chords are $[P_k,P_{k+3}]$. Let $2\pi t_k\ge0$ be the angle
+of the arc from $P_k$ to $P_{k+1}$ in this order (so $t_k=0$ if $P_k=P_{k+1}$). Then $t=(t_0,\dots,t_5)$ lies in the
+simplex $\Delta=\{t\in\R^6:t\ge0,\ t_0+\dots+t_5=1\}$.
 
-\emph{Caps.} For $X=e(\theta)$ we have $\ip X{u_j}-m_j=\cos(\theta-\psi_j)+\sin\tau_j$. Let
-$R(t)=\arccos(\frac12-\sin t)$ for $t\in[-\pi/6,\pi/2]$. If $\tau_j\ge-\pi/6$, the arc
-$C_j=\{e(\theta):|\theta-\psi_j|\le R_j\}$, $R_j=R(\tau_j)$, is the \emph{cap} of index $j$; on it
-$\ip X{u_j}-m_j\ge\frac12$, so $\dist(X,L_j)\ge\frac12$.
-
-\begin{figure}[t]
-\centering
-\includegraphics[width=0.9\textwidth]{figures/fig6_caps.pdf}
-\caption{The caps in the proof of Proposition~\ref{prop:three}. Left: a triangle (shaded), its side lines, and the
-caps $C_1,\dots,C_6$ (drawn outside the circle in the colour and style of their lines), centred at the normal directions
-$\psi_1<\dots<\psi_6$ (dotted). The point $X$ of the circle farthest from the three lines (here at distance about
-$0.60$) lies in $C_4,C_5,C_6$. Right: in the angle coordinate $\theta$, $C_4,C_5,C_6$ are intervals centred at
-$\psi_4<\psi_5<\psi_6$, with gaps $\alpha_4$ and $\alpha_5$; their common part (shaded) contains $X$ (dashed).}\label{fig:caps}
-\end{figure}
-
-\emph{Triples} (Figure~\ref{fig:caps}). We say that the triple $\mathcal T_k$ \emph{passes} if
-$\tau_{k-1},\tau_k,\tau_{k+1}\ge-\pi/6$ and
+Let $M_k$ be the midpoint of the arc from $P_k$ to $P_{k+1}$. The arcs from $M_k$ to $P_k$ and to $P_{k+1}$ have
+angle $2\pi\cdot\frac{t_k}2$; going counter-clockwise, those to $P_{k+2}$ and $P_{k+3}$ have angles $2\pi$ times
+$\frac{t_k}2+t_{k+1}$ and $\frac{t_k}2+t_{k+1}+t_{k+2}$; going clockwise, those to $P_{k-1}$ and $P_{k-2}$ have angles
+$2\pi$ times $\frac{t_k}2+t_{k-1}$ and $\frac{t_k}2+t_{k-1}+t_{k-2}$. So, by the two facts, the distances from $M_k$ to
+the lines $P_kP_{k+3}$, $P_{k+1}P_{k-2}$ and $P_{k+2}P_{k-1}$ are $2F^1_k(t)$, $2F^2_k(t)$ and $2F^3_k(t)$, where
 \[
-  \text{(A) } R_{k-1}+R_k\ge\alpha_{k-1},\qquad\text{(B) } R_k+R_{k+1}\ge\alpha_k,\qquad
-  \text{(C) } R_{k-1}+R_{k+1}\ge\alpha_{k-1}+\alpha_k.
+  F^1_k=\sigma\big(\tfrac{t_k}2\big)\,\sigma\big(\tfrac{t_k}2+t_{k+1}+t_{k+2}\big),\quad
+  F^2_k=\sigma\big(\tfrac{t_k}2\big)\,\sigma\big(\tfrac{t_k}2+t_{k-1}+t_{k-2}\big),\quad
+  F^3_k=\sigma\big(\tfrac{t_k}2+t_{k-1}\big)\,\sigma\big(\tfrac{t_k}2+t_{k+1}\big).
 \]
-If $\mathcal T_k$ passes, some $X$ on the circle is at distance at least $\frac12$ from all three lines: in the
-coordinate $\theta$ the three caps are intervals of radii $R_{k-1},R_k,R_{k+1}$ centred at
-$\psi_{k-1}$, $\psi_k=\psi_{k-1}+\alpha_{k-1}$ and $\psi_{k+1}=\psi_k+\alpha_k$. By (A), (B), (C) they meet pairwise, so
-they share a point (Helly's theorem in dimension $1$), whose image lies in caps of three different lines, as $k-1,k,k+1$
-are distinct mod $3$. It remains to show that some $\mathcal T_k$ passes.
-
-\emph{Facts about $R$.} Let $g(t)=R(t)+R(-t)$ for $|t|\le\frac\pi6$. We use that a concave function on a closed
-interval is at least the smaller of its endpoint values.
-(R1) $R(-\frac\pi6)=0$, $R(-\frac\pi{10})=\frac\pi5$, $R(0)=\frac\pi3$, $R(\frac\pi{10})\ge\frac{2\pi}5$,
-$R(\frac\pi6)=\frac\pi2$: as $\sin\frac\pi{10}=\frac{\sqrt5-1}4=\cos\frac{2\pi}5$ and $\cos\frac\pi5=\frac{1+\sqrt5}4$,
-$R(-\frac\pi{10})=\frac\pi5$ and $R(\frac\pi{10})=\arccos\frac{3-\sqrt5}4\ge\frac{2\pi}5$, since
-$\frac{3-\sqrt5}4\le\frac{\sqrt5-1}4$; the other values are immediate.
-(R2) $R$ is strictly increasing on $[-\frac\pi6,\frac\pi2]$, as $\frac12-\sin t$ decreases there and $\arccos$ decreases.
-(R3) $R$ is concave on $[-\frac\pi6,\frac\pi2]$: it is continuous there, and for $-\frac\pi6<t<\frac\pi2$, with
-$w=\frac12-\sin t\in(-1,1)$,
+It therefore suffices to show that every $t\in\Delta$ lies in one of the sets
 \[
-  R''=-\frac{\sin t\,(1-w^2)+w\cos^2t}{(1-w^2)^{3/2}}=-\frac{1-w\sin t}{2(1-w^2)^{3/2}}<0 ,
+  G_k=\{t\in\Delta:F^1_k(t),F^2_k(t),F^3_k(t)\ge\tfrac14\}.
 \]
-as $\sin t\,(1-w^2)+w\cos^2t=\sin t+w-w\sin t\,(w+\sin t)=\frac12(1-w\sin t)$ by $w+\sin t=\frac12$.
-(R4) $g$ is even and, by (R3), concave, hence nonincreasing in $|t|$; by (R1), $g(\frac\pi{10})\ge\frac{3\pi}5$ and
-$g(\frac\pi6)=\frac\pi2$.
-(R5) $2R(s)+R(-s)\ge\pi$ for $0\le s\le\frac\pi6$: the left side is concave by (R3) and equals $\pi$ at $s=0,\frac\pi6$
-by (R1).
+(Then $t_k>0$, as $F^1_k(t)>0$, so $M_k$ is the midpoint
+of an arc of positive length.)
 
-\emph{Normalisation.} Shifting all indices by the same integer preserves (V) and maps triples to triples. Choose $j$ with
-$\tau_j=\max_i|\tau_i|$ (possible, as $\tau_{i+3}=-\tau_i$) and shift it to $1$. Then, with $a=\tau_1$, $b=\tau_2$,
-$c=\tau_3$, we have $(\tau_1,\dots,\tau_6)=(a,b,c,-a,-b,-c)$, $0\le a<\frac\pi2$, $|b|,|c|\le a$, and (V) reads
+\emph{Convexity.} Each $G_k$ is convex. Indeed, each $F^i_k$ is $\sigma(\ell_1)\sigma(\ell_2)$ for affine functions
+$\ell_1,\ell_2$ with values in $[0,1]$ on $\Delta$. If $F^i_k\ge\frac14$ at $t$ and at $t'$, then $\ell_1,\ell_2$
+take values in $(0,1)$ at $t$ and $t'$, hence on the segment $[t,t']$; there $\log\sigma$ is concave (its second
+derivative is $-\pi^2/\sin^2(\pi u)$), so $\log F^i_k$ is concave on $[t,t']$ and at least $\log\frac14$. Hence a
+polytope in $\Delta$ lies in $G_k$ as soon as its vertices do.
+
+\emph{Normalisation.} The shift $(t_i)\mapsto(t_{i+1})$ and the reversal $(t_i)\mapsto(t_{-i})$ permute the sets
+$G_k$: with $s_i=t_{i+1}$ we have $F^i_k(s)=F^i_{k+1}(t)$, and the reversal maps $(F^1_k,F^2_k,F^3_k)$ to
+$(F^2_{-k},F^1_{-k},F^3_{-k})$. So we may apply them. Let $w_i=t_i+t_{i+1}+t_{i+2}$. After a shift, $w_0\ge w_i$ for
+all $i$; the map $(t_i)\mapsto(t_{2-i})$ keeps $w_0$ (it maps $w_i$ to $w_{-i}$) and exchanges $t_0$ and $t_2$, so we
+may also assume $t_0\ge t_2$. Write $(t_0,\dots,t_5)=(p,q,r,x,y,z)$ and $h=3p+2(y+z)-1$; the cut $h=0$ is chosen so
+that each piece below needs only one arc. The normalised $t$ form the union of the four polytopes
 \[
-  \text{(V$'$)}\qquad \alpha_1\ge a-b,\qquad\alpha_2\ge|c-b|,\qquad\alpha_3\ge a+c .
+  \text{I: }q\ge p;\qquad\text{II: }p\ge q,\ h\ge0;\qquad\text{III: }p\ge q\ge r,\ h\le0;\qquad
+  \text{IV: }p\ge r\ge q,\ h\le0
 \]
-We show that one of the triples $\mathcal T_6$ (caps $5,6,1$), $\mathcal T_1$ (caps $6,1,2$), $\mathcal T_2$ (caps
-$1,2,3$) passes; their conditions (A), (B), (C) read
+(each also defined by $t\in\Delta$, $w_0\ge w_1,\dots,w_5$ and $p\ge r$), and we show that I and III lie in $G_1$, II
+in $G_0$ and IV in $G_2$.
+
+\emph{The vertices.} The vertices of the four polytopes are listed in Table~\ref{tab:sixarc}. At each vertex the
+three products $F^i_k$, for the $k$ of its polytope, are at least $\frac14$: replacing each argument $u$ by
+$\min(u,1-u)$ (which does not change $\sigma(u)$), every product that occurs is $\sigma(a)\sigma(b)$ with $\{a,b\}$
+one of
 \[
-\begin{array}{llll}
-\mathcal T_6:&R(-b)+R(-c)\ge\alpha_2,&R(-c)+R(a)\ge\alpha_3,&R(-b)+R(a)\ge\alpha_2+\alpha_3;\\
-\mathcal T_1:&R(-c)+R(a)\ge\alpha_3,&R(a)+R(b)\ge\alpha_1,&R(-c)+R(b)\ge\alpha_3+\alpha_1;\\
-\mathcal T_2:&R(a)+R(b)\ge\alpha_1,&R(b)+R(c)\ge\alpha_2,&R(a)+R(c)\ge\alpha_1+\alpha_2.
-\end{array}
+  \{\tfrac1{12},\tfrac5{12}\},\ \{\tfrac1{10},\tfrac3{10}\},\ \{\tfrac16,\tfrac16\},\quad\text{where}\quad
+  \sigma(a)\sigma(b)=\tfrac14,
 \]
-The \emph{reflection} $(a,b,c;\alpha_1,\alpha_2,\alpha_3)\mapsto(a,-c,-b;\alpha_3,\alpha_2,\alpha_1)$ preserves the
-normalisation and (V$'$), exchanges $\mathcal T_2$ and $\mathcal T_6$ and fixes $\mathcal T_1$, exchanging the conditions
-(A) and (B) throughout (see the display); the case analysis below uses only the normalisation, (V$'$), $\alpha_i>0$ and
-$\sum\alpha_i=\pi$. If $|b|\le\frac\pi6<|c|$, the reflected data have $|b'|=|c|>\frac\pi6$. So it
-suffices to treat the cases $b>\frac\pi6$, $b<-\frac\pi6$ and $|b|,|c|\le\frac\pi6$.
+as $\sin\frac\pi{12}\sin\frac{5\pi}{12}=\frac12\sin\frac\pi6$, $\sin\frac\pi{10}\sin\frac{3\pi}{10}
+=\frac{\sqrt5-1}4\cdot\frac{\sqrt5+1}4$ and $\sin\frac\pi6=\frac12$; or one of
+$\{\frac1{10},\frac12\}$, $\{\frac18,\frac38\}$, $\{\frac16,\frac12\}$, $\{\frac14,\frac14\}$,
+$\{\frac14,\frac5{12}\}$, $\{\frac3{10},\frac3{10}\}$, $\{\frac38,\frac38\}$, $\{\frac12,\frac12\}$, where
+$\sigma(a)\sigma(b)$ is $\frac{\sqrt5-1}4$, $\frac{\sqrt2}4$, $\frac12$, $\frac12$, $\frac{\sqrt3+1}4$,
+$\frac{3+\sqrt5}8$, $\frac{2+\sqrt2}4$, $1$, all larger than $\frac14$. By convexity, the four polytopes lie in the
+stated sets $G_k$, which proves the claim. The vertex lists and the $132$ products are checked in exact rational
+arithmetic, with an independent second check, by the programs in
+\href{https://github.com/michael-werman/planks/tree/main/certificates/lambda2_three_sixarc}{\nolinkurl{certificates/lambda2_three_sixarc/}}
+(Section~\ref{sec:comp}).
 
-\emph{Case $b>\frac\pi6$.} Then $a\ge b>\frac\pi6$, so $R(a),R(b)>\frac\pi2$ and $R(a)+R(b)>\pi$ exceeds every
-$\alpha_i$; so (A) holds for $\mathcal T_2$ and (B) for $\mathcal T_1$. If $c\ge0$, take $\mathcal T_2$ (its caps have
-$\tau=a,b,c\ge0$): $R(c)\ge\frac\pi3$ and $\alpha_3\ge a+c>\frac\pi6$ by (V$'$), so $R(b)+R(c)$ and $R(a)+R(c)$ exceed
-$\frac{5\pi}6>\pi-\alpha_3=\alpha_1+\alpha_2$, which gives (B) and (C). If $c<0$, take $\mathcal T_1$ (its caps have
-$\tau=-c,a,b>0$): $R(-c)\ge\frac\pi3$ and $\alpha_2\ge b-c>\frac\pi6$, so $R(-c)+R(a)$ and $R(-c)+R(b)$ exceed
-$\frac{5\pi}6>\pi-\alpha_2=\alpha_1+\alpha_3$, which gives (A) and (C).
-
-\emph{Case $b<-\frac\pi6$.} Then $a\ge-b>\frac\pi6$, so $R(a),R(-b)>\frac\pi2$. If $c>\frac\pi6$, (V$'$) gives
-$\alpha_1\ge a-b$, $\alpha_2\ge c-b$, $\alpha_3\ge a+c$, all $>\frac\pi3$, contradicting $\sum\alpha_i=\pi$; so
-$c\le\frac\pi6$. Take $\mathcal T_6$ (caps with $\tau=-b,-c,a\ge-\frac\pi6$). (C) holds as $R(-b)+R(a)>\pi$. For (A): by
-(V$'$) and $a-b\ge-2b>\frac\pi3$, $\alpha_2\le\pi-(a-b)-(a+c)<\frac{2\pi}3-(a+c)$; as $R(-b)>\frac\pi2$, it suffices
-that $R(-c)+a+c\ge\frac\pi6$. If $c\le0$, then $R(-c)\ge\frac\pi3$ and $a+c\ge0$; if $c>0$, then $a+c>\frac\pi6$. For
-(B): similarly, $\alpha_3\le\pi-(a-b)-|c-b|<\frac{2\pi}3-|c-b|$; as $R(a)>\frac\pi2$, it suffices that
-$R(-c)+|c-b|\ge\frac\pi6$. If $c\le0$, then $R(-c)\ge\frac\pi3$; if $c>0$, then $|c-b|>\frac\pi6$.
-
-\emph{Case $|b|,|c|\le\frac\pi6$.} Then all radii above are defined. Put
-\[
-  S_6=R(a)+R(-b)+\alpha_1-\pi,\qquad S_1=R(b)+R(-c)+\alpha_2-\pi,\qquad S_2=R(a)+R(c)+\alpha_3-\pi,
-\]
-so that (C) for $\mathcal T_k$ reads $S_k\ge0$. Then $S_6+S_1+S_2=2R(a)+g(b)+g(c)-2\pi\ge0$: with $m=\max(|b|,|c|)\le\min(a,\frac\pi6)$, (R2), (R4) and (R5) give $2R(a)+g(b)+g(c)\ge2(2R(m)+R(-m))\ge2\pi$.
-
-\emph{If $S_1\ge0$, $\mathcal T_1$ passes.} (C) is $S_1\ge0$, and as $R(a)\ge R(b),R(-c)$, (A) and (B) follow from (C).
-
-\emph{If $S_1<0$ and $S_2\ge S_6$, $\mathcal T_2$ passes.}
-\begin{itemize}[leftmargin=2.2em]
-  \item[(C)] $2S_2\ge S_2+S_6=(S_6+S_1+S_2)-S_1>0$.
-  \item[(A)] $S_2\ge S_6$ means $\alpha_3-\alpha_1\ge R(-b)-R(c)$, so
-    $2\alpha_1\le\alpha_1+\alpha_3-R(-b)+R(c)=\pi-\alpha_2-R(-b)+R(c)\le\pi-R(-b)+R(a)$ (as $\alpha_2\ge0$ and
-    $R(c)\le R(a)$); hence (A) follows from $R(a)+2R(b)+R(-b)\ge\pi$, which follows from (R5) with $s=|b|$, as
-    $R(a)\ge R(|b|)$ and $2R(b)+R(-b)\ge R(|b|)+R(-|b|)$.
-  \item[(B)] Suppose, for a contradiction, that $R(b)+R(c)<\alpha_2$. Together with $S_1<0$ this gives
-    \[\text{(B1)}\quad 2R(b)+g(c)<\pi,\]
-    and together with $\alpha_3\ge\alpha_1+R(-b)-R(c)$ and (V$'$) it gives
-    \[\text{(B2)}\quad \pi>2\alpha_1+g(b)\ge2(a-b)+g(b).\]
-    If $b\ge0$, (B1) fails, as $2R(b)+g(c)\ge\frac{2\pi}3+\frac\pi2>\pi$ by (R1), (R2), (R4). If $b<0$, put
-    $\beta=-b\in(0,\frac\pi6]$ and $\bar c=|c|\le\frac\pi6$; then (B1) reads $2R(-\beta)+g(\bar c)<\pi$ and (B2) gives
-    $g(\beta)+2a+2\beta<\pi$, with $a\ge\max(\beta,\bar c)$. This is impossible. If $\beta\ge\frac\pi{10}$:
-    $g(x)+4x$ is concave on $[\frac\pi{10},\frac\pi6]$, at least $\frac{3\pi}5+\frac{2\pi}5$ at $\frac\pi{10}$ and
-    equal to $\frac\pi2+\frac{2\pi}3$ at $\frac\pi6$ (R1, R4), so $g(\beta)+2a+2\beta\ge g(\beta)+4\beta\ge\pi$,
-    contradicting (B2). If $\beta,\bar c<\frac\pi{10}$, then $2R(-\beta)+g(\bar c)\ge\frac{2\pi}5+\frac{3\pi}5$ by
-    (R1), (R2), (R4), contradicting (B1). If $\beta<\frac\pi{10}\le\bar c$: adding (B1) and (B2), and using
-    $g(\beta)=R(\beta)+R(-\beta)$ and $a\ge\bar c$, gives $\phi(\beta)+\xi(\bar c)<2\pi$, where
-    $\phi(x)=3R(-x)+R(x)+2x$ and $\xi(x)=g(x)+2x$ are concave by (R3) and (R4). But, by (R1) and (R4),
-    $\phi\ge\min\{\frac{4\pi}3,\frac{3\pi}5+\frac{2\pi}5+\frac\pi5\}=\frac{6\pi}5$ on $[0,\frac\pi{10}]$ and
-    $\xi\ge\min\{\frac{3\pi}5+\frac\pi5,\frac\pi2+\frac\pi3\}=\frac{4\pi}5$ on $[\frac\pi{10},\frac\pi6]$, a
-    contradiction.
-\end{itemize}
-
-\emph{If $S_1<0$ and $S_6>S_2$, $\mathcal T_6$ passes.} The reflection preserves this case, fixes $S_1$ and exchanges
-$S_2$ and $S_6$, so the previous paragraph applies to the reflected data.
-
-Finally, for non-collinear points the spanned lines are the side lines, and $X$ lies on the unit circle, so
+Finally, for non-collinear points the spanned lines are the side lines, and $M_k$ lies on the unit circle, so
 $\rho\ge\frac12$. Three collinear points lie in a line $H_0=\{\ip xu=m\}$ with $|u|=1$ and $m\ge0$ (replace
 $(u,m)$ by $(-u,-m)$ if needed); every spanned line is $H_0$, at distance $1+m\ge1$ from $-u$, so $\rho\ge1$. Hence $\lambda_2(3)\ge\frac12$. For the
 inscribed equilateral triangle with vertices $a_1,a_2,a_3$ the side lines are $\{\ip x{a_i}=-\frac12\}$; for
 $x\in\ball^2$ some $\ip x{a_i}$ lies in $[-1,0]$, as $\sum_i\ip x{a_i}=0$ and $|\ip x{a_i}|\le1$, so
 $|\ip x{a_i}+\frac12|\le\frac12$ and $\rho\le\frac12$.
 \end{proof}
-% Re-audited 2026-12-02 (AI referee, at an outside reviewer's request): Case V boundary cases beta = pi/10, gamma = pi/10,
-% beta = gamma = pi/6, b = 0, c = 0, subcase coverage, R1-R5 domains, reflection T2 <-> T6: accept; floating-point
-% margin of (B1)/(B2) >= 0.122 (at beta = gamma = pi/10); scripts in the session scratchpad only. (gamma is now \bar c.)
-% Refereed 2026-12-01 (experiments/human_three/NOTES.md, Sections 1-3, and the text of the long version; correct,
-% cosmetic fixes applied). Moved here with only the final sentence and the remark on equality cases changed.
-% 2026-12-03 streamlining: Cases I-V merged into three (old Case V is now "Case |b|,|c| <= pi/6"; old Cases I, III
-% now cover all c); the former Appendix "Details for three points" folded into the proof. Re-refereed 2026-12-03
-% (AI referee, statement + proof only): correct, cosmetic points only.
-% The earlier computer-assisted proof (exact branch and bound) is kept as an independent check, Section sec:comp.
+% 2026-12-07: six-arc proof, refereed twice (proof and certificate; paper text). It replaces the earlier proof by caps
+% and the one-dimensional Helly theorem (see the git history). Certificate: certificates/lambda2_three_sixarc/.
+
+\begin{table}[t]
+\centering
+\small
+\caption{The vertices of the polytopes I--IV in the proof of Proposition~\ref{prop:three}, as $60t=(60t_0,\dots,60t_5)$,
+and the arc $k$ whose midpoint is used.}\label{tab:sixarc}
+\begin{tabular}{@{}cc>{\raggedright\arraybackslash}p{0.78\textwidth}@{}}
+\toprule
+Polytope & $k$ & Vertices $60t$\\
+\midrule
+I & $1$ & $(0,30,0,0,30,0)$, $(0,60,0,0,0,0)$, $(10,10,10,10,10,10)$, $(12,12,12,0,12,12)$, $(12,12,12,0,24,0)$,
+$(12,12,12,12,0,12)$, $(12,12,12,12,12,0)$, $(15,15,0,15,15,0)$, $(15,15,15,0,0,15)$, $(15,15,15,15,0,0)$,
+$(20,20,0,0,20,0)$, $(20,20,0,20,0,0)$, $(20,20,20,0,0,0)$, $(30,30,0,0,0,0)$\\
+II & $0$ & $(10,10,10,10,10,10)$, $(12,12,12,0,12,12)$, $(12,12,12,0,24,0)$, $(12,12,12,12,0,12)$,
+$(12,12,12,12,12,0)$, $(15,0,15,15,0,15)$, $(15,15,0,15,15,0)$, $(15,15,15,0,0,15)$, $(20,0,20,0,0,20)$,
+$(20,0,20,0,20,0)$, $(20,0,20,20,0,0)$, $(20,20,0,0,20,0)$, $(20,20,0,20,0,0)$, $(20,20,20,0,0,0)$,
+$(30,0,0,30,0,0)$, $(30,0,30,0,0,0)$, $(30,30,0,0,0,0)$, $(60,0,0,0,0,0)$\\
+III & $1$ & $(12,12,12,12,0,12)$, $(12,12,12,12,12,0)$, $(15,15,15,15,0,0)$, $(20,10,10,20,0,0)$,
+$(20,20,0,20,0,0)$, $(20,20,20,0,0,0)$\\
+IV & $2$ & $(12,12,12,12,0,12)$, $(12,12,12,12,12,0)$, $(15,15,15,15,0,0)$, $(20,0,20,20,0,0)$,
+$(20,10,10,20,0,0)$, $(20,20,20,0,0,0)$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Three of the vertices correspond to the extremal configurations: $60t=(20,0,20,0,20,0)$ (in II) to the inscribed
+equilateral triangle, $(10,10,10,10,10,10)$ (in I and II) to the limit of small equilateral triangles at the centre
+(three lines through the centre at angles $\frac\pi3$), and $(20,10,10,20,0,0)$ (in III and IV) to the limit of the
+tiny triangles at the boundary of Remark~\ref{rem:boundary}. In all three the largest distance from a point of the
+circle to the nearest of the three lines (the limiting lines, for the two limits) is exactly $\frac12$.
 
 \begin{remark}[Tiny triangles at the boundary]\label{rem:boundary}
-Let $q=e(0)$ and $T_\ell=\{(1-\ell,0),q,(1-\frac\ell2,\frac\ell{2\sqrt3})\}$ (angles $\frac\pi6,\frac\pi6,\frac{2\pi}3$;
+Write $e(\theta)=(\cos\theta,\sin\theta)$ and let $q=e(0)$ and $T_\ell=\{(1-\ell,0),q,(1-\frac\ell2,\frac\ell{2\sqrt3})\}$ (angles $\frac\pi6,\frac\pi6,\frac{2\pi}3$;
 in $\ball^2$ for small $\ell>0$, as the apex has squared norm $1-\ell+\frac{\ell^2}3\le1$). As $\ell\to0$, the side
 lines tend, uniformly in distance on $\ball^2$, to the lines through $q$ of directions $0,\pm\frac\pi6$, so
 $\rho(T_\ell)\to\frac12$, the largest distance from $x\in\ball^2$ to the nearest of them, attained at
@@ -1413,11 +1380,11 @@ Sources: $j=1$, the ellipsoid (``moreover'') part of \cite[Theorem~3.1]{BL}; $j=
 \begin{enumerate}
 \item\label{op:dim} Conjecture~\ref{conj:asymp} (bounds in Table~\ref{tab:bounds}; true for near-central
 configurations by the Barrier Theorem, in particular for clusters shrinking towards the centre). Even
-$\liminf_nn^2\lambda_2(n)>2\cdot\frac{181}{180}$ would be progress; in the plane one might try the caps of the proof of
-Proposition~\ref{prop:three} and the covering of the circle by the arcs of the slabs.
+$\liminf_nn^2\lambda_2(n)>2\cdot\frac{181}{180}$ would be progress; in the plane one might try the arcs and the chord identity of the proof of
+Proposition~\ref{prop:three}, or the covering of the circle by the arcs of the slabs.
 \item\label{op:simplex} Conjecture~\ref{conj:simplex} for $d\ge4$ (status in Section~\ref{sec:intro-results}), and a
-proof by hand for $d=3$. The planar proof uses the cyclic order of the side lines and the one-dimensional Helly
-theorem, neither available for $d\ge3$; the computer-assisted proof for $d=3$ searches a $9$-dimensional space, and for
+proof by hand for $d=3$. The planar proof uses the cyclic order of the chord endpoints on the circle and the chord
+identity $\dist(X,PQ)=\frac12|XP|\,|XQ|$, neither available for $d\ge3$; the computer-assisted proof for $d=3$ searches a $9$-dimensional space, and for
 $d=4$ the $14$-dimensional space of five facet hyperplanes is out of reach of the same method.
 % Source: experiments/simplex_d3/NOTES.md (search.py, log_d3_seeds0-63.txt, log_d4_seeds0-39.txt; floating point;
 % not in certificates/); earlier local search: experiments/generalise/NOTES.md, Section 7.
@@ -1465,10 +1432,12 @@ problem of Bezdek~\cite{Bezdek}.
 \subsection{Computations}\label{sec:comp}
 
 \begin{sloppypar}
-Two results depend on a computer; all other proofs, including their numerical steps, are by hand.
+Three results depend on a computer; all other proofs, including their numerical steps, are by hand.
 \begin{itemize}[nosep,leftmargin=*]
 \item \emph{Computer-dependent results.} The bound $\lambda_2(5)\le0.1705$ (Section~\ref{sec:intro-upper}), checked in exact rational arithmetic with an independent second check, which nothing else uses,
-and Theorem~\ref{thm:tetra} (the case $d=3$ of the Main Theorem~(d); Appendix~\ref{app:tetra}), an exact branch and
+Proposition~\ref{prop:three} (the case $d=2$ of the Main Theorem~(d)), whose proof lists the vertices of four
+polytopes and checks $132$ sine products at them, in exact rational arithmetic with an independent second check,
+and Theorem~\ref{thm:tetra} (the case $d=3$; Appendix~\ref{app:tetra}), an exact branch and
 bound with an independent second implementation.
 \item \emph{Confirmation only.} Exact rational arithmetic confirms the arithmetic of the hand proofs of
 Propositions~\ref{prop:alld} and~\ref{prop:uniform}, Corollary~\ref{cor:bang-large-n} and Lemma~\ref{lem:B-seed}. Two

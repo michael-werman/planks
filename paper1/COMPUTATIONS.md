@@ -13,13 +13,14 @@ All paths are relative to the root of the repository
 
 ## Summary
 
-Two results depend on a computer. All other proofs, including their numerical steps, are by hand.
+Three results depend on a computer. All other proofs, including their numerical steps, are by hand.
 
 | Result in the paper | Kind | Location |
 |---|---|---|
 | λ₂(5) ≤ 0.1705 (Section `sec:intro-upper`) | exact rational arithmetic, with an independent second check | `certificates/lambda2_five/` |
 | Theorem `thm:tetra`: λ₃(4) = sin(π/8) (Appendix `app:tetra`) | exact branch and bound, with an independent second implementation | `certificates/lambda3_four/` |
-| Proposition `prop:three` (three points) | two independent exact checks, not used in the proof | `certificates/lambda2_three/`, `certificates/lambda2_three_independent/` |
+| Proposition `prop:three`: λ₂(3) = 1/2 (Section `sec:three`) | exact vertex enumeration and sine checks (six-arc proof), with an independent second check | `certificates/lambda2_three_sixarc/` |
+| Proposition `prop:three` (statement) | two independent exact branch-and-bound checks, not used in the proof | `certificates/lambda2_three/`, `certificates/lambda2_three_independent/` |
 | Propositions `prop:alld`, `prop:uniform`, Corollary `cor:bang-large-n` | exact arithmetic checks of hand proofs | `certificates/uniform_bang/` |
 | Lemma `lem:B-seed` | exact arithmetic check of a hand proof | `certificates/blowup_bases/` |
 | Optimised constants for Propositions `prop:alld`, `prop:uniform` (not quoted in the paper) | floating point | `experiments/uniform_threshold/` |
@@ -70,8 +71,22 @@ also appear in the appendix, which remains the reference for the proof.
 
 ## Proposition `prop:three` (three points)
 
-Paper: Section "Three points in the plane" (`sec:three`). The proof is by hand; these checks
-are independent and not used in the proof.
+Paper: Section "Three points in the plane" (`sec:three`), Table `tab:sixarc`.
+
+Since 2026-12-07 the proof is the six-arc proof: the midpoint of one of the arcs cut from the circle by the chord
+endpoints works. By hand, the claim reduces to checking three sine products at each vertex of four polytopes in the
+simplex of half-arc lengths (log-concavity). The computer lists the vertices and checks the products.
+
+- Directory: `certificates/lambda2_three_sixarc/`
+- Certificate script: `check_sixarc.py` (Python integers and Fractions only). It lists the vertices exactly
+  (14, 18, 6, 6). The 132 products are compared with 1/4: three equality pairs are identities proved in the paper,
+  and the others use a rational lower bound for sin (π > 333/106, degree-7 Taylor bound). Runtime about 1 s.
+- Independent second check: `verify_independent.py` (sympy exact rationals, different coordinates and method). It
+  recomputes the vertex sets, compares them with the log, and rechecks every product (equality exactly, strict inequalities by sympy's evaluation). Runtime about 10 s.
+- Notes: `certificates/lambda2_three_sixarc/README.md`. The proof was refereed on 2026-12-07.
+
+The earlier hand proof (caps and the one-dimensional Helly theorem) is in the git history. The following checks of the
+statement are independent and not used in the proof:
 
 - `certificates/lambda2_three/`: branch-and-bound check of Proposition `prop:three` away from
   the equality cases, in exact rational arithmetic.
