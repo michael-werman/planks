@@ -1,0 +1,29 @@
+% Drop-in replacement (draft) for the two paragraphs "If S_1<0 and S_2>=S_6 ..." and "If S_1<0 and S_6>S_2 ..."
+% of the proof of Proposition prop:three in paper1/main_short.tex.  Uses (R1)-(R5) of the paper unchanged.
+\emph{If $S_1<0$, $\mathcal T_2$ or $\mathcal T_6$ passes.} Write (A$_k$), (B$_k$), (C$_k$) for the conditions of
+$\mathcal T_k$. Besides (R1)--(R5) we use: (M) $t\mapsto R(t)+t$ is increasing, and $t\mapsto R(-t)+t$ is
+nonincreasing on $[0,\frac\pi6]$ (it is concave by (R3), with derivative $1-R'(0)=1-2/\sqrt3<0$ at $0$); and (L)
+$3R(-x)+R(x)\ge\pi$ and $R(x)+2R(-x)+2x\ge\pi$ on $[0,\frac\pi{10}]$, $g(x)+4x\ge\pi$ on $[\frac\pi{10},\frac\pi6]$, and
+$R(\frac\pi{10})+\frac\pi{10}>\frac\pi2$ (concave by (R3), (R4); check the endpoints with (R1)). The reflection
+preserves $S_1<0$ and maps (A$_2$),(B$_2$),(C$_2$),(A$_6$),(B$_6$),(C$_6$) to (B$_6$),(A$_6$),(C$_6$),(B$_2$),(A$_2$),(C$_2$).
+\begin{itemize}[leftmargin=2.2em]
+\item[(F1)] \emph{If (A$_2$) fails, $\mathcal T_6$ passes} (so, reflecting, if (B$_6$) fails, $\mathcal T_2$ passes).
+  Then $\alpha_2,\alpha_3\le\alpha_2+\alpha_3<\pi-R(a)-R(b)$, and the three right sides of $\mathcal T_6$ are at least
+  $R(-b)+R(-c)$, as $R(a)\ge R(|b|),R(|c|)$. Finally $g(b)+R(a)+R(-c)\ge g(b)+g(c)\ge\pi$ by (R4).
+\item[(F2)] \emph{If (B$_2$) fails, (C$_6$) holds} (so, reflecting, if (A$_6$) fails, (C$_2$) holds). With $S_1<0$,
+  $2R(b)+g(c)<\pi$; as $g\ge\frac\pi2$, $R(b)<\frac\pi4<R(0)$, so $\beta=-b>0$. As $\alpha_1\ge a+\beta$ by (V$'$), it
+  suffices that $R(a)+a+R(\beta)+\beta\ge\pi$. If not, (M) and $a\ge\beta$ give $R(\beta)+\beta<\frac\pi2$, so
+  $\beta<\frac\pi{10}$ by (L). If $|c|\le\beta$, then $g(c)\ge g(\beta)$ and $3R(-\beta)+R(\beta)<\pi$, against (L). If
+  $|c|>\beta$, then $a\ge|c|$, and adding $R(|c|)+|c|+R(\beta)+\beta<\pi$ (by (M)) to $2R(-\beta)+g(c)<\pi$ gives
+  $[2R(|c|)+R(-|c|)]+[R(\beta)+2R(-\beta)+\beta+|c|]<2\pi$, where the first bracket is $\ge\pi$ by (R5) and the second
+  exceeds $R(\beta)+2R(-\beta)+2\beta\ge\pi$ by (L).
+\item[(Y)] \emph{(B$_2$) or (A$_6$) holds.} If both fail, $\alpha_2$ exceeds $R(b)+R(c)$ and $R(-b)+R(-c)$, and
+  $\alpha_2<\pi-R(b)-R(-c)$, so $2R(b)+g(c)<\pi$ and $g(b)+2R(-c)<\pi$; as in (F2), $\beta=-b>0$ and $\gamma=c>0$.
+  By (V$'$), $\alpha_2\le\pi-2a-\beta-\gamma$. By the reflection let $\gamma\le\beta\le a$. Then $g(\gamma)\ge g(\beta)$
+  gives $3R(-\beta)+R(\beta)<\pi$, so $\beta>\frac\pi{10}$ by (L); and $R(\beta)+R(-\gamma)<\alpha_2\le\pi-3\beta-\gamma$
+  with $R(-\gamma)+\gamma\ge R(-\beta)+\beta$ (M) gives $g(\beta)+4\beta<\pi$, against (L).
+\end{itemize}
+Now suppose neither passes. By (F1), (A$_2$) and (B$_6$) hold; as $S_2+S_6=(S_6+S_1+S_2)-S_1>0$, (C$_2$) or (C$_6$)
+holds; and by (Y), (B$_2$) or (A$_6$) holds. If (B$_2$) holds, then (C$_2$) fails, so (C$_6$) holds and (A$_6$) fails,
+and (F2) gives (C$_2$). If (A$_6$) holds, then (C$_6$) fails, so (C$_2$) holds and (B$_2$) fails, and (F2) gives
+(C$_6$). Either way we have a contradiction.
