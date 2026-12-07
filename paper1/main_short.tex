@@ -22,7 +22,7 @@
 \begin{abstract}
 We study coverings of the unit ball $\ball^d$ by equal planks centred on the hyperplanes spanned by $d$-subsets of $n$
 points of $\ball^d$, with $\lambda_d(n)$ the infimum of their half-width. Bang's plank theorem gives
-$\binom nd\lambda_d(n)\ge1$; we prove $\binom nd\lambda_d(n)\ge1+\frac1{36}$ for all $n>d\ge2$, so Bang's bound is
+$\binom nd\lambda_d(n)\ge1$; we prove $\binom nd\lambda_d(n)\ge1+\frac1{45}$ for all $n>d\ge2$, so Bang's bound is
 never sharp. We conjecture that, as $n\to\infty$ and for simplices ($n=d+1$), spanned hyperplanes do no better than
 equally many hyperplanes through the centre, whose optimum is given by the zone theorem. For simplices this value,
 $\sin(\pi/(2(d+1)))$, is an upper bound for all $d$ and is exact for $d=2,3$: $\lambda_2(3)=\frac12$ and, by a
@@ -112,7 +112,7 @@ let $\sigma_d=\lim_np_d(n)/n^d$, which exists and equals $\sup_{n>d}p_d(n)/n^d\l
 \begin{thmM}
 Let $d\ge2$.
 \begin{enumerate}[label=(\alph*)]
-  \item For all $n>d$, $\binom nd\lambda_d(n)\ge1+\frac1{36}$; hence $n^d\lambda_d(n)\ge\frac{37}{36}\,d!$.
+  \item For all $n>d$, $\binom nd\lambda_d(n)\ge1+\frac1{45}$; hence $n^d\lambda_d(n)\ge\frac{46}{45}\,d!$.
   \item $\limsup_{n\to\infty}n^d\lambda_d(n)\le\pi/(2\sigma_d)$, where $\pi/(2\sigma_d)\le\frac\pi2(d+1)^{d-1}$,
     $\pi/(2\sigma_2)\le9\pi/7$, and $\pi/(2\sigma_d)\le(\pi+o(1))\,d!\,d\log d$ as $d\to\infty$.
   \item $\lambda_d(d+1)\le\sin(\pi/(2(d+1)))$.
@@ -121,8 +121,8 @@ Let $d\ge2$.
 \end{enumerate}
 \end{thmM}
 
-Part~(a) is Proposition~\ref{prop:alld} in Section~\ref{sec:lower}; its factor $1+\frac1{36}$ is independent of $d$ and
-$n$, though far from $\frac\pi2$, and the same proposition improves it for $d\ge3$. Part~(b) is proved at the end of Section~\ref{sec:pd}; (c) is Corollary~\ref{cor:simplex};
+Part~(a) is Proposition~\ref{prop:alld} in Section~\ref{sec:lower}; its factor $1+\frac1{45}$ is independent of $d$ and
+$n$, though far from $\frac\pi2$; for large $n$, Corollary~\ref{cor:bang-large-n} improves it. Part~(b) is proved at the end of Section~\ref{sec:pd}; (c) is Corollary~\ref{cor:simplex};
 and (d) is Proposition~\ref{prop:three} and Theorem~\ref{thm:tetra} (computer-assisted), in Section~\ref{sec:simplices}
 on simplices. Table~\ref{tab:bounds} summarises the bounds for hyperplanes.
 
@@ -181,8 +181,7 @@ $n^d\lambda_d(n)/d!$, $n\to\infty$ & \begin{tabular}[t]{@{}l@{}}$\kappa_d$; $\ka
 \midrule
 \multicolumn{4}{@{}l}{\emph{Simplices}, $n=d+1$ (unnormalised)}\\
 \addlinespace
-$\lambda_d(d+1)$ & \begin{tabular}[t]{@{}l@{}}$\frac12$ if $d=2$\\ $\sin\frac\pi8$ if $d=3$\\ $\frac{31/30}{d+1}$ if $4\le d\le7$\\ $\frac{27/26}{d+1}$ if $8\le d\le10$\\
-  $\frac{26/25}{d+1}$ if $d\ge11$\\ ($\frac1{d+1}$)\end{tabular} & $\sin\frac\pi{2(d+1)}$ &
+$\lambda_d(d+1)$ & \begin{tabular}[t]{@{}l@{}}$\frac12$ if $d=2$\\ $\sin\frac\pi8$ if $d=3$\\ $\frac{46/45}{d+1}$ if $d\ge4$\\ ($\frac1{d+1}$)\end{tabular} & $\sin\frac\pi{2(d+1)}$ &
   $=\sin\frac\pi{2(d+1)}$\\
 \bottomrule
 \end{tabular}
@@ -564,20 +563,21 @@ $1/\sigma_d\le(2+o(1))\,d!\,d\log d$, so $\pi/(2\sigma_d)\le(\pi+o(1))\,d!\,d\lo
 \end{proof}
 \section{Lower bounds}\label{sec:lower}
 
-This section proves the lower bounds for general $n$; simplices are treated in Section~\ref{sec:simplices}.
-Bang's sign argument (Lemma~\ref{lem:bang}) gives a unit vector $v$ such that the normals of the spanned hyperplanes
-are, in total, nearly parallel to $v$: their tilts, summed over $d$-subsets, are at most $K-1/\eps$
+This section proves lower bounds for all $n>d$, simplices included; Section~\ref{sec:simplices} treats simplices
+in more detail. Bang's sign argument (Lemma~\ref{lem:bang}) gives a unit vector $v$ such that, when $K\eps$ is close
+to $1$, the normals of the spanned hyperplanes are, in total, nearly parallel to $v$: their tilts, summed over $d$-subsets, are at most $K-1/\eps$
 (Lemma~\ref{lem:tilt}). We then compare two second moments (Section~\ref{sec:alld}). As the spanned hyperplanes pass
 through the points and are nearly orthogonal to $v$, the heights $t_p=\ip pv$ of the points and the levels of the
 hyperplanes stay close to the mean height. But Bang's bound, applied to balls in the parts of $\ball^d$ below and
-above that level, needs many hyperplanes far from it (Lemma~\ref{lem:second-moment}). This gives $\frac1{36}$ for
-every $d$, and more for larger $d$ (Proposition~\ref{prop:alld}). Section~\ref{sec:barrier} treats near-central
-configurations.
+above that level, needs many hyperplanes that are tilted or whose levels are far from it
+(Lemma~\ref{lem:second-moment}). This gives $\frac1{45}$ for all $d$ and $n$
+(Proposition~\ref{prop:alld}) and, as $n\to\infty$, the constant $\kappa_d$ of Corollary~\ref{cor:bang-large-n}.
+Section~\ref{sec:barrier} treats near-central configurations.
 
 \subsection{Bang's sign argument and the tilt budget}\label{sec:bang}
 
 \begin{lemma}[Bang's sign argument]\label{lem:bang}
-If the closed $\eps$-slabs $\{x:\dist(x,H_i)\le\eps\}$ around hyperplanes $H_i=\{\ip{x}{u_i}=m_i\}$, $i=1,\dots,k$ (not necessarily distinct), with $|u_i|=1$ cover $\ball^d$,
+If the closed $\eps$-slabs $\{x:\dist(x,H_i)\le\eps\}$ around hyperplanes $H_i=\{\ip{x}{u_i}=m_i\}$, $i=1,\dots,k$ (not necessarily distinct), with $|u_i|=1$, cover $\ball^d$,
 then $\eps\cdot\max_{|v|=1}\sum_i|\ip{u_i}{v}|\ge1$ (the maximum exists by continuity and compactness). In particular, $\eps\ge1/k$.
 \end{lemma}
 
@@ -602,26 +602,27 @@ $H\in\mathcal H_P$ write $H=\{\ip x{u_H}=m_H\}$ with $|u_H|=1$.
 
 \begin{lemma}[Tilt budget]\label{lem:tilt}
 For $P$ and $\eps$ as above, $\eps>0$, and there is a unit vector $v$ with $\sum_{F\text{ indep}}|\ip{u_{H(F)}}v|\ge1/\eps$. For such a $v$,
-orient each $H$, replacing $(u_H,m_H)$ by $(-u_H,-m_H)$ if needed, so that $\cos\psi_H:=\ip{u_H}v\ge0$ with $\psi_H\in[0,\pi/2]$, call $\kappa_H=1-\cos\psi_H\in[0,1]$
-the \emph{tilt} of $H$, and put $\kappa_F=\kappa_{H(F)}$ if $F$ is independent and $\kappa_F=1$ if $F$ is dependent.
+orient each $H$, replacing $(u_H,m_H)$ by $(-u_H,-m_H)$ if needed, so that $\cos\psi_H:=\ip{u_H}v\ge0$ with $\psi_H\in[0,\pi/2]$, call $\gamma_H=1-\cos\psi_H\in[0,1]$
+the \emph{tilt} of $H$, and put $\gamma_F=\gamma_{H(F)}$ if $F$ is independent and $\gamma_F=1$ if $F$ is dependent.
 Then
 \begin{equation}\label{eq:tilt}
-\sum_F\kappa_F\le K-\frac1\eps ,
+\sum_F\gamma_F\le K-\frac1\eps .
 \end{equation}
-hence $\sum_{H\in\mathcal H_P}\kappa_H\le K-1/\eps$. The vector $-v$ has the same property, with the
-same $\psi_H$, $\kappa_H$ and $\kappa_F$ (take $-u_H$, $-m_H$ in place of $u_H$, $m_H$).
+The vector $-v$ has the same property, with the
+same $\psi_H$, $\gamma_H$ and $\gamma_F$ (take $-u_H$, $-m_H$ in place of $u_H$, $m_H$).
 \end{lemma}
 
 \begin{proof}
 As $\eps<\infty$, the list of the hyperplanes $H(F)$, $F$ independent, with repetition, is nonempty. Every
 $x\in\ball^d$ is within $\eps$ of some $H\in\mathcal H_P$, so the closed $\eps$-slabs around these hyperplanes cover
-$\ball^d$, and Lemma~\ref{lem:bang} gives $v$. Moreover $\eps>0$, as $\eps\ge0$ and $\eps\cdot\max_v\sum_{F\text{ indep}}|\ip{u_{H(F)}}v|\ge1$. As there are $K$ sets $F$, $\sum_F\kappa_F=K-\sum_{F\text{ indep}}\cos\psi_{H(F)}\le K-1/\eps$. Choosing for each $H\in\mathcal H_P$ one
-independent $F_H$ with $H(F_H)=H$ gives distinct sets $F_H$, so $\sum_H\kappa_H=\sum_H\kappa_{F_H}\le\sum_F\kappa_F$
-as $\kappa_F\ge0$; this is the second bound.
+$\ball^d$, and Lemma~\ref{lem:bang} gives $\eps\cdot\max_{|v|=1}\sum_{F\text{ indep}}|\ip{u_{H(F)}}v|\ge1$. Hence
+$\eps>0$, as $\eps\ge0$, and every maximising $v$ satisfies $\sum_{F\text{ indep}}|\ip{u_{H(F)}}v|\ge1/\eps$. Now let
+$v$ be any unit vector with this property. After the orientation, $\cos\psi_H=|\ip{u_H}v|$; so, as there are $K$ sets
+$F$ and $\gamma_F=1$ for dependent $F$, $\sum_F\gamma_F=K-\sum_{F\text{ indep}}|\ip{u_{H(F)}}v|\le K-1/\eps$.
 The last claim holds as $|\ip u{-v}|=|\ip uv|$.
 \end{proof}
 
-Up to the end of Section~\ref{sec:alld}, $v$ is as in Lemma~\ref{lem:tilt}, and $\pm v$ are the \emph{poles}. The \emph{height} of $x$ is $t(x)=\ip{x}{v}$. For $p\in P$ write $t_p=t(p)$.
+In the same range, $v$ is as in Lemma~\ref{lem:tilt}, the \emph{height} of $x$ is $t(x)=\ip{x}{v}$, and $t_p=t(p)$ for $p\in P$.
 
 \subsection{Two second moments}\label{sec:alld}
 
@@ -635,50 +636,51 @@ K\eps-\frac1{K\eps}>\frac{1-\eps^2-2\eps^3}{6(2+\theta)}.
 \begin{proof}
 As $\mathcal H_P\ne\emptyset$ and $|\mathcal H_P|\le K$, $K\eps\ge1$ by Lemma~\ref{lem:bang}, so the left side is nonnegative. If $\eps\ge1$,
 the right side is negative; so let $\eps<1$. Let $m_0$ be the mean of the heights $t_p$. For $H\in\mathcal H_P$ put
-$s_H=\sin\psi_H$ and $\tau_H=m_H\cos\psi_H$, and for a $d$-subset $F$ put $s_F=s_{H(F)}$ if $F$ is independent and
+$s_H=\sin\psi_H$ and $\tau_H=m_H\cos\psi_H$ (the \emph{level} of $H$: the height of its point nearest the centre), and for a $d$-subset $F$ put $s_F=s_{H(F)}$ if $F$ is independent and
 $s_F=1$ if $F$ is dependent.
 
-\emph{Tilts.} For every $F$, $s_F^2=2\kappa_F-\kappa_F^2$ (for independent $F$, as
-$\sin^2\psi=(1-\cos\psi)(1+\cos\psi)$; for dependent $F$, as $\kappa_F=1$). Let $\bar\kappa=\frac1K\sum_F\kappa_F$ and
-$z=1-\frac1{K\eps}$; then $0\le\bar\kappa\le z<1$ by~\eqref{eq:tilt}. By Cauchy--Schwarz, $\sum_F\kappa_F^2\ge K\bar\kappa^2$, and
+\emph{Tilts.} For every $F$, $s_F^2=2\gamma_F-\gamma_F^2$ (for independent $F$, as
+$\sin^2\psi=(1-\cos\psi)(1+\cos\psi)$; for dependent $F$, as $\gamma_F=1$). Let $\bar\gamma=\frac1K\sum_F\gamma_F$ and
+$z=1-\frac1{K\eps}$; then $0\le\bar\gamma\le z<1$ by~\eqref{eq:tilt}. By Cauchy--Schwarz, $\sum_F\gamma_F^2\ge K\bar\gamma^2$, and
 $x\mapsto2x-x^2$ is increasing on $[0,1]$, so
 \begin{equation}\label{eq:sm-tilt}
-\textstyle\sum_Fs_F^2\le K(2\bar\kappa-\bar\kappa^2)\le K(2z-z^2)=K\Bigl(1-\frac1{(K\eps)^2}\Bigr)=\frac1\eps\Bigl(K\eps-\frac1{K\eps}\Bigr).
+\textstyle\sum_Fs_F^2\le K(2\bar\gamma-\bar\gamma^2)\le K(2z-z^2)=K\Bigl(1-\frac1{(K\eps)^2}\Bigr)=\frac1\eps\Bigl(K\eps-\frac1{K\eps}\Bigr).
 \end{equation}
 
 \emph{Localisation.} Let $H\in\mathcal H_P$. If $y\in\ball^d$ and $\dist(y,H)\le\eps$, then
 $|t(y)-\tau_H|\le s_H+\eps$; and if $p\in H\cap\ball^d$, then $|t(p)-\tau_H|\le s_H$. Indeed, write $u=u_H$,
-$a=\cos\psi_H$ and $c=m_Hu$, and let $y'=y-(\ip yu-m_H)u\in H$. Then $y'-c\perp u$ and
-$|y'-c|^2=|y|^2-\ip yu^2\le1$, and $|v-au|^2=1-a^2=s_H^2$; so
-$|t(y')-\tau_H|=|\ip{y'-c}{v}|=|\ip{y'-c}{v-au}|\le s_H$. Also $|t(y)-t(y')|=a|\ip yu-m_H|\le\eps$. For $p\in H$,
+$a=\cos\psi_H$ and $c_H=m_Hu$, and let $y'=y-(\ip yu-m_H)u\in H$. Then $y'-c_H\perp u$ and
+$|y'-c_H|^2=|y|^2-\ip yu^2\le1$, and $|v-au|^2=1-a^2=s_H^2$; so
+(as $t(c_H)=\tau_H$) $|t(y')-\tau_H|=|\ip{y'-c_H}{v}|=|\ip{y'-c_H}{v-au}|\le s_H$. Also $|t(y)-t(y')|=a|\ip yu-m_H|\le\eps$. For $p\in H$,
 take $y=p=y'$.
 
 \emph{Two caps.} For $H\in\mathcal H_P$ put $\delta_H=m_0-\tau_H$, $L_H=s_H+\delta_H$ and $U_H=s_H-\delta_H$. We show:
 for every $j\ge1$ with $(2j-1)\eps<1+m_0$, at least $j$ hyperplanes $H\in\mathcal H_P$ have
-$L_H\ge1+m_0-(2j-1)\eps$. Let $0<w<1+m_0-(2j-1)\eps$, let $N$ be the number of $H$ with $L_H\ge w$, and put
-$r=\frac12(1+m_0-w-\eps)$; then $(j-1)\eps<r<1$, as $m_0\le1$ and $w,\eps>0$. The ball $Q=\{x:|x+(1-r)v|\le r\}$ lies in
-$\ball^d$, and $t(x)\le2r-1=m_0-w-\eps$ for $x\in Q$. If $y\in Q$ is within $\eps$ of some $H$ with $L_H<w$, then, by
+$L_H\ge1+m_0-(2j-1)\eps$. Let $0<w<1+m_0-(2j-1)\eps$ (such $w$ exist), let $N_w$ be the number of $H$ with
+$L_H\ge w$, and put $R=\frac12(1+m_0-w-\eps)$; then $(j-1)\eps<R<1$, as $m_0\le1$ and $w,\eps>0$. The ball
+$Q=\{x:|x+(1-R)v|\le R\}$ lies in $\ball^d$, and $t(x)\le2R-1=m_0-w-\eps$ for $x\in Q$. If $y\in Q$ is within $\eps$ of some $H$ with $L_H<w$, then, by
 localisation, $t(y)\ge\tau_H-s_H-\eps=m_0-L_H-\eps>m_0-w-\eps$, which is impossible. So the closed $\eps$-slabs around
-the $N$ hyperplanes with $L_H\ge w$ cover $Q$ (and $N\ge1$). The map $x\mapsto(x+(1-r)v)/r$ takes $Q$ onto $\ball^d$
-and these slabs to slabs of half-width $\eps/r$, so Lemma~\ref{lem:bang} gives $N\ge r/\eps>j-1$, that is, $N\ge j$.
+the $N_w$ hyperplanes with $L_H\ge w$ cover $Q$. The map $x\mapsto(x+(1-R)v)/R$ takes $Q$ onto $\ball^d$
+and these slabs to slabs of half-width $\eps/R$, so Lemma~\ref{lem:bang} gives $N_w\ge R/\eps>j-1$, that is, $N_w\ge j$.
 As this holds for every such $w$ and $\mathcal H_P$ is finite, the claim follows. Replacing $v$ by $-v$
 (Lemma~\ref{lem:tilt}) negates the heights, $m_0$, the $\tau_H$ and the $\delta_H$, and so swaps $L_H$ and $U_H$:
 for every $j\ge1$ with $(2j-1)\eps<1-m_0$, at least $j$ hyperplanes have $U_H\ge1-m_0-(2j-1)\eps$.
 
-Let $G(\alpha)=\sum_{j\ge1}\bigl((\alpha-(2j-1)\eps)_+\bigr)^2$ for $\alpha\ge0$, where $x_+=\max\{x,0\}$. Listing
-the $L_H$ in decreasing order, the claim gives $\sum_H(L_H)_+^2\ge G(1+m_0)$; likewise
-$\sum_H(U_H)_+^2\ge G(1-m_0)$. As $G$ is convex, $G(1+m_0)+G(1-m_0)\ge2G(1)$. As $s_H\ge0$,
+Let $\Phi(\alpha)=\sum_{j\ge1}\bigl((\alpha-(2j-1)\eps)_+\bigr)^2$ for $\alpha\ge0$, where $x_+=\max\{x,0\}$ and
+$x_+^2=(x_+)^2$. If the $L_H$ are listed in decreasing order, the claim shows that the $j$th exists and is at least
+$1+m_0-(2j-1)\eps>0$ for every $j\ge1$ with $(2j-1)\eps<1+m_0$, so $\sum_H(L_H)_+^2\ge\Phi(1+m_0)$; likewise
+$\sum_H(U_H)_+^2\ge\Phi(1-m_0)$. As $|m_0|\le1$ and $\Phi$ is convex, $\Phi(1+m_0)+\Phi(1-m_0)\ge2\Phi(1)$. As $s_H\ge0$,
 $(L_H)_+^2+(U_H)_+^2\le(s_H+|\delta_H|)^2+(s_H-|\delta_H|)^2=2(s_H^2+\delta_H^2)$. Hence
-$\sum_H(s_H^2+\delta_H^2)\ge G(1)$. Let $J$ be the largest $j$ with $(2j-1)\eps<1$; then $J\ge1$ and
-$1-\eps\le2J\eps<1+\eps$, and $G(1)=\sum_{j\le J}(1-b_j)^2$ with $b_j=(2j-1)\eps$. As
+$\sum_H(s_H^2+\delta_H^2)\ge\Phi(1)$. Let $J$ be the largest $j$ with $(2j-1)\eps<1$; then $J\ge1$ and
+$1-\eps\le2J\eps<1+\eps$, and $\Phi(1)=\sum_{j\le J}(1-b_j)^2$ with $b_j=(2j-1)\eps$. As
 $\int_{b_j-\eps}^{b_j+\eps}(1-x)^2\,dx=2\eps(1-b_j)^2+\frac23\eps^3$ and these intervals tile
 $[0,2J\eps]\supseteq[0,1-\eps]$,
 \[
-\tfrac13(1-\eps^3)=\int_0^{1-\eps}(1-x)^2\,dx\le2\eps\,G(1)+\tfrac23J\eps^3<2\eps\,G(1)+\tfrac13(1+\eps)\eps^2,
+\tfrac13(1-\eps^3)=\int_0^{1-\eps}(1-x)^2\,dx\le2\eps\,\Phi(1)+\tfrac23J\eps^3<2\eps\,\Phi(1)+\tfrac13(1+\eps)\eps^2,
 \]
 and so
 \begin{equation}\label{eq:sm-caps}
-\textstyle\sum_{H\in\mathcal H_P}(s_H^2+\delta_H^2)\ge G(1)>\frac1{6\eps}\bigl(1-\eps^2-2\eps^3\bigr).
+\textstyle\sum_{H\in\mathcal H_P}(s_H^2+\delta_H^2)\ge\Phi(1)>\frac1{6\eps}\bigl(1-\eps^2-2\eps^3\bigr).
 \end{equation}
 
 \emph{Second moment.} We show $\sum_H(s_H^2+\delta_H^2)\le(2+\theta)\sum_Fs_F^2$. Let $\mu_F$ be the mean of the
@@ -687,7 +689,7 @@ $\mathcal V_F\le s_F^2$: it is at most $\frac1d\sum_{p\in F}(t_p-\tau_{H(F)})^2\
 localisation), and at most $\frac1d\sum_{p\in F}t_p^2\le1$ otherwise. Put $e_F=(s_F^2-\mathcal V_F)^{1/2}$. For each
 $H\in\mathcal H_P$ choose an independent $F_H$ with $H(F_H)=H$; distinct hyperplanes get distinct sets. For $F=F_H$,
 $\mathcal V_F+(\mu_F-\tau_H)^2=\frac1d\sum_{p\in F}(t_p-\tau_H)^2\le s_F^2$ by localisation, so $|\mu_F-\tau_H|\le e_F$
-and $|\delta_H|\le\beta_F+e_F$. Hence
+and $|\delta_H|\le\beta_F+e_F$. Hence, as $s_H=s_{F_H}$, the sets $F_H$ are distinct and all terms are nonnegative,
 \[
 \textstyle\sum_H(s_H^2+\delta_H^2)\le\sum_Fs_F^2+\sum_F(\beta_F+e_F)^2.
 \]
@@ -706,56 +708,34 @@ $(\beta+e)^2\le(1+\theta)(\beta^2/\theta+e^2)$, so
 \]
 and the claim follows.
 
-\emph{Conclusion.} By~\eqref{eq:sm-caps}, the second moment and~\eqref{eq:sm-tilt},
+\emph{Conclusion.} By~\eqref{eq:sm-caps}, the bound just proved and~\eqref{eq:sm-tilt},
 $\frac1{6\eps}(1-\eps^2-2\eps^3)<(2+\theta)\sum_Fs_F^2\le\frac{2+\theta}\eps\bigl(K\eps-\frac1{K\eps}\bigr)$, which
 is~\eqref{eq:second-moment}.
 \end{proof}
 
 \begin{proposition}\label{prop:alld}
-Let $n>d\ge2$. Then $\binom nd\lambda_d(n)$ is at least $1+\frac1{36}$, at least $1+\frac1{30}$ if $d\ge3$, at least
-$1+\frac1{26}$ if $d\ge8$, and at least $1+\frac1{25}$ if $d\ge11$. Hence, as $n^d\ge d!\binom nd$,
-$n^d\lambda_d(n)/d!$ satisfies the same bounds.
+For all $n>d\ge2$, $\binom nd\lambda_d(n)\ge1+\frac1{45}$. Hence, as $n^d\ge d!\binom nd$,
+$n^d\lambda_d(n)\ge\frac{46}{45}\,d!$.
 \end{proposition}
 
 \begin{proof}
 Let $P\subset\ball^d$ be an $n$-point set with $\eps=\rho(P)<\infty$ (otherwise there is nothing to prove); then
-$\eps>0$. Let $c>0$, $\bar\theta\ge\theta$ and $r\in(0,1)$ with $K\ge(1+c)/r$ and
-\begin{equation}\label{eq:alld-crit}
-6(2+\bar\theta)\Bigl((1+c)-\frac1{1+c}\Bigr)\le1-r^2-2r^3;
-\end{equation}
-so $1-r^2-2r^3>0$. If $K\eps<1+c$, then $\eps<r$, and, as $x\mapsto x-1/x$ is increasing and $1-x^2-2x^3$ is
-decreasing for $x>0$, Lemma~\ref{lem:second-moment} gives
+$\eps>0$ by Lemma~\ref{lem:tilt}. Suppose that $K\eps<\frac{46}{45}$. As $K=\binom nd\ge d+1\ge3$, $\eps<r:=\frac{46}{135}$;
+and $\theta=\frac{n-d}{n(d-1)}<\frac1{d-1}\le1$, so $6(2+\theta)<18$. As $x\mapsto x-1/x$ is increasing and $1-x^2-2x^3$ is decreasing
+for $x>0$, and $1-r^2-2r^3=\frac{1980043}{2460375}>0$, Lemma~\ref{lem:second-moment} gives
 \[
-(1+c)-\frac1{1+c}>K\eps-\frac1{K\eps}>\frac{1-r^2-2r^3}{6(2+\theta)}\ge\frac{1-r^2-2r^3}{6(2+\bar\theta)},
+\frac{91}{2070}=\frac{46}{45}-\frac{45}{46}>K\eps-\frac1{K\eps}>\frac{1-\eps^2-2\eps^3}{6(2+\theta)}
+>\frac{1-r^2-2r^3}{18}=\frac{1980043}{44286750},
 \]
-contradicting~\eqref{eq:alld-crit}. So $K\eps\ge1+c$. We use $\theta=\frac{n-d}{n(d-1)}<\frac1{d-1}$, and $\theta=\frac1{(d+1)(d-1)}$ if $n=d+1$. The cases,
-each an exact comparison of rationals, are:
-\begin{center}
-\small
-\begin{tabular}{@{}lcccc@{}}
-\toprule
-Case & $c$ & $\bar\theta$ & $K\ge$ & $r$\\
-\midrule
-$d=2$, $n=3$ & $1/36$ & $1/3$ & $3$ & $37/108$\\
-$d=2$, $n=4$ & $1/36$ & $1/2$ & $6$ & $37/216$\\
-$d=2$, $n\ge5$ & $1/36$ & $1$ & $10$ & $37/360$\\
-$d\ge3$, $n=d+1$ & $1/30$ & $1/8$ & $4$ & $31/120$\\
-$d\ge3$, $n\ge d+2$ & $1/30$ & $1/2$ & $10$ & $31/300$\\
-$d\ge8$ & $1/26$ & $1/7$ & $9$ & $3/26$\\
-$d\ge11$ & $1/25$ & $1/10$ & $12$ & $13/150$\\
-\bottomrule
-\end{tabular}
-\end{center}
-Here $K\ge d+1$, and $K\ge\binom{d+2}2\ge10$ if $n\ge d+2$; for $d\ge3$, the bound $1+\frac1{36}$ follows from $1+\frac1{30}$. Taking the infimum over $P$ gives the bounds on
-$\binom nd\lambda_d(n)$, and those on $n^d\lambda_d(n)/d!$ follow as $n^d\ge d!\binom nd$. The comparisons are
-confirmed in exact arithmetic by \nolinkurl{check_second_moment.py} in
+which is false, as $91\cdot44286750<1980043\cdot2070$. So $K\eps\ge\frac{46}{45}$, and taking the infimum over $P$
+gives the claim. The arithmetic is confirmed in exact arithmetic by \nolinkurl{check_one_case.py} in
 \href{https://github.com/michael-werman/planks/tree/main/certificates/second_moment}{\nolinkurl{certificates/second_moment/}}
 (Section~\ref{sec:comp}).
 \end{proof}
 
-The next fractions fail one of these comparisons: $\frac1{35}$ for $d=2$, $n\ge5$; $\frac1{29}$ for $n\ge d+2$; and
-$\frac1{25}$ and $\frac1{24}$ in the last two cases. As $n\to\infty$, $\theta\to\frac1{d-1}$, and $\eps\to0$ when $K\eps$
-stays bounded:
+This comparison (with $K\ge3$ and $\theta<1$) fails for $\frac1{44}$ in place of $\frac1{45}$. With the exact values of
+$\theta$ and $K$ the same argument gives a somewhat larger constant for each $d$ and $n$. As $n\to\infty$, $\theta\to\frac1{d-1}$ and, if $K\eps$ stays bounded,
+$\eps\to0$, so Lemma~\ref{lem:second-moment} gives the following.
 
 \begin{corollary}\label{cor:bang-large-n}
 For $d\ge2$, $\liminf_nn^d\lambda_d(n)/d!\ge\kappa_d$, where $\kappa_d>1$ is defined by
@@ -764,19 +744,23 @@ increases to $\frac{1+\sqrt{577}}{24}>1+\frac1{24}$ as $d\to\infty$.
 \end{corollary}
 
 \begin{proof}
-Fix $d$, let $n>d$ with $K\ge4$, and let $P$ be as in the proof of Proposition~\ref{prop:alld}. If $K\eps<2$, then
-$\eps<2/K$, so $1-\eps^2-2\eps^3>1-4K^{-2}-16K^{-3}>0$, and, by Lemma~\ref{lem:second-moment} and
-$\theta<\frac1{d-1}$, $K\eps-\frac1{K\eps}>\frac{(1-4K^{-2}-16K^{-3})(d-1)}{6(2d-1)}$. So $K\lambda_d(n)$ is at least
-the minimum of $2$ and the root $\ge1$ of $x-\frac1x=\frac{(1-4K^{-2}-16K^{-3})(d-1)}{6(2d-1)}$, which tends to $\kappa_d<2$ as $n\to\infty$;
-and $n^d\lambda_d(n)/d!\ge K\lambda_d(n)$. The values follow from
-$\kappa_d=\frac12\bigl(g+\sqrt{g^2+4}\bigr)$ with $g=\frac{d-1}{6(2d-1)}$, which increases to $\frac1{12}$; for $d=2$,
-$g=\frac1{18}$, and $\frac{1+\sqrt{1297}}{36}>\frac{37}{36}$ as $\sqrt{1297}>36$; similarly
+Fix $d$, let $n>d$ with $K\ge4$ (true unless $(d,n)=(2,3)$), and let $P$ be any set as in the proof of
+Proposition~\ref{prop:alld}. Put $g=\frac{d-1}{6(2d-1)}$, $c_K=(1-4K^{-2}-16K^{-3})g$ and
+$x_K=\frac12\bigl(c_K+\sqrt{c_K^2+4}\bigr)$, the positive root of $x-\frac1x=c_K$. As $c_K<g<\frac1{12}<\frac32=2-\frac12$,
+$x_K<2$. If $K\eps\ge2$, then $K\eps>x_K$. If $K\eps<2$, then $\eps<2/K$, so $1-\eps^2-2\eps^3>1-4K^{-2}-16K^{-3}>0$; as $\theta<\frac1{d-1}$ gives
+$6(2+\theta)<6\bigl(2+\frac1{d-1}\bigr)=1/g$, Lemma~\ref{lem:second-moment} gives $K\eps-\frac1{K\eps}>c_K$, and so $K\eps>x_K$, as
+$x\mapsto x-\frac1x$ is increasing on $(0,\infty)$ and $K\eps>0$. So $K\eps>x_K$ in either case, and
+$K\lambda_d(n)\ge x_K$. As $n^d\lambda_d(n)/d!\ge K\lambda_d(n)$ and $x_K\to\kappa_d=\frac12\bigl(g+\sqrt{g^2+4}\bigr)$
+as $n\to\infty$, the first claim follows. For the values: $g$ increases to $\frac1{12}$ and $\kappa_d$ increases with
+$g$; for $d=2$, $g=\frac1{18}$, and $\frac{1+\sqrt{1297}}{36}>\frac{37}{36}$ as $\sqrt{1297}>36$; similarly
 $\frac{1+\sqrt{577}}{24}>\frac{25}{24}$ as $\sqrt{577}>24$.
 \end{proof}
 
 % Second-moment proof (2026-12-07): experiments/bang_second_moment/ (first version 1/134, refereed) and
 % experiments/bang_second_moment/improved/ (two caps, refereed). It replaces the earlier pole-ball criteria
 % (Lemmas pole and criteria, Table of parameter rows, Figure fig7_pole; constants 1/600, 1/300, 1/50, 1/180, 1/90, 1/40).
+% Proposition prop:alld was first stated with seven rational cases (1/36 for d>=2, 1/30 for d>=3, 1/26 for d>=8,
+% 1/25 for d>=11; certificates/second_moment/check_second_moment.py) and then simplified to one case (1/45).
 
 
 \subsection{Near-central configurations: a barrier}\label{sec:barrier}
@@ -855,7 +839,8 @@ $\delta$), and fix $\eta\in(0,1-c)$. For large $i$, $\eps_i<c/2$; so $\eps_i<1-\
 the hyperplanes into three classes: within $\eta$ of the centre (at most $K_i$, terms at most $f_i(\eta)$); at distance
 in $(\eta,1-c]$ (at most $h_i'$, the number of spanned hyperplanes farther than $\eta$, which is $o(n_i^d)$; terms $f_i(\dist(0,H))\le f_i(1-c)$, as $f_i$ is nondecreasing on
 $[0,1-\eps_i]$); farther than $1-c$ (at most $h_i''=o(n_i^{d/2})$, terms at most $2\arcsin\sqrt{\eps_i}$). As $f_i\ge0$ on $[0,1-\eps_i]$, $\pi\le K_if_i(\eta)+h_i'f_i(1-c)+h_i''\cdot2\arcsin\sqrt{\eps_i}$. By the mean value theorem,
-$f_i(1-c)\le2\eps_i/\sqrt{1-(1-c/2)^2}$, so the middle term is $o(n_i^d)\cdot O(n_i^{-d})\to0$, and the last term tends
+$f_i(1-c)=2\eps_i/\sqrt{1-y_i^2}$ for some $y_i$ between $1-c\pm\eps_i$; as $\eps_i<c/2$ and $c<1$, $-(1-c/2)<1-\frac32c<y_i<1-c/2$,
+so $f_i(1-c)\le2\eps_i/\sqrt{1-(1-c/2)^2}$, and the middle term is $o(n_i^d)\cdot O(n_i^{-d})\to0$, and the last term tends
 to $0$ as in~(b). So, as in~(b) with $\eta$ in place of $\delta$, $C_*\ge\frac\pi2\sqrt{1-\eta^2}\,d!$; let
 $\eta\downarrow0$.
 \end{proof}
@@ -869,7 +854,7 @@ $x_1=\pm h$, $x_2=\pm h$, $x_2=\pm x_1$, so it suffices to take $x\in\ball^2$ wi
 $x_2=h$ and $x_2=x_1$. If $x$ is farther than $h$ from both, then $x_2>2h$ and $x_1>x_2+\sqrt2\,h$, so
 $|x|^2>(4+(2+\sqrt2)^2)h^2=1$. So $\rho(P)\le h$, with equality at $(0,1)$ (distances $h,h,1-h,1+h,1/\sqrt2,1/\sqrt2$
 to the six lines), and $\lambda_2(4)\le h<\sin(\pi/12)$. The Main Theorem~(a) gives only
-$\lambda_2(4)\ge\frac{37}{216}>0.171$; we do not know whether the square is optimal for $n=4$. On the scale of
+$\lambda_2(4)\ge\frac{23}{135}>0.170$; we do not know whether the square is optimal for $n=4$. On the scale of
 Conjecture~\ref{conj:asymp}, the square beats six central lines ($16\sin(\pi/12)\approx4.14$) but not $\pi$:
 $n^2\rho(P)=16h\approx4.044$.
 \end{remark}
@@ -1397,8 +1382,9 @@ Conjecture~\ref{conj:asymp}.
 (ii) If so, do the normals of all but $o(n^d)$ spanned hyperplanes approach a great circle, with equidistributed
 directions, as in our constructions? For fixed $n$ and spanned hyperplanes near the centre, the equality case
 of~\cite[Theorem~1]{JP} suggests that such configurations are close to pencils; for $n\to\infty$ this would be a
-stability version of the zone theorem, uniform in the number of zones. The proof of Lemma~\ref{lem:second-moment} is of this kind near
-Bang's bound, where almost all points lie near one hyperplane. For $d=2$ equidistribution would suffice: if the
+stability version of the zone theorem, uniform in the number of zones. The proof of Lemma~\ref{lem:second-moment} is a stability argument of this kind for
+Bang's bound: if $K\eps$ is close to $1$, the spanned hyperplanes are nearly parallel and the points nearly at one
+height, which two caps rule out. For $d=2$ equidistribution would suffice: if the
 directions of the lines spanned by $P_n$, counted with multiplicity, become equidistributed modulo $\pi$, then
 $\frac1K\sum_F|\ip{u_{H(F)}}v|\to\frac2\pi$ uniformly in $|v|=1$ and Lemma~\ref{lem:bang} gives
 $\liminf_nn^2\rho(P_n)\ge\pi$. By averaging over $v$, this is the most that lemma can give for any configuration.

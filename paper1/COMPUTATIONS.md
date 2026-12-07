@@ -100,11 +100,14 @@ statement are independent and not used in the proof:
 ## Proposition `prop:alld` and Corollary `cor:bang-large-n`
 
 Paper: Section "Two second moments" (`sec:alld`). Since 2026-12-07 these follow from Lemma `lem:second-moment`
-(K eps - 1/(K eps) > (1 - eps^2 - 2 eps^3)/(6(2+theta)), theta = (n-d)/(n(d-1))), proved by hand: 1/36 for all
-d >= 2, 1/30 for d >= 3, 1/26 for d >= 8, 1/25 for d >= 11, and liminf n^d lambda_d(n)/d! >= kappa_d.
+(K eps - 1/(K eps) > (1 - eps^2 - 2 eps^3)/(6(2+theta)), theta = (n-d)/(n(d-1))), proved by hand: 1/45 for all
+n > d >= 2 (one rational comparison, using theta < 1 and K >= 3), and liminf n^d lambda_d(n)/d! >= kappa_d.
 
-- `certificates/second_moment/check_second_moment.py`: exact check of the seven rational comparisons of the proof (and
-  that the next fractions fail). Log: `check_second_moment.log.txt`.
+- `certificates/second_moment/check_one_case.py`: exact check of the one comparison of the proof (and that 1/44
+  fails it), of 23/135 > 0.170 (Remark `rem:square`) and of the arithmetic facts of the corollary. Runtime under
+  0.1 s; command, commit and hash in the log `check_one_case.log.txt`.
+- `certificates/second_moment/check_second_moment.py`: the earlier seven-case version of the proposition (1/36 for
+  d >= 2, 1/30 for d >= 3, 1/26 for d >= 8, 1/25 for d >= 11), no longer quoted; kept for the record, with its log.
 - `experiments/bang_second_moment/`: the proof as first found (1/134; Bang on one cap, Minkowski), its floating-point
   tests, and the referee's checks; `improved/`: the two-cap version with the exact second-moment identity, its exact
   and floating-point scripts and the referee's checks. Not certificates; nothing in the paper depends on them.
@@ -126,8 +129,8 @@ Proposition `prop:alld` and Corollary `cor:bang-large-n`; the record is kept her
 
 - Script: `experiments/uniform_threshold/eta_max_small_d.py`
 - Method: a grid search over s₀ and r, with bisection on η₀; floating point.
-- Result (formerly quoted in the paper): the constants improve only to about 1/524 (Proposition
-  `prop:alld`, d >= 2), and to about 1/267 for d = 3 and 1/49 for d = 11 (the same proposition).
+- Result (formerly quoted in the paper): the constants improve only to about 1/524 (then Proposition
+  `prop:alld`, d >= 2, since replaced), and to about 1/267 for d = 3 and 1/49 for d = 11 (the same proposition).
 
 ## Simplices: Conjecture `conj:simplex` for d = 3, 4 (floating point; evidence only)
 

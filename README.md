@@ -24,7 +24,10 @@ Section and appendix numbers below refer to the current sources of the papers.
     exact check of the γ₅ upper bound.
   - `certificates/blowup_bases/` — the seeds of Paper I, Table 1, with their residue tables (`residue_tables.txt`; the
     table for d = 2 is Paper I, Appendix C), and two large blown-up restricted bases (illustrations, not used in proofs).
-  - `certificates/uniform_bang/` — the numerical conditions of Paper I, Proposition prop:uniform (exact rationals).
+  - `certificates/second_moment/` — the rational comparisons of Paper I, Proposition prop:alld and Corollary
+    cor:bang-large-n (exact rationals; `check_one_case.py`, and the earlier seven-case `check_second_moment.py`).
+  - `certificates/uniform_bang/`, `certificates/table_rows_rational/` — the numerical conditions of the earlier
+    pole-ball method of Paper I (exact rationals); superseded, kept for the record (see `paper1/COMPUTATIONS.md`).
   - `certificates/lambda2_three_independent/` — an independent second implementation of the λ₂(3) branch and bound below (exact grid,
     bounds proved twice: mpmath interval arithmetic and exact rationals).
   - `certificates/lambda2_three/` — the computer part of the proof that λ₂(3) = 1/2 (exact branch and bound; the proof is in
@@ -41,7 +44,7 @@ Section and appendix numbers below refer to the current sources of the papers.
 cd certificates/qd && python3 check_qd.py && python3 check_cd.py && python3 check_cd_exact.py && python3 check_cd_bounds.py && python3 check_qd_table_disc.py
 cd certificates/blowup_bases && python3 seeds.py && python3 residue_tables.py
 cd certificates/hexagon_and_gamma5_exact && python3 cert_hexagon_int.py && python3 cert_hexagon.py && python3 cert_gamma5.py   # about 25 s
-cd certificates/uniform_bang && python3 check_uniform_bang.py
+cd certificates/second_moment && python3 check_one_case.py && python3 check_second_moment.py
 cd certificates/lambda2_three && python3 cert_lambda2_three.py 60 && python3 cen_constants.py && python3 cert_mutation_tests.py   # about 10 s
 cd certificates/lambda2_three_independent && python3 verify_independent.py --max-depth 120   # independent check, about 1 s
 cd certificates/gamma6_gamma5 && gcc -O2 -o cert cert.c -lm && ./cert 5 100488 40 1 0 10      # gamma_5, a few seconds
