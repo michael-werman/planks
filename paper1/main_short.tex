@@ -8,9 +8,6 @@
 \newtheorem*{thmNC}{Barrier Theorem}
 \newtheorem{conjecture}{Conjecture}
 
-% Notation for Section~\ref{sec:lower} (the lower bound).
-\newcommand{\Adep}{N_{\mathrm{dep}}}
-
 \title{Planks through points:\\ covering by spanned hyperplanes}
 \author{Michael Werman\\[2pt]
 \small School of Computer Science and Engineering, The Hebrew University of Jerusalem,\\
@@ -369,6 +366,14 @@ of an end of that gap, and the gap's midpoint is at distance exactly $g/2$.
 
 \subsection{Hyperplanes: moment curves}\label{sec:hyperplanes}
 
+By Lemma~\ref{lem:B-lemma2-flats}, the limiting hyperplane of a $d$-subset $F$ of a cluster is determined by one vector
+$w_F\in\R^2$: the affine dependency $c^F$ of the base points of $F$, applied to their lifts. To prescribe the directions
+of all the $w_F$ at once, we put the base points on a moment curve, whose affine dependencies are spanned by the
+divided-difference weights, and take the lifts $1/(\mathrm i-x_k)$ in $\mathbb C=\R^2$. By partial fractions, these weights turn the lifts
+into the product $1/\prod_{k\in F}(\mathrm i-x_k)$, whose argument is $-\sum_{k\in F}\theta_k$ when $x_k=-\cot\theta_k$.
+So the direction of each $w_F$ is, mod $\pi$, minus a sum of $d$ chosen angles, and good constructions come from
+angles whose $d$-sums are spread evenly mod $\pi$.
+
 \begin{lemma}[Moment-curve clusters]\label{lem:B-moment}
 Let $d\ge2$, $n\ge d$, and let $\theta_1,\dots,\theta_n\in(0,\pi)$ be distinct; put $x_k=-\cot\theta_k$. Identify
 $\mathbb C$ with $\R^2$, fix $\eta>0$ with $\eta^2|(x_k,\dots,x_k^{d-2})|^2<\frac12$ for every $k$, and for $s>0$ put
@@ -434,7 +439,10 @@ $\mathcal H_{P_s}=\{H_0\}$ and $\rho(P_s)=1+\dist(0,H_0)\ge1$. So it is affinely
 \section{Additive bases}\label{sec:pd}
 
 This section bounds $p_d(n)$ and $\sigma_d$ below, using seeds (Section~\ref{sec:intro-upper}), and proves the
-Main Theorem~(b).
+Main Theorem~(b). The three levels are as follows. $p_d(n)$ is the order of the largest cyclic group all of whose
+residues are sums of $d$ distinct elements of an $n$-subset; $\sigma_d$ measures how efficient such restricted bases
+can be as $n\to\infty$; and the Construction Theorem turns this efficiency into geometry, giving
+$\lambda_d(n)\le\sin(\pi/(2p_d(n)))$ for $n>d$ and hence $\limsup_nn^d\lambda_d(n)\le\pi/(2\sigma_d)$.
 
 \begin{proposition}\label{prop:B-blowup}
 \leavevmode
@@ -474,11 +482,19 @@ Hence $p_2(12)\ge56$ and $\sigma_2\ge56/144=7/18$.
 
 \begin{proof}
 The residues $b$ with $b\in\mathcal A_{56}\setminus\{0\}$ and $b+1$ with $b\in\mathcal A_{56}\setminus\{0,1\}$ are the
-sums $0+b$ and $1+b$ ($20$ residues, as $44=0+44=1+43$); the other $36$ are, mod $56$, $0=12+44$, $2=15+43$, $3=15+44$, $4=12+48$, $5=29+32$, $6=12+50$, $7=15+48$,
-$8=12+52$, $9=15+50$, $10=22+44$, $11=15+52$, $14=22+48$, $17=29+44$, $18=22+52$, $19=32+43$, $20=32+44$, $21=29+48$,
-$24=32+48$, $25=29+52$, $26=32+50$, $27=12+15$, $28=32+52$, $31=43+44$, $34=12+22$, $35=43+48$, $36=44+48$,
-$37=15+22$, $38=44+50$, $39=43+52$, $40=44+52$, $41=12+29$, $42=48+50$, $46=50+52$, $47=15+32$, $54=22+32$ and
-$55=12+43$. The bound on $\sigma_2$ follows from Proposition~\ref{prop:B-blowup}(c).
+sums $0+b$ and $1+b$ ($20$ residues, as $44=0+44=1+43$); the other $36$ residues $r=a+b$ (mod $56$, with $a<b$ in $\mathcal A_{56}$) are listed by $a$, as $b\mapsto r$:
+\[\begin{array}{@{}l@{\quad}l@{}}
+  12 & 15{\mapsto}27,\ 22{\mapsto}34,\ 29{\mapsto}41,\ 43{\mapsto}55,\ 44{\mapsto}0,\ 48{\mapsto}4,\ 50{\mapsto}6,\ 52{\mapsto}8\\
+  15 & 22{\mapsto}37,\ 32{\mapsto}47,\ 43{\mapsto}2,\ 44{\mapsto}3,\ 48{\mapsto}7,\ 50{\mapsto}9,\ 52{\mapsto}11\\
+  22 & 32{\mapsto}54,\ 44{\mapsto}10,\ 48{\mapsto}14,\ 52{\mapsto}18\\
+  29 & 32{\mapsto}5,\ 44{\mapsto}17,\ 48{\mapsto}21,\ 52{\mapsto}25\\
+  32 & 43{\mapsto}19,\ 44{\mapsto}20,\ 48{\mapsto}24,\ 50{\mapsto}26,\ 52{\mapsto}28\\
+  43 & 44{\mapsto}31,\ 48{\mapsto}35,\ 52{\mapsto}39\\
+  44 & 48{\mapsto}36,\ 50{\mapsto}38,\ 52{\mapsto}40\\
+  48 & 50{\mapsto}42\\
+  50 & 52{\mapsto}46\\
+\end{array}\]
+The bound on $\sigma_2$ follows from Proposition~\ref{prop:B-blowup}(c).
 \end{proof}
 
 The set $\mathcal A_{56}$ is Haanp\"a\"a's example with $12$ elements~\cite[Table~4]{Haanpaa}, where $p_2(12)=56$ is
@@ -545,12 +561,18 @@ $1/\sigma_d\le(2+o(1))\,d!\,d\log d$, so $\pi/(2\sigma_d)\le(\pi+o(1))\,d!\,d\lo
 \end{proof}
 \section{Lower bounds}\label{sec:lower}
 
-This section proves the lower bounds for general $n$; simplices are treated in Section~\ref{sec:simplices}. When $K\eps$
-is close to $1$, Bang's sign argument (Lemma~\ref{lem:bang}) gives a unit vector $v$ to which the spanned
-hyperplanes are, in total, nearly orthogonal (Lemma~\ref{lem:tilt}). Then the heights $\ip pv$ of the points concentrate
-(Lemma~\ref{lem:heights}), while small balls at the poles $\pm v$ need many such hyperplanes spanned by points of large
-height (Lemma~\ref{lem:pole}). This gives $\frac1{600}$ for every $d$ (Proposition~\ref{prop:alld}); for $d\ge3$,
-balls at both poles do better (Proposition~\ref{prop:uniform}). Section~\ref{sec:barrier} treats near-central configurations.
+This section proves the lower bounds for general $n$; simplices are treated in Section~\ref{sec:simplices}. Suppose
+$K\eps\le1+\eta_0$ with $\eta_0$ small. The argument has five steps.
+(1) Bang's sign argument (Lemma~\ref{lem:bang}) gives a unit vector $v$ such that the normals of the spanned hyperplanes
+are, in total, nearly parallel to $v$: their tilts, summed over $d$-subsets, are at most $K\eta_0/(1+\eta_0)$
+(Lemma~\ref{lem:tilt}). So most $d$-subsets span hyperplanes nearly orthogonal to $v$.
+(2) Then the heights $t_p=\ip pv$ of the points concentrate near their mean (Lemma~\ref{lem:heights}).
+(3) A small ball near the pole $v$ must still be covered, and the slabs that meet it force many $d$-subsets of points of
+height at least some $t_*>0$; the same holds at $-v$ with heights at most $-t_*$ (Lemma~\ref{lem:pole}).
+(4) Lemma~\ref{lem:criteria} gives two sufficient conditions for a contradiction: (i) the two large groups from (3)
+cannot coexist, or (ii) they contain many points far from the mean, contradicting (2).
+(5) Explicit parameters (Table~\ref{tab:rows}) make one of these contradictions apply, so $K\eps>1+\eta_0$. Criterion~(ii) gives $\frac1{600}$ for every $d$ (Proposition~\ref{prop:alld}); for $d\ge3$,
+criterion~(i) does better (Proposition~\ref{prop:uniform}). Section~\ref{sec:barrier} treats near-central configurations.
 
 \subsection{Bang's sign argument and the tilt budget}\label{sec:bang}
 
@@ -564,7 +586,9 @@ This is Bang's argument \cite{Bang}. Let $\eps'>\eps$. Bang's weighted sign lemm
 (\cite[Lemma~2.5]{Verreault}, numbered as in arXiv:2203.05540v2) gives signs $\xi_i=\pm1$ such that
 % Verreault, arXiv:2203.05540v2 (final version, 22 Oct 2025), Lemma 2.5 = Bang's lemma (signs eps_i with x = sum eps_j w_j u_j
 % satisfying |<x,u_i>-m_i| >= w_i); checked 2026-11-30. In v1 it is Lemma 2.6. Published numbering not seen (403).
-$x=\eps'\sum_i\xi_iu_i$ satisfies $\dist(x,H_l)=|\ip x{u_l}-m_l|\ge\eps'>\eps$ for every $l$. So $x$ lies in no closed
+$x=\eps'\sum_i\xi_iu_i$ satisfies $\dist(x,H_l)=|\ip x{u_l}-m_l|\ge\eps'>\eps$ for every $l$. (To see this, choose $\xi\in\{\pm1\}^k$ maximising
+$f(\xi)=|x|^2-2\eps'\sum_i\xi_im_i$, where $x=x(\xi)=\eps'\sum_i\xi_iu_i$; flipping $\xi_l$ changes $f$ by $4\eps'\xi_l(m_l-\ip x{u_l})+4\eps'^2\le0$, so
+$\xi_l(\ip x{u_l}-m_l)\ge\eps'$.) So $x$ lies in no closed
 $\eps$-slab, and $|x|>1$. With $y=x/|x|$,
 \[
 1<|x|=\eps'\sum_i\xi_i\ip{u_i}{y}\le\eps'\max_{|v|=1}\sum_i|\ip{u_i}{v}|.
@@ -1050,7 +1074,54 @@ $0<2\theta-\frac\pi6\le\frac{5\pi}6$).
 For $d=3$, $\sin(\pi/8)$ is a lower bound not only for planes tending to the centre (the Barrier Theorem~(a))
 but in an explicit neighbourhood of the extremal pencil of Figure~\ref{fig:d3} (Proposition~\ref{prop:window}). The
 main tool is Lemma~\ref{lem:caps}, which the proof of Theorem~\ref{thm:tetra} also uses. Neither the conditions nor the
-proofs use that the planes are spanned by four points. Throughout this subsection $s=\sin(\pi/8)$.
+proofs use that the planes are spanned by four points. Throughout this subsection $s=\sin(\pi/8)$. The first step of
+the proof of Lemma~\ref{lem:caps}, the averaging over pairs of nearly opposite caps, uses only their radii and angular
+gaps; it is the following lemma.
+
+\begin{lemma}\label{lem:opposite-caps}
+Let $m_1,\dots,m_4\in[-\frac35,\frac35]$, let $\iota:\{0,1,2,3\}\to\{1,2,3,4\}$ be a bijection and
+$\zeta_0,\dots,\zeta_3\in\{1,-1\}$; for $k\in\Z_8$ write $\iota(k)$ for the value of $\iota$ at the residue of $k$ mod
+$4$, and put $\zeta_{k+4}=-\zeta_k$ and $\beta_k=\arcsin(s+\zeta_km_{\iota(k)})$. Let $\ell_0,\dots,\ell_3$ be real
+numbers with $\ell_0+\ell_1+\ell_2+\ell_3\ge\pi$, and put $\ell_{j+4}=\ell_j$ for $j=0,1,2,3$, so that $\ell_j$ is defined for $j\in\Z_8$. Then
+$\Phi_j:=\ell_j-\beta_j-\beta_{j+5}\ge0$ for some $j\in\Z_8$.
+\end{lemma}
+
+\begin{proof}
+Let $\mu=\max_i|m_i|$. As $|s+\zeta_km_{\iota(k)}|\le s+\mu\le s+\frac35<1$ (as $s=\sin(\pi/8)<\frac25$), the
+$\beta_k$ are defined.
+Let $\Delta(t)=\arcsin(s+t)-\arcsin(s-t)$, $\chi(t)=\arcsin(s+t)+\arcsin(s-t)-2\arcsin s$ and
+$A_i=\arcsin(s+m_i)+\arcsin(s-m_i)$, and put $\delta_k=\beta_k-\beta_{k+4}$. Then $\beta_k+\beta_{k+4}=A_{\iota(k)}$,
+$\delta_{k+4}=-\delta_k$ and $\delta_k=\Delta(\zeta_km_{\iota(k)})$ (as $\beta_{k+4}=\arcsin(s-\zeta_km_{\iota(k)})$), so $|\delta_k|=\Delta(|m_{\iota(k)}|)$ as $\Delta$ is odd
+and increasing on $[s-1,1-s]$ (its derivative is $\arcsin'(s+t)+\arcsin'(s-t)>0$). Hence $\Phi_j+\Phi_{j+4}=2\ell_j-A_{\iota(j)}-A_{\iota(j+1)}$ and $\Phi_j-\Phi_{j+4}=\delta_{j+1}-\delta_j$, so
+$\max(\Phi_j,\Phi_{j+4})=\ell_j-\frac12(A_{\iota(j)}+A_{\iota(j+1)})+\frac12|\delta_{j+1}-\delta_j|$. Averaging over
+$j=0,1,2,3$,
+\[
+  \max_{j\in\Z_8}\Phi_j\ \ge\ \frac14\Bigl[\Lambda-\sum_{i=1}^4A_i+\frac12\sum_{j=0}^3|\delta_{j+1}-\delta_j|\Bigr],
+  \qquad\Lambda=\ell_0+\ell_1+\ell_2+\ell_3 .
+\]
+Here $\Lambda\ge\pi$ by hypothesis;
+$\sum_iA_i=8\arcsin s+\sum_i\chi(m_i)=\pi+\sum_i\chi(m_i)$; and the summands $|\delta_{j+1}-\delta_j|$ are $4$-periodic
+in $j$, so for every $a$ their sum over $j=0,\dots,3$ equals the sum over $j=a,\dots,a+3$, which is at least
+$|\delta_{a+4}-\delta_a|=2|\delta_a|$; choosing $a\in\{0,1,2,3\}$ with $|\delta_a|$ maximal gives
+$\frac12\sum_j|\delta_{j+1}-\delta_j|\ge\max_i\Delta(|m_i|)$. Therefore
+\begin{equation}\label{eq:window-W}
+  \max_{j\in\Z_8}\Phi_j\ \ge\ \frac14\Bigl[\max_i\Delta(|m_i|)-\sum_i\chi(m_i)\Bigr].
+\end{equation}
+By definition $\chi$ is even, and as $\arcsin'(y)=(1-y^2)^{-1/2}$ is even and increasing in $|y|$,
+$\chi'(t)=\arcsin'(s+t)-\arcsin'(s-t)\ge0$ for $0\le t<1-s$. As $\mu\le\frac35<1-s=0.617\ldots$,
+$\max_i\Delta(|m_i|)=\Delta(\mu)$ and $\sum_i\chi(m_i)\le4\chi(\mu)$, and the right side of~\eqref{eq:window-W} is at
+least $\frac14W(\mu)$, where, as $8\arcsin s=\pi$,
+\[
+  W(t)=\Delta(t)-4\chi(t)=\pi-3\arcsin(s+t)-5\arcsin(s-t).
+\]
+We have $W\ge0$ on $[0,\frac35]$: $W(0)=0$, and with $f(y)=(1-y^2)^{-1/2}$, $W'(t)=5f(s-t)-3f(s+t)$ for
+$0\le t<1-s$, which is $\ge0$ if and only if $25(1-(s+t)^2)\ge9(1-(s-t)^2)$, that is, $16t^2+68st-16(1-s^2)\le0$. So $W$
+increases up to the positive root $\tau=(\sqrt{64+225s^2}-17s)/8=0.4175\ldots$ of this quadratic and decreases on
+$[\tau,1-s)$, hence $W\ge\min(W(0),W(\frac35))$ on $[0,\frac35]$; and $W(\frac35)>0$: since
+$\arcsin y=\frac\pi2-\arcsin\sqrt{1-y^2}$ for $y\in[0,1]$ and $\arcsin z\ge z$ for $z\in[0,1]$,
+$W(\frac35)=-\frac\pi2+3\arcsin\sqrt{1-(s+\frac35)^2}+5\arcsin(\frac35-s)\ge-\frac\pi2+3\sqrt{1-(s+\frac35)^2}+5(\frac35-s)>0.07$,
+using $s<0.382684$ and $\pi<3.1416$. So $\Phi_j\ge0$ for some $j\in\Z_8$.
+\end{proof}
 
 \begin{lemma}\label{lem:caps}
 Let $H_i=\{y\in\R^3:\ip y{u_i}=m_i\}$, $i=1,2,3,4$, be planes with $|u_i|=1$ and $\max_i|m_i|\le\frac35$. Let
@@ -1079,38 +1150,9 @@ $C_j$ and $C_{j+5}$ meet if
 \[
   \Phi_j:=\ell_j-\beta_j-\beta_{j+5}\ \ge\ 0 .
 \]
-Let $\Delta(t)=\arcsin(s+t)-\arcsin(s-t)$, $\chi(t)=\arcsin(s+t)+\arcsin(s-t)-2\arcsin s$ and
-$A_i=\arcsin(s+m_i)+\arcsin(s-m_i)$, and put $\delta_k=\beta_k-\beta_{k+4}$. Then $\beta_k+\beta_{k+4}=A_{\iota(k)}$,
-$\delta_{k+4}=-\delta_k$ and $\delta_k=\Delta(\zeta_km_{\iota(k)})$ (as $t_{k+4}=s-\zeta_km_{\iota(k)}$), so $|\delta_k|=\Delta(|m_{\iota(k)}|)$ as $\Delta$ is odd
-and increasing on $[s-1,1-s]$ (its derivative is $\arcsin'(s+t)+\arcsin'(s-t)>0$). Hence $\Phi_j+\Phi_{j+4}=2\ell_j-A_{\iota(j)}-A_{\iota(j+1)}$ and $\Phi_j-\Phi_{j+4}=\delta_{j+1}-\delta_j$, so
-$\max(\Phi_j,\Phi_{j+4})=\ell_j-\frac12(A_{\iota(j)}+A_{\iota(j+1)})+\frac12|\delta_{j+1}-\delta_j|$. Averaging over
-$j=0,1,2,3$,
-\[
-  \max_{j\in\Z_8}\Phi_j\ \ge\ \frac14\Bigl[\Lambda-\sum_{i=1}^4A_i+\frac12\sum_{j=0}^3|\delta_{j+1}-\delta_j|\Bigr],
-  \qquad\Lambda=\ell_0+\ell_1+\ell_2+\ell_3 .
-\]
-Here $\Lambda\ge\pi$, being the length of a path from $c_0$ to $c_4=-c_0$;
-$\sum_iA_i=8\arcsin s+\sum_i\chi(m_i)=\pi+\sum_i\chi(m_i)$; and the summands $|\delta_{j+1}-\delta_j|$ are $4$-periodic
-in $j$, so for every $a$ their sum over $j=0,\dots,3$ equals the sum over $j=a,\dots,a+3$, which is at least
-$|\delta_{a+4}-\delta_a|=2|\delta_a|$; choosing $a\in\{0,1,2,3\}$ with $|\delta_a|$ maximal gives
-$\frac12\sum_j|\delta_{j+1}-\delta_j|\ge\max_i\Delta(|m_i|)$. Therefore
-\begin{equation}\label{eq:window-W}
-  \max_{j\in\Z_8}\Phi_j\ \ge\ \frac14\Bigl[\max_i\Delta(|m_i|)-\sum_i\chi(m_i)\Bigr].
-\end{equation}
-By definition $\chi$ is even, and as $\arcsin'(y)=(1-y^2)^{-1/2}$ is even and increasing in $|y|$,
-$\chi'(t)=\arcsin'(s+t)-\arcsin'(s-t)\ge0$ for $0\le t<1-s$. As $\mu\le\frac35<1-s=0.617\ldots$,
-$\max_i\Delta(|m_i|)=\Delta(\mu)$ and $\sum_i\chi(m_i)\le4\chi(\mu)$, and the right side of~\eqref{eq:window-W} is at
-least $\frac14W(\mu)$, where, as $8\arcsin s=\pi$,
-\[
-  W(t)=\Delta(t)-4\chi(t)=\pi-3\arcsin(s+t)-5\arcsin(s-t).
-\]
-We have $W\ge0$ on $[0,\frac35]$: $W(0)=0$, and with $f(y)=(1-y^2)^{-1/2}$, $W'(t)=5f(s-t)-3f(s+t)$ for
-$0\le t<1-s$, which is $\ge0$ if and only if $25(1-(s+t)^2)\ge9(1-(s-t)^2)$, that is, $16t^2+68st-16(1-s^2)\le0$. So $W$
-increases up to the positive root $\tau=(\sqrt{64+225s^2}-17s)/8=0.4175\ldots$ of this quadratic and decreases on
-$[\tau,1-s)$, hence $W\ge\min(W(0),W(\frac35))$ on $[0,\frac35]$; and $W(\frac35)>0$: since
-$\arcsin y=\frac\pi2-\arcsin\sqrt{1-y^2}$ for $y\in[0,1]$ and $\arcsin z\ge z$ for $z\in[0,1]$,
-$W(\frac35)=-\frac\pi2+3\arcsin\sqrt{1-(s+\frac35)^2}+5\arcsin(\frac35-s)\ge-\frac\pi2+3\sqrt{1-(s+\frac35)^2}+5(\frac35-s)>0.07$,
-using $s<0.382684$ and $\pi<3.1416$. So $\Phi_j\ge0$, and $C_j$ and $C_{j+5}$ meet, for some $j\in\Z_8$.
+Here $\ell_0+\ell_1+\ell_2+\ell_3\ge\pi$, being the length of a path from $c_0$ to $c_4=-c_0$; $|m_i|\le\frac35$ for
+every $i$; and $\beta_k=\arcsin(s+\zeta_km_{\iota(k)})$ with $\iota$ and the $\zeta_k$ as in Lemma~\ref{lem:opposite-caps}.
+So, by Lemma~\ref{lem:opposite-caps}, $\Phi_j\ge0$, and $C_j$ and $C_{j+5}$ meet, for some $j\in\Z_8$.
 
 \emph{Step 2 (the middle caps contain the meeting point).} Take such a $j$, put $k=j+5$, so that $k+3=j$ in $\Z_8$, and
 take $x\in C_k\cap C_{k+3}$. For $j'\in\{k+1,k+2\}$ and $\gamma,\gamma'\ge0$ as in~\eqref{eq:caps-G}, as $|x|=1$,
@@ -1175,16 +1217,22 @@ coefficients of the proof of Proposition~\ref{prop:window}, so, by continuity, L
 small enough box near the pencil. No region needs a separate argument.
 \section{Lower-dimensional flats and other bodies}\label{sec:flats}
 
-For $j<d-1$ we determine only the order of magnitude. The limiting flats of Lemma~\ref{lem:B-lemma2-flats} are then
-indexed by lines in $\R^m$, $m\ge3$, which have no additive structure like that of angles mod $\pi$, so we use
-grids of directions instead of additive bases (Appendix~\ref{app:flats}).
+For spanned $j$-flats in a compact body $\Omega$ the covering radius has a universal order of magnitude,
+$\lambda^{(j)}_\Omega(n)=\Theta(n^{-(j+1)/(d-j)})$ for fixed $d$, $j$ and $\Omega$ (Theorem~\ref{thm:flats}). The exponent
+comes from counting: there are at most $\binom n{j+1}\le n^{j+1}$ spanned $j$-flats, and the $\rho$-neighbourhood of a
+$j$-flat meets $\Omega$ in volume $O(\rho^{d-j})$, so covering $\Omega$ needs $n^{j+1}\rho^{d-j}$ bounded below. Part~(a)
+of the theorem makes this precise, and parts~(b) and~(c) give constructions of this order. For $j<d-1$ we determine
+only the order of magnitude: the limiting flats of Lemma~\ref{lem:B-lemma2-flats} are then indexed by lines in $\R^m$,
+$m\ge3$, which have no additive structure like that of angles mod $\pi$, so we use grids of directions instead of
+additive bases (Appendix~\ref{app:flats}).
 
 Throughout, $\Omega\subset\R^d$ is compact with nonempty interior and $1\le j\le d-1$. For a finite $P\subset\R^d$,
 $\mathcal F_j(P)$ is the set of $j$-flats through $j+1$ affinely independent points of $P$. Let
 $\rho_{\Omega,j}(P)=\max_{x\in\Omega}\min_{\Lambda\in\mathcal F_j(P)}\dist(x,\Lambda)$, with $\rho_{\Omega,j}(P)=\infty$ if
 $\mathcal F_j(P)$ is empty, and let $\lambda^{(j)}_\Omega(n)=\inf\{\rho_{\Omega,j}(P):P\subset\Omega,\ |P|=n\}$ for
 $n\ge j+1$. By definition $\mathcal F_{d-1}(P)=\mathcal H_P$, so $\lambda^{(d-1)}_{\ball^d}(n)=\lambda_d(n)$ for $n\ge d$.
-Let $m=d-j+1$, let $|\Omega|$ be the volume of $\Omega$ and $\omega_k$ that of the unit ball of $\R^k$. Let
+Let $m=d-j+1$, let $|\Omega|$ be the volume of $\Omega$ and $\omega_k$ that of the unit ball of $\R^k$. The upper
+bounds depend on $\Omega$ through how far it reaches from a $(j-1)$-flat through an interior point: let
 $R_j(\Omega)$ be the infimum of $R_{o,E}(\Omega)=\max_{x\in\Omega}\dist(x,o+E)$ over $o\in\inter\Omega$ and
 $(j-1)$-dimensional linear subspaces $E$. Adding a point (possible, as $\Omega$ has nonempty interior) only adds
 flats, so $\lambda^{(j)}_\Omega$ is nonincreasing in $n$.
@@ -1224,9 +1272,19 @@ flats of $\mathcal F_j(P)$ cover $\Omega$, so
 $|\Omega|\le\binom n{j+1}\omega_j(\frac12\operatorname{diam}\Omega)^j\omega_{d-j}\rho^{d-j}$.
 \end{proof}
 
+\emph{The grid construction.} By Lemma~\ref{lem:B-lemma2-flats}(ii) and~(iii), clusters near $E_0$ give limiting flats
+$E_0\oplus\R(0,w)$, and their covering radius is governed by how well the lines $\R w\subset\R^m$ approximate every line
+of $\R^m$. Appendix~\ref{app:flats} covers the lines of $\R^m$ by $m$ charts; in a chart, the line through $(p,1)$,
+$p\in[-1,1]^{m-1}$, is approximated by the line through $(\xi/\nu,1)$, with $\xi/\nu$ on a grid of step $1/\nu$. Each such
+$(\xi,\nu)$, cyclically shifted according to the chart, is the vector $w_T$ of a transversal $T$ that takes one point
+from each of the $j+1$ groups of the chart's block; $w_T$ is a sum with one term from each group, and base-$M$ digits
+make these sums run over the full grid. The construction uses at most
+$n_M=m(j+1)M^{m-1}$ points (some may coincide) and gives Proposition~\ref{prop:flats-constr},
+$\lambda^{(j)}_\Omega(n_M)\le R_j(\Omega)\vartheta_M$, from which (b) follows by choosing $M$.
+
 \begin{proof}[Proof of Theorem~\ref{thm:flats}(b) and the order]
 By Proposition~\ref{prop:flats-constr} in Appendix~\ref{app:flats}, $\lambda^{(j)}_\Omega(n_M)\le R_j(\Omega)\,\vartheta_M$
-for $M\ge2$, with $n_M$ and $\vartheta_M$ as defined there. For large $n$ let
+for $M\ge2$, with $n_M=m(j+1)M^{m-1}$ and $\vartheta_M=\sqrt{m-1}/(M^{j+1}-1)$. For large $n$ let
 $M=\lfloor(n/(m(j+1)))^{1/(m-1)}\rfloor\ge2$; then $n_M\le n$, so $\lambda^{(j)}_\Omega(n)\le R_j(\Omega)\vartheta_M$, as
 $\lambda^{(j)}_\Omega$ is nonincreasing. Since $\lfloor y\rfloor/y\to1$ as $y\to\infty$, $M\sim(n/(m(j+1)))^{1/(m-1)}$, and as $m-1=d-j$,
 $n^{(j+1)/(d-j)}\vartheta_M\to\sqrt{d-j}\,(m(j+1))^{(j+1)/(d-j)}=U_{d,j}$.
@@ -1261,21 +1319,24 @@ Known bounds for coverings by neighbourhoods of arbitrary flats~\cite{Bang,BL,AK
 for the ball: if the closed $\rho$-neighbourhoods of $k$ $j$-flats cover $\ball^d$, then $k\rho^{d-j}\ge\beta_{d,j}$,
 where $\beta_{d,1}=\beta_{d,d-1}=1$ and $\beta_{d,j}=\Gamma(\frac j2)\Gamma(\frac{d-j}2+1)/\Gamma(\frac d2)$ for
 $2\le j\le d-2$. For $j=1$ the Gamma expression exceeds $1$, which one line through the centre rules out; for
-$j=d-1$, $d\ge4$, it is below Bang's constant $1$. Sources: $j=1$, the ellipsoid (``moreover'') part of \cite[Theorem~3.1]{BL}; $j=d-1$, Bang's bound
-(Lemma~\ref{lem:bang}); $2\le j\le d-2$, equal-weight tubes in~\cite[Theorem~8.2]{AKP} (for $j=2$,
-\cite[Corollary~8.3]{AKP}, extending a proof of Moese~\cite{Moese}).
-% BL numbering checked in arXiv:0903.4842v1, AKP numbering in arXiv:1404.0871v3 (2026-11-30); journal versions not seen.
-% TODO verify ref: AKP Thm 8.2 vs Cor 8.3 for j=2
-For $2\le j\le d-2$ the constant of (a) for the ball is $\omega_d/(\omega_j\omega_{d-j})=\frac jd\,\beta_{d,j}$, so this
-is better by the factor $d/j$. The covering bound, applied to the closed $\rho_{\ball^d,j}(P)$-neighbourhoods of the at most $\binom n{j+1}$
-flats of $\mathcal F_j(P)$, gives $\binom n{j+1}\rho_{\ball^d,j}(P)^{d-j}\ge\beta_{d,j}$ for every $n$-point $P$ (there is nothing to prove if $\rho_{\ball^d,j}(P)=\infty$).
-So $\binom n{j+1}\lambda^{(j)}_{\ball^d}(n)^{d-j}\ge\beta_{d,j}$ for all $n\ge j+1$. With
-$\binom n{j+1}\le n^{j+1}/(j+1)!$ and Theorem~\ref{thm:flats}(b) (with $R_j(\ball^d)=1$) this gives, for $1\le j\le d-2$,
+$j=d-1$, $d\ge4$, it is below Bang's constant $1$. Applied to the closed $\rho_{\ball^d,j}(P)$-neighbourhoods of the at most $\binom n{j+1}$ flats of
+$\mathcal F_j(P)$, this gives $\binom n{j+1}\rho_{\ball^d,j}(P)^{d-j}\ge\beta_{d,j}$ for every $n$-point $P$ (there is
+nothing to prove if $\rho_{\ball^d,j}(P)=\infty$). So $\binom n{j+1}\lambda^{(j)}_{\ball^d}(n)^{d-j}\ge\beta_{d,j}$ for
+all $n\ge j+1$. With $\binom n{j+1}\le n^{j+1}/(j+1)!$ and Theorem~\ref{thm:flats}(b) (with $R_j(\ball^d)=1$) this
+gives, for $1\le j\le d-2$,
 \begin{equation}\label{eq:flats-bounds}
   ((j+1)!\,\beta_{d,j})^{1/(d-j)}\le\liminf_nn^{\frac{j+1}{d-j}}\lambda^{(j)}_{\ball^d}(n)
   \le\limsup_nn^{\frac{j+1}{d-j}}\lambda^{(j)}_{\ball^d}(n)\le U_{d,j};
 \end{equation}
-the case $j=d-1$ is that of Table~\ref{tab:bounds}.
+the case $j=d-1$ is that of Table~\ref{tab:bounds}. For $2\le j\le d-2$ the constant of (a) for the ball is
+$\omega_d/(\omega_j\omega_{d-j})=\frac jd\,\beta_{d,j}$, so the bound $k\rho^{d-j}\ge\beta_{d,j}$ improves the constant of (a) by the factor $d/j$ (and the liminf constant
+in~\eqref{eq:flats-bounds} by $(d/j)^{1/(d-j)}$).
+
+Sources: $j=1$, the ellipsoid (``moreover'') part of \cite[Theorem~3.1]{BL}; $j=d-1$, Bang's bound
+(Lemma~\ref{lem:bang}); $2\le j\le d-2$, equal-weight tubes in~\cite[Theorem~8.2]{AKP} (for $j=2$,
+\cite[Corollary~8.3]{AKP}, extending a proof of Moese~\cite{Moese}).
+% BL numbering checked in arXiv:0903.4842v1, AKP numbering in arXiv:1404.0871v3 (2026-11-30); journal versions not seen.
+% TODO verify ref: AKP Thm 8.2 vs Cor 8.3 for j=2
 \end{remark}
 
 \section{Open problems and numerical evidence}\label{sec:open}
@@ -1366,7 +1427,22 @@ through the centre, as in Corollary~\ref{cor:simplex}.
 \emph{Idea of the proof.} Each seed element $l_j$ is replaced by an arithmetic progression of length about $\nu$ in $\Z_M$, where
 $M=a_1\cdots a_d\approx\nu^d$, whose generator is $\equiv j^{k-1}\pmod{a_k}$ for each $k$. For each of the chosen
 $d$-sets $J_r$ of seed indices (one per residue $r$), these generators form a Vandermonde system that is invertible
-mod $M$, so a box of side about $\nu$ maps onto $\Z_M$.
+mod $M$, so a box of side about $\nu$ maps onto $\Z_M$. The last step is the following lemma.
+
+\begin{lemma}\label{lem:box-cosets}
+Let $M\ge1$, let $\chi:\Z^d\to\Z_M$ be a surjective homomorphism, and let $\Theta$ be an integral $d\times d$ matrix with
+$\det\Theta\ne0$ and $\Theta\Z^d\subseteq\ker\chi$. Let $T_k$ be the $\ell^1$-norm of row $k$ of $\Theta$ (rows, not columns), let $T$ be an
+integer with $T\ge1+\max_kT_k$, and let $B_T=\{0,\dots,T-1\}^d$. Then $\chi(B_T)=\Z_M$.
+\end{lemma}
+
+\begin{proof}
+Let $\varsigma_k$ be the sum of the negative entries of row $k$ of $\Theta$. As $\det\Theta\ne0$, a coset $z_0+\Theta\Z^d$
+($z_0\in\Z^d$) contains $z=z_0-\Theta\lfloor\Theta^{-1}z_0\rfloor=\Theta v$ with
+$v=\Theta^{-1}z_0-\lfloor\Theta^{-1}z_0\rfloor\in[0,1)^d$, and each $z_k=\sum_s\Theta_{ks}v_s$ is an integer (as
+$z\in z_0+\Theta\Z^d\subseteq\Z^d$) in $[\varsigma_k,\varsigma_k+T_k]$. So, with $b=(\varsigma_1,\dots,\varsigma_d)$
+and as $T-1\ge T_k$ for every $k$, the box $b+B_T$ meets every coset of $\Theta\Z^d$, hence of $\ker\chi$. So
+$\chi(b+B_T)=\chi(\Z^d)=\Z_M$ and, translating, $\chi(B_T)=\Z_M$.
+\end{proof}
 
 \begin{proof}[Proof of Proposition~\ref{prop:B-blowup}(b)]
 \emph{Set-up.} For each $r\in\Z_{N_0}$ fix a $d$-subset $J_r\subset\{1,\dots,n_0\}$ with $\sum_{j\in J_r}l_j=r$, and let
@@ -1390,13 +1466,10 @@ $\operatorname{diag}(a)=\nu I+W_0\Delta$, and $\Theta_J=V_J^{-1}\operatorname{di
 integral, as $V_J^{-1}=\adj(V_J)/\det V_J$ and $D_J\mid W_0$. Coordinate $k$ of $V_J\Theta_Jz=\operatorname{diag}(a)V_Jz$
 is $\equiv0\pmod{a_k}$, so $\Theta_J\Z^d\subseteq\ker\chi_J$.
 
-\emph{A box meets every coset.} Let $\varsigma_{J,k}$ be the sum of the negative entries of row $k$ of $\Theta_J$ and
-$T_{J,k}$ its $\ell^1$-norm. As $\det\Theta_J=M\ne0$, a coset $z_0+\Theta_J\Z^d$ contains
-$z=z_0-\Theta_J\lfloor\Theta_J^{-1}z_0\rfloor=\Theta_Jv$ with $v=\Theta_J^{-1}z_0-\lfloor\Theta_J^{-1}z_0\rfloor\in[0,1)^d$,
-and each $z_k=\sum_s(\Theta_J)_{ks}v_s$ is an integer (as $z\in z_0+\Theta_J\Z^d\subseteq\Z^d$) in $[\varsigma_{J,k},\varsigma_{J,k}+T_{J,k}]$. So, with
-$b_J=(\varsigma_{J,1},\dots,\varsigma_{J,d})$, $T=1+\max_{J,k}T_{J,k}$ and $B_T=\{0,\dots,T-1\}^d$, the box
-$b_J+B_T$ meets every coset of $\Theta_J\Z^d$, hence of $\ker\chi_J$. So $\chi_J(b_J+B_T)=\Z_M$ and, translating,
-$\chi_J(B_T)=\Z_M$; that is, with $X_j=\{i\,g_j:0\le i<T\}\subset\Z_M$, $X_{j_1}+\dots+X_{j_d}=\Z_M$ for every
+\emph{A box meets every coset.} Let $T_{J,k}$ be the $\ell^1$-norm of row $k$ of $\Theta_J$, $T=1+\max_{J,k}T_{J,k}$
+and $B_T=\{0,\dots,T-1\}^d$. For $J\in\mathcal J$, $\chi_J$ is onto, $\Theta_J$ is integral with $\det\Theta_J=M\ne0$
+and $\Theta_J\Z^d\subseteq\ker\chi_J$, and $T\ge1+\max_kT_{J,k}$; so Lemma~\ref{lem:box-cosets} (with $\chi=\chi_J$ and
+$\Theta=\Theta_J$) gives $\chi_J(B_T)=\Z_M$; that is, with $X_j=\{i\,g_j:0\le i<T\}\subset\Z_M$, $X_{j_1}+\dots+X_{j_d}=\Z_M$ for every
 $J\in\mathcal J$. Also $T\le\nu+C_0$ with $C_0=1+W_0\max_{J,k}\sum_s\abs{(V_J^{-1}\Delta V_J)_{ks}}$ independent of $\nu$.
 
 \emph{Lift.} As $\gcd(N_0,M)=1$, $\Z_{N_0}\times\Z_M\cong\Z_{N_0M}$. Let $S=\{(l_j,x):1\le j\le n_0,\ x\in X_j\}$, so
@@ -1443,6 +1516,14 @@ distinct elements cover $\Z_N$.
 \section{Proof of Theorem~\ref{thm:tetra}}\label{app:tetra}
 
 Let $s=\sin(\pi/8)$. Planes are written $H=\{y:\ip yu=m\}$ with $|u|=1$, so that $\dist(x,H)=|\ip xu-m|$.
+
+\emph{Outline.} Degenerate sets are handled directly, and a tetrahedron is normalised to a point $p$ of a box
+$D\subset\R^9$ (the four offsets and stereographic coordinates of three facet normals) that satisfies conditions (F),
+(N) and (O1)--(O3) below. Boxes $Q\subset D$ are certified by one of five tests: DOM, ORD and INF show that no point of
+$Q$ satisfies (N), all of (O1)--(O3), or (F), respectively, and WIT (a witness point) and WIN (Lemma~\ref{lem:caps}) show
+$\rho\ge s$ at every point of $Q$. The program bisects $D$ until every box is certified; floating point only proposes the
+data of each test, and every test is checked in exact rational arithmetic. Why the bisection terminates is not part of
+the proof (Section~\ref{sec:tetra}). The certified boxes cover $D$, which gives $\rho(P)\ge s$ for every tetrahedron.
 
 \emph{Degenerate sets.} If $P$ is collinear, it spans no plane, so $\rho(P)=\infty$.
 If $P$ is affinely dependent but not collinear, it lies in a plane $H_0=\{\ip yu=m\}$, and every affinely independent
