@@ -1226,11 +1226,15 @@ Every $4$-point set $P\subset\ball^3$ has $\rho(P)\ge\sin(\pi/8)$. Hence $\lambd
 Conjecture~\ref{conj:simplex} holds for $d=3$.
 \end{theorem}
 
-The proof (Appendix~\ref{app:tetra}) is computer-assisted. A normalised tetrahedron is a point of a box
-$D\subset\R^9$ (offsets and stereographic coordinates of the facet normals). We cover $D$ by boxes, each certified in
-exact rational arithmetic by one of five tests: three exclude points of $D$ violating (F), (N) or (O1)--(O3) of Appendix~\ref{app:tetra}, and two show $\rho\ge\sin(\pi/8)$,
-by a witness point or by Lemma~\ref{lem:caps}. The latter makes the search finite: witness points have no margin at the
-extremal pencil, where $\rho=\sin(\pi/8)$, but~\eqref{eq:caps-G} holds there with slack $\sqrt2\sin(\pi/8)$ for
+The proof (Appendix~\ref{app:tetra}) is computer-assisted. As $\rho(P)$ depends only on the four facet planes, each
+given by a unit normal and an offset (three parameters), and rotations remove three of the twelve, a normalised
+tetrahedron is a point of a box $D\subset\R^9$ (offsets and stereographic coordinates of the facet normals). We cover
+$D$ by boxes, each certified in exact rational arithmetic by one of five tests: three exclude points of $D$ violating
+(F), (N) or (O1)--(O3) of Appendix~\ref{app:tetra}, and two show $\rho\ge\sin(\pi/8)$, by a witness point or by
+Lemma~\ref{lem:caps}. The latter makes the search finite. At the extremal pencil $\rho=\sin(\pi/8)$ exactly, so a
+witness point has no margin there to absorb the variation of the planes over a box. But
+Lemma~\ref{lem:caps} asks for linear inequalities between the planes, not for a point, and~\eqref{eq:caps-G} holds
+there with slack $\sqrt2\sin(\pi/8)$ for
 $(\gamma,\gamma')=(\sqrt2,1)$ if $j=k+1$ and $(1,\sqrt2)$ if $j=k+2$, as in the proof of Proposition~\ref{prop:window}
 with $K=4$; so, by continuity, Lemma~\ref{lem:caps} applies on every
 small enough box near the pencil. No region needs a separate argument.
@@ -1632,15 +1636,15 @@ $a^2\ge\min_Qa^2$ and $b^2\ge\min_Qb^2$.
 \end{itemize}
 
 \emph{The computation.} The program bisects $D$ at exact dyadic midpoints (coordinates in $2^{-50}\Z$) until every box
-is certified. (Not used in the proof: Section~\ref{sec:tetra} explains why this terminates. WIN certifies the small
-boxes near the extremal pencil; WIT has no margin at the pencil, but~\eqref{eq:caps-G}, with the coefficients of
-Proposition~\ref{prop:window}, has slack $\sqrt2\,s$ there.) Floating-point arithmetic only proposes which test to try and its data ($x$, $\xi$,
-the labelling and $\gamma,\gamma'$); every test is then checked in exact rational arithmetic (Python integers and
-fractions), with square roots and $s$ replaced by rational bounds ($10^{-30}$ apart for $s$), each taken in the safe
-direction for the sign of its net coefficient. A proposal that fails the exact check leads to a further bisection. The
-run processed $27\,066\,615$ boxes, of which $13\,533\,308$ were certified (DOM $137\,686$, ORD $2\,272\,016$, INF
-$2\,923\,504$, WIN $68\,782$, WIT $8\,131\,320$). The certified boxes are the leaves of the bisection tree of $D$, so
-they cover $D$, with disjoint interiors. As consistency checks, there is one more leaf than splits, and the exact leaf
+is certified (why this terminates is explained in Section~\ref{sec:tetra}, and is not used in the proof). Floating-point
+arithmetic only proposes which test to try and its data ($x$, $\xi$, the labelling and $\gamma,\gamma'$); every test is
+then checked in exact rational arithmetic (Python integers and fractions), with square roots and $s$ replaced by
+rational bounds ($10^{-30}$ apart for $s$), each taken in the safe direction for the sign of its net coefficient. A
+proposal that fails the exact check leads to a further bisection. The certified boxes are the leaves of the bisection
+tree of $D$, so they cover $D$, with disjoint interiors.
+
+\emph{The run} (not needed to follow the proof). It processed $27\,066\,615$ boxes, of which $13\,533\,308$ were certified (DOM $137\,686$, ORD $2\,272\,016$, INF
+$2\,923\,504$, WIN $68\,782$, WIT $8\,131\,320$). As consistency checks, there is one more leaf than splits, and the exact leaf
 volumes add up to the volume of $D$. It takes about 40 minutes on four cores. An independent implementation of the exact
 tests (with a sharper radius bound for $\operatorname{St}$, and the same floating-point proposals), with a different
 bisection, also certifies all of $D$ ($13\,372\,144$ boxes). Programs and logs are in
