@@ -1295,14 +1295,19 @@ flats of $\mathcal F_j(P)$ cover $\Omega$, so
 $|\Omega|\le\binom n{j+1}\omega_j(\frac12\operatorname{diam}\Omega)^j\omega_{d-j}\rho^{d-j}$.
 \end{proof}
 
-\emph{The grid construction.} By Lemma~\ref{lem:B-lemma2-flats}(ii) and~(iii), clusters near $E_0$ give limiting flats
+\emph{The grid construction.} The upper bounds (b) and (c) combine three ingredients: the rescaling above, which
+replaces $\Omega$ by $\Omega'\supseteq\ball^d$; Lemma~\ref{lem:B-lemma2-flats}, which reduces the covering radius of
+clusters to the directions of the vectors $w$ below; and a set of directions, from additive bases for (c) and from a grid
+for (b). By Lemma~\ref{lem:B-lemma2-flats}(ii) and~(iii), clusters near $E_0$ give limiting flats
 $E_0\oplus\R(0,w)$, and their covering radius is governed by how well the lines $\R w\subset\R^m$ approximate every line
 of $\R^m$. Appendix~\ref{app:flats} covers the lines of $\R^m$ by $m$ charts; in a chart, the line through $(p,1)$,
 $p\in[-1,1]^{m-1}$, is approximated by the line through $(\xi/\nu,1)$, with $\xi/\nu$ on a grid of step $1/\nu$. Each such
 $(\xi,\nu)$, cyclically shifted according to the chart, is the vector $w_T$ of a transversal $T$ that takes one point
 from each of the $j+1$ groups of the chart's block; $w_T$ is a sum with one term from each group, and base-$M$ digits
-make these sums run over the full grid. The construction uses at most
-$n_M=m(j+1)M^{m-1}$ points (some may coincide) and gives Proposition~\ref{prop:flats-constr},
+make these sums run over the full grid. The construction has $m$ blocks (one per chart) of $j+1$ groups of $M^{m-1}$
+points each, so at most $n_M=m(j+1)M^{m-1}$ points (some may coincide), while each chart gets all
+$M^{(j+1)(m-1)}$ transversal sums, a grid of step $1/\nu\approx2M^{-(j+1)}$. So $n$ points give angles of order
+$n^{-(j+1)/(m-1)}$, the order of (a), as $m-1=d-j$. This gives Proposition~\ref{prop:flats-constr},
 $\lambda^{(j)}_\Omega(n_M)\le R_j(\Omega)\vartheta_M$, from which (b) follows by choosing $M$.
 
 \begin{proof}[Proof of Theorem~\ref{thm:flats}(b) and the order]
@@ -1686,7 +1691,7 @@ $\lambda^{(j)}_\Omega(n_M)\le R_j(\Omega)\,\vartheta_M$.
 \end{proposition}
 
 \begin{proof}
-Fix $o\in\inter\Omega$ and a $(j-1)$-dimensional linear subspace $E$, and let $Q$, $r_0$, $\Psi$ and $\Omega'$ be as
+\emph{Reduction to the ball.} Fix $o\in\inter\Omega$ and a $(j-1)$-dimensional linear subspace $E$, and let $Q$, $r_0$, $\Psi$ and $\Omega'$ be as
 in Section~\ref{sec:flats}. For $0<s\le s_*$, with $s_*$ chosen below, we find sets $P_s\subset\ball^d$ of at most $n_M$ points with
 $\limsup_{s\to0}\rho_{\Omega',j}(P_s)\le R_{E_0}(\Omega')\,\vartheta_M$. Then $\Psi(P_s)\subset\Omega$ and
 $\limsup_{s\to0}\rho_{\Omega,j}(\Psi(P_s))\le r_0R_{E_0}(\Omega')\,\vartheta_M=R_{o,E}(\Omega)\,\vartheta_M$; the infimum
