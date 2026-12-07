@@ -1,5 +1,10 @@
 # Certificate: the six-arc lemma for Proposition prop:three (lambda_2(3) = 1/2)
 
+**Status (later on 2026-12-07): confirmation only.** The vertex check below was replaced in the paper by a hand
+argument (paragraphs "Sine products", "A linear condition" and "The four pieces" of the proof). It now only
+confirms that each of the four pieces lies in the set G_k of its candidate arc. The scripts are unchanged; their
+docstrings describe the earlier role.
+
 Paper I (`paper1/main_short.tex`), Section `sec:three`. Since 2026-12-07 the proof of Proposition `prop:three` is the
 six-arc proof: the midpoint of one of the (at most six) arcs cut from the unit circle by the chord endpoints is at
 distance at least 1/2 from the three side lines. The hand part of the proof reduces this to a check at the vertices of

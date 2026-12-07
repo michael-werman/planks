@@ -25,8 +25,8 @@ points of $\ball^d$, with $\lambda_d(n)$ the infimum of their half-width. Bang's
 $\binom nd\lambda_d(n)\ge1$; we prove $\binom nd\lambda_d(n)\ge1+\frac1{600}$ for all $n>d\ge2$, so Bang's bound is
 never sharp. We conjecture that, as $n\to\infty$ and for simplices ($n=d+1$), spanned hyperplanes do no better than
 equally many hyperplanes through the centre, whose optimum is given by the zone theorem. For simplices this value,
-$\sin(\pi/(2(d+1)))$, is an upper bound for all $d$ and is exact for $d=2,3$: $\lambda_2(3)=\frac12$ and
-$\lambda_3(4)=\sin(\pi/8)$, by computer-assisted proofs in exact arithmetic. By a theorem of Glazyrin, Karasev and
+$\sin(\pi/(2(d+1)))$, is an upper bound for all $d$ and is exact for $d=2,3$: $\lambda_2(3)=\frac12$ and, by a
+computer-assisted proof in exact arithmetic, $\lambda_3(4)=\sin(\pi/8)$. By a theorem of Glazyrin, Karasev and
 Polyanskii, both conjectured bounds hold when the spanned hyperplanes approach the centre, so any improvement must
 use hyperplanes far from it. A moment-curve construction reduces the asymptotic upper bounds
 to restricted additive bases of cyclic groups; random bases give
@@ -123,7 +123,7 @@ Let $d\ge2$.
 
 Part~(a) is Proposition~\ref{prop:alld} in Section~\ref{sec:lower}; its factor $1+\frac1{600}$ is independent of $d$ and
 $n$, though far from $\frac\pi2$, and Proposition~\ref{prop:uniform} improves it for $d\ge3$. Part~(b) is proved at the end of Section~\ref{sec:pd}; (c) is Corollary~\ref{cor:simplex};
-and (d) is Proposition~\ref{prop:three} and Theorem~\ref{thm:tetra} (both computer-assisted), in Section~\ref{sec:simplices}
+and (d) is Proposition~\ref{prop:three} and Theorem~\ref{thm:tetra} (computer-assisted), in Section~\ref{sec:simplices}
 on simplices. Table~\ref{tab:bounds} summarises the bounds for hyperplanes.
 
 Even $K\lambda_d(n)>1$ is not automatic: points may merge in the limit, and then $\lambda_d(n)$ is not attained. It is
@@ -909,8 +909,8 @@ This section proves lower bounds for simplices, $n=d+1$; the matching upper boun
 Three quite different configurations reach $\rho=\frac12$, two of them only as limits of triangles
 (Section~\ref{sec:intro-results}), so we follow no extremal shape. Instead, the side lines cut the unit circle into
 at most six arcs, and we show that the midpoint of one of them is far from all three lines. A chord identity turns the distances into products of sines of linear functions of the arc
-lengths. These products are log-concave, so it suffices to check them at the vertices of four polytopes; listing the
-vertices and the sine arguments at them is the only step done by computer.
+lengths. Three exact values of such products and their log-concavity reduce the claim to linear inequalities between
+the arc lengths, which a case split into four pieces settles.
 
 \begin{proposition}[Three points]\label{prop:three}
 Every triangle with vertices in $\ball^2$ has a point of the unit circle at distance at least $\frac12$ from all three
@@ -934,9 +934,18 @@ $A$ and $\alpha'$ by the angle from $A'$ (we write $\preceq$ and $\prec$ for the
 $D,E\in\alpha$ and $D',E'\in\alpha'$, and, after exchanging them, $D\preceq E$, with $D'\preceq E'$ if $D=E$. Then
 $D'\preceq E'$ also if $D\prec E$: otherwise $E$ and $E'$ both lie in the open counter-clockwise arc from $D$ to $D'$,
 and the chords $[D,D']$ and $[E,E']$ do not meet. So the points $(P_0,\dots,P_5)=(A,D,E,A',D',E')$, indices mod~$6$,
-lie on the circle in weak counter-clockwise order, and the chords are $[P_k,P_{k+3}]$. Let $2\pi t_k\ge0$ be the angle
+lie on the circle in weak counter-clockwise order, and the chords are $[P_k,P_{k+3}]$ (Figure~\ref{fig:sixarc}). Let $2\pi t_k\ge0$ be the angle
 of the arc from $P_k$ to $P_{k+1}$ in this order (so $t_k=0$ if $P_k=P_{k+1}$). Then $t=(t_0,\dots,t_5)$ lies in the
 simplex $\Delta=\{t\in\R^6:t\ge0,\ t_0+\dots+t_5=1\}$.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.5\textwidth]{figures/fig8_sixarc.pdf}
+\caption{The six arcs in the proof of Proposition~\ref{prop:three}. The side lines of a triangle (shaded) cut the
+circle in chords $[P_k,P_{k+3}]$, $k=0,1,2$; the arc from $P_k$ to $P_{k+1}$ has angle $2\pi t_k$. The midpoint $M_1$
+of the arc from $P_1$ to $P_2$ is at distance at least $\frac12$ from all three lines (dotted perpendiculars).}
+\label{fig:sixarc}
+\end{figure}
 
 Let $M_k$ be the midpoint of the arc from $P_k$ to $P_{k+1}$. The arcs from $M_k$ to $P_k$ and to $P_{k+1}$ have
 angle $2\pi\cdot\frac{t_k}2$; going counter-clockwise, those to $P_{k+2}$ and $P_{k+3}$ have angles $2\pi$ times
@@ -955,43 +964,74 @@ It therefore suffices to show that every $t\in\Delta$ lies in one of the sets
 (Then $t_k>0$, as $F^1_k(t)>0$, so $M_k$ is the midpoint
 of an arc of positive length.)
 
-\emph{Convexity.} Each $G_k$ is convex. Indeed, each $F^i_k$ is $\sigma(\ell_1)\sigma(\ell_2)$ for affine functions
-$\ell_1,\ell_2$ with values in $[0,1]$ on $\Delta$. If $F^i_k\ge\frac14$ at $t$ and at $t'$, then $\ell_1,\ell_2$
-take values in $(0,1)$ at $t$ and $t'$, hence on the segment $[t,t']$; there $\log\sigma$ is concave (its second
-derivative is $-\pi^2/\sin^2(\pi u)$), so $\log F^i_k$ is concave on $[t,t']$ and at least $\log\frac14$. Hence a
-polytope in $\Delta$ lies in $G_k$ as soon as its vertices do.
+\emph{Sine products.} If $0\le c\le\frac s2$, $s\le1$ and
+\begin{equation}\label{eq:sixarc-star}
+  12c\ge1,\qquad 2c+2s\ge1,\qquad 6c+s\ge1,\qquad 3s\le12c+1,
+\end{equation}
+then $\sigma(c)\sigma(s-c)\ge\frac14$. Indeed, $\sigma(c)\sigma(s-c)=\frac12(\cos\pi(s-2c)-\cos\pi s)$ does not
+decrease as $c$ increases to $\frac s2$, since $0\le s-2c\le1$. By \eqref{eq:sixarc-star},
+$c\ge\varphi(s)=\max\{\frac1{12},\frac12-s,\frac{1-s}6,\frac{3s-1}{12}\}$; so $\frac12-s\le\varphi(s)\le\frac s2$,
+whence $s\ge\frac13$, and we may replace $c$ by $\varphi(s)$. On $[\frac13,\frac25]$, $[\frac25,\frac12]$,
+$[\frac12,\frac23]$ and $[\frac23,1]$ the maximum is $\frac12-s$, $\frac{1-s}6$, $\frac1{12}$ and $\frac{3s-1}{12}$,
+respectively (compare the four affine functions at the ends), so $(a,b)=(\varphi(s),s-\varphi(s))$ runs along the
+segments joining consecutive points of
+\[
+  (\tfrac16,\tfrac16),\quad(\tfrac1{10},\tfrac3{10}),\quad(\tfrac1{12},\tfrac5{12}),\quad(\tfrac1{12},\tfrac7{12}),
+  \quad(\tfrac16,\tfrac56).
+\]
+At these points $\sigma(a)\sigma(b)=\frac14$: as $\sigma(u)=\sigma(1-u)$, the pairs reduce to $\{\frac16,\frac16\}$,
+$\{\frac1{10},\frac3{10}\}$ and $\{\frac1{12},\frac5{12}\}$, and $\sin\frac\pi6=\frac12$,
+$\sin\frac\pi{10}\sin\frac{3\pi}{10}=\frac{\sqrt5-1}4\cdot\frac{\sqrt5+1}4$ and
+$\sin\frac\pi{12}\sin\frac{5\pi}{12}=\frac12\sin\frac\pi6$. Along each segment, $a$ and $b$ are affine with values in
+$(0,1)$, where $\log\sigma$ is concave (its second derivative is $-\pi^2/\sin^2(\pi u)$); so $\log(\sigma(a)\sigma(b))$
+is concave there, hence at least $\log\frac14$, its value at the ends.
+
+\emph{A linear condition.} Let $w_i=t_i+t_{i+1}+t_{i+2}$. The two arguments of $F^1_k$, $F^2_k$ and $F^3_k$ have
+sums $w_k$, $w_{k-2}$ and $w_{k-1}$, the three windows containing $t_k$, and both arguments are at least
+$\frac{t_k}2$. As \eqref{eq:sixarc-star} persists when $c$ increases, the above, applied with $c$ the smaller argument
+and $s$ the window, shows: $t\in G_k$ if $\tau=t_k$ satisfies
+\begin{equation}\label{eq:sixarc-G}
+  6\tau\ge1\quad\text{and}\quad 3w\le6\tau+1,\quad \tau+2w\ge1,\quad 3\tau+w\ge1\qquad
+  \text{for }w=w_{k-2},w_{k-1},w_k.
+\end{equation}
+Write such a window as $w=\tau+u$, and let $v=1-w$ be the sum of the three $t_i$ outside it. Then the last two
+conditions say $v\le2\tau+u$ and $v\le3\tau$, that is, $v\le2\tau+\min(\tau,u)$. Given $6\tau\ge1$, they hold if
+$w\ge\frac12$, as then $v\le\frac12\le\min(3\tau,w)$ and $w\le2\tau+u$.
 
 \emph{Normalisation.} The shift $(t_i)\mapsto(t_{i+1})$ and the reversal $(t_i)\mapsto(t_{-i})$ permute the sets
-$G_k$: with $s_i=t_{i+1}$ we have $F^i_k(s)=F^i_{k+1}(t)$, and the reversal maps $(F^1_k,F^2_k,F^3_k)$ to
-$(F^2_{-k},F^1_{-k},F^3_{-k})$. So we may apply them. Let $w_i=t_i+t_{i+1}+t_{i+2}$. After a shift, $w_0\ge w_i$ for
+$G_k$: with $t'_i=t_{i+1}$ we have $F^j_k(t')=F^j_{k+1}(t)$, and the reversal maps $(F^1_k,F^2_k,F^3_k)$ to
+$(F^2_{-k},F^1_{-k},F^3_{-k})$. So we may apply them. After a shift, $w_0\ge w_i$ for
 all $i$; the map $(t_i)\mapsto(t_{2-i})$ keeps $w_0$ (it maps $w_i$ to $w_{-i}$) and exchanges $t_0$ and $t_2$, so we
-may also assume $t_0\ge t_2$. Write $(t_0,\dots,t_5)=(p,q,r,x,y,z)$ and $h=3p+2(y+z)-1$; the cut $h=0$ is chosen so
-that each piece below needs only one arc. The normalised $t$ form the union of the four polytopes
+may also assume $t_0\ge t_2$. Write $(t_0,\dots,t_5)=(p,q,r,x,y,z)$ and $h=3p+2(y+z)-1$; for $p\ge q$, the cut $h=0$
+separates the part where the arc $k=0$ is used ($h\ge0$ is one of its conditions below) from the part where $k=1$ or
+$k=2$ is used. The normalised $t$ form the union of the four pieces
 \[
   \text{I: }q\ge p;\qquad\text{II: }p\ge q,\ h\ge0;\qquad\text{III: }p\ge q\ge r,\ h\le0;\qquad
   \text{IV: }p\ge r\ge q,\ h\le0
 \]
 (each also defined by $t\in\Delta$, $w_0\ge w_1,\dots,w_5$ and $p\ge r$), and we show that I and III lie in $G_1$, II
-in $G_0$ and IV in $G_2$.
+in $G_0$ and IV in $G_2$. In this notation the conditions $w_0\ge w_i$ read $p\ge x$, $p+q\ge x+y$,
+$p+q+r\ge\frac12\ge x+y+z$, $q+r\ge y+z$ and $r\ge z$. Every window satisfies $w\le w_0$, so in \eqref{eq:sixarc-G}
+the conditions $3w\le6\tau+1$ follow from $3w_0\le6\tau+1$. For $k\in\{0,1,2\}$, $w_0$ is one of the three windows
+containing $t_k$, and $w_0\ge\frac12$, so once $6\tau\ge1$ its remaining two conditions hold.
 
-\emph{The vertices.} The vertices of the four polytopes are listed in Table~\ref{tab:sixarc}. At each vertex the
-three products $F^i_k$, for the $k$ of its polytope, are at least $\frac14$: replacing each argument $u$ by
-$\min(u,1-u)$ (which does not change $\sigma(u)$), every product that occurs is $\sigma(a)\sigma(b)$ with $\{a,b\}$
-one of
-\[
-  \{\tfrac1{12},\tfrac5{12}\},\ \{\tfrac1{10},\tfrac3{10}\},\ \{\tfrac16,\tfrac16\},\quad\text{where}\quad
-  \sigma(a)\sigma(b)=\tfrac14,
-\]
-as $\sin\frac\pi{12}\sin\frac{5\pi}{12}=\frac12\sin\frac\pi6$, $\sin\frac\pi{10}\sin\frac{3\pi}{10}
-=\frac{\sqrt5-1}4\cdot\frac{\sqrt5+1}4$ and $\sin\frac\pi6=\frac12$; or one of
-$\{\frac1{10},\frac12\}$, $\{\frac18,\frac38\}$, $\{\frac16,\frac12\}$, $\{\frac14,\frac14\}$,
-$\{\frac14,\frac5{12}\}$, $\{\frac3{10},\frac3{10}\}$, $\{\frac38,\frac38\}$, $\{\frac12,\frac12\}$, where
-$\sigma(a)\sigma(b)$ is $\frac{\sqrt5-1}4$, $\frac{\sqrt2}4$, $\frac12$, $\frac12$, $\frac{\sqrt3+1}4$,
-$\frac{3+\sqrt5}8$, $\frac{2+\sqrt2}4$, $1$, all larger than $\frac14$. By convexity, the four polytopes lie in the
-stated sets $G_k$, which proves the claim. The vertex lists and the $132$ products are checked in exact rational
-arithmetic, with an independent second check, by the programs in
-\href{https://github.com/michael-werman/planks/tree/main/certificates/lambda2_three_sixarc}{\nolinkurl{certificates/lambda2_three_sixarc/}}
-(Section~\ref{sec:comp}).
+\emph{The four pieces.} We check \eqref{eq:sixarc-G}, with $k$ as stated, in each piece.
+
+\emph{I and II.} Here $\tau=t_k$ is the largest of $p,q,r$ (in I, $q\ge p\ge r$; in II, $p\ge q$ and $p\ge r$), so
+$3\tau\ge w_0\ge\frac12$ and $3w_0-6\tau\le w_0\le1$. It remains to show $v\le2\tau+\min(\tau,u)$ for the two
+windows other than $w_0$. In I ($k=1$): for $w_1=q+(r+x)$, $v=p+y+z\le q+(q+r)$ and $r\le\min(q,r+x)$; for
+$w_5=q+(z+p)$, $v=r+x+y\le p+(p+q)\le2q+p$ and $p\le\min(q,z+p)$. In II ($k=0$): for $w_4=p+(y+z)$,
+$v=q+r+x\le3p$, and $v\le2p+y+z$ is $h\ge0$; for $w_5=p+(z+q)$, $v=r+x+y\le p+(p+q)$ and $q\le\min(p,z+q)$.
+
+\emph{III and IV.} Here $h\le0$. Then $3p\le1-2(y+z)\le1$, and $h\le0$ also reads $q+r+x\ge2p+y+z$. Hence
+$1-w_1=p+y+z\le w_1-p$, so $w_1\ge\frac12$; and, as $x\le p$, $q+r\ge p+y+z\ge x+y+z$. Let $\tau=t_k=\max(q,r)$
+($k=1$ in III, $k=2$ in IV). Then $1-p=(q+r)+(x+y+z)\le2(q+r)\le4\tau$, so $6\tau\ge\frac32(1-p)\ge1$; and
+$w_0-2\tau\le p\le\frac13$, so $3w_0\le6\tau+3p\le6\tau+1$. The windows $w_0$ and $w_1$ are at least $\frac12$, which leaves one window. In III
+($k=1$, $q\ge r$): $w_5=q+(z+p)$ with $z+p\ge q$, and $v=r+x+y\le r+(q+r)\le3q$. In IV ($k=2$, $r\ge q$):
+$w_2=r+(x+y)$ and $v=p+q+z$; from $q+r\ge p+y+z$ we get $v\le2q+r-y\le3r$, and from $q+r+x\ge2p+y+z$ we get
+$v\le2q+r+x-p-y\le2r+x+y$, as $2q\le p+r$.
+
+So I and III lie in $G_1$, II in $G_0$ and IV in $G_2$, which proves the claim.
 
 Finally, for non-collinear points the spanned lines are the side lines, and $M_k$ lies on the unit circle, so
 $\rho\ge\frac12$. Three collinear points lie in a line $H_0=\{\ip xu=m\}$ with $|u|=1$ and $m\ge0$ (replace
@@ -1000,38 +1040,16 @@ inscribed equilateral triangle with vertices $a_1,a_2,a_3$ the side lines are $\
 $x\in\ball^2$ some $\ip x{a_i}$ lies in $[-1,0]$, as $\sum_i\ip x{a_i}=0$ and $|\ip x{a_i}|\le1$, so
 $|\ip x{a_i}+\frac12|\le\frac12$ and $\rho\le\frac12$.
 \end{proof}
-% 2026-12-07: six-arc proof, refereed twice (proof and certificate; paper text). It replaces the earlier proof by caps
-% and the one-dimensional Helly theorem (see the git history). Certificate: certificates/lambda2_three_sixarc/.
+% 2026-12-07: six-arc proof. It replaces the earlier proof by caps and the one-dimensional Helly theorem (see the git
+% history). The vertex-enumeration version of the last step (certificates/lambda2_three_sixarc/) was replaced the
+% same day by the hand argument "Sine products" / "A linear condition" / "The four pieces".
 
-\begin{table}[t]
-\centering
-\small
-\caption{The vertices of the polytopes I--IV in the proof of Proposition~\ref{prop:three}, as $60t=(60t_0,\dots,60t_5)$,
-and the arc $k$ whose midpoint is used.}\label{tab:sixarc}
-\begin{tabular}{@{}cc>{\raggedright\arraybackslash}p{0.78\textwidth}@{}}
-\toprule
-Polytope & $k$ & Vertices $60t$\\
-\midrule
-I & $1$ & $(0,30,0,0,30,0)$, $(0,60,0,0,0,0)$, $(10,10,10,10,10,10)$, $(12,12,12,0,12,12)$, $(12,12,12,0,24,0)$,
-$(12,12,12,12,0,12)$, $(12,12,12,12,12,0)$, $(15,15,0,15,15,0)$, $(15,15,15,0,0,15)$, $(15,15,15,15,0,0)$,
-$(20,20,0,0,20,0)$, $(20,20,0,20,0,0)$, $(20,20,20,0,0,0)$, $(30,30,0,0,0,0)$\\
-II & $0$ & $(10,10,10,10,10,10)$, $(12,12,12,0,12,12)$, $(12,12,12,0,24,0)$, $(12,12,12,12,0,12)$,
-$(12,12,12,12,12,0)$, $(15,0,15,15,0,15)$, $(15,15,0,15,15,0)$, $(15,15,15,0,0,15)$, $(20,0,20,0,0,20)$,
-$(20,0,20,0,20,0)$, $(20,0,20,20,0,0)$, $(20,20,0,0,20,0)$, $(20,20,0,20,0,0)$, $(20,20,20,0,0,0)$,
-$(30,0,0,30,0,0)$, $(30,0,30,0,0,0)$, $(30,30,0,0,0,0)$, $(60,0,0,0,0,0)$\\
-III & $1$ & $(12,12,12,12,0,12)$, $(12,12,12,12,12,0)$, $(15,15,15,15,0,0)$, $(20,10,10,20,0,0)$,
-$(20,20,0,20,0,0)$, $(20,20,20,0,0,0)$\\
-IV & $2$ & $(12,12,12,12,0,12)$, $(12,12,12,12,12,0)$, $(15,15,15,15,0,0)$, $(20,0,20,20,0,0)$,
-$(20,10,10,20,0,0)$, $(20,20,20,0,0,0)$\\
-\bottomrule
-\end{tabular}
-\end{table}
-
-Three of the vertices correspond to the extremal configurations: $60t=(20,0,20,0,20,0)$ (in II) to the inscribed
-equilateral triangle, $(10,10,10,10,10,10)$ (in I and II) to the limit of small equilateral triangles at the centre
-(three lines through the centre at angles $\frac\pi3$), and $(20,10,10,20,0,0)$ (in III and IV) to the limit of the
-tiny triangles at the boundary of Remark~\ref{rem:boundary}. In all three the largest distance from a point of the
-circle to the nearest of the three lines (the limiting lines, for the two limits) is exactly $\frac12$.
+Three points of the pieces correspond to the extremal configurations: $t=(\frac13,0,\frac13,0,\frac13,0)$ (in II) to
+the inscribed equilateral triangle, $t=(\frac16,\dots,\frac16)$ (in I and II) to the limit of small equilateral
+triangles at the centre (three lines through the centre at angles $\frac\pi3$), and
+$t=(\frac13,\frac16,\frac16,\frac13,0,0)$ (in II, III and IV) to the limit, up to the symmetries above, of the tiny
+triangles at the boundary of Remark~\ref{rem:boundary}. In all three the largest distance from a point of the circle to the nearest of the three
+lines (the limiting lines, for the two limits) is exactly $\frac12$.
 
 \begin{remark}[Tiny triangles at the boundary]\label{rem:boundary}
 Write $e(\theta)=(\cos\theta,\sin\theta)$ and let $q=e(0)$ and $T_\ell=\{(1-\ell,0),q,(1-\frac\ell2,\frac\ell{2\sqrt3})\}$ (angles $\frac\pi6,\frac\pi6,\frac{2\pi}3$;
@@ -1432,17 +1450,16 @@ problem of Bezdek~\cite{Bezdek}.
 \subsection{Computations}\label{sec:comp}
 
 \begin{sloppypar}
-Three results depend on a computer; all other proofs, including their numerical steps, are by hand.
+Two results depend on a computer; all other proofs, including their numerical steps, are by hand.
 \begin{itemize}[nosep,leftmargin=*]
 \item \emph{Computer-dependent results.} The bound $\lambda_2(5)\le0.1705$ (Section~\ref{sec:intro-upper}), checked in exact rational arithmetic with an independent second check, which nothing else uses,
-Proposition~\ref{prop:three} (the case $d=2$ of the Main Theorem~(d)), whose proof lists the vertices of four
-polytopes and checks $132$ sine products at them, in exact rational arithmetic with an independent second check,
-and Theorem~\ref{thm:tetra} (the case $d=3$; Appendix~\ref{app:tetra}), an exact branch and
+and Theorem~\ref{thm:tetra} (the case $d=3$ of the Main Theorem~(d); Appendix~\ref{app:tetra}), an exact branch and
 bound with an independent second implementation.
 \item \emph{Confirmation only.} Exact rational arithmetic confirms the arithmetic of the hand proofs of
-Propositions~\ref{prop:alld} and~\ref{prop:uniform}, Corollary~\ref{cor:bang-large-n} and Lemma~\ref{lem:B-seed}. Two
-independent exact branch-and-bound checks of Proposition~\ref{prop:three} away from the equality cases (the second also
-with interval arithmetic) are not used in its proof.
+Propositions~\ref{prop:alld} and~\ref{prop:uniform}, Corollary~\ref{cor:bang-large-n} and Lemma~\ref{lem:B-seed}. For
+Proposition~\ref{prop:three}, an exact enumeration of the vertices of the four pieces of its proof, with the sine
+products checked at them, confirms the last step, and two independent exact branch-and-bound checks away from the
+equality cases (the second also with interval arithmetic) confirm the statement; none is used in the proof.
 \item \emph{Evidence only (floating point).} All the rest, such as the search for simplices below.
 \end{itemize}
 Programs and logs are in
