@@ -720,35 +720,41 @@ $\binom{n_+}d/\binom nd\le(n_+/n)^d\le q^d\le q^2<\gamma$ (as $d\ge2$): a contra
 makes this criterion independent of $d$.
 \end{proof}
 
-In each row of Table~\ref{tab:rows}, $c_0^-<c_0<c_0^+$, as $(c_0^-)^2<1-s_0^2<(c_0^+)^2$. The entries in the columns
-$\bar t$ and $\gamma$ are $(1-r)c_0^--r-s_0-\bar\eps$ and $(r-\eta_0/(1-c_0^+))/(1+\eta_0)$; they are lower bounds for $\bar t$ and $\gamma$ because
-$\bar t$ increases and $\gamma$ decreases with $c_0$ (as $\eta_0>0$). All entries are exact rationals; $c_0^\pm$ are terminating decimals.
+Table~\ref{tab:rows} lists, for each bound below, the parameters with which Lemma~\ref{lem:criteria} is applied. In
+each row $(s_0,c_0)=(a/c,b/c)$ for a Pythagorean triple $a^2+b^2=c^2$, namely $(16,63,65)$, $(7,24,25)$,
+$(189,340,389)$, $(12,35,37)$, $(36,77,85)$ and $(28,45,53)$. So $c_0=\sqrt{1-s_0^2}$ is rational, and $\bar t$,
+$\gamma$ and $q$ are exact rationals.
 
 \begin{table}[t]
 \centering
 \small
-\caption{Parameter rows for Lemma~\ref{lem:criteria}; the entries for $\bar t$ and $\gamma$ are lower bounds, those
-for $q^2$ upper bounds, and those for $q$ exact.}%
+\caption{Parameter rows for Lemma~\ref{lem:criteria}. Top: the parameters. Bottom: the quantities the criteria compare.
+All entries are exact, except the column headed $q^2<$, which gives a decimal upper bound for $q^2$.}%
 \label{tab:rows}
 \begin{tabular}{@{}cccccccc@{}}
 \toprule
-Row & Used for & Criterion & $\eta_0$ & $s_0$ & $r$ & $K_0$ & $\tau$\\
+Row & Used for & Criterion & $\eta_0$ & $s_0$ & $c_0$ & $r$ & $K_0$\\
 \midrule
-A & Prop.~\ref{prop:alld}, $d\ge2$ & (ii) & $1/600$ & $1/4$ & $1/10$ & $3$ & $9/50$\\
-B & Prop.~\ref{prop:uniform}, $d\ge3$ & (i) & $1/300$ & $6/25$ & $6/25$ & $4$ & --\\
-C & Prop.~\ref{prop:uniform}, $d\ge11$ & (i) & $1/50$ & $1/2$ & $3/20$ & $12$ & --\\
-D & Cor.~\ref{cor:bang-large-n}, $d\ge2$ & (ii) & $1/180$ & $33/100$ & $7/50$ & $1000$ & $17/50$\\
-E & Cor.~\ref{cor:bang-large-n}, $d\ge3$ & (i) & $1/90$ & $41/100$ & $13/50$ & $1000$ & --\\
-F & Cor.~\ref{cor:bang-large-n}, $d\ge11$ & (i) & $1/40$ & $12/25$ & $21/100$ & $1000$ & --\\
+A & Prop.~\ref{prop:alld}, $d\ge2$ & (ii) & $1/600$ & $16/65$ & $63/65$ & $1/10$ & $3$\\
+B & Prop.~\ref{prop:uniform}, $d\ge3$ & (i) & $1/300$ & $7/25$ & $24/25$ & $21/100$ & $4$\\
+C & Prop.~\ref{prop:uniform}, $d\ge11$ & (i) & $1/50$ & $189/389$ & $340/389$ & $4/25$ & $12$\\
+D & Cor.~\ref{cor:bang-large-n}, $d\ge2$ & (ii) & $1/180$ & $12/37$ & $35/37$ & $7/50$ & $1000$\\
+E & Cor.~\ref{cor:bang-large-n}, $d\ge3$ & (i) & $1/90$ & $36/85$ & $77/85$ & $1/4$ & $1000$\\
+F & Cor.~\ref{cor:bang-large-n}, $d\ge11$ & (i) & $1/40$ & $28/53$ & $45/53$ & $17/100$ & $1000$\\
+\bottomrule
+\end{tabular}
+
+\medskip
+\begin{tabular}{@{}ccccccc@{}}
+\toprule
+Row & $\tau$ & $\bar t$ & $\gamma$ & $2^{-d}$, least $d$ & $q$ & $q^2<$\\
 \midrule
-Row & $c_0^-$ & $c_0^+$ & $\bar t$ & $\gamma$ & $q$ & $q^2$ & \\
-\midrule
-A & $0.968$ & $0.9683$ & $8429/45000$ & $9020/190517$ & $10000/48681$ & $425/10000$ & \\
-B & $0.97$ & $0.9708$ & $191/30000$ & $2756/21973$ & -- & -- & \\
-C & $0.866$ & $0.8661$ & $11/10000$ & $5/8034$ & -- & -- & \\
-D & $0.9439$ & $0.944$ & $191671/562500$ & $257/6335$ & $10000/52309$ & $366/10000$ & \\
-E & $0.912$ & $0.9121$ & $1741/450000$ & $7549/57135$ & -- & -- & \\
-F & $0.8772$ & $0.8773$ & $1963/10^6$ & $1534/251535$ & -- & -- & \\
+A & $9/50$ & $4499/23400$ & $55/1202$ & -- & $10000/48681$ & $0.0423$\\
+B & -- & $527/30000$ & $38/301$ & $1/8$ & -- & --\\
+C & -- & $259/77800$ & $1/833$ & $1/2048$ & -- & --\\
+D & $17/50$ & $2318903/6660000$ & $67/1810$ & -- & $10000/52309$ & $0.0366$\\
+E & -- & $7453/1530000$ & $95/728$ & $1/8$ & -- & --\\
+F & -- & $11427/2120000$ & $7/1640$ & $1/2048$ & -- & --\\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -781,10 +787,9 @@ lower bound for $K$: $K_0=3$ in row A, as $K\ge d+1\ge3$; $K_0=d_0+1$ in rows B 
 $d_0=11$, as $K\ge d+1\ge d_0+1$; and $K_0=1000$ in rows D, E and F, as $K\ge1000$. Rows A and D satisfy
 criterion~(ii) of Lemma~\ref{lem:criteria} because $\bar t\ge\tau$ and $q^2<\gamma$. Rows B and E satisfy criterion~(i)
 for every $d\ge3$ because $\bar t>0$ and $\gamma>2^{-3}\ge2^{-d}$. Rows C and F satisfy it for every $d\ge11$ because $\bar t>0$ and $\gamma>2^{-11}\ge2^{-d}$.
-Each of these inequalities compares entries of the table. The arithmetic is confirmed by \nolinkurl{check_alld_ball.py}
-(row A), \nolinkurl{check_uniform_small_d.py} and \nolinkurl{check_uniform_ball.py} (rows B and C) and
-\nolinkurl{check_large_n.py} (rows D--F) in
-\href{https://github.com/michael-werman/planks/tree/main/certificates/uniform_bang}{\nolinkurl{certificates/uniform_bang/}}
+Each of these inequalities compares entries of the table. The arithmetic, including $s_0^2+c_0^2=1$ and the values of
+$\bar t$, $\gamma$ and $q$, is confirmed by \nolinkurl{check_rows.py} in
+\href{https://github.com/michael-werman/planks/tree/main/certificates/table_rows_rational}{\nolinkurl{certificates/table_rows_rational/}}
 (Section~\ref{sec:comp}).
 
 Now let $P\subset\ball^d$ be an $n$-point set; we show $K\rho(P)>1+\eta_0$. If $\rho(P)=\infty$ there is nothing to
@@ -793,8 +798,9 @@ The bounds on $n^d\lambda_d(n)$ in Proposition~\ref{prop:uniform} follow as $n^d
 Corollary~\ref{cor:bang-large-n}, fix $d$; then $\binom nd\ge1000$ for all large $n$, so $n^d\lambda_d(n)/d!\ge\frac{n^d}{d!\binom nd}(1+\eta_0)\ge1+\eta_0$, hence the $\liminf$ is at least $1+\eta_0$.
 \end{proof}
 
-The threshold $d\ge11$ in Proposition~\ref{prop:uniform} is just where $t_*>0$ and $\gamma>2^{-d}$ become compatible
-for $\eta_0=\frac1{50}$; it marks no geometric transition.
+The threshold $d\ge11$ in Proposition~\ref{prop:uniform} is, by a floating-point search over $s_0$ and $r$ with
+$K_0=d+1$, just where $t_*>0$ and $\gamma>2^{-d}$ become compatible for $\eta_0=\frac1{50}$; it marks no geometric
+transition.
 
 % Ball version (2026-12-03) replaces the earlier cylinder and Ball's plank theorem; exact checks check_alld_ball.py,
 % check_uniform_ball.py. The ball method gives 1/600 for all d (the cylinder version gave 1/800). Floating-point
@@ -1187,10 +1193,10 @@ $C_{j+K+1}$ meet, for some $j\in\Z_{2K}$.
 \emph{Step 2 (the middle caps contain the meeting point).} Take such a $j$, put $k=j+K+1$, so that $k+K-1=j$ in
 $\Z_{2K}$, and take $x\in C_k\cap C_{k+K-1}$. For $j'\in\{k+1,\dots,k+K-2\}$ and $\gamma,\gamma'\ge0$ as
 in~\eqref{eq:caps-G}, as $|x|=1$,
-\[
-  \ip x{c_{j'}}=\gamma\ip x{c_k}+\gamma'\ip x{c_{k+K-1}}+\ip x{c_{j'}-\gamma c_k-\gamma'c_{k+K-1}}
-  \ \ge\ \gamma t_k+\gamma't_{k+K-1}-|c_{j'}-\gamma c_k-\gamma'c_{k+K-1}|\ \ge\ t_{j'} .
-\]
+\begin{align*}
+  \ip x{c_{j'}}&=\gamma\ip x{c_k}+\gamma'\ip x{c_{k+K-1}}+\ip x{c_{j'}-\gamma c_k-\gamma'c_{k+K-1}}\\
+  &\ge\gamma t_k+\gamma't_{k+K-1}-|c_{j'}-\gamma c_k-\gamma'c_{k+K-1}|\ \ge\ t_{j'} .
+\end{align*}
 So $x$ lies in $C_k,\dots,C_{k+K-1}$.
 \end{proof}
 

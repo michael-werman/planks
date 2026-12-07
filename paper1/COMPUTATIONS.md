@@ -84,9 +84,16 @@ Paper: Sections "All dimensions" (`sec:alld`) and "Larger dimensions" (`sec:unif
 in exact integer and rational arithmetic that only confirm the arithmetic of the hand proofs
 (the inequalities between entries of Table `tab:rows`).
 
-Directory: `certificates/uniform_bang/`
+Directory: `certificates/table_rows_rational/` (since 2026-12-07)
 
-| Script | Rows of Table `tab:rows` |
+- `check_rows.py`: all rows A–F. Each row takes (s0, c0) from a Pythagorean triple, so c0 = sqrt(1 - s0^2) is
+  rational; the script checks s0^2 + c0^2 = 1, recomputes t_bar, gamma and q exactly, compares them with the table,
+  and checks each row's criterion. Log: `check_rows.log.txt`.
+
+Earlier rows (irrational c0, bracketed by rational c0^- < c0 < c0^+), kept for the record in
+`certificates/uniform_bang/`:
+
+| Script | Rows of Table `tab:rows` (before 2026-12-07) |
 |---|---|
 | `check_alld_ball.py` | row A |
 | `check_uniform_small_d.py` | rows B and C |
