@@ -1,0 +1,102 @@
+% Proposed replacement for \subsection{Two second moments} up to (not including) Proposition prop:alld.
+% Draft, 2026-12-07; not in the paper. Changes against the paper: Lemma lem:second-moment is split into
+% Lemma lem:two-caps (unchanged argument), Lemma lem:incidences (new, shorter proof without mu_F, beta_F,
+% V_F, e_F, V) and a short proof of Lemma lem:second-moment; constants unchanged.
+
+\subsection{Two second moments}\label{sec:alld}
+
+Let $m_0$ be the mean of the heights $t_p$. For $H\in\mathcal H_P$ put $s_H=\sin\psi_H$ and
+$\tau_H=m_H\cos\psi_H$ (the \emph{level} of $H$: the height of its point nearest the centre), and
+$\delta_H=m_0-\tau_H$. For a $d$-subset $F$ put $(s_F,\tau_F)=(s_{H(F)},\tau_{H(F)})$ if $F$ is independent and
+$(s_F,\tau_F)=(1,0)$ if $F$ is dependent, and $\delta_F=m_0-\tau_F$. Below, $\sum_F$ runs over all
+$K$ $d$-subsets, dependent ones included. We bound $\sum_H(s_H^2+\delta_H^2)$ from below by covering two caps
+(Lemma~\ref{lem:two-caps}), and the larger sum $\sum_F(s_F^2+\delta_F^2)$ from above through the points on the
+hyperplanes (Lemma~\ref{lem:incidences}); the tilt budget then gives Lemma~\ref{lem:second-moment}.
+
+\emph{Localisation.} Let $H\in\mathcal H_P$. If $y\in\ball^d$ and $\dist(y,H)\le\eps$, then
+$|t(y)-\tau_H|\le s_H+\eps$; and $|t_p-\tau_F|\le s_F$ for every $d$-subset $F$ and $p\in F$. Indeed, write $u=u_H$,
+$a=\cos\psi_H$ and $c_H=m_Hu$, and let $y'=y-(\ip yu-m_H)u\in H$. Then $y'-c_H\perp u$ and
+$|y'-c_H|^2=|y|^2-\ip yu^2\le1$, and $|v-au|^2=1-a^2=s_H^2$; so, as $t(c_H)=\tau_H$,
+$|t(y')-\tau_H|=|\ip{y'-c_H}{v}|=|\ip{y'-c_H}{v-au}|\le s_H$. Also $|t(y)-t(y')|=a|\ip yu-m_H|\le\eps$. For
+independent $F$ and $p\in F$, take $H=H(F)$ and $y=p=y'$; for dependent $F$, $|t_p|\le1$.
+
+\begin{lemma}[Two caps]\label{lem:two-caps}
+If $\eps<1$, then $\sum_{H\in\mathcal H_P}(s_H^2+\delta_H^2)>\frac1{6\eps}\bigl(1-\eps^2-2\eps^3\bigr)$.
+\end{lemma}
+
+\begin{proof}
+Put $L_H=s_H+\delta_H$ and $U_H=s_H-\delta_H$. We show:
+for every $j\ge1$ with $(2j-1)\eps<1+m_0$, at least $j$ hyperplanes $H\in\mathcal H_P$ have
+$L_H\ge1+m_0-(2j-1)\eps$. Let $0<w<1+m_0-(2j-1)\eps$ (such $w$ exist), let $N_w$ be the number of $H$ with
+$L_H\ge w$, and put $R=\frac12(1+m_0-w-\eps)$; then $R>(j-1)\eps$ by the choice of $w$, and $R<1$ as $m_0\le1$ and $w,\eps>0$. The ball
+$Q=\{x:|x+(1-R)v|\le R\}$ lies in $\ball^d$, and $t(x)\le2R-1=m_0-w-\eps$ for $x\in Q$. If $y\in Q$ is within $\eps$ of
+some $H$ with $L_H<w$, then, by localisation, $t(y)\ge\tau_H-s_H-\eps=m_0-L_H-\eps>m_0-w-\eps$, which is impossible.
+So the closed $\eps$-slabs around the $N_w$ hyperplanes with $L_H\ge w$ cover $Q$. The map $x\mapsto(x+(1-R)v)/R$
+takes $Q$ onto $\ball^d$ and these slabs to slabs of half-width $\eps/R$, so Lemma~\ref{lem:bang} gives
+$N_w\ge R/\eps>j-1$, that is, $N_w\ge j$. As this holds for every such $w$ and $\mathcal H_P$ is finite, the claim
+follows. Replacing $v$ by $-v$ (Lemma~\ref{lem:tilt}) negates the heights, $m_0$, the $\tau_H$ and the $\delta_H$, and
+so swaps $L_H$ and $U_H$: for every $j\ge1$ with $(2j-1)\eps<1-m_0$, at least $j$ hyperplanes have
+$U_H\ge1-m_0-(2j-1)\eps$.
+
+Let $\Phi(\alpha)=\sum_{j\ge1}\bigl((\alpha-(2j-1)\eps)_+\bigr)^2$ for $\alpha\ge0$, where $x_+=\max\{x,0\}$ and
+$x_+^2=(x_+)^2$. If the $L_H$ are listed in decreasing order, the claim shows that the $j$th exists and is at least
+$1+m_0-(2j-1)\eps>0$ for every $j\ge1$ with $(2j-1)\eps<1+m_0$, so $\sum_H(L_H)_+^2\ge\Phi(1+m_0)$; likewise
+$\sum_H(U_H)_+^2\ge\Phi(1-m_0)$. As $|m_0|\le1$ and $\Phi$ is convex, $\Phi(1+m_0)+\Phi(1-m_0)\ge2\Phi(1)$. As
+$s_H\ge0$, $(L_H)_+^2+(U_H)_+^2\le(s_H+|\delta_H|)^2+(s_H-|\delta_H|)^2=2(s_H^2+\delta_H^2)$. Hence
+$\sum_H(s_H^2+\delta_H^2)\ge\Phi(1)$. Let $J$ be the largest $j$ with $(2j-1)\eps<1$; then $J\ge1$ and
+$1-\eps\le2J\eps<1+\eps$, and $\Phi(1)=\sum_{j\le J}(1-b_j)^2$ with $b_j=(2j-1)\eps$. As
+$\int_{b_j-\eps}^{b_j+\eps}(1-x)^2\,dx=2\eps(1-b_j)^2+\frac23\eps^3$ and these intervals tile
+$[0,2J\eps]\supseteq[0,1-\eps]$,
+\[
+\tfrac13(1-\eps^3)=\int_0^{1-\eps}(1-x)^2\,dx\le2\eps\,\Phi(1)+\tfrac23J\eps^3<2\eps\,\Phi(1)+\tfrac13(1+\eps)\eps^2,
+\]
+so $\Phi(1)>\frac1{6\eps}(1-\eps^2-2\eps^3)$.
+\end{proof}
+
+\begin{lemma}[Incidences]\label{lem:incidences}
+Let $n>d$ and $\theta=\frac{n-d}{n(d-1)}$. Then $\sum_F\delta_F^2\le(1+\theta)\sum_Fs_F^2$.
+\end{lemma}
+
+\begin{proof}
+Put $X_p=t_p-m_0$, so $\sum_pX_p=0$, and for each $F$ let $A_F=\frac1d\sum_{p\in F}X_p^2$ and
+$\bar X_F=\frac1d\sum_{p\in F}X_p$. As $t_p-\tau_F=X_p+\delta_F$, localisation gives
+\[
+s_F^2\ge\frac1d\sum_{p\in F}(X_p+\delta_F)^2=A_F+2\delta_F\bar X_F+\delta_F^2 .
+\]
+Let $q=\frac{n-d}{d(n-1)}\in(0,1)$. As $2\delta_F\bar X_F\ge-q\delta_F^2-\bar X_F^2/q$, this gives
+$(1-q)\delta_F^2\le s_F^2-A_F+\bar X_F^2/q$. Each point lies in $\binom{n-1}{d-1}$ sets $F$ and each pair of points in
+$\binom{n-2}{d-2}$; as $\sum_{p\ne p'}X_pX_{p'}=-\sum_pX_p^2$ and
+$\binom{n-1}{d-1}-\binom{n-2}{d-2}=\binom{n-2}{d-1}=\frac{n-d}{n-1}\binom{n-1}{d-1}$,
+\[
+\sum_F\bar X_F^2=\frac1{d^2}\binom{n-2}{d-1}\sum_pX_p^2=\frac qd\binom{n-1}{d-1}\sum_pX_p^2=q\sum_FA_F .
+\]
+Summing over $F$ gives $(1-q)\sum_F\delta_F^2\le\sum_Fs_F^2$, and $\frac1{1-q}=\frac{d(n-1)}{n(d-1)}=1+\theta$.
+\end{proof}
+
+\begin{lemma}[Second moments]\label{lem:second-moment}
+With $P$ and $\eps$ as above, let $n>d$ and $\theta=\frac{n-d}{n(d-1)}$. Then
+\begin{equation}\label{eq:second-moment}
+K\eps-\frac1{K\eps}>\frac{1-\eps^2-2\eps^3}{6(2+\theta)}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+If $\eps\ge1$, the left side is nonnegative (as $K\ge1$) and the right side is negative; so let $\eps<1$.
+
+\emph{Tilts.} For every $F$, $s_F^2=2\gamma_F-\gamma_F^2$ (for independent $F$, as
+$\sin^2\psi=(1-\cos\psi)(1+\cos\psi)$; for dependent $F$, as $\gamma_F=1$). Let $\bar\gamma=\frac1K\sum_F\gamma_F$ and
+$z=1-\frac1{K\eps}$; then $0\le\bar\gamma\le z<1$, as $\gamma_F\ge0$ and by~\eqref{eq:tilt}. By Cauchy--Schwarz,
+$\sum_F\gamma_F^2\ge K\bar\gamma^2$, and $y\mapsto2y-y^2$ is increasing on $[0,1]$, so
+\begin{equation}\label{eq:sm-tilt}
+\textstyle\sum_Fs_F^2\le K(2\bar\gamma-\bar\gamma^2)\le K(2z-z^2)=K\Bigl(1-\frac1{(K\eps)^2}\Bigr)=\frac1\eps\Bigl(K\eps-\frac1{K\eps}\Bigr).
+\end{equation}
+
+\emph{Conclusion.} For each $H\in\mathcal H_P$ choose an independent $F_H$ with $H(F_H)=H$; distinct hyperplanes get
+distinct sets, and $(s_H,\delta_H)=(s_{F_H},\delta_{F_H})$. So, by Lemmas~\ref{lem:two-caps}
+and~\ref{lem:incidences} and~\eqref{eq:sm-tilt},
+\[
+\frac{1-\eps^2-2\eps^3}{6\eps}<\sum_H(s_H^2+\delta_H^2)\le\sum_F(s_F^2+\delta_F^2)\le(2+\theta)\sum_Fs_F^2
+\le\frac{2+\theta}\eps\Bigl(K\eps-\frac1{K\eps}\Bigr),
+\]
+which is~\eqref{eq:second-moment}.
+\end{proof}

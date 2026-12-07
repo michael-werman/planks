@@ -22,7 +22,7 @@ Two results depend on a computer. All other proofs, including their numerical st
 | Proposition `prop:three`: λ₂(3) = 1/2 (Section `sec:three`) | proof by hand; exact vertex enumeration of its last step, not used in the proof | `certificates/lambda2_three_sixarc/` |
 | Proposition `prop:three` (statement) | two independent exact branch-and-bound checks, not used in the proof | `certificates/lambda2_three/`, `certificates/lambda2_three_independent/` |
 | Proposition `prop:alld`, Corollary `cor:bang-large-n` | exact arithmetic check of a hand proof | `certificates/second_moment/` |
-| Lemma `lem:second-moment` | proof by hand; exact and floating-point tests of its steps, not used in the proof | `experiments/bang_second_moment/` |
+| Lemmas `lem:two-caps`, `lem:incidences`, `lem:second-moment` | proof by hand; exact and floating-point tests of its steps, not used in the proof | `experiments/bang_second_moment/` |
 | Lemma `lem:B-seed` | exact arithmetic check of a hand proof | `certificates/blowup_bases/` |
 | Optimised constants for the earlier pole-ball method (not quoted in the paper) | floating point | `experiments/uniform_threshold/` |
 | Simplices, Conjecture `conj:simplex` for d = 3, 4 | floating point; evidence only | `experiments/simplex_d3/` |
@@ -110,7 +110,9 @@ n > d >= 2 (one rational comparison, using theta < 1 and K >= 3), and liminf n^d
   d >= 2, 1/30 for d >= 3, 1/26 for d >= 8, 1/25 for d >= 11), no longer quoted; kept for the record, with its log.
 - `experiments/bang_second_moment/`: the proof as first found (1/134; Bang on one cap, Minkowski), its floating-point
   tests, and the referee's checks; `improved/`: the two-cap version with the exact second-moment identity, its exact
-  and floating-point scripts and the referee's checks. Not certificates; nothing in the paper depends on them.
+  and floating-point scripts and the referee's checks; `simplified/`: the split into Lemmas `lem:two-caps` and
+  `lem:incidences` with the shorter incidence proof (exact identity check, floating-point test, referees' checks).
+  Not certificates; nothing in the paper depends on them.
 
 Replaced method (pole balls and parameter rows: 1/600, 1/300, 1/50 for all n; 1/180, 1/90, 1/40 for K >= 1000),
 kept for the record: `certificates/table_rows_rational/` (`check_rows.py`, `check_rows_v2.py`) and
