@@ -21,9 +21,10 @@ Two results depend on a computer. All other proofs, including their numerical st
 | Theorem `thm:tetra`: λ₃(4) = sin(π/8) (Appendix `app:tetra`) | exact branch and bound, with an independent second implementation | `certificates/lambda3_four/` |
 | Proposition `prop:three`: λ₂(3) = 1/2 (Section `sec:three`) | proof by hand; exact vertex enumeration of its last step, not used in the proof | `certificates/lambda2_three_sixarc/` |
 | Proposition `prop:three` (statement) | two independent exact branch-and-bound checks, not used in the proof | `certificates/lambda2_three/`, `certificates/lambda2_three_independent/` |
-| Proposition `prop:alld`, Corollary `cor:bang-large-n` | exact arithmetic checks of hand proofs | `certificates/uniform_bang/` |
+| Proposition `prop:alld`, Corollary `cor:bang-large-n` | exact arithmetic check of a hand proof | `certificates/second_moment/` |
+| Lemma `lem:second-moment` | proof by hand; exact and floating-point tests of its steps, not used in the proof | `experiments/bang_second_moment/` |
 | Lemma `lem:B-seed` | exact arithmetic check of a hand proof | `certificates/blowup_bases/` |
-| Optimised constants for Proposition `prop:alld` (not quoted in the paper) | floating point | `experiments/uniform_threshold/` |
+| Optimised constants for the earlier pole-ball method (not quoted in the paper) | floating point | `experiments/uniform_threshold/` |
 | Simplices, Conjecture `conj:simplex` for d = 3, 4 | floating point; evidence only | `experiments/simplex_d3/` |
 
 ## The bound λ₂(5) ≤ 0.1705
@@ -98,29 +99,19 @@ statement are independent and not used in the proof:
 
 ## Proposition `prop:alld` and Corollary `cor:bang-large-n`
 
-Paper: Section "Two criteria and the bounds" (`sec:alld`). Proposition `prop:alld` now contains the
-former Proposition `prop:uniform` (d >= 3 and d >= 11); scripts and certificate READMEs written
-before the merge still use the old label. Scripts
-in exact integer and rational arithmetic that only confirm the arithmetic of the hand proofs
-(the inequalities between entries of Table `tab:rows`).
+Paper: Section "Two second moments" (`sec:alld`). Since 2026-12-07 these follow from Lemma `lem:second-moment`
+(K eps - 1/(K eps) > (1 - eps^2 - 2 eps^3)/(6(2+theta)), theta = (n-d)/(n(d-1))), proved by hand: 1/36 for all
+d >= 2, 1/30 for d >= 3, 1/26 for d >= 8, 1/25 for d >= 11, and liminf n^d lambda_d(n)/d! >= kappa_d.
 
-Directory: `certificates/table_rows_rational/` (since 2026-12-07)
+- `certificates/second_moment/check_second_moment.py`: exact check of the seven rational comparisons of the proof (and
+  that the next fractions fail). Log: `check_second_moment.log.txt`.
+- `experiments/bang_second_moment/`: the proof as first found (1/134; Bang on one cap, Minkowski), its floating-point
+  tests, and the referee's checks; `improved/`: the two-cap version with the exact second-moment identity, its exact
+  and floating-point scripts and the referee's checks. Not certificates; nothing in the paper depends on them.
 
-- `check_rows.py`: all rows A–F. Each row takes (s0, c0) from a Pythagorean triple, so c0 = sqrt(1 - s0^2) is
-  rational; the script checks s0^2 + c0^2 = 1, recomputes t_bar, gamma and q exactly, compares them with the table,
-  and checks each row's criterion. Log: `check_rows.log.txt`.
-- `check_rows_v2.py` (cited by the paper): the same checks with the labels after the merge of `prop:uniform` into
-  `prop:alld`, and row F used for d >= 8 (gamma > 2^-8) instead of d >= 11. Log: `check_rows_v2.log.txt`.
-
-Earlier rows (irrational c0, bracketed by rational c0^- < c0 < c0^+), kept for the record in
-`certificates/uniform_bang/`:
-
-| Script | Rows of Table `tab:rows` (before 2026-12-07) |
-|---|---|
-| `check_alld_ball.py` | row A |
-| `check_uniform_small_d.py` | rows B and C |
-| `check_uniform_ball.py` | rows B and C |
-| `check_large_n.py` | rows D–F |
+Replaced method (pole balls and parameter rows: 1/600, 1/300, 1/50 for all n; 1/180, 1/90, 1/40 for K >= 1000),
+kept for the record: `certificates/table_rows_rational/` (`check_rows.py`, `check_rows_v2.py`) and
+`certificates/uniform_bang/`. Their READMEs use the labels of that time (`prop:uniform`, rows A-F).
 
 ## Lemma `lem:B-seed` (a seed in Z₅₆)
 
@@ -128,7 +119,7 @@ Paper: Section "Additive bases" (`sec:pd`). Exact arithmetic check of the hand p
 
 - `certificates/blowup_bases/check_seed56.py`
 
-## Constants after Proposition `prop:alld` (floating point)
+## Constants of the earlier pole-ball method (floating point)
 
 Paper: no longer quoted. This paragraph was removed from the paper after the proof of
 Proposition `prop:alld` and Corollary `cor:bang-large-n`; the record is kept here.

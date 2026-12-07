@@ -22,7 +22,7 @@
 \begin{abstract}
 We study coverings of the unit ball $\ball^d$ by equal planks centred on the hyperplanes spanned by $d$-subsets of $n$
 points of $\ball^d$, with $\lambda_d(n)$ the infimum of their half-width. Bang's plank theorem gives
-$\binom nd\lambda_d(n)\ge1$; we prove $\binom nd\lambda_d(n)\ge1+\frac1{600}$ for all $n>d\ge2$, so Bang's bound is
+$\binom nd\lambda_d(n)\ge1$; we prove $\binom nd\lambda_d(n)\ge1+\frac1{36}$ for all $n>d\ge2$, so Bang's bound is
 never sharp. We conjecture that, as $n\to\infty$ and for simplices ($n=d+1$), spanned hyperplanes do no better than
 equally many hyperplanes through the centre, whose optimum is given by the zone theorem. For simplices this value,
 $\sin(\pi/(2(d+1)))$, is an upper bound for all $d$ and is exact for $d=2,3$: $\lambda_2(3)=\frac12$ and, by a
@@ -112,7 +112,7 @@ let $\sigma_d=\lim_np_d(n)/n^d$, which exists and equals $\sup_{n>d}p_d(n)/n^d\l
 \begin{thmM}
 Let $d\ge2$.
 \begin{enumerate}[label=(\alph*)]
-  \item For all $n>d$, $\binom nd\lambda_d(n)\ge1+\frac1{600}$; hence $n^d\lambda_d(n)\ge\frac{601}{600}\,d!$.
+  \item For all $n>d$, $\binom nd\lambda_d(n)\ge1+\frac1{36}$; hence $n^d\lambda_d(n)\ge\frac{37}{36}\,d!$.
   \item $\limsup_{n\to\infty}n^d\lambda_d(n)\le\pi/(2\sigma_d)$, where $\pi/(2\sigma_d)\le\frac\pi2(d+1)^{d-1}$,
     $\pi/(2\sigma_2)\le9\pi/7$, and $\pi/(2\sigma_d)\le(\pi+o(1))\,d!\,d\log d$ as $d\to\infty$.
   \item $\lambda_d(d+1)\le\sin(\pi/(2(d+1)))$.
@@ -121,7 +121,7 @@ Let $d\ge2$.
 \end{enumerate}
 \end{thmM}
 
-Part~(a) is Proposition~\ref{prop:alld} in Section~\ref{sec:lower}; its factor $1+\frac1{600}$ is independent of $d$ and
+Part~(a) is Proposition~\ref{prop:alld} in Section~\ref{sec:lower}; its factor $1+\frac1{36}$ is independent of $d$ and
 $n$, though far from $\frac\pi2$, and the same proposition improves it for $d\ge3$. Part~(b) is proved at the end of Section~\ref{sec:pd}; (c) is Corollary~\ref{cor:simplex};
 and (d) is Proposition~\ref{prop:three} and Theorem~\ref{thm:tetra} (computer-assisted), in Section~\ref{sec:simplices}
 on simplices. Table~\ref{tab:bounds} summarises the bounds for hyperplanes.
@@ -171,10 +171,9 @@ Quantity & \begin{tabular}[t]{@{}l@{}}Lower bound\\ (Bang's in parentheses)\end{
 \midrule
 \multicolumn{4}{@{}l}{\emph{Large $n$} (bounds for $\liminf_n$ and $\limsup_n$)}\\
 \addlinespace
-$n^2\lambda_2(n)$, $n\to\infty$ & $\frac{181}{90}$ \ ($2$) & $\frac{9\pi}7\approx4.04$ & $\ge\pi$\\
+$n^2\lambda_2(n)$, $n\to\infty$ & $2\kappa_2\approx2.056$ \ ($2$) & $\frac{9\pi}7\approx4.04$ & $\ge\pi$\\
 \addlinespace
-$n^d\lambda_d(n)/d!$, $n\to\infty$ & \begin{tabular}[t]{@{}l@{}}$\frac{181}{180}$ (all $d$)\\ $\frac{91}{90}$ if $d\ge3$\\
-  $\frac{41}{40}$ if $d\ge8$\\ ($1$)\end{tabular} &
+$n^d\lambda_d(n)/d!$, $n\to\infty$ & \begin{tabular}[t]{@{}l@{}}$\kappa_d$; $\kappa_2\approx1.028$,\\ $\kappa_d\uparrow\frac{1+\sqrt{577}}{24}\approx1.043$\\ ($1$)\end{tabular} &
   \begin{tabular}[t]{@{}l@{}}$\frac\pi{2\sigma_d\,d!}\le\frac{\pi(d+1)^{d-1}}{2\,d!}$\\ $(\pi+o(1))\,d\log d$\end{tabular} &
   $\ge\frac\pi2$\\
 \addlinespace
@@ -182,14 +181,14 @@ $n^d\lambda_d(n)/d!$, $n\to\infty$ & \begin{tabular}[t]{@{}l@{}}$\frac{181}{180}
 \midrule
 \multicolumn{4}{@{}l}{\emph{Simplices}, $n=d+1$ (unnormalised)}\\
 \addlinespace
-$\lambda_d(d+1)$ & \begin{tabular}[t]{@{}l@{}}$\frac12$ if $d=2$\\ $\sin\frac\pi8$ if $d=3$\\ $\frac{301/300}{d+1}$ if $4\le d\le10$\\
-  $\frac{51/50}{d+1}$ if $d\ge11$\\ ($\frac1{d+1}$)\end{tabular} & $\sin\frac\pi{2(d+1)}$ &
+$\lambda_d(d+1)$ & \begin{tabular}[t]{@{}l@{}}$\frac12$ if $d=2$\\ $\sin\frac\pi8$ if $d=3$\\ $\frac{31/30}{d+1}$ if $4\le d\le7$\\ $\frac{27/26}{d+1}$ if $8\le d\le10$\\
+  $\frac{26/25}{d+1}$ if $d\ge11$\\ ($\frac1{d+1}$)\end{tabular} & $\sin\frac\pi{2(d+1)}$ &
   $=\sin\frac\pi{2(d+1)}$\\
 \bottomrule
 \end{tabular}
 \caption{Hyperplanes: what is proved and conjectured about $\lambda_d(n)$ and $\rho(P)$ in $\ball^d$, for large $n$
 (top) and for simplices (bottom). Row~1 is the case $d=2$ of row~2, times $2!$; the large-$n$ lower bounds are
-Corollary~\ref{cor:bang-large-n}, and ``$(\pi+o(1))\,d\log d$'' is as $d\to\infty$. For near-central $P_n$ the lower bound holds for every
+Corollary~\ref{cor:bang-large-n}, with $\kappa_d$ as there, and ``$(\pi+o(1))\,d\log d$'' is as $d\to\infty$. For near-central $P_n$ the lower bound holds for every
 sequence, the upper bound for suitable ones.}\label{tab:bounds}
 \end{table}
 
@@ -565,18 +564,15 @@ $1/\sigma_d\le(2+o(1))\,d!\,d\log d$, so $\pi/(2\sigma_d)\le(\pi+o(1))\,d!\,d\lo
 \end{proof}
 \section{Lower bounds}\label{sec:lower}
 
-This section proves the lower bounds for general $n$; simplices are treated in Section~\ref{sec:simplices}. Suppose
-$K\eps\le1+\eta_0$ with $\eta_0$ small. The argument has five steps.
-(1) Bang's sign argument (Lemma~\ref{lem:bang}) gives a unit vector $v$ such that the normals of the spanned hyperplanes
-are, in total, nearly parallel to $v$: their tilts, summed over $d$-subsets, are at most $K\eta_0/(1+\eta_0)$
-(Lemma~\ref{lem:tilt}). So most $d$-subsets span hyperplanes nearly orthogonal to $v$.
-(2) Then the heights $t_p=\ip pv$ of the points concentrate near their mean (Lemma~\ref{lem:heights}).
-(3) A small ball near the pole $v$ must still be covered, and the slabs that meet it force many $d$-subsets of points of
-height at least some $t_*>0$; the same holds at $-v$ with heights at most $-t_*$ (Lemma~\ref{lem:pole}).
-(4) Lemma~\ref{lem:criteria} gives two sufficient conditions for a contradiction: (i) the two large groups from (3)
-cannot coexist, or (ii) they contain many points far from the mean, contradicting (2).
-(5) Explicit parameters (Table~\ref{tab:rows}) make one of these contradictions apply, so $K\eps>1+\eta_0$. Criterion~(ii) gives $\frac1{600}$ for every $d$; for $d\ge3$,
-criterion~(i) does better (Proposition~\ref{prop:alld}). Section~\ref{sec:barrier} treats near-central configurations.
+This section proves the lower bounds for general $n$; simplices are treated in Section~\ref{sec:simplices}.
+Bang's sign argument (Lemma~\ref{lem:bang}) gives a unit vector $v$ such that the normals of the spanned hyperplanes
+are, in total, nearly parallel to $v$: their tilts, summed over $d$-subsets, are at most $K-1/\eps$
+(Lemma~\ref{lem:tilt}). We then compare two second moments (Section~\ref{sec:alld}). As the spanned hyperplanes pass
+through the points and are nearly orthogonal to $v$, the heights $t_p=\ip pv$ of the points and the levels of the
+hyperplanes stay close to the mean height. But Bang's bound, applied to balls in the parts of $\ball^d$ below and
+above that level, needs many hyperplanes far from it (Lemma~\ref{lem:second-moment}). This gives $\frac1{36}$ for
+every $d$, and more for larger $d$ (Proposition~\ref{prop:alld}). Section~\ref{sec:barrier} treats near-central
+configurations.
 
 \subsection{Bang's sign argument and the tilt budget}\label{sec:bang}
 
@@ -627,179 +623,162 @@ The last claim holds as $|\ip u{-v}|=|\ip uv|$.
 
 Up to the end of Section~\ref{sec:alld}, $v$ is as in Lemma~\ref{lem:tilt}, and $\pm v$ are the \emph{poles}. The \emph{height} of $x$ is $t(x)=\ip{x}{v}$. For $p\in P$ write $t_p=t(p)$.
 
-\begin{lemma}[A ball near a pole]\label{lem:pole}
-With $P$, $\eps$ and $v$ as above, let $\eta_0\ge0$ and $s_0,r\in(0,1)$, and put $c_0=\sqrt{1-s_0^2}$, $t_*=(1-r)c_0-r-s_0-\eps$ and
-$\gamma=\frac{r-\eta_0/(1-c_0)}{1+\eta_0}$. If $K\eps\le1+\eta_0$ and $t_*>0$, then
-\[
-\binom{|\{p\in P:t_p\ge t_*\}|}d\ge\gamma K\qquad\text{and}\qquad\binom{|\{p\in P:t_p\le-t_*\}|}d\ge\gamma K.
-\]
-\end{lemma}
+\subsection{Two second moments}\label{sec:alld}
 
-\begin{proof}
-See Figure~\ref{fig:pole}. Let $\Sigma_H$ be the closed $\eps$-slab around $H\in\mathcal H_P$. The ball $D=\{x:|x-(1-r)v|\le r\}$
-lies in $\ball^d$, as $|x|\le|x-(1-r)v|+1-r$, and touches $\Sph^{d-1}$ at $v$. Call $H$ \emph{steep} if $\sin\psi_H>s_0$, \emph{shallow} otherwise. A steep $H$ has
-$\kappa_H>1-c_0$, so by Lemma~\ref{lem:tilt} at most $(K-1/\eps)/(1-c_0)$ hyperplanes in $\mathcal H_P$ are steep.
-The $\Sigma_H$ meeting $D$ cover $D$, and $x\mapsto(x-(1-r)v)/r$ maps $D$ onto $\ball^d$ and them to slabs of
-half-width $\eps/r$; so, by Lemma~\ref{lem:bang}, there are at least $r/\eps$ of them. Hence the number $N_D$ of
-shallow $H$ with $\Sigma_H\cap D\ne\emptyset$ satisfies
-\[
-N_D\ \ge\ \frac r\eps-\frac{K-1/\eps}{1-c_0}\ \ge\ \gamma K,
-\]
-as the middle term, $\frac1\eps(r+\frac1{1-c_0})-\frac K{1-c_0}$, increases with $\frac1\eps\ge\frac K{1+\eta_0}$.
-Let $H$ be one of them; then $\cos\psi_H\ge c_0>0$, as $\psi_H\in[0,\pi/2]$.
-For $z\in D\cap\Sigma_H$, as $\ip z{u_H}=(1-r)\cos\psi_H+\ip{z-(1-r)v}{u_H}$ and $|z-(1-r)v|\le r$,
-$m_H\ge\ip z{u_H}-\eps\ge(1-r)c_0-r-\eps$. For $x\in\ball^d\cap H$, as $|u_H-\cos\psi_H\,v|=\sin\psi_H\le s_0$,
-$m_H=\ip x{u_H}\le\cos\psi_H\,t(x)+s_0$. So $\cos\psi_H\,t(x)\ge t_*>0$, and $t(x)\ge t_*$ as $\cos\psi_H\le1$.
-Thus, choosing an independent $F\subset P$ with $H(F)=H$ (so $F\subset\ball^d\cap H$), $F$ is a $d$-subset of $\{p\in P:t_p\ge t_*\}$, and distinct hyperplanes need distinct $F$; this gives
-the first bound. By Lemma~\ref{lem:tilt}, $-v$ may replace $v$, with the same $\psi_H$ and $\kappa_H$; this negates
-every height and leaves $t_*$ and $\gamma$ unchanged, so it gives the second bound.
-\end{proof}
-
-\begin{figure}[t]
-\centering
-\includegraphics[width=0.6\textwidth]{figures/fig7_pole.pdf}
-\caption{Lemma~\ref{lem:pole}, schematically (a planar section, not to scale; the arrow is $v$): the ball $D$ at the
-pole $v$, steep hyperplanes (dotted; normal more than $\arcsin s_0$ from $v$), and a shallow hyperplane $H$ whose
-$\eps$-slab meets $D$; the points of $P\cap H$ (red) lie above the line $t=t_*$ (dashed). Under
-criterion~(ii) of Lemma~\ref{lem:criteria}, most heights are close to their mean $m_0$ (grey band; Lemma~\ref{lem:heights}), and a
-shallow hyperplane through points of the band (dash-dotted) misses $D$.}%
-\label{fig:pole}
-\end{figure}
-
-\subsection{Two criteria and the bounds}\label{sec:alld}
-
-\begin{lemma}[Heights concentrate]\label{lem:heights}
-Let $\eta_0\ge0$, suppose $K\eps\le1+\eta_0$, and let $m_0$ be the mean of the heights $t_p$. Then
-\begin{equation}\label{eq:alld-S}
-Q_P:=\sum_{p\in P}(t_p-m_0)^2\le\frac{4\eta_0n}{1+\eta_0}.
+\begin{lemma}[Second moments]\label{lem:second-moment}
+With $P$ and $\eps$ as above, let $n>d$ and $\theta=\frac{n-d}{n(d-1)}$. Then
+\begin{equation}\label{eq:second-moment}
+K\eps-\frac1{K\eps}>\frac{1-\eps^2-2\eps^3}{6(2+\theta)}.
 \end{equation}
 \end{lemma}
 
 \begin{proof}
-By the tilt budget (Lemma~\ref{lem:tilt}) and $1/\eps\ge K/(1+\eta_0)$,
-\begin{equation}\label{eq:alld-tilt}
-\sum_F\kappa_F\le K-\frac1\eps\le\frac{\eta_0K}{1+\eta_0}.
+As $\mathcal H_P\ne\emptyset$ and $|\mathcal H_P|\le K$, $K\eps\ge1$ by Lemma~\ref{lem:bang}, so the left side is nonnegative. If $\eps\ge1$,
+the right side is negative; so let $\eps<1$. Let $m_0$ be the mean of the heights $t_p$. For $H\in\mathcal H_P$ put
+$s_H=\sin\psi_H$ and $\tau_H=m_H\cos\psi_H$, and for a $d$-subset $F$ put $s_F=s_{H(F)}$ if $F$ is independent and
+$s_F=1$ if $F$ is dependent.
+
+\emph{Tilts.} For every $F$, $s_F^2=2\kappa_F-\kappa_F^2$ (for independent $F$, as
+$\sin^2\psi=(1-\cos\psi)(1+\cos\psi)$; for dependent $F$, as $\kappa_F=1$). Let $\bar\kappa=\frac1K\sum_F\kappa_F$ and
+$z=1-\frac1{K\eps}$; then $0\le\bar\kappa\le z<1$ by~\eqref{eq:tilt}. By Cauchy--Schwarz, $\sum_F\kappa_F^2\ge K\bar\kappa^2$, and
+$x\mapsto2x-x^2$ is increasing on $[0,1]$, so
+\begin{equation}\label{eq:sm-tilt}
+\textstyle\sum_Fs_F^2\le K(2\bar\kappa-\bar\kappa^2)\le K(2z-z^2)=K\Bigl(1-\frac1{(K\eps)^2}\Bigr)=\frac1\eps\Bigl(K\eps-\frac1{K\eps}\Bigr).
 \end{equation}
-Let $\mathcal V_F$ be the population variance of the heights $t_p$, $p\in F$; we show $\mathcal V_F\le2\kappa_F$. If $F$ is
-independent, let $H=H(F)$, $a=\cos\psi_H$ and $b=\sin\psi_H$. Each $p\in F$ is $m_Hu_H+y$ with $y\perp u_H$ and
-$|y|\le1$ (as $|y|^2=|p|^2-m_H^2$), and $v=au_H+be'$ with $e'\perp u_H$ a unit vector (any such $e'$ if $b=0$), so
-$t_p=am_H+b\ip y{e'}\in[am_H-b,am_H+b]$. Hence
-$\mathcal V_F\le\frac1d\sum_{p\in F}(t_p-am_H)^2\le b^2=(1-a)(1+a)\le2\kappa_F$. If $F$ is dependent,
-$\mathcal V_F\le\frac1d\sum_{p\in F}t_p^2\le1<2\kappa_F$, as heights lie in $[-1,1]$. Now sum
-$\mathcal V_F=\frac1{2d^2}\sum_{p,p'\in F}(t_p-t_{p'})^2$ (ordered pairs) over $F$: each pair of distinct points lies
-in $\binom{n-2}{d-2}=K\frac{d(d-1)}{n(n-1)}$ sets $F$, and $\sum_{p,p'\in P}(t_p-t_{p'})^2=2nQ_P$ as $m_0$ is
-the mean, so
+
+\emph{Localisation.} Let $H\in\mathcal H_P$. If $y\in\ball^d$ and $\dist(y,H)\le\eps$, then
+$|t(y)-\tau_H|\le s_H+\eps$; and if $p\in H\cap\ball^d$, then $|t(p)-\tau_H|\le s_H$. Indeed, write $u=u_H$,
+$a=\cos\psi_H$ and $c=m_Hu$, and let $y'=y-(\ip yu-m_H)u\in H$. Then $y'-c\perp u$ and
+$|y'-c|^2=|y|^2-\ip yu^2\le1$, and $|v-au|^2=1-a^2=s_H^2$; so
+$|t(y')-\tau_H|=|\ip{y'-c}{v}|=|\ip{y'-c}{v-au}|\le s_H$. Also $|t(y)-t(y')|=a|\ip yu-m_H|\le\eps$. For $p\in H$,
+take $y=p=y'$.
+
+\emph{Two caps.} For $H\in\mathcal H_P$ put $\delta_H=m_0-\tau_H$, $L_H=s_H+\delta_H$ and $U_H=s_H-\delta_H$. We show:
+for every $j\ge1$ with $(2j-1)\eps<1+m_0$, at least $j$ hyperplanes $H\in\mathcal H_P$ have
+$L_H\ge1+m_0-(2j-1)\eps$. Let $0<w<1+m_0-(2j-1)\eps$, let $N$ be the number of $H$ with $L_H\ge w$, and put
+$r=\frac12(1+m_0-w-\eps)$; then $(j-1)\eps<r<1$, as $m_0\le1$ and $w,\eps>0$. The ball $Q=\{x:|x+(1-r)v|\le r\}$ lies in
+$\ball^d$, and $t(x)\le2r-1=m_0-w-\eps$ for $x\in Q$. If $y\in Q$ is within $\eps$ of some $H$ with $L_H<w$, then, by
+localisation, $t(y)\ge\tau_H-s_H-\eps=m_0-L_H-\eps>m_0-w-\eps$, which is impossible. So the closed $\eps$-slabs around
+the $N$ hyperplanes with $L_H\ge w$ cover $Q$ (and $N\ge1$). The map $x\mapsto(x+(1-r)v)/r$ takes $Q$ onto $\ball^d$
+and these slabs to slabs of half-width $\eps/r$, so Lemma~\ref{lem:bang} gives $N\ge r/\eps>j-1$, that is, $N\ge j$.
+As this holds for every such $w$ and $\mathcal H_P$ is finite, the claim follows. Replacing $v$ by $-v$
+(Lemma~\ref{lem:tilt}) negates the heights, $m_0$, the $\tau_H$ and the $\delta_H$, and so swaps $L_H$ and $U_H$:
+for every $j\ge1$ with $(2j-1)\eps<1-m_0$, at least $j$ hyperplanes have $U_H\ge1-m_0-(2j-1)\eps$.
+
+Let $G(\alpha)=\sum_{j\ge1}\bigl((\alpha-(2j-1)\eps)_+\bigr)^2$ for $\alpha\ge0$, where $x_+=\max\{x,0\}$. Listing
+the $L_H$ in decreasing order, the claim gives $\sum_H(L_H)_+^2\ge G(1+m_0)$; likewise
+$\sum_H(U_H)_+^2\ge G(1-m_0)$. As $G$ is convex, $G(1+m_0)+G(1-m_0)\ge2G(1)$. As $s_H\ge0$,
+$(L_H)_+^2+(U_H)_+^2\le(s_H+|\delta_H|)^2+(s_H-|\delta_H|)^2=2(s_H^2+\delta_H^2)$. Hence
+$\sum_H(s_H^2+\delta_H^2)\ge G(1)$. Let $J$ be the largest $j$ with $(2j-1)\eps<1$; then $J\ge1$ and
+$1-\eps\le2J\eps<1+\eps$, and $G(1)=\sum_{j\le J}(1-b_j)^2$ with $b_j=(2j-1)\eps$. As
+$\int_{b_j-\eps}^{b_j+\eps}(1-x)^2\,dx=2\eps(1-b_j)^2+\frac23\eps^3$ and these intervals tile
+$[0,2J\eps]\supseteq[0,1-\eps]$,
 \[
-K\frac{d-1}{d(n-1)}Q_P=\sum_F\mathcal V_F\le2\sum_F\kappa_F\le\frac{2\eta_0K}{1+\eta_0}
+\tfrac13(1-\eps^3)=\int_0^{1-\eps}(1-x)^2\,dx\le2\eps\,G(1)+\tfrac23J\eps^3<2\eps\,G(1)+\tfrac13(1+\eps)\eps^2,
 \]
-by~\eqref{eq:alld-tilt}. This gives \eqref{eq:alld-S}, as $d(n-1)/(d-1)\le2n$ (here $n\ge d\ge2$).
+and so
+\begin{equation}\label{eq:sm-caps}
+\textstyle\sum_{H\in\mathcal H_P}(s_H^2+\delta_H^2)\ge G(1)>\frac1{6\eps}\bigl(1-\eps^2-2\eps^3\bigr).
+\end{equation}
+
+\emph{Second moment.} We show $\sum_H(s_H^2+\delta_H^2)\le(2+\theta)\sum_Fs_F^2$. Let $\mu_F$ be the mean of the
+heights $t_p$, $p\in F$, let $\beta_F=|\mu_F-m_0|$ and $\mathcal V_F=\frac1d\sum_{p\in F}(t_p-\mu_F)^2$. Then
+$\mathcal V_F\le s_F^2$: it is at most $\frac1d\sum_{p\in F}(t_p-\tau_{H(F)})^2\le s_F^2$ if $F$ is independent (by
+localisation), and at most $\frac1d\sum_{p\in F}t_p^2\le1$ otherwise. Put $e_F=(s_F^2-\mathcal V_F)^{1/2}$. For each
+$H\in\mathcal H_P$ choose an independent $F_H$ with $H(F_H)=H$; distinct hyperplanes get distinct sets. For $F=F_H$,
+$\mathcal V_F+(\mu_F-\tau_H)^2=\frac1d\sum_{p\in F}(t_p-\tau_H)^2\le s_F^2$ by localisation, so $|\mu_F-\tau_H|\le e_F$
+and $|\delta_H|\le\beta_F+e_F$. Hence
+\[
+\textstyle\sum_H(s_H^2+\delta_H^2)\le\sum_Fs_F^2+\sum_F(\beta_F+e_F)^2.
+\]
+Put $X_p=t_p-m_0$, so $\sum_pX_p=0$, and $V=\frac1n\sum_pX_p^2$. Each point lies in $\binom{n-1}{d-1}=K\frac dn$ sets
+$F$ and each pair of points in $\binom{n-2}{d-2}$, and $\binom{n-1}{d-1}-\binom{n-2}{d-2}=\binom{n-2}{d-1}=K\frac{d(n-d)}{n(n-1)}$;
+so, as $\sum_{p\ne q}X_pX_q=-\sum_pX_p^2$,
+\[
+\textstyle\sum_F\beta_F^2=d^{-2}\sum_F\bigl(\sum_{p\in F}X_p\bigr)^2=d^{-2}nV\binom{n-2}{d-1}=KV\frac{n-d}{d(n-1)}.
+\]
+Also $\mathcal V_F+\beta_F^2=\frac1d\sum_{p\in F}X_p^2$, and summing over $F$ gives
+$\sum_F\mathcal V_F+\sum_F\beta_F^2=\frac1d\binom{n-1}{d-1}nV=KV$. Hence $\sum_F\mathcal V_F=KV\frac{n(d-1)}{d(n-1)}$ and
+$\sum_F\beta_F^2=\theta\sum_F\mathcal V_F$. As $\theta>0$, Cauchy--Schwarz gives
+$(\beta+e)^2\le(1+\theta)(\beta^2/\theta+e^2)$, so
+\[
+\textstyle\sum_F(\beta_F+e_F)^2\le(1+\theta)\sum_F\bigl(\mathcal V_F+s_F^2-\mathcal V_F\bigr)=(1+\theta)\sum_Fs_F^2,
+\]
+and the claim follows.
+
+\emph{Conclusion.} By~\eqref{eq:sm-caps}, the second moment and~\eqref{eq:sm-tilt},
+$\frac1{6\eps}(1-\eps^2-2\eps^3)<(2+\theta)\sum_Fs_F^2\le\frac{2+\theta}\eps\bigl(K\eps-\frac1{K\eps}\bigr)$, which
+is~\eqref{eq:second-moment}.
 \end{proof}
-
-\begin{lemma}[Two criteria]\label{lem:criteria}
-With $P$ and $\eps$ as above, let $\eta_0\ge0$, $s_0,r\in(0,1)$ and $K_0>0$, let $c_0$ and $\gamma$ be as in
-Lemma~\ref{lem:pole}, and put $\bar\eps=(1+\eta_0)/K_0$ and $\bar t=(1-r)c_0-r-s_0-\bar\eps$. Suppose that $K\ge K_0$
-and that one of the following holds:
-\begin{enumerate}[label=(\roman*)]
-\item (two balls) $\bar t>0$ and $\gamma>2^{-d}$;
-\item (concentration) $\bar t\ge\tau$ and $q^2<\gamma$ for some $\tau>0$, where $q=\frac{4\eta_0}{1+\eta_0}\tau^{-2}$.
-\end{enumerate}
-Then $K\eps>1+\eta_0$.
-\end{lemma}
-
-\begin{proof}
-Suppose $K\eps\le1+\eta_0$. Since $K\ge K_0>0$, we have $n\ge d$ and $\eps\le(1+\eta_0)/K\le\bar\eps$; so
-$t_*=(1-r)c_0-r-s_0-\eps\ge\bar t>0$ (in~(ii), $\bar t\ge\tau>0$), and
-Lemma~\ref{lem:pole} applies. We use that $\binom md$ is nondecreasing in $m$, and $\binom md/\binom nd\le(m/n)^d$ for $0\le m\le n$ (the left side is $0$ if $m<d$).
-
-(i) Lemma~\ref{lem:pole} gives $\binom{n_\pm}d\ge\gamma K$, where $n_+=|\{p\in P:t_p>0\}|$ and
-$n_-=|\{p\in P:t_p<0\}|$ (as $t_*>0$, these sets contain $\{t_p\ge t_*\}$ and $\{t_p\le-t_*\}$). Hence
-$n_\pm\ge\gamma^{1/d}n>n/2$, as $\gamma>2^{-d}$; this contradicts $n_++n_-\le n$.
-
-(ii) Let $m_0$ be the mean of the heights $t_p$; replacing $v$ by $-v$ if needed (Lemma~\ref{lem:tilt}), we may assume
-$m_0\le0$. A point with $t_p\ge t_*$ has $t_p-m_0\ge t_*\ge\bar t\ge\tau$. So, by Lemma~\ref{lem:pole},
-$\binom{n_+}d\ge\gamma K$, where $n_+=|\{p\in P:t_p-m_0\ge\tau\}|\ge|\{p\in P:t_p\ge t_*\}|$, and, by
-Lemma~\ref{lem:heights} and Chebyshev, $n_+\le Q_P\tau^{-2}\le qn$. As $q^2<\gamma\le r/(1+\eta_0)<1$ (as $\eta_0\ge0$ and $1-c_0>0$), we have $q<1$, so
-$\binom{n_+}d/\binom nd\le(n_+/n)^d\le q^d\le q^2<\gamma$ (as $d\ge2$): a contradiction. Bounding $q^d$ by $q^2$ is what
-makes this criterion independent of $d$.
-\end{proof}
-
-Table~\ref{tab:rows} lists, for each bound below, the parameters with which Lemma~\ref{lem:criteria} is applied. In
-each row $(s_0,c_0)=(a/c,b/c)$ for a Pythagorean triple $a^2+b^2=c^2$, namely $(16,63,65)$, $(7,24,25)$,
-$(189,340,389)$, $(12,35,37)$, $(36,77,85)$ and $(28,45,53)$. So $c_0=\sqrt{1-s_0^2}$ is rational, and $\bar t$,
-$\gamma$ and $q$ are exact rationals.
-
-\begin{table}[t]
-\centering
-\small
-\caption{Parameter rows for Lemma~\ref{lem:criteria}. Top: the parameters. Bottom: the quantities the criteria compare.
-Here $d_0$ is the least $d$ the row is used for. All entries are exact, except the column headed $q^2<$, which gives a decimal upper bound for $q^2$.}%
-\label{tab:rows}
-\begin{tabular}{@{}cccccccc@{}}
-\toprule
-Row & Used for & Criterion & $\eta_0$ & $s_0$ & $c_0$ & $r$ & $K_0$\\
-\midrule
-A & Prop.~\ref{prop:alld}, $d\ge2$ & (ii) & $1/600$ & $16/65$ & $63/65$ & $1/10$ & $3$\\
-B & Prop.~\ref{prop:alld}, $d\ge3$ & (i) & $1/300$ & $7/25$ & $24/25$ & $21/100$ & $4$\\
-C & Prop.~\ref{prop:alld}, $d\ge11$ & (i) & $1/50$ & $189/389$ & $340/389$ & $4/25$ & $12$\\
-D & Cor.~\ref{cor:bang-large-n}, $d\ge2$ & (ii) & $1/180$ & $12/37$ & $35/37$ & $7/50$ & $1000$\\
-E & Cor.~\ref{cor:bang-large-n}, $d\ge3$ & (i) & $1/90$ & $36/85$ & $77/85$ & $1/4$ & $1000$\\
-F & Cor.~\ref{cor:bang-large-n}, $d\ge8$ & (i) & $1/40$ & $28/53$ & $45/53$ & $17/100$ & $1000$\\
-\bottomrule
-\end{tabular}
-
-\medskip
-\begin{tabular}{@{}ccccccc@{}}
-\toprule
-Row & $\tau$ & $\bar t$ & $\gamma$ & $2^{-d_0}$ & $q$ & $q^2<$\\
-\midrule
-A & $9/50$ & $4499/23400$ & $55/1202$ & -- & $10000/48681$ & $0.0423$\\
-B & -- & $527/30000$ & $38/301$ & $1/8$ & -- & --\\
-C & -- & $259/77800$ & $1/833$ & $1/2048$ & -- & --\\
-D & $17/50$ & $2318903/6660000$ & $67/1810$ & -- & $10000/52309$ & $0.0366$\\
-E & -- & $7453/1530000$ & $95/728$ & $1/8$ & -- & --\\
-F & -- & $11427/2120000$ & $7/1640$ & $1/2048$ & -- & --\\
-\bottomrule
-\end{tabular}
-\end{table}
 
 \begin{proposition}\label{prop:alld}
-Let $n>d\ge2$. Then $\binom nd\lambda_d(n)$ is at least $1+\frac1{600}$, at least $1+\frac1{300}$ if $d\ge3$, and at
-least $1+\frac1{50}$ if $d\ge11$. Hence, as $n^d\ge d!\binom nd$, $n^d\lambda_d(n)/d!$ satisfies the same bounds.
+Let $n>d\ge2$. Then $\binom nd\lambda_d(n)$ is at least $1+\frac1{36}$, at least $1+\frac1{30}$ if $d\ge3$, at least
+$1+\frac1{26}$ if $d\ge8$, and at least $1+\frac1{25}$ if $d\ge11$. Hence, as $n^d\ge d!\binom nd$,
+$n^d\lambda_d(n)/d!$ satisfies the same bounds.
 \end{proposition}
 
-Rows A--C use only $K\ge d+1$; for large $K$, $\eps$ is smaller, which leaves more room in $t_*$:
-
-\begin{corollary}\label{cor:bang-large-n}
-Let $n>d\ge2$ with $\binom nd\ge1000$. Then $\binom nd\lambda_d(n)$ is at least $1+\frac1{180}$, at least
-$1+\frac1{90}$ if $d\ge3$, and at least $1+\frac1{40}$ if $d\ge8$. Hence $\liminf_nn^d\lambda_d(n)/d!$ is at least
-$\frac{181}{180}$, $\frac{91}{90}$ and $\frac{41}{40}$, respectively.
-\end{corollary}
-
-\begin{proof}[Proof of Proposition~\ref{prop:alld} and Corollary~\ref{cor:bang-large-n}]
-Each bound $\binom nd\lambda_d(n)\ge1+\eta_0$ uses the row of Table~\ref{tab:rows} listed for it. Its $K_0$ is a
-lower bound for $K$: $K_0=3$ in row A, as $K\ge d+1\ge3$; $K_0=d_0+1$ in rows B and C, for $d_0=3$, respectively
-$d_0=11$, as $K\ge d+1\ge d_0+1$; and $K_0=1000$ in rows D, E and F, as $K\ge1000$. Rows A and D satisfy
-criterion~(ii) of Lemma~\ref{lem:criteria} because $\bar t\ge\tau$ and $q^2<\gamma$. Rows B and E satisfy criterion~(i)
-for every $d\ge3$ because $\bar t>0$ and $\gamma>2^{-3}\ge2^{-d}$. Row C satisfies it for every $d\ge11$ because $\bar t>0$ and $\gamma>2^{-11}\ge2^{-d}$, and row F for every $d\ge8$ because $\bar t>0$ and $\gamma>2^{-8}\ge2^{-d}$.
-Each of these inequalities compares entries of the table. The arithmetic, including $s_0^2+c_0^2=1$ and the values of
-$\bar t$, $\gamma$ and $q$, is confirmed by \nolinkurl{check_rows_v2.py} in
-\href{https://github.com/michael-werman/planks/tree/main/certificates/table_rows_rational}{\nolinkurl{certificates/table_rows_rational/}}
+\begin{proof}
+Let $P\subset\ball^d$ be an $n$-point set with $\eps=\rho(P)<\infty$ (otherwise there is nothing to prove); then
+$\eps>0$. Let $c>0$, $\bar\theta\ge\theta$ and $r\in(0,1)$ with $K\ge(1+c)/r$ and
+\begin{equation}\label{eq:alld-crit}
+6(2+\bar\theta)\Bigl((1+c)-\frac1{1+c}\Bigr)\le1-r^2-2r^3;
+\end{equation}
+so $1-r^2-2r^3>0$. If $K\eps<1+c$, then $\eps<r$, and, as $x\mapsto x-1/x$ is increasing and $1-x^2-2x^3$ is
+decreasing for $x>0$, Lemma~\ref{lem:second-moment} gives
+\[
+(1+c)-\frac1{1+c}>K\eps-\frac1{K\eps}>\frac{1-r^2-2r^3}{6(2+\theta)}\ge\frac{1-r^2-2r^3}{6(2+\bar\theta)},
+\]
+contradicting~\eqref{eq:alld-crit}. So $K\eps\ge1+c$. We use $\theta=\frac{n-d}{n(d-1)}<\frac1{d-1}$, and $\theta=\frac1{(d+1)(d-1)}$ if $n=d+1$. The cases,
+each an exact comparison of rationals, are:
+\begin{center}
+\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Case & $c$ & $\bar\theta$ & $K\ge$ & $r$\\
+\midrule
+$d=2$, $n=3$ & $1/36$ & $1/3$ & $3$ & $37/108$\\
+$d=2$, $n=4$ & $1/36$ & $1/2$ & $6$ & $37/216$\\
+$d=2$, $n\ge5$ & $1/36$ & $1$ & $10$ & $37/360$\\
+$d\ge3$, $n=d+1$ & $1/30$ & $1/8$ & $4$ & $31/120$\\
+$d\ge3$, $n\ge d+2$ & $1/30$ & $1/2$ & $10$ & $31/300$\\
+$d\ge8$ & $1/26$ & $1/7$ & $9$ & $3/26$\\
+$d\ge11$ & $1/25$ & $1/10$ & $12$ & $13/150$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here $K\ge d+1$, and $K\ge\binom{d+2}2\ge10$ if $n\ge d+2$; for $d\ge3$, the bound $1+\frac1{36}$ follows from $1+\frac1{30}$. Taking the infimum over $P$ gives the bounds on
+$\binom nd\lambda_d(n)$, and those on $n^d\lambda_d(n)/d!$ follow as $n^d\ge d!\binom nd$. The comparisons are
+confirmed in exact arithmetic by \nolinkurl{check_second_moment.py} in
+\href{https://github.com/michael-werman/planks/tree/main/certificates/second_moment}{\nolinkurl{certificates/second_moment/}}
 (Section~\ref{sec:comp}).
-
-Now let $P\subset\ball^d$ be an $n$-point set; we show $K\rho(P)>1+\eta_0$. If $\rho(P)=\infty$ there is nothing to
-prove; so let $\rho(P)<\infty$. Then Lemma~\ref{lem:criteria} gives $K\rho(P)>1+\eta_0$. Taking the infimum over $P$ gives $\binom nd\lambda_d(n)\ge1+\eta_0$.
-The bounds on $n^d\lambda_d(n)/d!$ in Proposition~\ref{prop:alld} follow as $n^d\ge d!\binom nd$. For the $\liminf$ in
-Corollary~\ref{cor:bang-large-n}, fix $d$; then $\binom nd\ge1000$ for all large $n$, so $n^d\lambda_d(n)/d!\ge\frac{n^d}{d!\binom nd}(1+\eta_0)\ge1+\eta_0$, hence the $\liminf$ is at least $1+\eta_0$.
 \end{proof}
 
-The threshold $d\ge11$ in Proposition~\ref{prop:alld} is, by a floating-point search over $s_0$ and $r$ with
-$K_0=d+1$, just where $t_*>0$ and $\gamma>2^{-d}$ become compatible for $\eta_0=\frac1{50}$; it marks no geometric
-transition.
+The next fractions fail one of these comparisons: $\frac1{35}$ for $d=2$, $n\ge5$; $\frac1{29}$ for $n\ge d+2$; and
+$\frac1{25}$ and $\frac1{24}$ in the last two cases. As $n\to\infty$, $\theta\to\frac1{d-1}$, and $\eps\to0$ when $K\eps$
+stays bounded:
 
-% Ball version (2026-12-03) replaces the earlier cylinder and Ball's plank theorem; exact checks check_alld_ball.py,
-% check_uniform_ball.py. The ball method gives 1/600 for all d (the cylinder version gave 1/800). Floating-point
-% parameter search of a streamlining reviewer: the ball method allows eta up to about 1/524 for all d and about 0.026
-% as d -> oo (cylinder: about 0.0358; experiments/lower_bound/, floating point).
+\begin{corollary}\label{cor:bang-large-n}
+For $d\ge2$, $\liminf_nn^d\lambda_d(n)/d!\ge\kappa_d$, where $\kappa_d>1$ is defined by
+$\kappa_d-\frac1{\kappa_d}=\frac{d-1}{6(2d-1)}$. So $\kappa_2=\frac{1+\sqrt{1297}}{36}>1+\frac1{36}$, and $\kappa_d$
+increases to $\frac{1+\sqrt{577}}{24}>1+\frac1{24}$ as $d\to\infty$.
+\end{corollary}
+
+\begin{proof}
+Fix $d$, let $n>d$ with $K\ge4$, and let $P$ be as in the proof of Proposition~\ref{prop:alld}. If $K\eps<2$, then
+$\eps<2/K$, so $1-\eps^2-2\eps^3>1-4K^{-2}-16K^{-3}>0$, and, by Lemma~\ref{lem:second-moment} and
+$\theta<\frac1{d-1}$, $K\eps-\frac1{K\eps}>\frac{(1-4K^{-2}-16K^{-3})(d-1)}{6(2d-1)}$. So $K\lambda_d(n)$ is at least
+the minimum of $2$ and the root $\ge1$ of $x-\frac1x=\frac{(1-4K^{-2}-16K^{-3})(d-1)}{6(2d-1)}$, which tends to $\kappa_d<2$ as $n\to\infty$;
+and $n^d\lambda_d(n)/d!\ge K\lambda_d(n)$. The values follow from
+$\kappa_d=\frac12\bigl(g+\sqrt{g^2+4}\bigr)$ with $g=\frac{d-1}{6(2d-1)}$, which increases to $\frac1{12}$; for $d=2$,
+$g=\frac1{18}$, and $\frac{1+\sqrt{1297}}{36}>\frac{37}{36}$ as $\sqrt{1297}>36$; similarly
+$\frac{1+\sqrt{577}}{24}>\frac{25}{24}$ as $\sqrt{577}>24$.
+\end{proof}
+
+% Second-moment proof (2026-12-07): experiments/bang_second_moment/ (first version 1/134, refereed) and
+% experiments/bang_second_moment/improved/ (two caps, refereed). It replaces the earlier pole-ball criteria
+% (Lemmas pole and criteria, Table of parameter rows, Figure fig7_pole; constants 1/600, 1/300, 1/50, 1/180, 1/90, 1/40).
+
+
 \subsection{Near-central configurations: a barrier}\label{sec:barrier}
 
 We prove the Barrier Theorem of Section~\ref{sec:intro-results} and Corollary~\ref{cor:barrier} from
@@ -890,7 +869,7 @@ $x_1=\pm h$, $x_2=\pm h$, $x_2=\pm x_1$, so it suffices to take $x\in\ball^2$ wi
 $x_2=h$ and $x_2=x_1$. If $x$ is farther than $h$ from both, then $x_2>2h$ and $x_1>x_2+\sqrt2\,h$, so
 $|x|^2>(4+(2+\sqrt2)^2)h^2=1$. So $\rho(P)\le h$, with equality at $(0,1)$ (distances $h,h,1-h,1+h,1/\sqrt2,1/\sqrt2$
 to the six lines), and $\lambda_2(4)\le h<\sin(\pi/12)$. The Main Theorem~(a) gives only
-$\lambda_2(4)\ge\frac{601}{3600}>0.166$; we do not know whether the square is optimal for $n=4$. On the scale of
+$\lambda_2(4)\ge\frac{37}{216}>0.171$; we do not know whether the square is optimal for $n=4$. On the scale of
 Conjecture~\ref{conj:asymp}, the square beats six central lines ($16\sin(\pi/12)\approx4.14$) but not $\pi$:
 $n^2\rho(P)=16h\approx4.044$.
 \end{remark}
@@ -1399,7 +1378,7 @@ depends on $e$ unless $C$ is a ball.
 \begin{enumerate}
 \item\label{op:dim} Conjecture~\ref{conj:asymp} (bounds in Table~\ref{tab:bounds}; true for near-central
 configurations by the Barrier Theorem, in particular for clusters shrinking towards the centre). Even
-$\liminf_nn^2\lambda_2(n)>2\cdot\frac{181}{180}$ would be progress; in the plane one might try the arcs and the chord identity of the proof of
+$\liminf_nn^2\lambda_2(n)>2\kappa_2$ (Corollary~\ref{cor:bang-large-n}) would be progress; in the plane one might try the arcs and the chord identity of the proof of
 Proposition~\ref{prop:three}, or the covering of the circle by the arcs of the slabs.
 \item\label{op:simplex} Conjecture~\ref{conj:simplex} for $d\ge4$ (status in Section~\ref{sec:intro-results}), and a
 proof by hand for $d=3$. The planar proof uses the cyclic order of the chord endpoints on the circle and the chord
@@ -1418,7 +1397,7 @@ Conjecture~\ref{conj:asymp}.
 (ii) If so, do the normals of all but $o(n^d)$ spanned hyperplanes approach a great circle, with equidistributed
 directions, as in our constructions? For fixed $n$ and spanned hyperplanes near the centre, the equality case
 of~\cite[Theorem~1]{JP} suggests that such configurations are close to pencils; for $n\to\infty$ this would be a
-stability version of the zone theorem, uniform in the number of zones. Lemma~\ref{lem:heights} is of this kind near
+stability version of the zone theorem, uniform in the number of zones. The proof of Lemma~\ref{lem:second-moment} is of this kind near
 Bang's bound, where almost all points lie near one hyperplane. For $d=2$ equidistribution would suffice: if the
 directions of the lines spanned by $P_n$, counted with multiplicity, become equidistributed modulo $\pi$, then
 $\frac1K\sum_F|\ip{u_{H(F)}}v|\to\frac2\pi$ uniformly in $|v|=1$ and Lemma~\ref{lem:bang} gives
