@@ -1,0 +1,73 @@
+Notation: n_0, N, mu = binom(n_0,d)/N, sigma_d = lim p_d(n)/n^d = sup p_d(n)/n^d.
+
+LEMMA B-random:
+\begin{lemma}[Random seeds]\label{lem:B-random}
+Let $d\ge3$ and $0<\delta\le\frac14$, and let $n_0,N$ be positive integers with $\mu:=\binom{n_0}d/N\ge(1+2\delta)\log(2N)$,
+$\mu d^2\le\delta(n_0-d+1)$ and $n_0^2\le N$. Then some $n_0$-subset of $\Z_N$ is a seed $(n_0,N)$ (for this $d$).
+\end{lemma}
+
+PROPOSITION + PROOF:
+\begin{proposition}\label{prop:B-random}
+$\sigma_d\,d!\ge(1+o(1))/(2d\log d)$ as $d\to\infty$, with $o(1)=O(\log\log d/\log d)$.
+\end{proposition}
+
+\begin{proof}
+We choose $n_0$ and the largest modulus $N$ allowed by the first hypothesis of Lemma~\ref{lem:B-random} (Step~1), show
+that $N$ is large enough for the other two hypotheses and bound $\mu$ (Step~2), and turn the resulting seed into a
+bound on $\sigma_d$ (Step~3).
+
+\emph{Step 1 (parameters).} Let $\delta=1/\log d$ (so $\delta\le\frac14$ and $1+2\delta\le\frac32$ for $d\ge55$; the other hypotheses are verified in Step~2 for all sufficiently large $d$), $n_0=\lceil d^3(\log d)^3\rceil$,
+and $N\ge1$ the largest integer with $\mu:=\binom{n_0}d/N\ge(1+2\delta)\log(2N)$, the first hypothesis of
+Lemma~\ref{lem:B-random}. $N=1$ satisfies it, as $\binom{n_0}d\ge n_0>\frac32\log2$, and every $N$ satisfying it has
+$N\le\binom{n_0}d$ (trivially if $N=1$, and as $\log(2N)>1$ otherwise); so a largest $N$ exists, and $N\le n_0^d/d!\le(\frac{en_0}d)^d$.
+
+\emph{Step 2 (the hypotheses of Lemma~\ref{lem:B-random}, for large $d$).} \emph{(i) A first bound on $\mu$.} By maximality, and as $2N+2\le4N$,
+\[
+  \mu<(1+2\delta)\bigl(1+\tfrac1N\bigr)\log(2N+2)\le(1+2\delta)\bigl(1+\tfrac1N\bigr)\bigl(\log4+d\log\tfrac{en_0}d\bigr),
+\]
+where $\log\frac{en_0}d\le1+2\log d+3\log\log d+\log(1+d^{-3}(\log d)^{-3})=2\log d\,\bigl(1+O(\frac{\log\log d}{\log
+d})\bigr)$. So $\mu=O(d\log d)$ (using $1+\frac1N\le2$).
+\emph{(ii) $N$ is large: $n_0^2\le N$.} As $\frac{n_0}d\ge d^2$ and $n_0^2\mu=O(d^7(\log d)^7)$,
+for large $d$ we have $n_0^2\le d^{2d}/\mu\le(\frac{n_0}d)^d/\mu\le\binom{n_0}d/\mu=N$.
+\emph{(iii) The sharp bound on $\mu$, and the second hypothesis.} By~(ii), $1+\frac1N\le1+d^{-6}$, so
+$\mu\le(2+o(1))\,d\log d$ with $o(1)=O(\log\log d/\log d)$ (the other factors are closer to $1$), and
+$\mu d^2/\delta\le(2+o(1))d^3(\log d)^2\le n_0-d+1$. So all three hypotheses hold, and Lemma~\ref{lem:B-random} gives a seed $(n_0,N)$.
+
+\emph{Step 3 (bound on $\sigma_d$).} Thus $p_d(n_0)\ge N$; as $n_0>d$, Proposition~\ref{prop:B-blowup}(c) and
+$\binom{n_0}d\,d!/n_0^d=\prod_{i<d}(1-i/n_0)\ge1-d^2/(2n_0)$ give
+$\sigma_d\,d!\ge N\,d!/n_0^d=\binom{n_0}d\frac{d!}{n_0^d}\big/\mu\ge\bigl(1-\frac{d^2}{2n_0}\bigr)\big/\mu\ge(1+o(1))/(2d\log d)$,
+with the same $o(1)$, as $1-\frac{d^2}{2n_0}$ is closer to $1$.
+\end{proof}
+
+
+
+\begin{remark}[Origin of the factor $2$]
+The factor $2$ in Proposition~\ref{prop:B-random} gives $\pi$ in place of $\frac\pi2$ in the Main Theorem~(b). Heuristically, within the method of
+Lemma~\ref{lem:B-random}: as $\mu\gtrsim\log N\approx d\log(n_0/d)$,
+the second hypothesis of Lemma~\ref{lem:B-random} forces $n_0\ge d^{3+o(1)}$, so $\mu\gtrsim(2+o(1))d\log d$, while
+$\sigma_d\,d!\gtrsim\binom{n_0}d\frac{d!}{n_0^d}/\mu\approx e^{-d^2/(2n_0)}/\mu$. Removing it by this method would need
+$n_0=d^{2+o(1)}$ with $n_0/d^2\to\infty$, so that $\mu\approx d\log d$ while $e^{-d^2/(2n_0)}\to1$, and a sharper
+concentration argument. The loss is in the seeds, not in the geometry: by the Construction Theorem and
+Proposition~\ref{prop:B-blowup}(c), every lower bound for $\sigma_d$, from random or explicit bases, gives the upper bound
+$\pi/(2\sigma_d)$ of the Main Theorem~(b), and $\sigma_d=1/d!$ would give the conjectured value $\frac\pi2\,d!$ there.
+\end{remark}
+
+Construction Theorem: lambda_d(n) <= sin(pi/(2 p_d(n))). Prop blowup(c): n^d/p_d(n) -> 1/sigma_d. Main Theorem (b): limsup_n n^d lambda_d(n) <= pi/(2 sigma_d), and pi/(2sigma_d) <= (pi+o(1)) d! d log d. Conjecture: liminf n^d lambda_d(n) >= (pi/2) d!.
+
+ABSTRACT SENTENCE TO CHECK: 'random bases come within a factor (2+o(1)) d log d of the conjectured asymptotic value as d -> infinity'.
+
+SECTION 4 SENTENCE TO CHECK (definitions and lemmas follow):
+Let $m_0$ be the mean of the heights $t_p$. For $H\in\mathcal H_P$ put $s_H=\sin\psi_H$ and
+$\tau_H=m_H\cos\psi_H$ (the \emph{level} of $H$: the height of its point nearest the centre), and
+$\delta_H=m_0-\tau_H$. Thus $s_H$ is the sine of the angle between $H$ and the level hyperplanes $\{t(x)=\text{const}\}$
+(it vanishes with the tilt $\gamma_H$), $\tau_H$ is the level of $H$, and $\delta_H$ is the distance of this level
+from the mean height $m_0$ of the points. Lemma~\ref{lem:incidences} below shows that the $\delta_H$ are small when
+the $s_H$ are, and Lemma~\ref{lem:two-caps} that the $s_H$ and $\delta_H$ cannot all be small. For a $d$-subset $F$ put $(s_F,\tau_F)=(s_{H(F)},\tau_{H(F)})$ if $F$ is independent and
+$(s_F,\tau_F)=(1,0)$ if $F$ is dependent
+\begin{lemma}[Two balls]\label{lem:two-caps}
+If $\eps<1$, then $\sum_{H\in\mathcal H_P}(s_H^2+\delta_H^2)>\frac1{6\eps}\bigl(1-\eps^2-2\eps^3\bigr)$.
+\end{lemma}
+\begin{lemma}[Incidences]\label{lem:incidences}
+With $P$, $\eps$ and $v$ as above, let $n>d$ and $\theta_{n,d}=\frac{n-d}{n(d-1)}$. Then $\sum_F\delta_F^2\le(1+\theta_{n,d})\sum_Fs_F^2$.
+\end{lemma}
+(psi_H in [0,pi/2] is the angle between u_H and the fixed unit vector v, oriented so that <u_H,v> = cos psi_H >= 0; the tilt is gamma_H = 1 - cos psi_H; height t(x)=<x,v>.)

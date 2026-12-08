@@ -28,10 +28,10 @@ equally many hyperplanes through the centre, whose optimum is given by the zone 
 $\sin(\pi/(2(d+1)))$, is an upper bound for all $d$ and is exact for $d=2,3$: $\lambda_2(3)=\frac12$ and, by a
 computer-assisted proof in exact arithmetic, $\lambda_3(4)=\sin(\pi/8)$. By the zone theorem and a theorem of Glazyrin,
 Karasev and Polyanskii, both conjectured bounds hold in the limit when all spanned hyperplanes approach the centre,
-so a configuration beating either bound by a fixed margin has a spanned hyperplane at distance at least some $\eta_0>0$,
-depending only on $d$ and the margin, from the centre. A moment-curve construction reduces the asymptotic upper bounds
-to restricted additive bases of cyclic groups; random bases give
-$\limsup_nn^d\lambda_d(n)\le(\pi+o(1))\,d!\,d\log d$ as $d\to\infty$. We also determine the optimal order of magnitude
+so a configuration beating either of them needs spanned hyperplanes bounded away from the centre. A moment-curve
+construction makes the limiting directions of the spanned hyperplanes prescribed sums of angles; this reduces the
+asymptotic upper bounds to restricted additive bases of cyclic groups, and random bases come within a factor
+$(2+o(1))\,d\log d$ of the conjectured asymptotic value as $d\to\infty$. We also determine the optimal order of magnitude
 for spanned lower-dimensional flats and for other bodies.
 \end{abstract}
 
@@ -80,8 +80,14 @@ $\sin(\pi/(2k))\approx\pi/(2k)$, attained by the regular pencil: asymptotically 
 
 \subsection{Pencils, two conjectures, and results}\label{sec:intro-results}
 
-Can spanned hyperplanes, by moving away from the centre, beat the regular pencil of $K$ hyperplanes, and how close to
-Bang's bound $\frac1K$ can they come? We conjecture that, asymptotically and for simplices, they do not beat it. As
+We ask three questions. How much better than Bang's bound $\frac1K$ must spanned hyperplanes do (the Main
+Theorem~(a), Section~\ref{sec:lower})? Which configurations are extremal; in particular, can spanned hyperplanes, by
+moving away from the centre, beat the regular pencil of $K$ hyperplanes (the conjectures below, the Barrier Theorem,
+Section~\ref{sec:simplices})? And how do the answers depend on $d$ and $n$: as $n\to\infty$, for simplices, and for
+spanned flats of lower dimension (the Main Theorem~(b)--(d), Sections~\ref{sec:upper}, \ref{sec:pd}
+and~\ref{sec:flats})? The constructions answer the second question from above: points clustered near a flat give
+nearly a pencil, and additive bases spread its directions evenly (Section~\ref{sec:intro-upper}). We conjecture that,
+asymptotically and for simplices, spanned hyperplanes do not beat the regular pencil. As
 $n^d\sin(\pi/(2\binom nd))\to\frac\pi2\,d!$, and $K=d+1$ for simplices, this reads as follows; Bang's bound gives only $d!$ and $1/(d+1)$.
 
 \begin{conjecture}\label{conj:asymp}
@@ -100,11 +106,34 @@ extremal: the antipode of a vertex is at distance $1-1/d\ge2/d$ from the opposit
 others, so $\rho\ge2/d>\pi/(2(d+1))>\sin(\pi/(2(d+1)))\ge\lambda_d(d+1)$ (Corollary~\ref{cor:simplex}).
 
 Our constructions put the points near a $(d-2)$-flat through the centre, so that the spanned hyperplanes nearly form a
-pencil whose directions are sums of $d$ out of $n$ chosen angles; spreading them evenly is a covering problem in $\Z_N$
+pencil whose directions are sums of $d$ out of $n$ chosen angles (Figures~\ref{fig:d3} and~\ref{fig:sums}); spreading them evenly is a covering problem in $\Z_N$
 (Section~\ref{sec:intro-upper}). For $n>d$, let $p_d(n)$ be the largest $N$ such that some $n$-subset of $\Z_N$ has
 every residue as a sum of $d$ distinct elements (a restricted additive basis of order $d$ of $\Z_N$~\cite{Bajnok}), and
 let $\sigma_d=\lim_np_d(n)/n^d$, which exists and equals $\sup_{n>d}p_d(n)/n^d\le1/d!$
 (Proposition~\ref{prop:B-blowup}(c)).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.78\textwidth]{figures/fig5_d3_pencil.pdf}
+\caption{Corollary~\ref{cor:simplex} for $d=3$: Lemma~\ref{lem:B-moment} with $\theta_k=(k-\frac12)\pi/4$ and
+$\eta=\frac14$. Left: the four points for $s=0.3$, near the line $E$ through the centre, and their facet planes.
+Right: the limits as $s\to0$, four planes through $E$ with gaps $\pi/4$, drawn as traces in $E^\perp$ (same colours
+and line styles); the marked point of the sphere is at distance $\sin(\pi/8)=\lim_{s\to0}\rho(P_s)$ from the two
+nearest. (At $s=0.3$ the points are not yet close to the limit: $\rho(P_{0.3})\approx0.49$, in floating
+point.)}\label{fig:d3}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.85\textwidth]{figures/fig3_sums.pdf}
+\caption{Left: points at angles $2\pi b_k/6$, $(b_1,\dots,b_4)=(0,1,2,4)$, on a circle about the centre; the chord
+through $b$ and $b'$ has direction $\pi(b+b')/6+\pi/2$ mod $\pi$ and label $b+b'$ mod $6$, and the six pair sums are all
+the residues mod $6$. Right: as the points shrink to the centre, the six lines tend to the regular pencil, with all gaps
+$\pi/6$ (each labelled at both ends by its residue, in its chord's colour); the marked point is at distance
+$\sin(\pi/12)$ from the two nearest lines, so $\rho\to\sin(\pi/12)$. In the notation of Section~\ref{sec:intro-upper},
+$N=6$ and $\theta_k=\pi b_k/6$, up to a common shift and a sign.}%
+\label{fig:sums}
+\end{figure}
 
 \begin{thmM}
 Let $d\ge2$.
@@ -235,28 +264,6 @@ checked in exact rational arithmetic
 (\href{https://github.com/michael-werman/planks/blob/0fd60f34f2fa2299e2309327d2f7a46b480820a4/certificates/lambda2_five/cert_lambda2_five.py}{\nolinkurl{certificates/lambda2_five/cert_lambda2_five.py}}),
 so $\lambda_2(5)\le0.1705$. (As these points are not on a circle, this does not answer the question above.)
 
-\begin{figure}[t]
-\centering
-\includegraphics[width=0.78\textwidth]{figures/fig5_d3_pencil.pdf}
-\caption{Corollary~\ref{cor:simplex} for $d=3$: Lemma~\ref{lem:B-moment} with $\theta_k=(k-\frac12)\pi/4$ and
-$\eta=\frac14$. Left: the four points for $s=0.3$, near the line $E$ through the centre, and their facet planes.
-Right: the limits as $s\to0$, four planes through $E$ with gaps $\pi/4$, drawn as traces in $E^\perp$ (same colours
-and line styles); the marked point of the sphere is at distance $\sin(\pi/8)=\lim_{s\to0}\rho(P_s)$ from the two
-nearest. (At $s=0.3$ the points are not yet close to the limit: $\rho(P_{0.3})\approx0.49$, in floating
-point.)}\label{fig:d3}
-\end{figure}
-
-\begin{figure}[t]
-\centering
-\includegraphics[width=0.85\textwidth]{figures/fig3_sums.pdf}
-\caption{Left: points at angles $2\pi b_k/6$, $(b_1,\dots,b_4)=(0,1,2,4)$, on a circle about the centre; the chord
-through $b$ and $b'$ has direction $\pi(b+b')/6+\pi/2$ mod $\pi$ and label $b+b'$ mod $6$, and the six pair sums are all
-the residues mod $6$. Right: as the points shrink to the centre, the six lines tend to the regular pencil, with all gaps
-$\pi/6$ (each labelled at both ends by its residue, in its chord's colour); the marked point is at distance
-$\sin(\pi/12)$ from the two nearest lines, so $\rho\to\sin(\pi/12)$. In the notation of Section~\ref{sec:intro-upper},
-$N=6$ and $\theta_k=\pi b_k/6$, up to a common shift and a sign.}%
-\label{fig:sums}
-\end{figure}
 
 % TODO (author): Theorem A of the long version (test measures; 1 + c_d with c_2 > 0.0535, c_d ~ 1/(2 sqrt(2 pi d)),
 % liminf n^d lambda_d(n) >= d!(1 + q_d)) and the results on small n > 6 and points anywhere are not in this version
@@ -307,10 +314,11 @@ Theorem~(a), i.e.\ Proposition~\ref{prop:alld}, and Corollary~\ref{cor:bang-larg
 (Theorem~\ref{thm:tetra}), the bound near the extremal pencil (Proposition~\ref{prop:window}) and the order of
 magnitude for flats (Theorem~\ref{thm:flats}); and, apart from what~\cite{FM} may contain, the
 moment-curve construction for hyperplanes in all dimensions (Lemma~\ref{lem:B-moment}), with the Construction Theorem
-and the Main Theorem~(b) and~(c) for $d\ge3$; and the blow-up of seeds (Proposition~\ref{prop:B-blowup}(b); we found no
-analogue for $\Z_N$ with distinct summands), giving the existence of $\sigma_d$. Random seeds with the blow-up
-(Lemma~\ref{lem:B-random}, Propositions~\ref{prop:B-random} and~\ref{prop:B-blowup}(c)) give $|A|^d/(d!\,N)\le(2+o(1))\,d\log d$,
-the first bound of polynomial order in $d$ that we know of, though only for $N=p_d(n)$ (for all large $n$) and as $d\to\infty$ (so it does not
+and the Main Theorem~(b) and~(c) for $d\ge3$. For restricted additive bases (distinct summands), what is new is that
+the limiting density $\sigma_d$ exists and is positive, by the blow-up of seeds (Proposition~\ref{prop:B-blowup}(b); we
+found no analogue for $\Z_N$ with distinct summands), and that it is bounded explicitly in $d$: random seeds with the
+blow-up (Lemma~\ref{lem:B-random}, Propositions~\ref{prop:B-random} and~\ref{prop:B-blowup}(c)) give
+$|A|^d/(d!\,N)\le(2+o(1))\,d\log d$, the first bound of polynomial order in $d$ that we know of, though only for $N=p_d(n)$ (for all large $n$) and as $d\to\infty$ (so it does not
 answer~\cite[Problem~B.16]{Bajnok}). The near-central barrier (the Barrier Theorem, Proposition~\ref{prop:nearcentral} and
 Corollary~\ref{cor:barrier}) is a short consequence of~\cite[Corollary~1.15]{GKP}, and Lemma~\ref{lem:B-random}
 is a variant of S\'andor's random bases~\cite[Theorem~1.2]{Sandor}, which concern fixed $d$ and $N\to\infty$ and allow
@@ -526,20 +534,26 @@ $\sigma_d\,d!\ge(1+o(1))/(2d\log d)$ as $d\to\infty$, with $o(1)=O(\log\log d/\l
 \end{proposition}
 
 \begin{proof}
+We choose $n_0$ and the largest modulus $N$ allowed by the first hypothesis of Lemma~\ref{lem:B-random} (Step~1), show
+that $N$ is large enough for the other two hypotheses and bound $\mu$ (Step~2), and turn the resulting seed into a
+bound on $\sigma_d$ (Step~3).
+
 \emph{Step 1 (parameters).} Let $\delta=1/\log d$ (so $\delta\le\frac14$ and $1+2\delta\le\frac32$ for $d\ge55$; the other hypotheses are verified in Step~2 for all sufficiently large $d$), $n_0=\lceil d^3(\log d)^3\rceil$,
 and $N\ge1$ the largest integer with $\mu:=\binom{n_0}d/N\ge(1+2\delta)\log(2N)$, the first hypothesis of
 Lemma~\ref{lem:B-random}. $N=1$ satisfies it, as $\binom{n_0}d\ge n_0>\frac32\log2$, and every $N$ satisfying it has
 $N\le\binom{n_0}d$ (trivially if $N=1$, and as $\log(2N)>1$ otherwise); so a largest $N$ exists, and $N\le n_0^d/d!\le(\frac{en_0}d)^d$.
 
-\emph{Step 2 (bound on $\mu$; the other hypotheses, for large $d$).} By maximality, and as $2N+2\le4N$,
+\emph{Step 2 (the hypotheses of Lemma~\ref{lem:B-random}, for large $d$).} \emph{(i) A first bound on $\mu$.} By maximality, and as $2N+2\le4N$,
 \[
   \mu<(1+2\delta)\bigl(1+\tfrac1N\bigr)\log(2N+2)\le(1+2\delta)\bigl(1+\tfrac1N\bigr)\bigl(\log4+d\log\tfrac{en_0}d\bigr),
 \]
 where $\log\frac{en_0}d\le1+2\log d+3\log\log d+\log(1+d^{-3}(\log d)^{-3})=2\log d\,\bigl(1+O(\frac{\log\log d}{\log
-d})\bigr)$. So $\mu=O(d\log d)$ (using $1+\frac1N\le2$), and as $\frac{n_0}d\ge d^2$ and $n_0^2\mu=O(d^7(\log d)^7)$,
-for large $d$ we have $n_0^2\le d^{2d}/\mu\le(\frac{n_0}d)^d/\mu\le\binom{n_0}d/\mu=N$. Hence $1+\frac1N\le1+d^{-6}$, so
+d})\bigr)$. So $\mu=O(d\log d)$ (using $1+\frac1N\le2$).
+\emph{(ii) $N$ is large: $n_0^2\le N$.} As $\frac{n_0}d\ge d^2$ and $n_0^2\mu=O(d^7(\log d)^7)$,
+for large $d$ we have $n_0^2\le d^{2d}/\mu\le(\frac{n_0}d)^d/\mu\le\binom{n_0}d/\mu=N$.
+\emph{(iii) The sharp bound on $\mu$, and the second hypothesis.} By~(ii), $1+\frac1N\le1+d^{-6}$, so
 $\mu\le(2+o(1))\,d\log d$ with $o(1)=O(\log\log d/\log d)$ (the other factors are closer to $1$), and
-$\mu d^2/\delta\le(2+o(1))d^3(\log d)^2\le n_0-d+1$. So Lemma~\ref{lem:B-random} gives a seed $(n_0,N)$.
+$\mu d^2/\delta\le(2+o(1))d^3(\log d)^2\le n_0-d+1$. So all three hypotheses hold, and Lemma~\ref{lem:B-random} gives a seed $(n_0,N)$.
 
 \emph{Step 3 (bound on $\sigma_d$).} Thus $p_d(n_0)\ge N$; as $n_0>d$, Proposition~\ref{prop:B-blowup}(c) and
 $\binom{n_0}d\,d!/n_0^d=\prod_{i<d}(1-i/n_0)\ge1-d^2/(2n_0)$ give
@@ -553,9 +567,11 @@ with the same $o(1)$, as $1-\frac{d^2}{2n_0}$ is closer to $1$.
 The factor $2$ in Proposition~\ref{prop:B-random} gives $\pi$ in place of $\frac\pi2$ in the Main Theorem~(b). Heuristically, within the method of
 Lemma~\ref{lem:B-random}: as $\mu\gtrsim\log N\approx d\log(n_0/d)$,
 the second hypothesis of Lemma~\ref{lem:B-random} forces $n_0\ge d^{3+o(1)}$, so $\mu\gtrsim(2+o(1))d\log d$, while
-$\sigma_d\,d!\gtrsim\binom{n_0}d\frac{d!}{n_0^d}/\mu\approx e^{-d^2/(2n_0)}/\mu$. Removing it by this method would need
+$\sigma_d\,d!\gtrsim\binom{n_0}d\frac{d!}{n_0^d}/\mu\approx e^{-d^2/(2n_0)}/\mu$. Removing it with random seeds would need
 $n_0=d^{2+o(1)}$ with $n_0/d^2\to\infty$, so that $\mu\approx d\log d$ while $e^{-d^2/(2n_0)}\to1$, and a sharper
-concentration argument.
+concentration argument in place of the second hypothesis of Lemma~\ref{lem:B-random}. The loss is in the seeds, not in the geometry: by the Main Theorem~(b),
+every lower bound $\sigma_d\ge c>0$, from random or explicit bases, gives $\limsup_nn^d\lambda_d(n)\le\pi/(2c)$,
+and $\sigma_d=1/d!$ would give the conjectured value $\frac\pi2\,d!$ as the upper bound.
 \end{remark}
 
 \begin{proof}[Proof of the Main Theorem~(b)]
@@ -632,7 +648,11 @@ the \emph{height} of $x$ is $t(x)=\ip{x}{v}$, and $t_p=t(p)$ for $p\in P$.
 
 Let $m_0$ be the mean of the heights $t_p$. For $H\in\mathcal H_P$ put $s_H=\sin\psi_H$ and
 $\tau_H=m_H\cos\psi_H$ (the \emph{level} of $H$: the height of its point nearest the centre), and
-$\delta_H=m_0-\tau_H$. For a $d$-subset $F$ put $(s_F,\tau_F)=(s_{H(F)},\tau_{H(F)})$ if $F$ is independent and
+$\delta_H=m_0-\tau_H$. Thus $s_H$ is the sine of the angle between $H$ and the level hyperplanes $\{t(x)=\text{const}\}$
+(it vanishes with the tilt $\gamma_H$), $\tau_H$ is the level of $H$, and $\delta_H$ is the signed distance of this level
+from the mean height $m_0$ of the points. Lemma~\ref{lem:incidences} below bounds $\sum_F\delta_F^2$ by a multiple of
+$\sum_Fs_F^2$ (sums over $d$-subsets, dependent ones included), while Lemma~\ref{lem:two-caps} bounds
+$\sum_H(s_H^2+\delta_H^2)$ below by order $1/\eps$, so for small $\eps$ the $s_H$ and $\delta_H$ cannot all be small. For a $d$-subset $F$ put $(s_F,\tau_F)=(s_{H(F)},\tau_{H(F)})$ if $F$ is independent and
 $(s_F,\tau_F)=(1,0)$ if $F$ is dependent, and $\delta_F=m_0-\tau_F$. Below, $\sum_F$ runs over all
 $K$ $d$-subsets, dependent ones included.
 
@@ -880,7 +900,61 @@ This section proves lower bounds for simplices, $n=d+1$; the matching upper boun
 
 The side lines cut the unit circle into at most six arcs, and we show that the midpoint of one of them is far from
 all three lines. The distances are products of sines, and an inequality for a product of two sines, valid on a hexagon in the plane with coordinates the smaller argument and
-the sum of the two arguments, reduces the claim to linear inequalities between the arc lengths.
+the sum of the two arguments, reduces the claim to linear inequalities between the arc lengths. We first prove
+these inequalities, a statement about six numbers that does not involve the geometry.
+
+\begin{lemma}[Six arcs]\label{lem:sixarc}
+Let $t_0,\dots,t_5\ge0$ with $t_0+\dots+t_5=1$, indices mod~$6$, and let $w_i=t_i+t_{i+1}+t_{i+2}$ (the \emph{blocks};
+$w_{k-2}$, $w_{k-1}$ and $w_k$ are the three blocks containing $t_k$). Then there is $k$ such that $\tau=t_k$ satisfies
+\begin{equation}\label{eq:sixarc-G}
+  6\tau\ge1\quad\text{and}\quad 3w\le6\tau+1,\quad \tau+2w\ge1,\quad 3\tau+w\ge1\qquad
+  \text{for }w=w_{k-2},w_{k-1},w_k.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Write a block containing $t_k$ as $w=\tau+u$, and let $v=1-w$ be the sum of the three $t_i$ outside it. Then the last two
+conditions in~\eqref{eq:sixarc-G} say $v\le2\tau+u$ and $v\le3\tau$, that is, $v\le2\tau+\min(\tau,u)$. Given $6\tau\ge1$, they hold if
+$w\ge\frac12$, as then $v\le\frac12\le3\tau$ and $v\le\frac12\le w=\tau+u\le2\tau+u$.
+
+\emph{A large arc.} Suppose first that $\tau=\max_it_i\ge\frac13$, and choose $k$ with $t_k=\tau$. Then $6\tau\ge2$,
+every block satisfies $3w\le3\le6\tau+1$, and each of the three blocks containing $t_k$ satisfies $w\ge\tau\ge\frac13$,
+so $v=1-w\le\frac23\le2\tau\le2\tau+\min(\tau,u)$. So $k$ satisfies~\eqref{eq:sixarc-G}. From now on
+$t_i<\frac13$ for all $i$.
+
+\emph{Normalisation.} The statement is invariant under shifting the indices and under the reversal $t_i\mapsto t_{2-i}$,
+which maps $w_i$ to $w_{-i}$ and the blocks containing $t_k$ to those containing $t_{2-k}$. So we may assume $w_0\ge w_i$ for all $i$, and, applying the reversal, which
+exchanges $t_0$ and $t_2$ and fixes $w_0$, also $t_0\ge t_2$. Write $(t_0,\dots,t_5)=(p,q,r,x,y,z)$ and $h=3p+2(y+z)-1$. The
+normalised $t$ form the union of the four pieces
+\[
+  \text{I: }q\ge p;\qquad\text{II: }p\ge q,\ h\ge0;\qquad\text{III: }p\ge q\ge r,\ h\le0;\qquad
+  \text{IV: }p\ge r\ge q,\ h\le0
+\]
+(each also defined by $t\ge0$, $\sum_it_i=1$, $w_0\ge w_1,\dots,w_5$, $p\ge r$ and $t_i<\frac13$), and we show that~\eqref{eq:sixarc-G} holds with $k=1$ on I and III, $k=0$ on II
+and $k=2$ on IV. In this notation the conditions $w_0\ge w_i$ read $p\ge x$, $p+q\ge x+y$,
+$p+q+r\ge\frac12\ge x+y+z$, $q+r\ge y+z$ and $r\ge z$.
+
+In I and II let $\tau=\max(p,q,r)$ ($\tau=q$ in I, $\tau=p$ in II). Then $3\tau\ge w_0\ge\frac12$, so $6\tau\ge1$, and
+every block satisfies $3w\le3w_0\le9\tau<6\tau+1$. In III and IV let $\tau=\max(q,r)$ ($\tau=q$ in III, $\tau=r$ in
+IV). Here $h\le0$, which reads $q+r+x\ge2p+y+z$. Hence $1-w_1=p+y+z\le w_1-p$, so $w_1\ge\frac12$; and, as $x\le p$,
+$q+r\ge p+y+z\ge x+y+z$. So $1-p=(q+r)+(x+y+z)\le2(q+r)\le4\tau$, and $p<\frac13$ gives $6\tau>1$; and every block
+satisfies $3w\le3w_0\le3p+6\tau<6\tau+1$. In each piece $\tau=t_k$ with $k$ as stated, and $w_0$ (in III and IV also
+$w_1$) is a block containing $t_k$ with $w\ge\frac12$ ($w_0$ contains $t_0,t_1,t_2$ and $w_1$ contains $t_1,t_2$). So it remains to check $v\le2\tau+\min(\tau,u)$ for the other
+blocks containing $t_k$.
+
+\emph{The four pieces.}
+\begin{itemize}
+\item I ($k=1$, $\tau=q\ge p\ge r$): for $w_1=q+(r+x)$, $v=p+y+z\le q+(q+r)$ and $r\le\min(q,r+x)$; for
+$w_5=q+(z+p)$, $v=r+x+y\le p+(p+q)\le2q+p$ and $p\le\min(q,z+p)$.
+\item II ($k=0$, $\tau=p$): for $w_4=p+(y+z)$, $v=q+r+x\le3p$, and $v\le2p+y+z$ is $h\ge0$; for $w_5=p+(z+q)$,
+$v=r+x+y\le p+(p+q)$ and $q\le\min(p,z+q)$.
+\item III ($k=1$, $\tau=q\ge r$): the remaining block is $w_5=q+(z+p)$, where $z+p\ge q$ and
+$v=r+x+y\le r+(q+r)\le3q$ (as $x+y\le x+y+z\le q+r$).
+\item IV ($k=2$, $\tau=r\ge q$): the remaining block is $w_2=r+(x+y)$, and $v=p+q+z$. From $q+r\ge p+y+z$ we get
+$v\le2q+r-y\le3r$ (as $q\le r$ and $y\ge0$), and from $q+r+x\ge2p+y+z$ we get $v\le2q+r+x-p-y\le2r+x+y$, as $2q\le p+r$.
+\end{itemize}
+So~\eqref{eq:sixarc-G} holds with $k=1$ on I and III, $k=0$ on II and $k=2$ on IV.
+\end{proof}
 
 \begin{proposition}[Three points]\label{prop:three}
 Every triangle with vertices in $\ball^2$ has a point of the unit circle at distance at least $\frac12$ from all three
@@ -950,55 +1024,11 @@ $\sin\frac\pi{12}\sin\frac{5\pi}{12}=\frac12\sin\frac\pi6$, so $\varsigma(c)\var
 concave on $(0,1)$ (its second derivative is $-\pi^2/\sin^2(\pi u)$), $\log\varsigma(c)+\log\varsigma(w-c)$ is a concave
 function of $(c,w)$ on the polygon, so it is at least $\log\frac14$ there.
 
-\emph{A linear condition.} Let $w_i=t_i+t_{i+1}+t_{i+2}$ (a \emph{block}). The two arguments of $F^1_k$, $F^2_k$ and $F^3_k$ have
+\emph{A linear condition.} With $w_i$ the blocks of Lemma~\ref{lem:sixarc}, the two arguments of $F^1_k$, $F^2_k$ and $F^3_k$ have
 sums $w_k$, $w_{k-2}$ and $w_{k-1}$, the three blocks containing $t_k$, and both arguments are at least
 $\frac{t_k}2$. As \eqref{eq:sixarc-star} persists when $c$ increases, the above, applied with $c$ the smaller argument
-and $w$ the block (which satisfy $c\le\frac w2$ and $w\le1$), shows: $t\in \mathcal G_k$ if $\tau=t_k$ satisfies
-\begin{equation}\label{eq:sixarc-G}
-  6\tau\ge1\quad\text{and}\quad 3w\le6\tau+1,\quad \tau+2w\ge1,\quad 3\tau+w\ge1\qquad
-  \text{for }w=w_{k-2},w_{k-1},w_k.
-\end{equation}
-Write such a block as $w=\tau+u$, and let $v=1-w$ be the sum of the three $t_i$ outside it. Then the last two
-conditions say $v\le2\tau+u$ and $v\le3\tau$, that is, $v\le2\tau+\min(\tau,u)$. Given $6\tau\ge1$, they hold if
-$w\ge\frac12$, as then $v\le\frac12\le3\tau$ and $v\le\frac12\le w=\tau+u\le2\tau+u$.
-
-\emph{A large arc.} Suppose first that $\tau=\max_it_i\ge\frac13$, and choose $k$ with $t_k=\tau$. Then $6\tau\ge2$,
-every block satisfies $3w\le3\le6\tau+1$, and each of the three blocks containing $t_k$ satisfies $w\ge\tau\ge\frac13$,
-so $v=1-w\le\frac23\le2\tau\le2\tau+\min(\tau,u)$. So $t\in\mathcal G_k$ by~\eqref{eq:sixarc-G}. From now on
-$t_i<\frac13$ for all $i$.
-
-\emph{Normalisation.} Shifting and reversing the indices of $t$ permutes the sets $\mathcal G_k$ (it permutes the
-$F^j_k$; the reversal $t_i\mapsto t_{2-i}$ sends $\mathcal G_k$ to $\mathcal G_{2-k}$). So we may assume $w_0\ge w_i$ for all $i$, and, applying $(t_i)\mapsto(t_{2-i})$, which maps $w_i$ to $w_{-i}$ and
-exchanges $t_0$ and $t_2$, also $t_0\ge t_2$. Write $(t_0,\dots,t_5)=(p,q,r,x,y,z)$ and $h=3p+2(y+z)-1$. The
-normalised $t$ form the union of the four pieces
-\[
-  \text{I: }q\ge p;\qquad\text{II: }p\ge q,\ h\ge0;\qquad\text{III: }p\ge q\ge r,\ h\le0;\qquad
-  \text{IV: }p\ge r\ge q,\ h\le0
-\]
-(each also defined by $t\in\mathcal T$, $w_0\ge w_1,\dots,w_5$, $p\ge r$ and $t_i<\frac13$), and we show that I and III lie in $\mathcal G_1$, II
-in $\mathcal G_0$ and IV in $\mathcal G_2$. In this notation the conditions $w_0\ge w_i$ read $p\ge x$, $p+q\ge x+y$,
-$p+q+r\ge\frac12\ge x+y+z$, $q+r\ge y+z$ and $r\ge z$.
-
-In I and II let $\tau=\max(p,q,r)$ ($\tau=q$ in I, $\tau=p$ in II). Then $3\tau\ge w_0\ge\frac12$, so $6\tau\ge1$, and
-every block satisfies $3w\le3w_0\le9\tau<6\tau+1$. In III and IV let $\tau=\max(q,r)$ ($\tau=q$ in III, $\tau=r$ in
-IV). Here $h\le0$, which reads $q+r+x\ge2p+y+z$. Hence $1-w_1=p+y+z\le w_1-p$, so $w_1\ge\frac12$; and, as $x\le p$,
-$q+r\ge p+y+z\ge x+y+z$. So $1-p=(q+r)+(x+y+z)\le2(q+r)\le4\tau$, and $p<\frac13$ gives $6\tau>1$; and every block
-satisfies $3w\le3w_0\le3p+6\tau<6\tau+1$. In each piece $\tau=t_k$ with $k$ as stated, and $w_0$ (in III and IV also
-$w_1$) is a block containing $t_k$ with $w\ge\frac12$ ($w_0$ contains $t_0,t_1,t_2$ and $w_1$ contains $t_1,t_2$). So it remains to check $v\le2\tau+\min(\tau,u)$ for the other
-blocks containing $t_k$.
-
-\emph{The four pieces.}
-\begin{itemize}
-\item I ($k=1$, $\tau=q\ge p\ge r$): for $w_1=q+(r+x)$, $v=p+y+z\le q+(q+r)$ and $r\le\min(q,r+x)$; for
-$w_5=q+(z+p)$, $v=r+x+y\le p+(p+q)\le2q+p$ and $p\le\min(q,z+p)$.
-\item II ($k=0$, $\tau=p$): for $w_4=p+(y+z)$, $v=q+r+x\le3p$, and $v\le2p+y+z$ is $h\ge0$; for $w_5=p+(z+q)$,
-$v=r+x+y\le p+(p+q)$ and $q\le\min(p,z+q)$.
-\item III ($k=1$, $\tau=q\ge r$): the remaining block is $w_5=q+(z+p)$, where $z+p\ge q$ and
-$v=r+x+y\le r+(q+r)\le3q$ (as $x+y\le x+y+z\le q+r$).
-\item IV ($k=2$, $\tau=r\ge q$): the remaining block is $w_2=r+(x+y)$, and $v=p+q+z$. From $q+r\ge p+y+z$ we get
-$v\le2q+r-y\le3r$ (as $q\le r$ and $y\ge0$), and from $q+r+x\ge2p+y+z$ we get $v\le2q+r+x-p-y\le2r+x+y$, as $2q\le p+r$.
-\end{itemize}
-So I and III lie in $\mathcal G_1$, II in $\mathcal G_0$ and IV in $\mathcal G_2$, which proves the claim.
+and $w$ the block (which satisfy $c\le\frac w2$ and $w\le1$), shows that $t\in \mathcal G_k$ if $\tau=t_k$
+satisfies~\eqref{eq:sixarc-G}. By Lemma~\ref{lem:sixarc} some $k$ does, which proves the claim.
 
 Finally, for non-collinear points the spanned lines are the side lines, so $\rho\ge\frac12$; three collinear points
 span one line $L$, and the midpoint of the larger arc cut off by $L\cap\ball^2$ is at distance $1+\dist(0,L)\ge1$ from it. Hence $\lambda_2(3)\ge\frac12$. For the
@@ -1009,7 +1039,7 @@ $|\ip x{a_i}+\frac12|\le\frac12$ and $\rho\le\frac12$.
 
 \begin{remark}[Equality cases]\label{rem:boundary}
 Three points of $\mathcal T$ (up to shifting and reversing the indices) correspond to extremal configurations: $t=(\frac13,0,\frac13,0,\frac13,0)$ (a large arc)
-to the inscribed equilateral triangle, $t=(\frac16,\dots,\frac16)$ (in I and II) to three lines through the centre at
+to the inscribed equilateral triangle, $t=(\frac16,\dots,\frac16)$ (in pieces I and II of the proof of Lemma~\ref{lem:sixarc}) to three lines through the centre at
 angles $\frac\pi3$ (the limit of small equilateral triangles at the centre), and
 $t=(\frac13,\frac16,\frac16,\frac13,0,0)$ (a large arc) to three lines through $b=(1,0)$ of directions $0,\pm\frac\pi6$. The last
 are the limit of the tiny triangles $T_\ell=\{(1-\ell,0),b,(1-\frac\ell2,\frac\ell{2\sqrt3})\}$ at the boundary (angles
@@ -1364,18 +1394,14 @@ Sources: $j=1$, the ellipsoid (``moreover'') part of \cite[Theorem~3.1]{BL}; $j=
 
 \begin{remark}[Ellipsoids]\label{rem:ellipsoid}
 The \emph{relative width} of a plank in a convex body $C$ is its width divided by the width of $C$ in the normal
-direction of the plank. Let $C=\Phi(\ball^d)$ for an invertible affine map $\Phi(y)=x_0+Ay$. Then $\lambda_d(n)$
-is also the infimum, over $n$-point sets $P\subset C$, of the least $\eps$ such that the planks of relative width $\eps$
-centred on the hyperplanes through the independent $d$-subsets of $P$ cover $C$ (with value $\infty$ if there are no
-such hyperplanes). Indeed, $P\mapsto\Phi^{-1}(P)$ is a bijection from the $n$-point subsets of $C$ to those of
-$\ball^d$; we show that this least $\eps$ is $\rho(\Phi^{-1}(P))$. Let $H=\{x:\ip ux=h\}$ with
-$|u|=1$, and put $u'=A^{\top}u\ne0$. Then $\Phi^{-1}(H)=\{y:\ip{u'}y=h-\ip u{x_0}\}$,
-$\dist(\Phi(y),H)=|u'|\dist(y,\Phi^{-1}(H))$, and $C$ has width $2|u'|$ in the direction $u$. So $\Phi$ maps the slab
-of half-width $\eps$ around $\Phi^{-1}(H)$ onto the plank of relative width $\eps$ around $H$; and $\Phi$ maps
-$\ball^d$ onto $C$ and the hyperplanes through the independent $d$-subsets of $P'\subset\ball^d$ onto those of
-$\Phi(P')$, as $\Phi$ is affine and invertible. With equal Euclidean widths instead, the problem in $C$ becomes one in
-$\ball^d$ whose slab around a hyperplane with unit normal $e$ has half-width proportional to $|A^{-\top}e|$; this
-depends on $e$ unless $C$ is a ball.
+direction of the plank. If $C=\Phi(\ball^d)$ for an invertible affine map $\Phi$, then $\lambda_d(n)$ is also the
+infimum, over $n$-point sets $P\subset C$, of the least $\eps$ such that the planks of relative width $\eps$ centred on
+the hyperplanes through the independent $d$-subsets of $P$ cover $C$. Indeed, $\Phi$ preserves affine independence,
+and it maps parallel hyperplanes to parallel hyperplanes, preserving the ratios of their distances; so it maps the
+supporting hyperplanes of $\ball^d$ parallel to a hyperplane $H$ onto those of $C$ parallel to $\Phi(H)$, and the slab of
+half-width $\eps$ around $H$ onto the plank of relative width $\eps$ around $\Phi(H)$. With equal Euclidean widths
+instead, the problem in $C$ becomes one in $\ball^d$ with half-widths depending on the normal direction, unless $C$ is
+a ball.
 \end{remark}
 
 \section{Open problems and numerical evidence}\label{sec:open}
@@ -1391,6 +1417,8 @@ Proposition~\ref{prop:three}, or the covering of the circle by the arcs of the s
 proof by hand for $d=3$. The planar proof uses the cyclic order of the chord endpoints on the circle and the chord
 identity $\dist(X,YZ)=\frac12|XY|\,|XZ|$ for $X,Y,Z$ on the unit circle, neither available for $d\ge3$; the computer-assisted proof for $d=3$ searches a $9$-dimensional space, and for
 $d=4$ the $14$-dimensional space of five facet hyperplanes up to rotation is probably out of reach of the same method.
+\item\label{op:small} Small $n>d+1$. Is the square of Remark~\ref{rem:square} optimal, that is, is
+$\lambda_2(4)=1/\sqrt{10+4\sqrt2}$? More generally, for which $d$ and $n>d+1$ is $\lambda_d(n)<\sin(\pi/(2\binom nd))$?
 \end{enumerate}
 \paragraph{Structure of near-optimal configurations.}
 \begin{enumerate}[resume]
@@ -1440,7 +1468,7 @@ rational arithmetic with an independent second check; Theorem~\ref{thm:tetra} (t
 Appendix~\ref{app:tetra}) is an exact branch and bound with an independent second implementation.
 \item \emph{Confirmation only.} Exact rational arithmetic confirms the arithmetic of the hand proofs of
 Proposition~\ref{prop:alld}, Corollary~\ref{cor:bang-large-n} and Lemma~\ref{lem:B-seed}. For
-Proposition~\ref{prop:three}, an exact enumeration of the vertices of the four pieces of its proof (taken without the condition $t_i<\frac13$ of that proof), with the sine
+Proposition~\ref{prop:three}, an exact enumeration of the vertices of the four pieces of the proof of Lemma~\ref{lem:sixarc} (taken without the condition $t_i<\frac13$ of that proof), with the sine
 products checked at them, confirms that each piece lies in the set where its candidate arc works, and two independent exact branch-and-bound checks away from the
 equality cases (the second also with interval arithmetic) confirm the statement; none is used in the proof.
 \item \emph{Evidence only (floating point).} All the rest, such as the search for simplices below.
