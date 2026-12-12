@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Figure fig:sums of the short version (Section 1.2): chord directions are sums of angles.
-Left: points at angles 2*pi*s/6, s in {0,1,2,4}, on a circle about the centre; the chord through s and t has
-direction pi(s+t)/6 + pi/2 mod pi, and the six pair sums are all residues mod 6.
+Left: points at angles 2*pi*b/6, b in {0,1,2,4}, on a circle about the centre; the chord through b and b' has
+direction pi(b+b')/6 + pi/2 mod pi, and the six pair sums are all residues mod 6.
 Right: the limit as the points shrink to the centre: the regular pencil of six lines (gaps pi/6); the marked point
 is at distance sin(pi/12) from the two nearest lines.
 Plotting only (floating point); no result depends on it.  Outputs: fig3_sums.pdf (vector), fig3_sums.png.
@@ -32,7 +32,7 @@ for s, t in combinations(S, 2):
             bbox=dict(boxstyle='round,pad=0.12', fc='white', ec='none', alpha=0.9))
 for s, p in pts.items():
     ax.plot(*p, 'ko', ms=5, zorder=5)
-    ax.text(*(p * 1.2), r'$s=%d$' % s, ha='center', va='center', fontsize=12)
+    ax.text(*(p * 1.2), r'$b=%d$' % s, ha='center', va='center', fontsize=12)
 ax.set_aspect('equal'); ax.axis('off'); ax.set_xlim(-1.35, 1.35); ax.set_ylim(-1.3, 1.3)
 
 ax = axs[1]

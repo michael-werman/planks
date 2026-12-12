@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Figure for Section 5.1 (three points, the six-arc proof): a triangle in the disc, the chords cut by its side lines,
-their six endpoints P_0, ..., P_5 in counter-clockwise order (chord k joins P_k and P_{k+3}), the arcs of angles
+their six endpoints Q_0, ..., Q_5 in counter-clockwise order (chord k joins Q_k and Q_{k+3}), the arcs of angles
 2 pi t_0, ..., 2 pi t_5 between them, and the arc midpoint M_k farthest from the three lines, with its perpendiculars
 to the lines (all of length at least 1/2).
 Plotting only (floating point); no result depends on it.  Output: fig8_sixarc.pdf (vector).
@@ -29,8 +29,8 @@ for l, (i, j) in enumerate([(0, 1), (1, 2), (2, 0)]):
     ends += [(ang, l) for ang in chord(V[i], V[j])]
 ends.sort()
 ang = np.array([e[0] for e in ends]); lin = [e[1] for e in ends]
-assert all(lin[k] == lin[k + 3] for k in range(3)), lin            # chord k joins P_k and P_{k+3}
-arc = (np.roll(ang, -1) - ang) % (2 * np.pi)                         # arc from P_k to P_{k+1}
+assert all(lin[k] == lin[k + 3] for k in range(3)), lin            # chord k joins Q_k and Q_{k+3}
+arc = (np.roll(ang, -1) - ang) % (2 * np.pi)                         # arc from Q_k to Q_{k+1}
 mid = ang + arc / 2
 
 
@@ -56,7 +56,7 @@ ax.plot(*V.T, 'ko', ms=3)
 for k in range(6):
     P = np.array([np.cos(ang[k]), np.sin(ang[k])])
     ax.plot(*P, 'o', color=cols[lin[k]], ms=5, zorder=4)
-    ax.text(*(1.13 * P), '$P_%d$' % k, ha='center', va='center', fontsize=12)
+    ax.text(*(1.13 * P), '$Q_%d$' % k, ha='center', va='center', fontsize=12)
     c = 0.86
     m = mid[k] + (arc[k] / 4 if k == best else 0)       # keep the label of the chosen arc off M_k
     ax.text(c * np.cos(m), c * np.sin(m), '$t_%d$' % k, ha='center', va='center', fontsize=10, color='0.3')

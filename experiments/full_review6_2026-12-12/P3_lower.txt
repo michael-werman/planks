@@ -1,0 +1,500 @@
+CONTEXT (Section 1 up to its upper-bounds subsection: notation, conjectures, main theorems; for reference only, do not review it):
+
+   43  \section{Introduction and results}\label{sec:intro}
+   44  
+   45  Choose $n$ points in the unit ball $\ball^d$. How small can the largest distance from a point of the ball to the
+   46  nearest hyperplane through $d$ of them be? This is a plank problem (a \emph{plank}, or \emph{slab}, is the closed region between two
+   47  parallel hyperplanes; its \emph{half-width} is half their distance) with each plank centred on a hyperplane through $d$ of the points.
+   48  
+   49  \paragraph{Notation.} We write $\ball^d$ for the closed unit ball, $\Sph^{d-1}$ for the unit sphere and $\Z_N=\Z/N\Z$;
+   50  logarithms are natural. A \emph{$j$-flat} is a $j$-dimensional affine subspace. For finite $P\subset\R^d$, $\mathcal H_P$ is the set of hyperplanes through the
+   51  \emph{independent} (affinely independent) $d$-subsets of $P$; the other $d$-subsets are \emph{dependent}. The \emph{covering radius
+   52  in} a compact $\Omega$ of affine subspaces $H_1,\dots,H_k$ is $\max_{x\in\Omega}\min_i\dist(x,H_i)$; for $\Omega=\ball^d$ it is
+   53  their \emph{covering radius}. For $P\subset\ball^d$ let
+   54  \[
+   55    \rho(P)=\max_{x\in\ball^d}\,\min_{H\in\mathcal H_P}\dist(x,H)
+   56  \]
+   57  with $\rho(P)=\infty$ if $\mathcal H_P$ is empty. The maximum is attained, so $\rho(P)$ is the least $t$ such that the
+   58  closed slabs of half-width $t$ around the spanned hyperplanes cover $\ball^d$. Let
+   59  $\lambda_d(n)=\inf\{\rho(P):P\subset\ball^d,\ |P|=n\}$ and $K=\binom nd$.
+   60  
+   61  \paragraph{Bang's bound and pencils.} Planks covering a disc have total width at least its diameter
+   62  (Tarski~\cite[Theorem~A]{Tarski}, with Moese's proof~\cite{Moese}), and planks covering a convex body at least its minimal width, the least distance between two
+   63  parallel supporting hyperplanes, $2$ for $\ball^d$ (Bang~\cite{Bang50,Bang}); see~\cite{Ball} for relative widths in
+   64  symmetric bodies, and the survey~\cite{Verreault}. So closed slabs of half-width $\eps$ around $k$ hyperplanes cover
+   65  $\ball^d$ only if $\eps\ge1/k$, with equality for parallel, equally spaced slabs. As at most $K$ hyperplanes are
+   66  spanned, $K\lambda_d(n)\ge1$ (\emph{Bang's bound}); as $K\sim n^d/d!$ for fixed $d$, we normalise by $n^d$, and
+   67  Bang's bound gives $n^d\lambda_d(n)\ge d!$.
+   68  
+   69  Spanned hyperplanes are all parallel only if the points lie in a hyperplane: replacing one of $d$ independent points by
+   70  a point off their hyperplane gives a spanned hyperplane meeting theirs. So spanned hyperplanes cannot imitate the
+   71  parallel slabs that attain Bang's bound. The natural alternative is a \emph{pencil}: hyperplanes through a common $(d-2)$-flat through the centre. A
+   72  pencil of $k$ hyperplanes is \emph{regular} if consecutive ones meet at angle $\pi/k$. A hyperplane, or a slab, is
+   73  \emph{central} if it, or its middle hyperplane, passes through the centre. Since $\dist(tx,H)=t\dist(x,H)$ for $t\ge0$ and central
+   74  $H$, central slabs cover $\ball^d$ if and only if they cover the sphere. A \emph{zone} is the part of the sphere between
+   75  two parallel hyperplanes symmetric about the centre; a central slab of half-width $\eps$ meets the sphere in a zone of
+   76  angular width $2\arcsin\eps$. Zones covering the sphere have total width at least $\pi$: this is Fejes T\'oth's zone
+   77  conjecture~\cite{FT}, proved by Jiang and Polyanskii~\cite[Theorem~1]{JP}, which we call the \emph{zone theorem} (for
+   78  equal zones see also~\cite{OM,Zhao}). So $k$ central hyperplanes have covering radius at least
+   79  $\sin(\pi/(2k))\approx\pi/(2k)$, attained by the regular pencil: asymptotically a factor $\pi/2$ worse than parallel slabs.
+   80  
+   81  \subsection{Pencils, two conjectures, and results}\label{sec:intro-results}
+   82  
+   83  We ask three questions. How much better than Bang's bound $\frac1K$ must spanned hyperplanes do (the Main
+   84  Theorem~(a), Section~\ref{sec:lower})? Which configurations are extremal; in particular, can spanned hyperplanes, by
+   85  moving away from the centre, beat the regular pencil of $K$ hyperplanes (the conjectures below, the Barrier Theorem,
+   86  Section~\ref{sec:simplices})? And how do the answers depend on $d$ and $n$: as $n\to\infty$, for simplices, and for
+   87  spanned flats of lower dimension (the Main Theorem~(b)--(d), Sections~\ref{sec:upper}, \ref{sec:pd}
+   88  and~\ref{sec:flats})? The constructions answer the second question from above: points clustered near a flat give
+   89  nearly a pencil, and additive bases spread its directions evenly (Section~\ref{sec:intro-upper}). We conjecture that,
+   90  asymptotically and for simplices, spanned hyperplanes do not beat the regular pencil. As
+   91  $n^d\sin(\pi/(2\binom nd))\to\frac\pi2\,d!$, and $K=d+1$ for simplices, this reads as follows; Bang's bound gives only $d!$ and $1/(d+1)$.
+   92  
+   93  \begin{conjecture}\label{conj:asymp}
+   94  For every $d\ge2$, $\liminf_{n\to\infty}n^d\lambda_d(n)\ge\frac\pi2\,d!$.
+   95  \end{conjecture}
+   96  
+   97  \begin{conjecture}\label{conj:simplex}
+   98  For every $d\ge2$, $\lambda_d(d+1)=\sin(\pi/(2(d+1)))$.
+   99  \end{conjecture}
+  100  
+  101  We call the regular pencil of $d+1$ hyperplanes the \emph{extremal pencil} (extremal, as a limit of simplices, for $d=2,3$, and
+  102  conjecturally for all $d$). Why only $n\to\infty$ and $n=d+1$? For fixed
+  103  $n>d+1$, $\sin(\pi/(2\binom nd))$ is not in general a lower bound: for $d=2$ and $n=4$, a centred square has
+  104  $\rho<\sin(\pi/12)$ (Remark~\ref{rem:square}). For $d\ge3$ the inscribed regular simplex, extremal for $d=2$, is not
+  105  extremal: the antipode of a vertex is at distance $1-1/d\ge2/d$ from the opposite facet hyperplane and $2/d$ from the
+  106  others, so $\rho\ge2/d>\pi/(2(d+1))>\sin(\pi/(2(d+1)))\ge\lambda_d(d+1)$ (Corollary~\ref{cor:simplex}).
+  107  
+  108  Our constructions put the points near a $(d-2)$-flat through the centre, so that the spanned hyperplanes nearly form a
+  109  pencil whose directions are sums of $d$ out of $n$ chosen angles (Figures~\ref{fig:d3} and~\ref{fig:sums}); spreading them evenly is a covering problem in $\Z_N$
+  110  (Section~\ref{sec:intro-upper}). For $n>d$, let $p_d(n)$ be the largest $N$ such that some $n$-subset of $\Z_N$ has
+  111  every residue as a sum of $d$ distinct elements (a restricted additive basis of order $d$ of $\Z_N$~\cite{Bajnok}), and
+  112  let $\sigma_d=\lim_np_d(n)/n^d$, which exists and equals $\sup_{n>d}p_d(n)/n^d\le1/d!$
+  113  (Proposition~\ref{prop:B-blowup}(c)).
+  114  
+  115  \begin{figure}[t]
+  116  \centering
+  117  \includegraphics[width=0.78\textwidth]{figures/fig5_d3_pencil.pdf}
+  118  \caption{Corollary~\ref{cor:simplex} for $d=3$: Lemma~\ref{lem:B-moment} with $\theta_k=(k-\frac12)\pi/4$ and
+  119  $\eta=\frac14$. Left: the four points for $s=0.3$, near the line $E$ through the centre, and their facet planes.
+  120  Right: the limits as $s\to0$, four planes through $E$ with gaps $\pi/4$, drawn as traces in $E^\perp$ (same colours
+  121  and line styles); the marked point of the sphere is at distance $\sin(\pi/8)=\lim_{s\to0}\rho(P_s)$ from the two
+  122  nearest. (At $s=0.3$ the points are not yet close to the limit: $\rho(P_{0.3})\approx0.49$, in floating
+  123  point.)}\label{fig:d3}
+  124  \end{figure}
+  125  
+  126  \begin{figure}[t]
+  127  \centering
+  128  \includegraphics[width=0.85\textwidth]{figures/fig3_sums.pdf}
+  129  \caption{Left: points at angles $2\pi b_k/6$, $(b_1,\dots,b_4)=(0,1,2,4)$, on a circle about the centre; the chord
+  130  through $b$ and $b'$ has direction $\pi(b+b')/6+\pi/2$ mod $\pi$ and label $b+b'$ mod $6$, and the six pair sums are all
+  131  the residues mod $6$. Right: as the points shrink to the centre, the six lines tend to the regular pencil, with all gaps
+  132  $\pi/6$ (each labelled at both ends by its residue, in its chord's colour); the marked point is at distance
+  133  $\sin(\pi/12)$ from the two nearest lines, so $\rho\to\sin(\pi/12)$. In the notation of Section~\ref{sec:intro-upper},
+  134  $N=6$ and $\theta_k=\pi b_k/6$, up to a common shift and a sign.}%
+  135  \label{fig:sums}
+  136  \end{figure}
+  137  
+  138  \begin{thmM}
+  139  Let $d\ge2$.
+  140  \begin{enumerate}[label=(\alph*)]
+  141    \item For all $n>d$, $\binom nd\lambda_d(n)\ge1+\frac1{45}$; hence $n^d\lambda_d(n)\ge\frac{46}{45}\,d!$.
+  142    \item $\limsup_{n\to\infty}n^d\lambda_d(n)\le\pi/(2\sigma_d)$, where $\pi/(2\sigma_d)\le\frac\pi2(d+1)^{d-1}$ (as $p_d(d+1)=d+1$),
+  143      $\pi/(2\sigma_2)\le9\pi/7$, and $\pi/(2\sigma_d)\le(\pi+o(1))\,d!\,d\log d$ as $d\to\infty$.
+  144    \item $\lambda_d(d+1)\le\sin(\pi/(2(d+1)))$.
+  145    \item $\lambda_2(3)=\frac12$ and $\lambda_3(4)=\sin(\pi/8)$; that is, Conjecture~\ref{conj:simplex} holds for $d=2$ and
+  146      $d=3$.
+  147  \end{enumerate}
+  148  \end{thmM}
+  149  
+  150  Part~(a) is Proposition~\ref{prop:alld} in Section~\ref{sec:lower}; its factor $1+\frac1{45}$ is independent of $d$ and
+  151  $n$, though far from $\frac\pi2$; for large $n$, Corollary~\ref{cor:bang-large-n} improves it. Part~(b) is proved at the end of Section~\ref{sec:pd}; (c) is Corollary~\ref{cor:simplex};
+  152  and (d) is Proposition~\ref{prop:three} and Theorem~\ref{thm:tetra} (computer-assisted), in Section~\ref{sec:simplices} (proof in Appendix~\ref{app:tetra}).
+  153  Table~\ref{tab:bounds} summarises the bounds for hyperplanes.
+  154  
+  155  Even $K\lambda_d(n)>1$ is not automatic: points may merge in the limit, so it is not clear that $\lambda_d(n)$ is attained. For
+  156  $n>d$, the only case in which we know that $\lambda_d(n)$ is attained is $(d,n)=(2,3)$ (Proposition~\ref{prop:three}); for $(2,4)$ we do not even know
+  157  $\lambda_2(4)$ (Remark~\ref{rem:square}).
+  158  
+  159  \paragraph{The near-central barrier.} The conjectured bounds hold for \emph{near-central} sequences of point sets,
+  160  whose spanned hyperplanes all tend to the centre.
+  161  
+  162  \begin{thmNC}
+  163  Let $d\ge2$.
+  164  \begin{enumerate}[label=(\alph*)]
+  165    \item If $n>d$ and $P_i\subset\ball^d$ are $n$-point sets whose spanned hyperplanes all pass within $\delta_i$ of the
+  166      centre, with $\delta_i\to0$, then $\liminf_i\rho(P_i)\ge\sin(\pi/(2\binom nd))$.
+  167    \item Let $n_i\to\infty$, $0\le\delta<1$, and let $P_i\subset\ball^d$ be $n_i$-point sets such that one of the following holds: at most
+  168      $o(n_i^{d/2})$ of their spanned hyperplanes, or at most $o(\sqrt{n_i})$ of their points, are farther than $\delta$
+  169      from the centre, or all their spanned hyperplanes pass within $\delta_i$ of the centre with
+  170      $\limsup_i\delta_i\le\delta$. Then $\liminf_in_i^d\rho(P_i)\ge\frac\pi2\sqrt{1-\delta^2}\,d!$; in particular
+  171      $\liminf_in_i^d\rho(P_i)\ge\frac\pi2\,d!$ if, for every $\delta\in(0,1)$, one of these hypotheses holds.
+  172  \end{enumerate}
+  173  \end{thmNC}
+  174  
+  175  Part~(a) follows from the zone theorem by compactness; we derive both parts from a covering theorem of Glazyrin,
+  176  Karasev and Polyanskii~\cite[Corollary~1.15]{GKP} via Proposition~\ref{prop:nearcentral} (Section~\ref{sec:barrier}). So
+  177  near-central configurations cannot beat either conjectured bound in the limit (for $(d+1)$-point configurations, and
+  178  as $n\to\infty$, respectively). By contraposition, for every $\eps_0>0$ there is $\eta_0=\eta_0(d,\eps_0)>0$ such that every configuration with
+  179  $\rho(P)\le\sin(\pi/(2(d+1)))-\eps_0$ and $n=d+1$, or with $n>d$ and $n^d\rho(P)\le\frac\pi2\,d!-\eps_0$, has a spanned hyperplane
+  180  at distance at least $\eta_0$ from the centre. In the second case this uses~(a) for bounded $n$, as
+  181  $n^d\sin(\pi/(2\binom nd))\ge\frac\pi2\,d!$ for $n>d$ (by $\sin x\ge x-x^3/6$, $\binom nd\ge n$ and
+  182  $n^d\ge\frac n{n-1}\,d!\binom nd$, with $n\pi^2\le24n^2\le24\binom nd^2$), and~(b) for $n\ge n_0(d,\eps_0)$, where (after decreasing $\eta_0$ if necessary) there are even at least $cn^{d/2}$ such hyperplanes,
+  183  with $c=c(d,\eps_0)>0$.
+  184  
+  185  \paragraph{Status, flats and other bodies.} Conjecture~\ref{conj:asymp} is open even for $d=2$
+  186  ($\liminf_nn^2\lambda_2(n)\ge\pi$): we do not know whether spanned hyperplanes far from the centre help for large $n$.
+  187  For $d=2$, $\rho=\frac12$ is reached by three quite different
+  188  kinds of triangle: near-central ones and tiny ones at a boundary point, both in the limit (Corollary~\ref{cor:simplex},
+  189  Remark~\ref{rem:boundary}), and the inscribed equilateral one. For $d\ge4$, the lower bound of Conjecture~\ref{conj:simplex}
+  190  holds in the limit for near-central sequences of simplices (the Barrier Theorem~(a)) and near the extremal pencil
+  191  (Proposition~\ref{prop:window}), but in general only in the weaker form of
+  192  Table~\ref{tab:bounds}. For a compact $\Omega\subset\R^d$ with nonempty interior, the least covering radius in $\Omega$ of the
+  193  $j$-flats spanned by $n$ points of $\Omega$ ($1\le j\le d-1$) has order $n^{-(j+1)/(d-j)}$ (Theorem~\ref{thm:flats}). For $j=d-1$ the bound $\sin(\pi/(2p_d(n)))$ of the
+  194  Construction Theorem (Section~\ref{sec:intro-upper}) transfers to $\Omega$, with a factor $R_{d-1}(\Omega)$ defined in Section~\ref{sec:flats}, and Bang's
+  195  bound to convex $\Omega$. Explicit constants for the ball are in~\eqref{eq:flats-bounds}, Section~\ref{sec:flats}, and for ellipsoids in
+  196  Remark~\ref{rem:ellipsoid}.
+  197  
+  198  \begin{table}[t]
+  199  \centering\small
+  200  \renewcommand{\arraystretch}{1.25}
+  201  \begin{tabular}{@{}llll@{}}
+  202  \toprule
+  203  Quantity & \begin{tabular}[t]{@{}l@{}}Lower bound\\ (Bang's in parentheses)\end{tabular} & Upper bound & Conjecture\\
+  204  \midrule
+  205  \multicolumn{4}{@{}l}{\emph{Large $n$} (bounds for $\liminf_n$ and $\limsup_n$)}\\
+  206  \addlinespace
+  207  $n^2\lambda_2(n)$, $n\to\infty$ & $2\kappa_2\approx2.056$ \ ($2$) & $\frac{9\pi}7\approx4.04$ & $\ge\pi$\\
+  208  \addlinespace
+  209  $n^d\lambda_d(n)/d!$, $n\to\infty$ & \begin{tabular}[t]{@{}l@{}}$\kappa_d$; $\kappa_2\approx1.028$,\\ $\kappa_d\uparrow\frac{1+\sqrt{577}}{24}\approx1.043$\\ ($1$)\end{tabular} &
+  210    \begin{tabular}[t]{@{}l@{}}$\frac\pi{2\sigma_d\,d!}\le\frac{\pi(d+1)^{d-1}}{2\,d!}$\\ $(\pi+o(1))\,d\log d$\end{tabular} &
+  211    $\ge\frac\pi2$\\
+  212  \addlinespace
+  213  \begin{tabular}[t]{@{}l@{}}$n^d\rho(P_n)/d!$,\\ near-central $P_n$\end{tabular} & $\frac\pi2$ \ ($1$) & $\frac\pi{2\sigma_d\,d!}$ & ---\\
+  214  \midrule
+  215  \multicolumn{4}{@{}l}{\emph{Simplices}, $n=d+1$ (unnormalised)}\\
+  216  \addlinespace
+  217  $\lambda_d(d+1)$ & \begin{tabular}[t]{@{}l@{}}$\frac12$ if $d=2$\\ $\sin\frac\pi8$ if $d=3$ (computer-assisted)\\ $\frac{46/45}{d+1}$ if $d\ge4$\\ ($\frac1{d+1}$)\end{tabular} & $\sin\frac\pi{2(d+1)}$ &
+  218    $=\sin\frac\pi{2(d+1)}$\\
+  219  \bottomrule
+  220  \end{tabular}
+  221  \caption{Hyperplanes: what is proved and conjectured about $\lambda_d(n)$ and $\rho(P)$ in $\ball^d$, for large $n$
+  222  (top) and for simplices (bottom). Row~1 is the case $d=2$ of row~2, times $2!$, with $\sigma_2\ge7/18$ (Lemma~\ref{lem:B-seed}); the large-$n$ lower bounds in rows~1 and~2 are
+  223  Corollary~\ref{cor:bang-large-n}, with $\kappa_d$ as there, and that in row~3 is the Barrier Theorem~(b); and ``$(\pi+o(1))\,d\log d$'' is as $d\to\infty$. For near-central $P_n$ the lower bound holds for every
+  224  sequence, the upper bound for suitable ones (the clusters of Lemma~\ref{lem:B-moment} with $s=s_n\to0$ fast enough).}\label{tab:bounds}
+  225  \end{table}
+  226  
+
+TEXT TO REVIEW (LaTeX source with line numbers):
+
+  586  \section{Lower bounds}\label{sec:lower}
+  587  
+  588  This section proves lower bounds for all $n>d$, simplices included; Section~\ref{sec:simplices} treats simplices
+  589  in more detail. Bang's sign argument (Lemma~\ref{lem:bang}) gives a unit vector $v$ such that, when $K\eps$ is close
+  590  to $1$, the normals of the spanned hyperplanes are, in total, nearly parallel to $v$: their tilts, summed over $d$-subsets, are at most $K-1/\eps$
+  591  (Lemma~\ref{lem:tilt}). We then compare two second moments (Section~\ref{sec:alld}). As the spanned hyperplanes pass
+  592  through the points and are nearly orthogonal to $v$, the levels of the hyperplanes stay close, in mean square, to the
+  593  mean height of the points (heights $t_p=\ip pv$; Lemma~\ref{lem:incidences}). But Bang's bound, applied to balls in the
+  594  parts of $\ball^d$ below and above that level, needs many hyperplanes that are tilted or whose levels are far from it
+  595  (Lemma~\ref{lem:two-caps}). Comparing the two (Lemma~\ref{lem:second-moment}) gives $K\lambda_d(n)\ge1+\frac1{45}$ for all $d\ge2$ and $n>d$
+  596  (Proposition~\ref{prop:alld}) and, as $n\to\infty$, the constant $\kappa_d$ of Corollary~\ref{cor:bang-large-n}.
+  597  Section~\ref{sec:barrier} treats near-central configurations.
+  598  
+  599  \subsection{Bang's sign argument and the tilt budget}\label{sec:bang}
+  600  
+  601  \begin{lemma}[Bang's sign argument]\label{lem:bang}
+  602  If the closed $\eps$-slabs $\{x:\dist(x,H_i)\le\eps\}$ around hyperplanes $H_i=\{\ip{x}{u_i}=m_i\}$ with $|u_i|=1$ ($i=1,\dots,k$, $k\ge1$; not necessarily distinct) cover $\ball^d$,
+  603  then $\eps\cdot\max_{|v|=1}\sum_i|\ip{u_i}{v}|\ge1$ (the maximum exists by continuity and compactness). In particular, $\eps\ge1/k$.
+  604  \end{lemma}
+  605  
+  606  \begin{proof}
+  607  This is Bang's argument \cite{Bang}. Let $\eps'>\eps$. Bang's weighted sign lemma with all weights equal to $\eps'$
+  608  (\cite[Lemma~2.5]{Verreault}, numbered as in arXiv:2203.05540v2) gives signs $\xi_i=\pm1$ such that
+  609  $x=\eps'\sum_i\xi_iu_i$ satisfies $\dist(x,H_l)=|\ip x{u_l}-m_l|\ge\eps'>\eps$ for every $l$. (To see this, choose $\xi\in\{\pm1\}^k$ maximising
+  610  $f(\xi)=|x|^2-2\eps'\sum_i\xi_im_i$, where $x=x(\xi)=\eps'\sum_i\xi_iu_i$; flipping $\xi_l$ changes $f$ by $4\eps'\xi_l(m_l-\ip x{u_l})+4\eps'^2\le0$, so
+  611  $\xi_l(\ip x{u_l}-m_l)\ge\eps'$.) So $x$ lies in no closed
+  612  $\eps$-slab, and $|x|>1$. With $y=x/|x|$,
+  613  \[
+  614  1<|x|=\eps'\sum_i\xi_i\ip{u_i}{y}\le\eps'\max_{|v|=1}\sum_i|\ip{u_i}{v}|.
+  615  \]
+  616  Let $\eps'\downarrow\eps$. The last claim holds as $\sum_i|\ip{u_i}v|\le k$.
+  617  \end{proof}
+  618  
+  619  From now on, up to the end of Section~\ref{sec:alld}, $d\ge2$ and $P\subset\ball^d$ is an $n$-point set with
+  620  $\eps=\rho(P)<\infty$; $F$ ranges over the $d$-subsets of $P$, and $H(F)$ is the hyperplane of an independent $F$. For
+  621  $H\in\mathcal H_P$ write $H=\{\ip x{u_H}=m_H\}$ with $|u_H|=1$.
+  622  
+  623  \begin{lemma}[Tilt budget]\label{lem:tilt}
+  624  For $P$ and $\eps$ as above, $\eps>0$ and there is a unit vector $v$ with $\sum_{F\text{ indep}}|\ip{u_{H(F)}}v|\ge1/\eps$. For any unit vector $v$,
+  625  orient each $H$, replacing $(u_H,m_H)$ by $(-u_H,-m_H)$ if needed, so that $\cos\psi_H:=\ip{u_H}v\ge0$ (either orientation if $\ip{u_H}v=0$) with $\psi_H\in[0,\pi/2]$, call $\gamma_H=1-\cos\psi_H\in[0,1]$
+  626  the \emph{tilt} of $H$, and put $\gamma_F=\gamma_{H(F)}$ if $F$ is independent and $\gamma_F=1$ if $F$ is dependent.
+  627  If $v$ has the property above, then
+  628  \begin{equation}\label{eq:tilt}
+  629  \sum_F\gamma_F\le K-\frac1\eps .
+  630  \end{equation}
+  631  The vector $-v$ has the same property, with the
+  632  same $\psi_H$, $\gamma_H$ and $\gamma_F$ (take $-u_H$, $-m_H$ in place of $u_H$, $m_H$).
+  633  \end{lemma}
+  634  
+  635  \begin{proof}
+  636  As $\eps<\infty$, the list of the hyperplanes $H(F)$, $F$ independent, with repetition, is nonempty. Every
+  637  $x\in\ball^d$ is within $\eps$ of some $H\in\mathcal H_P$, so the closed $\eps$-slabs around these hyperplanes cover
+  638  $\ball^d$, and Lemma~\ref{lem:bang} gives $\eps\cdot\max_{|v|=1}\sum_{F\text{ indep}}|\ip{u_{H(F)}}v|\ge1$. Hence
+  639  $\eps>0$, as $\eps\ge0$, and every maximising $v$ satisfies $\sum_{F\text{ indep}}|\ip{u_{H(F)}}v|\ge1/\eps$. Now let
+  640  $v$ be any unit vector with this property. After the orientation, $\cos\psi_H=|\ip{u_H}v|$; so, as there are $K$ sets
+  641  $F$ and $\gamma_F=1$ for dependent $F$, $\sum_F\gamma_F=K-\sum_{F\text{ indep}}|\ip{u_{H(F)}}v|\le K-1/\eps$.
+  642  The last claim holds as $|\ip u{-v}|=|\ip uv|$.
+  643  \end{proof}
+  644  
+  645  Up to the end of Section~\ref{sec:alld}, also fix $v$ as in Lemma~\ref{lem:tilt}, and orient the hyperplanes with respect to $v$ as there
+  646  (Lemma~\ref{lem:two-caps} below holds for every unit vector $v$ with this orientation);
+  647  the \emph{height} of $x$ is $t(x)=\ip{x}{v}$, and $t_p=t(p)$ for $p\in P$.
+  648  
+  649  \subsection{Two second moments}\label{sec:alld}
+  650  
+  651  Let $m_0$ be the mean of the heights $t_p$. For $H\in\mathcal H_P$ put $s_H=\sin\psi_H$ and
+  652  $\tau_H=m_H\cos\psi_H$ (the \emph{level} of $H$: the height of its point nearest the centre), and
+  653  $\delta_H=m_0-\tau_H$. Thus $s_H$ is the sine of the angle between $H$ and the level hyperplanes $\{t(x)=\text{const}\}$
+  654  (it vanishes with the tilt $\gamma_H$), $\tau_H$ is the level of $H$, and $\delta_H$ is the signed distance of this level
+  655  from the mean height $m_0$ of the points. Lemma~\ref{lem:incidences} below bounds $\sum_F\delta_F^2$ by a multiple of
+  656  $\sum_Fs_F^2$ (sums over $d$-subsets, dependent ones included), while Lemma~\ref{lem:two-caps} bounds
+  657  $\sum_H(s_H^2+\delta_H^2)$ below by order $1/\eps$, so for small $\eps$ the $s_H$ and $\delta_H$ cannot all be small. For a $d$-subset $F$ put $(s_F,\tau_F)=(s_{H(F)},\tau_{H(F)})$ if $F$ is independent and
+  658  $(s_F,\tau_F)=(1,0)$ if $F$ is dependent, and $\delta_F=m_0-\tau_F$. Below, $\sum_F$ runs over all
+  659  $K$ $d$-subsets, dependent ones included.
+  660  
+  661  \emph{Localisation.} Let $H\in\mathcal H_P$. If $y\in\ball^d$ and $\dist(y,H)\le\eps$, then
+  662  $|t(y)-\tau_H|\le s_H+\eps$; and $|t_p-\tau_F|\le s_F$ for every $d$-subset $F$ and $p\in F$. Indeed, write $u=u_H$,
+  663  $a=\cos\psi_H$ and $c_H=m_Hu$, and let $y'=y-(\ip yu-m_H)u\in H$. Then $y'-c_H\perp u$ and
+  664  $|y'-c_H|^2=|y|^2-\ip yu^2\le1$, and $|v-au|^2=1-a^2=s_H^2$; so, as $t(c_H)=\tau_H$,
+  665  $|t(y')-\tau_H|=|\ip{y'-c_H}{v}|=|\ip{y'-c_H}{v-au}|\le s_H$. Also $|t(y)-t(y')|=a|\ip yu-m_H|\le\eps$. For
+  666  independent $F$ and $p\in F$, take $H=H(F)$ and $y=p=y'$; for dependent $F$, $|t_p|\le1$.
+  667  
+  668  \begin{lemma}[Two balls]\label{lem:two-caps}
+  669  If $\eps<1$, then $\sum_{H\in\mathcal H_P}(s_H^2+\delta_H^2)>\frac1{6\eps}\bigl(1-\eps^2-2\eps^3\bigr)$.
+  670  \end{lemma}
+  671  
+  672  \begin{proof}
+  673  Put $L_H=s_H+\delta_H$ and $U_H=s_H-\delta_H$. We show:
+  674  for every $j\ge1$ with $(2j-1)\eps<1+m_0$, at least $j$ hyperplanes $H\in\mathcal H_P$ have
+  675  $L_H\ge1+m_0-(2j-1)\eps$. Let $0<w<1+m_0-(2j-1)\eps$ (such $w$ exist), let $N_w$ be the number of $H$ with
+  676  $L_H\ge w$, and put $R=\frac12(1+m_0-w-\eps)$; then $R>(j-1)\eps$ by the choice of $w$, and $R<1$ as $m_0\le1$ and $w,\eps>0$. The ball
+  677  $Q=\{x:|x+(1-R)v|\le R\}$ lies in $\ball^d$, and $t(x)\le2R-1=m_0-w-\eps$ for $x\in Q$. If $y\in Q$ is within $\eps$ of
+  678  some $H$ with $L_H<w$, then, by localisation, $t(y)\ge\tau_H-s_H-\eps=m_0-L_H-\eps>m_0-w-\eps$, which is impossible.
+  679  So the closed $\eps$-slabs around the $N_w$ hyperplanes with $L_H\ge w$ cover $Q$. The map $x\mapsto(x+(1-R)v)/R$
+  680  takes $Q$ onto $\ball^d$ and these slabs to slabs of half-width $\eps/R$ (so $N_w\ge1$, as $Q\ne\emptyset$), and Lemma~\ref{lem:bang} gives
+  681  $N_w\ge R/\eps>j-1$, that is, $N_w\ge j$. As this holds for every such $w$ and $\mathcal H_P$ is finite, the claim
+  682  follows. Replacing $v$ by $-v$ (Lemma~\ref{lem:tilt}) negates the heights, $m_0$, the $\tau_H$ and the $\delta_H$, and
+  683  so swaps $L_H$ and $U_H$: for every $j\ge1$ with $(2j-1)\eps<1-m_0$, at least $j$ hyperplanes have
+  684  $U_H\ge1-m_0-(2j-1)\eps$.
+  685  
+  686  Let $\Xi(\alpha)=\sum_{j\ge1}\bigl((\alpha-(2j-1)\eps)_+\bigr)^2$ for $\alpha\ge0$, where $x_+=\max\{x,0\}$ and
+  687  $x_+^2=(x_+)^2$. If the $L_H$ are listed in decreasing order, the claim shows that the $j$th exists and is at least
+  688  $1+m_0-(2j-1)\eps>0$ for every $j\ge1$ with $(2j-1)\eps<1+m_0$, so $\sum_H(L_H)_+^2\ge\Xi(1+m_0)$; likewise
+  689  $\sum_H(U_H)_+^2\ge\Xi(1-m_0)$. As $|m_0|\le1$ and $\Xi$ is convex, $\Xi(1+m_0)+\Xi(1-m_0)\ge2\Xi(1)$. As
+  690  $s_H\ge0$, $(L_H)_+^2+(U_H)_+^2\le(s_H+|\delta_H|)^2+(s_H-|\delta_H|)^2=2(s_H^2+\delta_H^2)$. Hence
+  691  $\sum_H(s_H^2+\delta_H^2)\ge\Xi(1)$. Let $J$ be the largest $j$ with $(2j-1)\eps<1$; then $J\ge1$ and
+  692  $1-\eps\le2J\eps<1+\eps$, and $\Xi(1)=\sum_{j\le J}(1-b_j)^2$ with $b_j=(2j-1)\eps$. As
+  693  $\int_{b_j-\eps}^{b_j+\eps}(1-x)^2\,dx=2\eps(1-b_j)^2+\frac23\eps^3$ and these intervals tile
+  694  $[0,2J\eps]\supseteq[0,1-\eps]$,
+  695  \[
+  696  \tfrac13(1-\eps^3)=\int_0^{1-\eps}(1-x)^2\,dx\le2\eps\,\Xi(1)+\tfrac23J\eps^3<2\eps\,\Xi(1)+\tfrac13(1+\eps)\eps^2,
+  697  \]
+  698  so $\Xi(1)>\frac1{6\eps}(1-\eps^2-2\eps^3)$.
+  699  \end{proof}
+  700  
+  701  \begin{lemma}[Incidences]\label{lem:incidences}
+  702  With $P$, $\eps$ and $v$ as above, let $n>d$ and $\theta_{n,d}=\frac{n-d}{n(d-1)}$. Then $\sum_F\delta_F^2\le(1+\theta_{n,d})\sum_Fs_F^2$.
+  703  \end{lemma}
+  704  
+  705  \begin{proof}
+  706  Put $X_p=t_p-m_0$, so $\sum_pX_p=0$, and for each $F$ let $A_F=\frac1d\sum_{p\in F}X_p^2$ and
+  707  $\bar X_F=\frac1d\sum_{p\in F}X_p$. As $t_p-\tau_F=X_p+\delta_F$, localisation gives
+  708  \[
+  709  s_F^2\ge\frac1d\sum_{p\in F}(X_p+\delta_F)^2=A_F+2\delta_F\bar X_F+\delta_F^2 .
+  710  \]
+  711  Let $q=\frac{n-d}{d(n-1)}\in(0,1)$. As $2\delta_F\bar X_F\ge-q\delta_F^2-\bar X_F^2/q$, this gives
+  712  $(1-q)\delta_F^2\le s_F^2-A_F+\bar X_F^2/q$. Each point lies in $\binom{n-1}{d-1}$ sets $F$ and each pair of points in
+  713  $\binom{n-2}{d-2}$; as $\sum_{p\ne p'}X_pX_{p'}=-\sum_pX_p^2$ and
+  714  $\binom{n-1}{d-1}-\binom{n-2}{d-2}=\binom{n-2}{d-1}=\frac{n-d}{n-1}\binom{n-1}{d-1}$,
+  715  \[
+  716  \sum_F\bar X_F^2=\frac1{d^2}\binom{n-2}{d-1}\sum_pX_p^2=\frac qd\binom{n-1}{d-1}\sum_pX_p^2=q\sum_FA_F .
+  717  \]
+  718  Summing over $F$ gives $(1-q)\sum_F\delta_F^2\le\sum_Fs_F^2$, and $\frac1{1-q}=\frac{d(n-1)}{n(d-1)}=1+\theta_{n,d}$.
+  719  \end{proof}
+  720  
+  721  \begin{lemma}[Second moments]\label{lem:second-moment}
+  722  With $P$, $\eps$ and $v$ as above, let $n>d$ and $\theta_{n,d}=\frac{n-d}{n(d-1)}$. Then
+  723  \begin{equation}\label{eq:second-moment}
+  724  K\eps-\frac1{K\eps}>\frac{1-\eps^2-2\eps^3}{6(2+\theta_{n,d})}.
+  725  \end{equation}
+  726  \end{lemma}
+  727  
+  728  \begin{proof}
+  729  If $\eps\ge1$, the left side is nonnegative (as $K\ge1$) and the right side is negative; so let $\eps<1$.
+  730  
+  731  \emph{Tilts.} For every $F$, $s_F^2=2\gamma_F-\gamma_F^2$ (for independent $F$, as
+  732  $\sin^2\psi=(1-\cos\psi)(1+\cos\psi)$; for dependent $F$, as $\gamma_F=1$). Let $\bar\gamma=\frac1K\sum_F\gamma_F$ and
+  733  $z=1-\frac1{K\eps}$; then $0\le\bar\gamma\le z<1$, as $\gamma_F\ge0$ and by~\eqref{eq:tilt}. By Cauchy--Schwarz,
+  734  $\sum_F\gamma_F^2\ge K\bar\gamma^2$, and $y\mapsto2y-y^2$ is increasing on $[0,1]$, so
+  735  \begin{equation}\label{eq:sm-tilt}
+  736  \textstyle\sum_Fs_F^2\le K(2\bar\gamma-\bar\gamma^2)\le K(2z-z^2)=K\Bigl(1-\frac1{(K\eps)^2}\Bigr)=\frac1\eps\Bigl(K\eps-\frac1{K\eps}\Bigr).
+  737  \end{equation}
+  738  
+  739  \emph{Conclusion.} For each $H\in\mathcal H_P$ choose an independent $F_H$ with $H(F_H)=H$; distinct hyperplanes get
+  740  distinct sets, and $(s_H,\delta_H)=(s_{F_H},\delta_{F_H})$. So, by Lemmas~\ref{lem:two-caps}
+  741  and~\ref{lem:incidences} and~\eqref{eq:sm-tilt},
+  742  \[
+  743  \frac{1-\eps^2-2\eps^3}{6\eps}<\sum_H(s_H^2+\delta_H^2)\le\sum_F(s_F^2+\delta_F^2)\le(2+\theta_{n,d})\sum_Fs_F^2
+  744  \le\frac{2+\theta_{n,d}}\eps\Bigl(K\eps-\frac1{K\eps}\Bigr),
+  745  \]
+  746  which is~\eqref{eq:second-moment}.
+  747  \end{proof}
+  748  
+  749  \begin{proposition}\label{prop:alld}
+  750  For all $n>d\ge2$, $\binom nd\lambda_d(n)\ge1+\frac1{45}$. Hence, as $n^d\ge d!\binom nd$,
+  751  $n^d\lambda_d(n)\ge\frac{46}{45}\,d!$.
+  752  \end{proposition}
+  753  
+  754  \begin{proof}
+  755  Let $P\subset\ball^d$ be an $n$-point set with $\eps=\rho(P)<\infty$ (otherwise there is nothing to prove); then
+  756  $\eps>0$ by Lemma~\ref{lem:tilt}. Suppose that $K\eps<\frac{46}{45}$. As $K=\binom nd\ge d+1\ge3$, $\eps<r:=\frac{46}{135}$;
+  757  and $\theta_{n,d}=\frac{n-d}{n(d-1)}<\frac1{d-1}\le1$, so $6(2+\theta_{n,d})<18$. As $x\mapsto x-1/x$ is increasing and $1-x^2-2x^3$ is decreasing
+  758  for $x>0$, and $1-r^2-2r^3=\frac{1980043}{2460375}>0$, Lemma~\ref{lem:second-moment} gives
+  759  \[
+  760  \frac{91}{2070}=\frac{46}{45}-\frac{45}{46}>K\eps-\frac1{K\eps}>\frac{1-\eps^2-2\eps^3}{6(2+\theta_{n,d})}
+  761  >\frac{1-r^2-2r^3}{18}=\frac{1980043}{44286750},
+  762  \]
+  763  which is false, as $91\cdot44286750<1980043\cdot2070$. So $K\eps\ge\frac{46}{45}$, and taking the infimum over $P$
+  764  gives the claim. The arithmetic is confirmed exactly by \nolinkurl{check_one_case.py} in
+  765  \href{https://github.com/michael-werman/planks/tree/d9f6e6a851f15e8d1b1f4f505f05de591cb8cbef/certificates/second_moment}{\nolinkurl{certificates/second_moment/}}
+  766  (Section~\ref{sec:comp}).
+  767  \end{proof}
+  768  
+  769  This comparison (with $K\ge3$ and $\theta_{n,d}<1$) fails for $\frac1{44}$ in place of $\frac1{45}$. With the exact values of
+  770  $\theta_{n,d}$ and $K$ the same argument gives a somewhat larger constant for each $d$ and $n$. As $n\to\infty$, $\theta_{n,d}\to\frac1{d-1}$ and, if $K\eps$ stays bounded,
+  771  $\eps\to0$, so Lemma~\ref{lem:second-moment} gives the following.
+  772  
+  773  \begin{corollary}\label{cor:bang-large-n}
+  774  For $d\ge2$, $\liminf_nn^d\lambda_d(n)/d!\ge\kappa_d$ (equivalently, $\liminf_n\binom nd\lambda_d(n)\ge\kappa_d$), where $\kappa_d>1$ is defined by
+  775  $\kappa_d-\frac1{\kappa_d}=\frac{d-1}{6(2d-1)}$. So $\kappa_2=\frac{1+\sqrt{1297}}{36}>1+\frac1{36}$, and $\kappa_d$
+  776  increases to $\frac{1+\sqrt{577}}{24}>1+\frac1{24}$ as $d\to\infty$.
+  777  \end{corollary}
+  778  
+  779  \begin{proof}
+  780  Fix $d$, let $n>d$ with $K\ge4$ (true unless $(d,n)=(2,3)$), and let $P$ be any set as in the proof of
+  781  Proposition~\ref{prop:alld}. Put $g=\frac{d-1}{6(2d-1)}$, $c_K=(1-4K^{-2}-16K^{-3})g$ and
+  782  $x_K=\frac12\bigl(c_K+\sqrt{c_K^2+4}\bigr)$, the positive root of $x-\frac1x=c_K$. As $c_K<g<\frac1{12}<\frac32=2-\frac12$,
+  783  $x_K<2$. If $K\eps\ge2$, then $K\eps>x_K$. If $K\eps<2$, then $\eps<2/K$, so $1-\eps^2-2\eps^3>1-4K^{-2}-16K^{-3}>0$; as $\theta_{n,d}<\frac1{d-1}$ gives
+  784  $6(2+\theta_{n,d})<6\bigl(2+\frac1{d-1}\bigr)=1/g$, Lemma~\ref{lem:second-moment} gives $K\eps-\frac1{K\eps}>c_K$, and so $K\eps>x_K$, as
+  785  $x\mapsto x-\frac1x$ is increasing on $(0,\infty)$ and $K\eps>0$. So $K\eps>x_K$ in either case, and
+  786  $K\lambda_d(n)\ge x_K$. As $n^d\lambda_d(n)/d!\ge K\lambda_d(n)$ and $x_K\to\kappa_d=\frac12\bigl(g+\sqrt{g^2+4}\bigr)$
+  787  as $n\to\infty$, the first claim follows. For the values: $g$ increases to $\frac1{12}$ and $\kappa_d$ increases with
+  788  $g$; for $d=2$, $g=\frac1{18}$, and $\frac{1+\sqrt{1297}}{36}>\frac{37}{36}$ as $\sqrt{1297}>36$; similarly
+  789  $\frac{1+\sqrt{577}}{24}>\frac{25}{24}$ as $\sqrt{577}>24$.
+  790  \end{proof}
+  791  
+  792  
+  793  
+  794  \subsection{Near-central configurations: a barrier}\label{sec:barrier}
+  795  
+  796  We prove the Barrier Theorem of Section~\ref{sec:intro-results} and Corollary~\ref{cor:barrier} from
+  797  Proposition~\ref{prop:nearcentral}, a direct consequence of the covering theorem of Glazyrin, Karasev and Polyanskii
+  798  for spherical segments (parts of the sphere between two parallel hyperplanes)~\cite[Corollary~1.15]{GKP}. For
+  799  $n=d+1$ the bound of the Barrier Theorem~(a) is attained in the limit (Corollary~\ref{cor:simplex} and
+  800  Figure~\ref{fig:d3}).
+  801  
+  802  \begin{proposition}[Slabs near and far from the centre]\label{prop:nearcentral}
+  803  Let $d\ge2$ and $0\le\eps<1$, and for $\mu\ge0$ put
+  804  $w_\eps(\mu)=\arccos(\min(1,\mu-\eps))-\arccos(\min(1,\mu+\eps))$. If the closed $\eps$-slabs around the hyperplanes
+  805  of a finite family $\mathcal H$ in $\R^d$ cover $\Sph^{d-1}$ (in particular, if the hyperplanes have covering radius at
+  806  most $\eps$), then
+  807  \[
+  808    \sum_{H\in\mathcal H}w_\eps(\dist(0,H))\ \ge\ \pi .
+  809  \]
+  810  Here $0\le w_\eps\le2\arcsin\sqrt\eps$, and on $[0,1-\eps]$ the function
+  811  $w_\eps(\mu)=f_\eps(\mu):=\arccos(\mu-\eps)-\arccos(\mu+\eps)$ is nondecreasing.
+  812  \end{proposition}
+  813  
+  814  \begin{proof}
+  815  Finitely many hyperplanes do not cover $\Sph^{d-1}$, so $\eps>0$. Write the slab around $H$ as
+  816  $\{x:|\ip xu-m|\le\eps\}$ with $|u|=1$ and $m=\dist(0,H)\ge0$ (change the sign of $(u,m)$ if needed). A slab with
+  817  $m-\eps\ge1$ meets $\Sph^{d-1}$ at most in $u$. The other slabs are closed and cover the complement of a finite set,
+  818  which is dense, so they cover $\Sph^{d-1}$. Each of them has $-1<m-\eps<1$ (as $m\ge0$ and $\eps<1$) and meets
+  819  $\Sph^{d-1}$ in $\{x:\phi_-\le\angle(x,u)\le\phi_+\}$, where $\phi_+=\arccos(m-\eps)\in(0,\pi)$ and
+  820  $\phi_-=\arccos(\min(1,m+\eps))\in[0,\phi_+)$. Let $\phi_0=(\phi_-+\phi_+)/2\in(0,\pi)$ and $H'=\{\ip xu=\cos\phi_0\}$, so that
+  821  $\Sph^{d-1}\cap H'=\{x:\angle(x,u)=\phi_0\}$. The set $\{x:\phi_-\le\angle(x,u)\le\phi_+\}$ is the closed geodesic
+  822  $(\phi_+-\phi_-)/2$-neighbourhood of $\Sph^{d-1}\cap H'$, since the geodesic distance from
+  823  $x$ to $\Sph^{d-1}\cap H'$ is $|\angle(x,u)-\phi_0|$ (triangle inequality for angles, with equality on a great circle
+  824  through $u$ and $x$). So it is a spherical segment of width
+  825  $\phi_+-\phi_-=w_\eps(m)$~\cite[Definition~1.14]{GKP}, and segments covering $\Sph^{d-1}$ have total width at least
+  826  $\pi$~\cite[Corollary~1.15]{GKP}. (For $d=2$ this is elementary: in $\Sph^1$ each segment here, of width $\omega'$, is two arcs
+  827  of length $\omega'$ (possibly abutting), so the total width is at least $2\pi/2=\pi$.) The discarded slabs add terms $w_\eps\ge0$.
+  828  
+  829  Finally, $w_\eps\ge0$ as $\arccos$ is decreasing. On $[0,1-\eps]$, $w_\eps=f_\eps$ is continuous, and
+  830  $f_\eps'(\mu)=(1-(\mu+\eps)^2)^{-1/2}-(1-(\mu-\eps)^2)^{-1/2}\ge0$ on $[0,1-\eps)$, as $|\mu+\eps|\ge|\mu-\eps|$; so
+  831  $f_\eps$ is nondecreasing there. On $[1-\eps,\infty)$, $w_\eps(\mu)=\arccos(\min(1,\mu-\eps))$ is nonincreasing. Hence
+  832  $w_\eps\le w_\eps(1-\eps)=\arccos(1-2\eps)=2\arcsin\sqrt\eps$.
+  833  \end{proof}
+  834  
+  835  \begin{corollary}[A further barrier bound]\label{cor:barrier}
+  836  Let $d\ge2$, let $n_i\to\infty$, and let $P_i\subset\ball^d$ be $n_i$-point sets. If, for every $\eta>0$, at most
+  837  $o(n_i^d)$ spanned hyperplanes of $P_i$ are farther than $\eta$ from the centre and, for some $c_0\in(0,1)$, at most
+  838  $o(n_i^{d/2})$ are farther than $1-c_0$, then $\liminf_{i\to\infty}n_i^d\rho(P_i)\ge\frac\pi2\,d!$.
+  839  \end{corollary}
+  840  
+  841  \begin{proof}[Proof of the Barrier Theorem and Corollary~\ref{cor:barrier}]
+  842  Write $\eps_i=\rho(P_i)$ and $f_i=f_{\eps_i}$. When $\eps_i<1$ we apply Proposition~\ref{prop:nearcentral} to
+  843  $\mathcal H_{P_i}$ and split its sum according to the distances of the hyperplanes from the centre.
+  844  
+  845  \emph{Barrier Theorem~(a).} Recall: $n>d$ is fixed, $K=\binom nd$, and every spanned hyperplane of $P_i$ passes
+  846  within $\delta_i$ of the centre, where $\delta_i\to0$. Pass to a subsequence with $\eps_i\to\eps_*=\liminf\eps_i$, and assume
+  847  $\eps_*<1$ (otherwise there is nothing to prove). For large $i$, $\eps_i<1-\delta_i$, so each of the at most $K$
+  848  terms is at most $f_i(\delta_i)\ge0$, and $Kf_i(\delta_i)=K[\arccos(\delta_i-\eps_i)-\arccos(\delta_i+\eps_i)]\ge\pi$. The
+  849  bracket tends to $\arccos(-\eps_*)-\arccos\eps_*=2\arcsin\eps_*$, so $\eps_*\ge\sin(\pi/(2K))$. (Alternatively, by
+  850  compactness: for large $i$, $\eps_i<1$, so $\mathcal H_{P_i}\ne\emptyset$; list its hyperplanes with repetitions to make
+  851  $K$, as $\{\ip xu=m\}$ with $|u|=1$ and $|m|\le\delta_i$. Along a further subsequence the pairs $(u,m)$ converge, to
+  852  central hyperplanes $H_1,\dots,H_K$, and as $\bigl||\ip xu-m|-|\ip x{u'}-m'|\bigr|\le|u-u'|+|m-m'|$ on $\ball^d$, the
+  853  distance functions converge uniformly; so $\eps_*=\max_{x\in\ball^d}\min_k\dist(x,H_k)\ge\sin(\pi/(2K))$ by the zone
+  854  theorem, applied to the distinct $H_k$.)
+  855  
+  856  \emph{Barrier Theorem~(b).} Recall the three hypotheses, for a fixed $\delta\in[0,1)$: at most $o(n_i^{d/2})$ spanned hyperplanes, or at most
+  857  $o(\sqrt{n_i})$ points, of $P_i$ are farther than $\delta$ from the centre, or all spanned hyperplanes pass within
+  858  $\delta_i$ of it with $\limsup_i\delta_i\le\delta$. Let $K_i=\binom{n_i}d$, let $h_i$ be the number of spanned hyperplanes of $P_i$
+  859  farther than $\delta$ from the centre, and let $C_*=\liminf_in_i^d\eps_i$, assumed finite; along a subsequence
+  860  $n_i^d\eps_i\to C_*$, so $n_i^d\eps_i\le C_*+1$ for large $i$. Then $\eps_i\to0$, so $\eps_i<1-\delta$ for large $i$.
+  861  The at most $K_i$ terms of hyperplanes within $\delta$ of the centre are at most $f_i(\delta)\ge0$, the $h_i$ others at most
+  862  $2\arcsin\sqrt{\eps_i}$, so $K_i[\arccos(\delta-\eps_i)-\arccos(\delta+\eps_i)]+h_i\cdot2\arcsin\sqrt{\eps_i}\ge\pi$. As
+  863  $2\arcsin y\le\pi y$ for $0\le y\le1$, the second term is at most $\pi h_i\sqrt{C_*+1}\,n_i^{-d/2}\to0$. By the mean
+  864  value theorem, the bracket is $2\eps_i/\sqrt{1-y_i^2}$ with $y_i$ between $\delta\pm\eps_i$, so
+  865  $n_i^d\eps_i\ge(n_i^d/K_i)\,\frac\pi2\sqrt{1-y_i^2}\,\bigl(1-h_i\cdot2\arcsin\sqrt{\eps_i}/\pi\bigr)\to\frac\pi2\sqrt{1-\delta^2}\,d!$, and $C_*$ is at least
+  866  this. This is the bound under the first hypothesis. Under the second, a spanned hyperplane farther than $\delta$ from
+  867  the centre contains only points farther than $\delta$, so it is spanned by $d$ of these $a_i=o(\sqrt{n_i})$ points;
+  868  there are at most $\binom{a_i}d\le a_i^d/d!=o(n_i^{d/2})$ such hyperplanes, so the first hypothesis holds. Under the
+  869  third, for any $\delta'\in(\delta,1)$ and large $i$ no spanned hyperplane is farther than $\delta'$, so the first
+  870  hypothesis holds with $\delta'$ and the bound holds with $\delta'$; let $\delta'\downarrow\delta$. Finally, if, for every
+  871  $\delta\in(0,1)$, one of the hypotheses holds, the bound holds for every such $\delta$; let $\delta\to0$.
+  872  
+  873  \emph{Corollary~\ref{cor:barrier}.} Define $K_i$, $C_*$ (assumed finite, so $n_i^d\eps_i\le C_*+1$ and $\eps_i\to0$) and the subsequence as in~(b) (they do not depend on
+  874  $\delta$), and fix $\eta\in(0,1-c_0)$. For large $i$, $\eps_i<c_0/2$; so $\eps_i<1-\eta$ and $1-c_0\in[0,1-\eps_i]$. Split
+  875  the hyperplanes into three classes: within $\eta$ of the centre (at most $K_i$, terms at most $f_i(\eta)$); at distance
+  876  in $(\eta,1-c_0]$ (at most $h_i'$, the number of spanned hyperplanes farther than $\eta$, which is $o(n_i^d)$; terms $f_i(\dist(0,H))\le f_i(1-c_0)$, as $f_i$ is nondecreasing on
+  877  $[0,1-\eps_i]$); farther than $1-c_0$ (at most $h_i''=o(n_i^{d/2})$, terms at most $2\arcsin\sqrt{\eps_i}$). As $f_i\ge0$ on $[0,1-\eps_i]$, $\pi\le K_if_i(\eta)+h_i'f_i(1-c_0)+h_i''\cdot2\arcsin\sqrt{\eps_i}$. By the mean value theorem,
+  878  $f_i(1-c_0)=2\eps_i/\sqrt{1-y_i^2}$ for some $y_i$ between $1-c_0\pm\eps_i$; as $\eps_i<c_0/2$ and $c_0<1$, $-(1-c_0/2)<1-\frac32c_0<y_i<1-c_0/2$,
+  879  so $f_i(1-c_0)\le2\eps_i/\sqrt{1-(1-c_0/2)^2}$, and the middle term is $o(n_i^d)\cdot O(n_i^{-d})\to0$, and the last term tends
+  880  to $0$ as in~(b). So, as in~(b) with $\eta$ in place of $\delta$, $C_*\ge\frac\pi2\sqrt{1-\eta^2}\,d!$; let
+  881  $\eta\downarrow0$.
+  882  \end{proof}
+  883  
+  884  \begin{remark}[Four points]\label{rem:square}
+  885  For $d=2$ and $n=4$, the natural extension $\lambda_d(n)=\sin(\pi/(2\binom nd))$ of Conjecture~\ref{conj:simplex} (here
+  886  $\binom42=6$) fails: by the Barrier Theorem~(a), four-point sets in $\ball^2$ whose spanned lines all tend to
+  887  the centre have $\liminf\rho\ge\sin(\pi/12)$, but the square $P$ with vertices $(\pm h,\pm h)$, $h=1/\sqrt{10+4\sqrt2}$,
+  888  has $\rho(P)=h<0.2528<0.2588<\sin(\pi/12)=(\sqrt6-\sqrt2)/4$. Indeed, the symmetry group of $P$ permutes its six lines
+  889  $x_1=\pm h$, $x_2=\pm h$, $x_2=\pm x_1$, so it suffices to take $x\in\ball^2$ with $0\le x_2\le x_1$ and check the lines
+  890  $x_2=h$ and $x_2=x_1$. If $x$ is farther than $h$ from both, then $x_2>2h$ and $x_1>x_2+\sqrt2\,h$, so
+  891  $|x|^2>(4+(2+\sqrt2)^2)h^2=1$. So $\rho(P)\le h$, with equality at $(0,1)$ (distances $h,h,1-h,1+h,1/\sqrt2,1/\sqrt2$
+  892  to the six lines), and $\lambda_2(4)\le h<\sin(\pi/12)$. The Main Theorem~(a) gives only
+  893  $\lambda_2(4)\ge\frac{23}{135}>0.170$; we do not know whether the square is optimal for $n=4$. On the scale of
+  894  Conjecture~\ref{conj:asymp}, the square beats six central lines ($16\sin(\pi/12)\approx4.14$) but not $\pi$:
+  895  $n^2\rho(P)=16h\approx4.044$.
+  896  \end{remark}

@@ -1,0 +1,562 @@
+CONTEXT (Section 1 up to its upper-bounds subsection: notation, conjectures, main theorems; for reference only, do not review it):
+
+   43  \section{Introduction and results}\label{sec:intro}
+   44  
+   45  Choose $n$ points in the unit ball $\ball^d$. How small can the largest distance from a point of the ball to the
+   46  nearest hyperplane through $d$ of them be? This is a plank problem (a \emph{plank}, or \emph{slab}, is the closed region between two
+   47  parallel hyperplanes; its \emph{half-width} is half their distance) with each plank centred on a hyperplane through $d$ of the points.
+   48  
+   49  \paragraph{Notation.} We write $\ball^d$ for the closed unit ball, $\Sph^{d-1}$ for the unit sphere and $\Z_N=\Z/N\Z$;
+   50  logarithms are natural. A \emph{$j$-flat} is a $j$-dimensional affine subspace. For finite $P\subset\R^d$, $\mathcal H_P$ is the set of hyperplanes through the
+   51  \emph{independent} (affinely independent) $d$-subsets of $P$; the other $d$-subsets are \emph{dependent}. The \emph{covering radius
+   52  in} a compact $\Omega$ of affine subspaces $H_1,\dots,H_k$ is $\max_{x\in\Omega}\min_i\dist(x,H_i)$; for $\Omega=\ball^d$ it is
+   53  their \emph{covering radius}. For $P\subset\ball^d$ let
+   54  \[
+   55    \rho(P)=\max_{x\in\ball^d}\,\min_{H\in\mathcal H_P}\dist(x,H)
+   56  \]
+   57  with $\rho(P)=\infty$ if $\mathcal H_P$ is empty. The maximum is attained, so $\rho(P)$ is the least $t$ such that the
+   58  closed slabs of half-width $t$ around the spanned hyperplanes cover $\ball^d$. Let
+   59  $\lambda_d(n)=\inf\{\rho(P):P\subset\ball^d,\ |P|=n\}$ and $K=\binom nd$.
+   60  
+   61  \paragraph{Bang's bound and pencils.} Planks covering a disc have total width at least its diameter
+   62  (Tarski~\cite[Theorem~A]{Tarski}, with Moese's proof~\cite{Moese}), and planks covering a convex body at least its minimal width, the least distance between two
+   63  parallel supporting hyperplanes, $2$ for $\ball^d$ (Bang~\cite{Bang50,Bang}); see~\cite{Ball} for relative widths in
+   64  symmetric bodies, and the survey~\cite{Verreault}. So closed slabs of half-width $\eps$ around $k$ hyperplanes cover
+   65  $\ball^d$ only if $\eps\ge1/k$, with equality for parallel, equally spaced slabs. As at most $K$ hyperplanes are
+   66  spanned, $K\lambda_d(n)\ge1$ (\emph{Bang's bound}); as $K\sim n^d/d!$ for fixed $d$, we normalise by $n^d$, and
+   67  Bang's bound gives $n^d\lambda_d(n)\ge d!$.
+   68  
+   69  Spanned hyperplanes are all parallel only if the points lie in a hyperplane: replacing one of $d$ independent points by
+   70  a point off their hyperplane gives a spanned hyperplane meeting theirs. So spanned hyperplanes cannot imitate the
+   71  parallel slabs that attain Bang's bound. The natural alternative is a \emph{pencil}: hyperplanes through a common $(d-2)$-flat through the centre. A
+   72  pencil of $k$ hyperplanes is \emph{regular} if consecutive ones meet at angle $\pi/k$. A hyperplane, or a slab, is
+   73  \emph{central} if it, or its middle hyperplane, passes through the centre. Since $\dist(tx,H)=t\dist(x,H)$ for $t\ge0$ and central
+   74  $H$, central slabs cover $\ball^d$ if and only if they cover the sphere. A \emph{zone} is the part of the sphere between
+   75  two parallel hyperplanes symmetric about the centre; a central slab of half-width $\eps$ meets the sphere in a zone of
+   76  angular width $2\arcsin\eps$. Zones covering the sphere have total width at least $\pi$: this is Fejes T\'oth's zone
+   77  conjecture~\cite{FT}, proved by Jiang and Polyanskii~\cite[Theorem~1]{JP}, which we call the \emph{zone theorem} (for
+   78  equal zones see also~\cite{OM,Zhao}). So $k$ central hyperplanes have covering radius at least
+   79  $\sin(\pi/(2k))\approx\pi/(2k)$, attained by the regular pencil: asymptotically a factor $\pi/2$ worse than parallel slabs.
+   80  
+   81  \subsection{Pencils, two conjectures, and results}\label{sec:intro-results}
+   82  
+   83  We ask three questions. How much better than Bang's bound $\frac1K$ must spanned hyperplanes do (the Main
+   84  Theorem~(a), Section~\ref{sec:lower})? Which configurations are extremal; in particular, can spanned hyperplanes, by
+   85  moving away from the centre, beat the regular pencil of $K$ hyperplanes (the conjectures below, the Barrier Theorem,
+   86  Section~\ref{sec:simplices})? And how do the answers depend on $d$ and $n$: as $n\to\infty$, for simplices, and for
+   87  spanned flats of lower dimension (the Main Theorem~(b)--(d), Sections~\ref{sec:upper}, \ref{sec:pd}
+   88  and~\ref{sec:flats})? The constructions answer the second question from above: points clustered near a flat give
+   89  nearly a pencil, and additive bases spread its directions evenly (Section~\ref{sec:intro-upper}). We conjecture that,
+   90  asymptotically and for simplices, spanned hyperplanes do not beat the regular pencil. As
+   91  $n^d\sin(\pi/(2\binom nd))\to\frac\pi2\,d!$, and $K=d+1$ for simplices, this reads as follows; Bang's bound gives only $d!$ and $1/(d+1)$.
+   92  
+   93  \begin{conjecture}\label{conj:asymp}
+   94  For every $d\ge2$, $\liminf_{n\to\infty}n^d\lambda_d(n)\ge\frac\pi2\,d!$.
+   95  \end{conjecture}
+   96  
+   97  \begin{conjecture}\label{conj:simplex}
+   98  For every $d\ge2$, $\lambda_d(d+1)=\sin(\pi/(2(d+1)))$.
+   99  \end{conjecture}
+  100  
+  101  We call the regular pencil of $d+1$ hyperplanes the \emph{extremal pencil} (extremal, as a limit of simplices, for $d=2,3$, and
+  102  conjecturally for all $d$). Why only $n\to\infty$ and $n=d+1$? For fixed
+  103  $n>d+1$, $\sin(\pi/(2\binom nd))$ is not in general a lower bound: for $d=2$ and $n=4$, a centred square has
+  104  $\rho<\sin(\pi/12)$ (Remark~\ref{rem:square}). For $d\ge3$ the inscribed regular simplex, extremal for $d=2$, is not
+  105  extremal: the antipode of a vertex is at distance $1-1/d\ge2/d$ from the opposite facet hyperplane and $2/d$ from the
+  106  others, so $\rho\ge2/d>\pi/(2(d+1))>\sin(\pi/(2(d+1)))\ge\lambda_d(d+1)$ (Corollary~\ref{cor:simplex}).
+  107  
+  108  Our constructions put the points near a $(d-2)$-flat through the centre, so that the spanned hyperplanes nearly form a
+  109  pencil whose directions are sums of $d$ out of $n$ chosen angles (Figures~\ref{fig:d3} and~\ref{fig:sums}); spreading them evenly is a covering problem in $\Z_N$
+  110  (Section~\ref{sec:intro-upper}). For $n>d$, let $p_d(n)$ be the largest $N$ such that some $n$-subset of $\Z_N$ has
+  111  every residue as a sum of $d$ distinct elements (a restricted additive basis of order $d$ of $\Z_N$~\cite{Bajnok}), and
+  112  let $\sigma_d=\lim_np_d(n)/n^d$, which exists and equals $\sup_{n>d}p_d(n)/n^d\le1/d!$
+  113  (Proposition~\ref{prop:B-blowup}(c)).
+  114  
+  115  \begin{figure}[t]
+  116  \centering
+  117  \includegraphics[width=0.78\textwidth]{figures/fig5_d3_pencil.pdf}
+  118  \caption{Corollary~\ref{cor:simplex} for $d=3$: Lemma~\ref{lem:B-moment} with $\theta_k=(k-\frac12)\pi/4$ and
+  119  $\eta=\frac14$. Left: the four points for $s=0.3$, near the line $E$ through the centre, and their facet planes.
+  120  Right: the limits as $s\to0$, four planes through $E$ with gaps $\pi/4$, drawn as traces in $E^\perp$ (same colours
+  121  and line styles); the marked point of the sphere is at distance $\sin(\pi/8)=\lim_{s\to0}\rho(P_s)$ from the two
+  122  nearest. (At $s=0.3$ the points are not yet close to the limit: $\rho(P_{0.3})\approx0.49$, in floating
+  123  point.)}\label{fig:d3}
+  124  \end{figure}
+  125  
+  126  \begin{figure}[t]
+  127  \centering
+  128  \includegraphics[width=0.85\textwidth]{figures/fig3_sums.pdf}
+  129  \caption{Left: points at angles $2\pi b_k/6$, $(b_1,\dots,b_4)=(0,1,2,4)$, on a circle about the centre; the chord
+  130  through $b$ and $b'$ has direction $\pi(b+b')/6+\pi/2$ mod $\pi$ and label $b+b'$ mod $6$, and the six pair sums are all
+  131  the residues mod $6$. Right: as the points shrink to the centre, the six lines tend to the regular pencil, with all gaps
+  132  $\pi/6$ (each labelled at both ends by its residue, in its chord's colour); the marked point is at distance
+  133  $\sin(\pi/12)$ from the two nearest lines, so $\rho\to\sin(\pi/12)$. In the notation of Section~\ref{sec:intro-upper},
+  134  $N=6$ and $\theta_k=\pi b_k/6$, up to a common shift and a sign.}%
+  135  \label{fig:sums}
+  136  \end{figure}
+  137  
+  138  \begin{thmM}
+  139  Let $d\ge2$.
+  140  \begin{enumerate}[label=(\alph*)]
+  141    \item For all $n>d$, $\binom nd\lambda_d(n)\ge1+\frac1{45}$; hence $n^d\lambda_d(n)\ge\frac{46}{45}\,d!$.
+  142    \item $\limsup_{n\to\infty}n^d\lambda_d(n)\le\pi/(2\sigma_d)$, where $\pi/(2\sigma_d)\le\frac\pi2(d+1)^{d-1}$ (as $p_d(d+1)=d+1$),
+  143      $\pi/(2\sigma_2)\le9\pi/7$, and $\pi/(2\sigma_d)\le(\pi+o(1))\,d!\,d\log d$ as $d\to\infty$.
+  144    \item $\lambda_d(d+1)\le\sin(\pi/(2(d+1)))$.
+  145    \item $\lambda_2(3)=\frac12$ and $\lambda_3(4)=\sin(\pi/8)$; that is, Conjecture~\ref{conj:simplex} holds for $d=2$ and
+  146      $d=3$.
+  147  \end{enumerate}
+  148  \end{thmM}
+  149  
+  150  Part~(a) is Proposition~\ref{prop:alld} in Section~\ref{sec:lower}; its factor $1+\frac1{45}$ is independent of $d$ and
+  151  $n$, though far from $\frac\pi2$; for large $n$, Corollary~\ref{cor:bang-large-n} improves it. Part~(b) is proved at the end of Section~\ref{sec:pd}; (c) is Corollary~\ref{cor:simplex};
+  152  and (d) is Proposition~\ref{prop:three} and Theorem~\ref{thm:tetra} (computer-assisted), in Section~\ref{sec:simplices} (proof in Appendix~\ref{app:tetra}).
+  153  Table~\ref{tab:bounds} summarises the bounds for hyperplanes.
+  154  
+  155  Even $K\lambda_d(n)>1$ is not automatic: points may merge in the limit, so it is not clear that $\lambda_d(n)$ is attained. For
+  156  $n>d$, the only case in which we know that $\lambda_d(n)$ is attained is $(d,n)=(2,3)$ (Proposition~\ref{prop:three}); for $(2,4)$ we do not even know
+  157  $\lambda_2(4)$ (Remark~\ref{rem:square}).
+  158  
+  159  \paragraph{The near-central barrier.} The conjectured bounds hold for \emph{near-central} sequences of point sets,
+  160  whose spanned hyperplanes all tend to the centre.
+  161  
+  162  \begin{thmNC}
+  163  Let $d\ge2$.
+  164  \begin{enumerate}[label=(\alph*)]
+  165    \item If $n>d$ and $P_i\subset\ball^d$ are $n$-point sets whose spanned hyperplanes all pass within $\delta_i$ of the
+  166      centre, with $\delta_i\to0$, then $\liminf_i\rho(P_i)\ge\sin(\pi/(2\binom nd))$.
+  167    \item Let $n_i\to\infty$, $0\le\delta<1$, and let $P_i\subset\ball^d$ be $n_i$-point sets such that one of the following holds: at most
+  168      $o(n_i^{d/2})$ of their spanned hyperplanes, or at most $o(\sqrt{n_i})$ of their points, are farther than $\delta$
+  169      from the centre, or all their spanned hyperplanes pass within $\delta_i$ of the centre with
+  170      $\limsup_i\delta_i\le\delta$. Then $\liminf_in_i^d\rho(P_i)\ge\frac\pi2\sqrt{1-\delta^2}\,d!$; in particular
+  171      $\liminf_in_i^d\rho(P_i)\ge\frac\pi2\,d!$ if, for every $\delta\in(0,1)$, one of these hypotheses holds.
+  172  \end{enumerate}
+  173  \end{thmNC}
+  174  
+  175  Part~(a) follows from the zone theorem by compactness; we derive both parts from a covering theorem of Glazyrin,
+  176  Karasev and Polyanskii~\cite[Corollary~1.15]{GKP} via Proposition~\ref{prop:nearcentral} (Section~\ref{sec:barrier}). So
+  177  near-central configurations cannot beat either conjectured bound in the limit (for $(d+1)$-point configurations, and
+  178  as $n\to\infty$, respectively). By contraposition, for every $\eps_0>0$ there is $\eta_0=\eta_0(d,\eps_0)>0$ such that every configuration with
+  179  $\rho(P)\le\sin(\pi/(2(d+1)))-\eps_0$ and $n=d+1$, or with $n>d$ and $n^d\rho(P)\le\frac\pi2\,d!-\eps_0$, has a spanned hyperplane
+  180  at distance at least $\eta_0$ from the centre. In the second case this uses~(a) for bounded $n$, as
+  181  $n^d\sin(\pi/(2\binom nd))\ge\frac\pi2\,d!$ for $n>d$ (by $\sin x\ge x-x^3/6$, $\binom nd\ge n$ and
+  182  $n^d\ge\frac n{n-1}\,d!\binom nd$, with $n\pi^2\le24n^2\le24\binom nd^2$), and~(b) for $n\ge n_0(d,\eps_0)$, where (after decreasing $\eta_0$ if necessary) there are even at least $cn^{d/2}$ such hyperplanes,
+  183  with $c=c(d,\eps_0)>0$.
+  184  
+  185  \paragraph{Status, flats and other bodies.} Conjecture~\ref{conj:asymp} is open even for $d=2$
+  186  ($\liminf_nn^2\lambda_2(n)\ge\pi$): we do not know whether spanned hyperplanes far from the centre help for large $n$.
+  187  For $d=2$, $\rho=\frac12$ is reached by three quite different
+  188  kinds of triangle: near-central ones and tiny ones at a boundary point, both in the limit (Corollary~\ref{cor:simplex},
+  189  Remark~\ref{rem:boundary}), and the inscribed equilateral one. For $d\ge4$, the lower bound of Conjecture~\ref{conj:simplex}
+  190  holds in the limit for near-central sequences of simplices (the Barrier Theorem~(a)) and near the extremal pencil
+  191  (Proposition~\ref{prop:window}), but in general only in the weaker form of
+  192  Table~\ref{tab:bounds}. For a compact $\Omega\subset\R^d$ with nonempty interior, the least covering radius in $\Omega$ of the
+  193  $j$-flats spanned by $n$ points of $\Omega$ ($1\le j\le d-1$) has order $n^{-(j+1)/(d-j)}$ (Theorem~\ref{thm:flats}). For $j=d-1$ the bound $\sin(\pi/(2p_d(n)))$ of the
+  194  Construction Theorem (Section~\ref{sec:intro-upper}) transfers to $\Omega$, with a factor $R_{d-1}(\Omega)$ defined in Section~\ref{sec:flats}, and Bang's
+  195  bound to convex $\Omega$. Explicit constants for the ball are in~\eqref{eq:flats-bounds}, Section~\ref{sec:flats}, and for ellipsoids in
+  196  Remark~\ref{rem:ellipsoid}.
+  197  
+  198  \begin{table}[t]
+  199  \centering\small
+  200  \renewcommand{\arraystretch}{1.25}
+  201  \begin{tabular}{@{}llll@{}}
+  202  \toprule
+  203  Quantity & \begin{tabular}[t]{@{}l@{}}Lower bound\\ (Bang's in parentheses)\end{tabular} & Upper bound & Conjecture\\
+  204  \midrule
+  205  \multicolumn{4}{@{}l}{\emph{Large $n$} (bounds for $\liminf_n$ and $\limsup_n$)}\\
+  206  \addlinespace
+  207  $n^2\lambda_2(n)$, $n\to\infty$ & $2\kappa_2\approx2.056$ \ ($2$) & $\frac{9\pi}7\approx4.04$ & $\ge\pi$\\
+  208  \addlinespace
+  209  $n^d\lambda_d(n)/d!$, $n\to\infty$ & \begin{tabular}[t]{@{}l@{}}$\kappa_d$; $\kappa_2\approx1.028$,\\ $\kappa_d\uparrow\frac{1+\sqrt{577}}{24}\approx1.043$\\ ($1$)\end{tabular} &
+  210    \begin{tabular}[t]{@{}l@{}}$\frac\pi{2\sigma_d\,d!}\le\frac{\pi(d+1)^{d-1}}{2\,d!}$\\ $(\pi+o(1))\,d\log d$\end{tabular} &
+  211    $\ge\frac\pi2$\\
+  212  \addlinespace
+  213  \begin{tabular}[t]{@{}l@{}}$n^d\rho(P_n)/d!$,\\ near-central $P_n$\end{tabular} & $\frac\pi2$ \ ($1$) & $\frac\pi{2\sigma_d\,d!}$ & ---\\
+  214  \midrule
+  215  \multicolumn{4}{@{}l}{\emph{Simplices}, $n=d+1$ (unnormalised)}\\
+  216  \addlinespace
+  217  $\lambda_d(d+1)$ & \begin{tabular}[t]{@{}l@{}}$\frac12$ if $d=2$\\ $\sin\frac\pi8$ if $d=3$ (computer-assisted)\\ $\frac{46/45}{d+1}$ if $d\ge4$\\ ($\frac1{d+1}$)\end{tabular} & $\sin\frac\pi{2(d+1)}$ &
+  218    $=\sin\frac\pi{2(d+1)}$\\
+  219  \bottomrule
+  220  \end{tabular}
+  221  \caption{Hyperplanes: what is proved and conjectured about $\lambda_d(n)$ and $\rho(P)$ in $\ball^d$, for large $n$
+  222  (top) and for simplices (bottom). Row~1 is the case $d=2$ of row~2, times $2!$, with $\sigma_2\ge7/18$ (Lemma~\ref{lem:B-seed}); the large-$n$ lower bounds in rows~1 and~2 are
+  223  Corollary~\ref{cor:bang-large-n}, with $\kappa_d$ as there, and that in row~3 is the Barrier Theorem~(b); and ``$(\pi+o(1))\,d\log d$'' is as $d\to\infty$. For near-central $P_n$ the lower bound holds for every
+  224  sequence, the upper bound for suitable ones (the clusters of Lemma~\ref{lem:B-moment} with $s=s_n\to0$ fast enough).}\label{tab:bounds}
+  225  \end{table}
+  226  
+
+TEXT TO REVIEW (LaTeX source with line numbers):
+
+  897  \section{Simplices}\label{sec:simplices}
+  898  
+  899  This section proves lower bounds for simplices, $n=d+1$; the matching upper bound is Corollary~\ref{cor:simplex}.
+  900  
+  901  \subsection{Three points in the plane}\label{sec:three}
+  902  
+  903  The side lines cut the unit circle into at most six arcs, and we show that the midpoint of one of them is far from
+  904  all three lines. The distances are products of sines, and an inequality for a product of two sines, valid on a hexagon in the plane with coordinates the smaller argument and
+  905  the sum of the two arguments, reduces the claim to linear inequalities between the arc lengths. We first prove
+  906  these inequalities, a statement about six numbers that does not involve the geometry.
+  907  
+  908  \begin{lemma}[Six arcs]\label{lem:sixarc}
+  909  Let $t_0,\dots,t_5\ge0$ with $t_0+\dots+t_5=1$, indices mod~$6$, and let $w_i=t_i+t_{i+1}+t_{i+2}$ (the \emph{blocks};
+  910  $w_{k-2}$, $w_{k-1}$ and $w_k$ are the three blocks containing $t_k$). Then there is $k$ such that $\tau=t_k$ satisfies
+  911  \begin{equation}\label{eq:sixarc-G}
+  912    6\tau\ge1\quad\text{and}\quad 3w\le6\tau+1,\quad \tau+2w\ge1,\quad 3\tau+w\ge1\qquad
+  913    \text{for }w=w_{k-2},w_{k-1},w_k.
+  914  \end{equation}
+  915  \end{lemma}
+  916  
+  917  \begin{proof}
+  918  Write a block containing $t_k$ as $w=\tau+u$, and let $v=1-w$ be the sum of the three $t_i$ outside it. Then the last two
+  919  conditions in~\eqref{eq:sixarc-G} say $v\le2\tau+u$ and $v\le3\tau$, that is, $v\le2\tau+\min(\tau,u)$. Given $6\tau\ge1$, they hold if
+  920  $w\ge\frac12$, as then $v\le\frac12\le3\tau$ and $v\le\frac12\le w=\tau+u\le2\tau+u$.
+  921  
+  922  \emph{A large arc.} Suppose first that $\tau=\max_it_i\ge\frac13$, and choose $k$ with $t_k=\tau$. Then $6\tau\ge2$,
+  923  every block satisfies $3w\le3\le6\tau+1$, and each of the three blocks containing $t_k$ satisfies $w\ge\tau\ge\frac13$,
+  924  so $v=1-w\le\frac23\le2\tau\le2\tau+\min(\tau,u)$. So $k$ satisfies~\eqref{eq:sixarc-G}. From now on
+  925  $t_i<\frac13$ for all $i$.
+  926  
+  927  \emph{Normalisation.} The statement is invariant under shifting the indices and under the reversal $t_i\mapsto t_{2-i}$,
+  928  which maps $w_i$ to $w_{-i}$ and the blocks containing $t_k$ to those containing $t_{2-k}$. So we may assume $w_0\ge w_i$ for all $i$, and, applying the reversal, which
+  929  exchanges $t_0$ and $t_2$ and fixes $w_0$, also $t_0\ge t_2$. Write $(t_0,\dots,t_5)=(p,q,r,x,y,z)$ and $h=3p+2(y+z)-1$. The
+  930  normalised $t$ form the union of the four pieces
+  931  \[
+  932    \text{I: }q\ge p;\qquad\text{II: }p\ge q,\ h\ge0;\qquad\text{III: }p\ge q\ge r,\ h\le0;\qquad
+  933    \text{IV: }p\ge r\ge q,\ h\le0
+  934  \]
+  935  (each also defined by $t\ge0$, $\sum_it_i=1$, $w_0\ge w_1,\dots,w_5$, $p\ge r$ and $t_i<\frac13$), and we show that~\eqref{eq:sixarc-G} holds with $k=1$ on I and III, $k=0$ on II
+  936  and $k=2$ on IV. In this notation the conditions $w_0\ge w_i$ read $p\ge x$, $p+q\ge x+y$,
+  937  $p+q+r\ge\frac12\ge x+y+z$, $q+r\ge y+z$ and $r\ge z$.
+  938  
+  939  In I and II let $\tau=\max(p,q,r)$ ($\tau=q$ in I, $\tau=p$ in II). Then $3\tau\ge w_0\ge\frac12$, so $6\tau\ge1$, and
+  940  every block satisfies $3w\le3w_0\le9\tau<6\tau+1$. In III and IV let $\tau=\max(q,r)$ ($\tau=q$ in III, $\tau=r$ in
+  941  IV). Here $h\le0$, which reads $q+r+x\ge2p+y+z$. Hence $1-w_1=p+y+z\le w_1-p$, so $w_1\ge\frac12$; and, as $x\le p$,
+  942  $q+r\ge p+y+z\ge x+y+z$. So $1-p=(q+r)+(x+y+z)\le2(q+r)\le4\tau$, and $p<\frac13$ gives $6\tau>1$; and every block
+  943  satisfies $3w\le3w_0\le3p+6\tau<6\tau+1$. In each piece $\tau=t_k$ with $k$ as stated, and $w_0$ (in III and IV also
+  944  $w_1$) is a block containing $t_k$ with $w\ge\frac12$ ($w_0$ contains $t_0,t_1,t_2$ and $w_1$ contains $t_1,t_2$). So it remains to check $v\le2\tau+\min(\tau,u)$ for the other
+  945  blocks containing $t_k$.
+  946  
+  947  \emph{The four pieces.}
+  948  \begin{itemize}
+  949  \item I ($k=1$, $\tau=q\ge p\ge r$): for $w_1=q+(r+x)$, $v=p+y+z\le q+(q+r)$ and $r\le\min(q,r+x)$; for
+  950  $w_5=q+(z+p)$, $v=r+x+y\le p+(p+q)\le2q+p$ and $p\le\min(q,z+p)$.
+  951  \item II ($k=0$, $\tau=p$): for $w_4=p+(y+z)$, $v=q+r+x\le3p$, and $v\le2p+y+z$ is $h\ge0$; for $w_5=p+(z+q)$,
+  952  $v=r+x+y\le p+(p+q)$ and $q\le\min(p,z+q)$.
+  953  \item III ($k=1$, $\tau=q\ge r$): the remaining block is $w_5=q+(z+p)$, where $z+p\ge q$ and
+  954  $v=r+x+y\le r+(q+r)\le3q$ (as $x+y\le x+y+z\le q+r$).
+  955  \item IV ($k=2$, $\tau=r\ge q$): the remaining block is $w_2=r+(x+y)$, and $v=p+q+z$. From $q+r\ge p+y+z$ we get
+  956  $v\le2q+r-y\le3r$ (as $q\le r$ and $y\ge0$), and from $q+r+x\ge2p+y+z$ we get $v\le2q+r+x-p-y\le2r+x+y$, as $2q\le p+r$.
+  957  \end{itemize}
+  958  So~\eqref{eq:sixarc-G} holds with $k=1$ on I and III, $k=0$ on II and $k=2$ on IV.
+  959  \end{proof}
+  960  
+  961  \begin{proposition}[Three points]\label{prop:three}
+  962  Every triangle with vertices in $\ball^2$ has a point of the unit circle at distance at least $\frac12$ from all three
+  963  of its side lines; one such point is the midpoint of one of the arcs into which the endpoints of the chords
+  964  $L\cap\ball^2$, $L$ a side line, cut the circle. Moreover, $\rho(P)\ge\frac12$ for every set $P$ of three points of
+  965  $\ball^2$, and $\lambda_2(3)=\frac12$, attained by the inscribed equilateral triangle.
+  966  \end{proposition}
+  967  
+  968  \begin{proof}
+  969  First let the vertices be non-collinear. Write $\varsigma(u)=\sin(\pi u)$. We use two facts about points $X,Y,Z$ of the
+  970  unit circle with $Y\ne Z$. If either arc from $X$ to $Y$ has angle $2\pi u$, then $|XY|=2\varsigma(u)$. And
+  971  $\dist(X,YZ)=\frac12|XY|\,|XZ|$ (the \emph{chord identity}): if $X\notin\{Y,Z\}$, the triangle $XYZ$ has circumradius $1$, so $|XY|=2\sin\angle
+  972  XZY$ by the law of sines, and $\dist(X,YZ)=|XZ|\sin\angle XZY$; if $X\in\{Y,Z\}$, both sides are $0$.
+  973  
+  974  \emph{Six arcs.} Each side line contains two vertices, so it meets $\ball^2$ in a chord with two distinct endpoints on the circle, and any two of
+  975  the three chords meet, at a common vertex. If chords $[A,A']$ and $[C,C']$ meet, then $C$ and $C'$ do not both lie in
+  976  one open arc of the circle minus $\{A,A'\}$, as the two open arcs lie on opposite sides of the line $AA'$. So, for one
+  977  chord $[A,A']$, each other chord has an endpoint on each of the closed counter-clockwise arcs from $A$ to $A'$ and from
+  978  $A'$ to $A$; call them $D,D'$ and $E,E'$ (they may equal $A$ or $A'$, which lie on both closed arcs; such an endpoint is taken on
+  979  the arc that does not contain the other endpoint of its chord, which is not $A$ or $A'$, as distinct side lines share at most one point), where $D$ does not come after $E$ on the first arc, and, if $D=E$, $D'$ does not
+  980  come after $E'$ on the second. If $D\ne E$, then $D'$ does not come after $E'$ either, as otherwise $E$ and $E'$ both
+  981  lie in the open counter-clockwise arc from $D$ to $D'$ and the two chords would not meet. So $(P_0,\dots,P_5)=(A,D,E,A',D',E')$, indices mod~$6$, lie
+  982  on the circle in weak counter-clockwise order (positions never decrease along the loop from $A$ through the first arc to $A'$ and through the second back to $A$), and the chords are $[P_k,P_{k+3}]$ (Figure~\ref{fig:sixarc}). Let
+  983  $2\pi t_k\ge0$ be the angle of the arc from $P_k$ to $P_{k+1}$ in this order ($0$ if $P_k=P_{k+1}$). Then $t=(t_0,\dots,t_5)$ lies in the
+  984  simplex $\mathcal T=\{t\in\R^6:t\ge0,\ t_0+\dots+t_5=1\}$.
+  985  
+  986  \begin{figure}[t]
+  987  \centering
+  988  \includegraphics[width=0.5\textwidth]{figures/fig8_sixarc.pdf}
+  989  \caption{The six arcs in the proof of Proposition~\ref{prop:three}. The side lines of a triangle (shaded) cut the
+  990  circle in chords $[P_k,P_{k+3}]$, $k=0,1,2$; the arc from $P_k$ to $P_{k+1}$ has angle $2\pi t_k$. The midpoint $M_1$
+  991  of the arc from $P_1$ to $P_2$ is at distance at least $\frac12$ from all three lines (dotted perpendiculars).}
+  992  \label{fig:sixarc}
+  993  \end{figure}
+  994  
+  995  Let $M_k$ be the midpoint of the arc from $P_k$ to $P_{k+1}$. The arcs from $M_k$ to $P_k$ and to $P_{k+1}$ have
+  996  angle $2\pi\cdot\frac{t_k}2$; going counter-clockwise, those to $P_{k+2}$ and $P_{k+3}$ have angles $2\pi$ times
+  997  $\frac{t_k}2+t_{k+1}$ and $\frac{t_k}2+t_{k+1}+t_{k+2}$; going clockwise, those to $P_{k-1}$ and $P_{k-2}$ have angles
+  998  $2\pi$ times $\frac{t_k}2+t_{k-1}$ and $\frac{t_k}2+t_{k-1}+t_{k-2}$. So, by the two facts, the distances from $M_k$ to
+  999  the lines $P_kP_{k+3}$, $P_{k+1}P_{k-2}$ and $P_{k+2}P_{k-1}$ are $2F^1_k(t)$, $2F^2_k(t)$ and $2F^3_k(t)$, where
+ 1000  \[
+ 1001    F^1_k=\varsigma\big(\tfrac{t_k}2\big)\,\varsigma\big(\tfrac{t_k}2+t_{k+1}+t_{k+2}\big),\quad
+ 1002    F^2_k=\varsigma\big(\tfrac{t_k}2\big)\,\varsigma\big(\tfrac{t_k}2+t_{k-1}+t_{k-2}\big),\quad
+ 1003    F^3_k=\varsigma\big(\tfrac{t_k}2+t_{k-1}\big)\,\varsigma\big(\tfrac{t_k}2+t_{k+1}\big).
+ 1004  \]
+ 1005  It therefore suffices to show that every $t\in\mathcal T$ lies in one of the sets
+ 1006  \[
+ 1007    \mathcal G_k=\{t\in\mathcal T:F^1_k(t),F^2_k(t),F^3_k(t)\ge\tfrac14\}.
+ 1008  \]
+ 1009  (Then $t_k>0$, as $F^1_k(t)>0$, so $M_k$ is the midpoint
+ 1010  of an arc of positive length.)
+ 1011  
+ 1012  \emph{Sine products.} If $c\le\frac w2$, $w\le1$ and
+ 1013  \begin{equation}\label{eq:sixarc-star}
+ 1014    12c\ge1,\qquad 2c+2w\ge1,\qquad 6c+w\ge1,\qquad 3w\le12c+1,
+ 1015  \end{equation}
+ 1016  then $\varsigma(c)\varsigma(w-c)\ge\frac14$. Indeed, these conditions define the convex polygon in the $(c,w)$-plane
+ 1017  with vertices
+ 1018  \[
+ 1019    (\tfrac16,\tfrac13),\quad(\tfrac1{10},\tfrac25),\quad(\tfrac1{12},\tfrac12),\quad(\tfrac1{12},\tfrac23),
+ 1020    \quad(\tfrac16,1),\quad(\tfrac12,1),
+ 1021  \]
+ 1022  on which $0<c\le w-c<1$. At the last vertex $\varsigma(c)\varsigma(w-c)=1$. At the others, as $\varsigma(u)=\varsigma(1-u)$, the
+ 1023  pairs $\{c,w-c\}$ reduce to $\{\frac16,\frac16\}$, $\{\frac1{10},\frac3{10}\}$ and $\{\frac1{12},\frac5{12}\}$, and
+ 1024  $\sin\frac\pi6=\frac12$, $\sin\frac\pi{10}\sin\frac{3\pi}{10}=\frac{\sqrt5-1}4\cdot\frac{\sqrt5+1}4$ and
+ 1025  $\sin\frac\pi{12}\sin\frac{5\pi}{12}=\frac12\sin\frac\pi6$, so $\varsigma(c)\varsigma(w-c)=\frac14$. As $\log\varsigma$ is
+ 1026  concave on $(0,1)$ (its second derivative is $-\pi^2/\sin^2(\pi u)$), $\log\varsigma(c)+\log\varsigma(w-c)$ is a concave
+ 1027  function of $(c,w)$ on the polygon, so it is at least $\log\frac14$ there.
+ 1028  
+ 1029  \emph{A linear condition.} With $w_i$ the blocks of Lemma~\ref{lem:sixarc}, the two arguments of $F^1_k$, $F^2_k$ and $F^3_k$ have
+ 1030  sums $w_k$, $w_{k-2}$ and $w_{k-1}$, the three blocks containing $t_k$, and both arguments are at least
+ 1031  $\frac{t_k}2$. As \eqref{eq:sixarc-star} persists when $c$ increases, the above, applied with $c$ the smaller argument
+ 1032  and $w$ the block (which satisfy $c\le\frac w2$ and $w\le1$), shows that $t\in \mathcal G_k$ if $\tau=t_k$
+ 1033  satisfies~\eqref{eq:sixarc-G}. By Lemma~\ref{lem:sixarc} some $k$ does, which proves the claim.
+ 1034  
+ 1035  Finally, for non-collinear points the spanned lines are the side lines, so $\rho\ge\frac12$; three collinear points
+ 1036  span one line $L$, and the midpoint of the larger arc cut off by $L\cap\ball^2$ is at distance $1+\dist(0,L)\ge1$ from it. Hence $\lambda_2(3)\ge\frac12$. For the
+ 1037  inscribed equilateral triangle with vertices $a_1,a_2,a_3$ the side lines are $\{\ip x{a_i}=-\frac12\}$; for
+ 1038  $x\in\ball^2$ some $\ip x{a_i}$ lies in $[-1,0]$, as $\sum_i\ip x{a_i}=0$ and $|\ip x{a_i}|\le1$, so
+ 1039  $|\ip x{a_i}+\frac12|\le\frac12$ and $\rho\le\frac12$.
+ 1040  \end{proof}
+ 1041  
+ 1042  \begin{remark}[Equality cases]\label{rem:boundary}
+ 1043  Three points of $\mathcal T$ (up to shifting and reversing the indices) correspond to extremal configurations: $t=(\frac13,0,\frac13,0,\frac13,0)$ (a large arc)
+ 1044  to the inscribed equilateral triangle, $t=(\frac16,\dots,\frac16)$ (in pieces I and II of the proof of Lemma~\ref{lem:sixarc}) to three lines through the centre at
+ 1045  angles $\frac\pi3$ (the limit of small equilateral triangles at the centre), and
+ 1046  $t=(\frac13,\frac16,\frac16,\frac13,0,0)$ (a large arc) to three lines through $b=(1,0)$ of directions $0,\pm\frac\pi6$. The last
+ 1047  are the limit of the tiny triangles $T_\ell=\{(1-\ell,0),b,(1-\frac\ell2,\frac\ell{2\sqrt3})\}$ at the boundary (angles
+ 1048  $\frac\pi6,\frac\pi6,\frac{2\pi}3$; in $\ball^2$ for $0<\ell\le2$, as $|1-\ell|\le1$ and the apex has squared norm $1-\ell+\frac{\ell^2}3$):
+ 1049  two of their side lines are limit lines, and the third is parallel to one at distance $\frac\ell2$. The three limit
+ 1050  lines have covering radius at most $\frac12$ (shown below), so $\rho(T_\ell)\le\frac12+\frac\ell2$, while
+ 1051  $\rho(T_\ell)\ge\frac12$ by Proposition~\ref{prop:three}; hence $\rho(T_\ell)\to\frac12$. For the limit lines, take
+ 1052  $x=b+r(-\cos\theta,\sin\theta)\in\ball^2$ with $r\ge0$ and $0\le\theta\le\frac\pi2$ (every point of $\ball^2$ has this form with $|\theta|\le\frac\pi2$, as its
+ 1053  first coordinate is at most $1$, and the reflection in the first axis gives $\theta\ge0$); then $r\le2\cos\theta$, and the
+ 1054  distances to the lines of directions $0$ and $-\frac\pi6$ are $r\sin\theta\le\sin2\theta$ and $r|\sin(\theta-\frac\pi6)|\le|\sin(2\theta-\frac\pi6)-\frac12|$;
+ 1055  the first is at most $\frac12$ if $\theta\le\frac\pi{12}$, the second otherwise (as then
+ 1056  $0<2\theta-\frac\pi6\le\frac{5\pi}6$). In all three cases the largest
+ 1057  distance from a point of $\ball^2$ to the nearest of the three lines is exactly $\frac12$: for the inscribed triangle by
+ 1058  Proposition~\ref{prop:three}; for the lines through the centre as every $x\in\ball^2$ is within angle $\frac\pi6$ of one
+ 1059  of them, so at distance at most $|x|\sin\frac\pi6\le\frac12$, with equality for unit vectors bisecting two of them; and
+ 1060  for the lines through $b$ by the above, with equality at $(\frac12,\frac{\sqrt3}2)$, at distances $\frac{\sqrt3}2,1,\frac12$ from the lines of directions
+ 1061  $0,\frac\pi6,-\frac\pi6$.
+ 1062  \end{remark}
+ 1063  \subsection{Near the extremal pencil}\label{sec:window}
+ 1064  
+ 1065  The bound $\sin(\pi/(2(d+1)))$ holds not only in the limit for hyperplanes tending to the centre (the Barrier Theorem~(a)) but exactly in
+ 1066  an explicit neighbourhood of the extremal pencil (Proposition~\ref{prop:window}; Figure~\ref{fig:d3} shows the pencil
+ 1067  for $d=3$). Neither the conditions nor the proofs use the fact that the hyperplanes are spanned by points. The main tool is
+ 1068  Lemma~\ref{lem:caps}, which the proof of Theorem~\ref{thm:tetra} also uses.
+ 1069  
+ 1070  Throughout this subsection $d\ge2$, $K=d+1$ $(=\binom{d+1}d)$ and $s=\sin(\pi/(2K))$, so that $2K\arcsin s=\pi$; for $d=3$,
+ 1071  $s=\sin(\pi/8)$. The idea is as follows. A hyperplane $H=\{\ip yu=m\}$ gives two caps of the sphere, one on each side,
+ 1072  of points at distance at least $s$ from $H$. The $K$ hyperplanes give $2K$ caps, which we number cyclically by
+ 1073  $\Z_{2K}$ so that $K$ consecutive caps (a \emph{window}) belong to the $K$ hyperplanes, one cap each; a point common to the caps
+ 1074  of one window is at distance at least $s$ from every hyperplane. Near the pencil, the caps of a window are spread
+ 1075  along a half great circle. We show that the two extreme caps of some window meet (Step~1, an averaging argument,
+ 1076  Lemma~\ref{lem:opposite-caps}), and that the middle caps then contain any common point of these two (Step~2, a linear
+ 1077  condition~\eqref{eq:caps-G}).
+ 1078  
+ 1079  For $|t|\le1-s$ put $\Delta(t)=\arcsin(s+t)-\arcsin(s-t)$, $\chi(t)=\arcsin(s+t)+\arcsin(s-t)-2\arcsin s$ and
+ 1080  \[
+ 1081    W_K(t)=\Delta(t)-K\chi(t)=\pi-(K-1)\arcsin(s+t)-(K+1)\arcsin(s-t),
+ 1082  \]
+ 1083  using $2K\arcsin s=\pi$. Let $f(y)=(1-y^2)^{-1/2}=\arcsin'(y)$ for $|y|<1$; $f$ is even, $f\ge1$, and $f$ is
+ 1084  increasing on $[0,1)$. Call $\mu\ge0$ \emph{admissible} if $\mu<1-s$ and $W_K\ge0$ on $[0,\mu]$.
+ 1085  
+ 1086  \begin{lemma}\label{lem:W}
+ 1087  \begin{enumerate}[label=(\alph*)]
+ 1088    \item If $\mu\ge0$ and $s+\mu\le2\sqrt K/(K+1)$, then $\mu$ is admissible.
+ 1089    \item For $K=4$, $\mu=\frac35$ is admissible (used in Appendix~\ref{app:tetra}).
+ 1090  \end{enumerate}
+ 1091  \end{lemma}
+ 1092  
+ 1093  \begin{proof}
+ 1094  (a) As $(K+1)^2-4K=(K-1)^2>0$, $s+\mu<1$. Let $0\le t\le\mu$. Writing $\pi=(K+1)\arcsin s+(K-1)\arcsin s$,
+ 1095  \[
+ 1096    W_K(t)=(K+1)\int_{s-t}^{s}f-(K-1)\int_s^{s+t}f\ \ge\ t\bigl[(K+1)-(K-1)f(s+t)\bigr]\ \ge\ 0,
+ 1097  \]
+ 1098  as $f\ge1$, $f$ is increasing on $[s,s+t]\subset[0,1)$, and $f(s+t)\le\frac{K+1}{K-1}$ is equivalent to
+ 1099  $(s+t)^2\le1-(\frac{K-1}{K+1})^2=\frac{4K}{(K+1)^2}$.
+ 1100  
+ 1101  (b) Here $s=\sin(\pi/8)<0.382684<\frac25$, so $\frac35<1-s=0.617\ldots$, and $W(t)=W_4(t)=\pi-3\arcsin(s+t)-5\arcsin(s-t)$.
+ 1102  $W(0)=0$, and $W'(t)=5f(s-t)-3f(s+t)$ for $0\le t<1-s$, which is $\ge0$ if and only if
+ 1103  $25(1-(s+t)^2)\ge9(1-(s-t)^2)$, that is, $16t^2+68st-16(1-s^2)\le0$. So $W$ increases up to the positive root
+ 1104  $t^*=(\sqrt{64+225s^2}-17s)/8=0.4175\ldots$ of this quadratic and decreases on $[t^*,1-s)$, hence
+ 1105  $W\ge\min(W(0),W(\frac35))$ on $[0,\frac35]$; and $W(\frac35)>0$: since $\arcsin y=\frac\pi2-\arcsin\sqrt{1-y^2}$ for
+ 1106  $y\in[0,1]$ and $\arcsin z\ge z$ for $z\in[0,1]$,
+ 1107  $W(\frac35)=-\frac\pi2+3\arcsin\sqrt{1-(s+\frac35)^2}+5\arcsin(\frac35-s)\ge-\frac\pi2+3\sqrt{1-(s+\frac35)^2}+5(\frac35-s)>0.07$,
+ 1108  using $s<0.382684$ and $\pi<3.1416$.
+ 1109  \end{proof}
+ 1110  
+ 1111  A \emph{labelling} is a pair $(\iota,\zeta)$ of a bijection $\iota:\{0,\dots,K-1\}\to\{1,\dots,K\}$ and signs
+ 1112  $\zeta_0,\dots,\zeta_{K-1}\in\{1,-1\}$; for $k\in\Z_{2K}$ we write $\iota(k)$ for the value of $\iota$ at the residue
+ 1113  of $k$ mod $K$, and put $\zeta_{k+K}=-\zeta_k$.
+ 1114  
+ 1115  \begin{lemma}[Two nearly opposite caps]\label{lem:opposite-caps}
+ 1116  Let $(\iota,\zeta)$ be a labelling and $m_1,\dots,m_K\in[-\mu,\mu]$ for an admissible $\mu$, and put $\beta_k=\arcsin(s+\zeta_km_{\iota(k)})$ for
+ 1117  $k\in\Z_{2K}$. Let $\ell_0,\dots,\ell_{K-1}$ be real numbers with $\ell_0+\dots+\ell_{K-1}\ge\pi$, and put
+ 1118  $\ell_{j+K}=\ell_j$, so that $\ell_j$ is defined for $j\in\Z_{2K}$. Then $\Phi_j:=\ell_j-\beta_j-\beta_{j+K+1}\ge0$
+ 1119  for some $j\in\Z_{2K}$.
+ 1120  \end{lemma}
+ 1121  
+ 1122  \begin{proof}
+ 1123  Let $\mu_0=\max_i|m_i|\le\mu<1-s$; then $|s+\zeta_km_{\iota(k)}|\le s+\mu_0<1$, so the $\beta_k$ are defined. Put
+ 1124  $A_i=\arcsin(s+m_i)+\arcsin(s-m_i)$ and $\delta_k=\beta_k-\beta_{k+K}$. Then $\beta_k+\beta_{k+K}=A_{\iota(k)}$,
+ 1125  $\delta_{k+K}=-\delta_k$ and $\delta_k=\Delta(\zeta_km_{\iota(k)})$ (as $\beta_{k+K}=\arcsin(s-\zeta_km_{\iota(k)})$),
+ 1126  so $|\delta_k|=\Delta(|m_{\iota(k)}|)$, as $\Delta$ is odd and increasing on $[s-1,1-s]$ (its derivative
+ 1127  $f(s+t)+f(s-t)$ is positive on the open interval). Hence $\Phi_j+\Phi_{j+K}=2\ell_j-A_{\iota(j)}-A_{\iota(j+1)}$ and
+ 1128  $\Phi_j-\Phi_{j+K}=\delta_{j+1}-\delta_j$, so
+ 1129  $\max(\Phi_j,\Phi_{j+K})=\ell_j-\frac12(A_{\iota(j)}+A_{\iota(j+1)})+\frac12|\delta_{j+1}-\delta_j|$. As $j$ runs over
+ 1130  $0,\dots,K-1$, both $\iota(j)$ and $\iota(j+1)$ run over $\{1,\dots,K\}$; averaging over these $j$,
+ 1131  \[
+ 1132    \max_{j\in\Z_{2K}}\Phi_j\ \ge\ \frac1K\Bigl[\Lambda-\sum_{i=1}^KA_i+\frac12\sum_{j=0}^{K-1}|\delta_{j+1}-\delta_j|\Bigr],
+ 1133    \qquad\Lambda=\ell_0+\dots+\ell_{K-1} .
+ 1134  \]
+ 1135  Here $\Lambda\ge\pi$ by hypothesis; $\sum_iA_i=2K\arcsin s+\sum_i\chi(m_i)=\pi+\sum_i\chi(m_i)$; and the summands
+ 1136  $|\delta_{j+1}-\delta_j|$ are $K$-periodic in $j$, so for every $a$ their sum over $j=0,\dots,K-1$ equals the sum over
+ 1137  $j=a,\dots,a+K-1$, which is at least $|\delta_{a+K}-\delta_a|=2|\delta_a|$; choosing $a\in\{0,\dots,K-1\}$ with
+ 1138  $|\delta_a|$ maximal gives $\frac12\sum_j|\delta_{j+1}-\delta_j|\ge\max_i\Delta(|m_i|)=\Delta(\mu_0)$. Finally $\chi$ is
+ 1139  even, and $\chi'(t)=f(s+t)-f(s-t)\ge0$ for $0\le t<1-s$ (as $|s-t|\le s+t$), so $\sum_i\chi(m_i)\le K\chi(\mu_0)$.
+ 1140  Therefore
+ 1141  \begin{equation*}
+ 1142    \max_{j\in\Z_{2K}}\Phi_j\ \ge\ \frac1K\bigl[\Delta(\mu_0)-K\chi(\mu_0)\bigr]=\frac1KW_K(\mu_0)\ \ge\ 0,
+ 1143  \end{equation*}
+ 1144  as $0\le\mu_0\le\mu$ and $\mu$ is admissible.
+ 1145  \end{proof}
+ 1146  
+ 1147  \begin{lemma}[Caps]\label{lem:caps}
+ 1148  Let $(\iota,\zeta)$ be a labelling, and let $H_i=\{y\in\R^d:\ip y{u_i}=m_i\}$, $i=1,\dots,K$, be hyperplanes with
+ 1149  $|u_i|=1$ and $\max_i|m_i|\le\mu$ for an admissible $\mu$. For $k\in\Z_{2K}$ put $c_k=\zeta_ku_{\iota(k)}$ and $\tau_k=s+\zeta_km_{\iota(k)}$. Suppose that for
+ 1150  every $k\in\Z_{2K}$ and $j\in\{k+1,\dots,k+K-2\}$ there are $\gamma,\gamma'\ge0$ with
+ 1151  \begin{equation}\label{eq:caps-G}
+ 1152    \gamma \tau_k+\gamma'\tau_{k+K-1}-|c_j-\gamma c_k-\gamma'c_{k+K-1}|\ \ge\ \tau_j .
+ 1153  \end{equation}
+ 1154  Then some $x\in\Sph^{d-1}$ has $\dist(x,H_i)\ge s$ for $i=1,\dots,K$.
+ 1155  \end{lemma}
+ 1156  
+ 1157  \begin{proof}
+ 1158  For $c\in\Sph^{d-1}$ and $-1<\tau<1$ let $C(c,\tau)=\{x\in\Sph^{d-1}:\ip xc\ge\tau\}$, a closed cap of angular radius
+ 1159  $\arccos\tau=\frac\pi2-\arcsin\tau$. Then $c_{k+K}=-c_k$, and as $|\tau_k|\le s+\mu<1$, the cap $C_k=C(c_k,\tau_k)$ is defined
+ 1160  for $k\in\Z_{2K}$; write $\beta_k=\arcsin \tau_k$. If $x\in C_k$, then $\zeta_k(\ip x{u_{\iota(k)}}-m_{\iota(k)})\ge s$, so
+ 1161  $\dist(x,H_{\iota(k)})\ge s$. The caps $C_k,\dots,C_{k+K-1}$ belong to
+ 1162  $H_{\iota(k)},\dots,H_{\iota(k+K-1)}$, which are $H_1,\dots,H_K$, each once, so it suffices to find a common point of $K$ consecutive caps.
+ 1163  
+ 1164  \emph{Step 1 (two nearly opposite caps meet).} Let $\ell_j=\angle(c_j,c_{j+1})$ for $j\in\Z_{2K}$; then
+ 1165  $\ell_{j+K}=\ell_j$. The caps $C_j$ and $C_{j+K+1}$ have centres $c_j$ and $c_{j+K+1}=-c_{j+1}$, at angle
+ 1166  $\pi-\ell_j$, and radii adding up to $\pi-\beta_j-\beta_{j+K+1}$. Two closed caps whose centres are at angle $\omega$
+ 1167  at most the sum of their radii meet: the point at angle $\min(r,\omega)$ from the first centre, $r$ its radius, on a
+ 1168  shortest great-circle arc to the second centre lies in both (if $\omega=0$ this is the common centre, and if
+ 1169  $\omega=\pi$ any half great circle will do). So $C_j$ and $C_{j+K+1}$ meet if
+ 1170  \[
+ 1171    \Phi_j:=\ell_j-\beta_j-\beta_{j+K+1}\ \ge\ 0 .
+ 1172  \]
+ 1173  Here $\ell_0+\dots+\ell_{K-1}\ge\pi$, being the length of a path from $c_0$ to $c_K=-c_0$; and
+ 1174  $\beta_k=\arcsin(s+\zeta_km_{\iota(k)})$. So, by Lemma~\ref{lem:opposite-caps}, $\Phi_j\ge0$, and $C_j$ and
+ 1175  $C_{j+K+1}$ meet, for some $j\in\Z_{2K}$.
+ 1176  
+ 1177  \emph{Step 2 (the middle caps contain the meeting point).} Take such a $j$, put $k=j+K+1$, so that $k+K-1=j$ in
+ 1178  $\Z_{2K}$, and take $x\in C_k\cap C_{k+K-1}$. For $j'\in\{k+1,\dots,k+K-2\}$ and $\gamma,\gamma'\ge0$ as
+ 1179  in~\eqref{eq:caps-G}, as $|x|=1$,
+ 1180  \begin{align*}
+ 1181    \ip x{c_{j'}}&=\gamma\ip x{c_k}+\gamma'\ip x{c_{k+K-1}}+\ip x{c_{j'}-\gamma c_k-\gamma'c_{k+K-1}}\\
+ 1182    &\ge\gamma \tau_k+\gamma'\tau_{k+K-1}-|c_{j'}-\gamma c_k-\gamma'c_{k+K-1}|\ \ge\ \tau_{j'} .
+ 1183  \end{align*}
+ 1184  So $x$ lies in $C_k,\dots,C_{k+K-1}$.
+ 1185  \end{proof}
+ 1186  
+ 1187  
+ 1188  \begin{proposition}[Near the extremal pencil]\label{prop:window}
+ 1189  Let $d\ge2$, $K=d+1$ and $s=\sin(\pi/(2K))$, and let $H_k=\{y\in\R^d:\ip y{u_k}=m_k\}$, $k=0,\dots,K-1$, be hyperplanes with $|u_k|=1$ and $|m_k|\le \bar m$. Suppose
+ 1190  that there are signs $\zeta_k\in\{1,-1\}$, orthonormal vectors $e_1,e_2\in\R^d$ and $\alpha\ge0$ such that, with
+ 1191  $q_k=\cos(k\pi/K)\,e_1+\sin(k\pi/K)\,e_2$,
+ 1192  \[
+ 1193    |\zeta_ku_k-q_k|\le\alpha\quad(k=0,\dots,K-1)\qquad\text{and}\qquad \bar m+\alpha\le\frac{s\cos(\pi/K)}{1+\cos(\pi/K)} .
+ 1194  \]
+ 1195  Then some $x\in\Sph^{d-1}$ has $\dist(x,H_k)\ge s$ for $k=0,\dots,K-1$. In particular, $\rho(P)\ge\sin(\pi/(2(d+1)))$
+ 1196  for every affinely independent $(d+1)$-point set $P\subset\ball^d$ whose facet hyperplanes, suitably numbered, satisfy
+ 1197  these conditions.
+ 1198  \end{proposition}
+ 1199  
+ 1200  That is, the normals are, up to sign, within $\alpha$ of those of the extremal pencil (whose hyperplanes contain the
+ 1201  $(d-2)$-flat $\{e_1,e_2\}^\perp$), and each hyperplane passes within $\bar m$ of the centre. The bound on $\bar m+\alpha$ is $\frac16$ for $d=2$,
+ 1202  $(\sqrt2-1)\sin(\pi/8)=0.1585\ldots$ for $d=3$, and $\sin(\pi/10)/\sqrt5=(5-\sqrt5)/20=0.1381\ldots$ for $d=4$. The
+ 1203  constant $s$ cannot be increased: the pencil itself ($\bar m=\alpha=0$) is a regular pencil of $K$ hyperplanes, with
+ 1204  covering radius $s$ (Section~\ref{sec:intro}). (A pencil is not the set of facet hyperplanes of a simplex, but simplices give the same limit value $\sin(\pi/(2K))$;
+ 1205  see Corollary~\ref{cor:simplex}.)
+ 1206  
+ 1207  \begin{proof}
+ 1208  Apply Lemma~\ref{lem:caps} to $H_0,\dots,H_{K-1}$, taken as its $H_1,\dots,H_K$ in this order, with $\iota(k)=k+1$
+ 1209  ($k=0,\dots,K-1$), the given signs and $\mu=\bar m$. Reading the indices of $u$ and $m$ mod $K$, this gives
+ 1210  $c_k=\zeta_ku_k$ and $\tau_k=s+\zeta_km_k$ for $k\in\Z_{2K}$, and $s-\bar m\le \tau_k\le s+\bar m$.
+ 1211  
+ 1212  \emph{$\bar m$ is admissible.} $\bar m\le s\cos(\pi/K)/(1+\cos(\pi/K))<\frac s2$ and $s\le\frac\pi{2K}$, so
+ 1213  $s+\bar m<\frac32s\le\frac{3\pi}{4K}\le\frac{2\sqrt K}{K+1}$; the last inequality, $3\pi(K+1)\le8K^{3/2}$, holds for $K=3$
+ 1214  ($12\pi<41$), and its right side minus its left side increases in $K$ (derivative $12\sqrt K-3\pi>0$). So $\bar m$ is
+ 1215  admissible by Lemma~\ref{lem:W}(a).
+ 1216  
+ 1217  \emph{The pencil directions.} Define $q_k$ by the formula in the statement for all integers $k$; then $q_{k+K}=-q_k$,
+ 1218  and as $c_{k+K}=-c_k$, the hypothesis gives $|c_k-q_k|\le\alpha$ for all $k\in\Z_{2K}$. For
+ 1219  $v(\theta)=\cos\theta\,e_1+\sin\theta\,e_2$ and reals $a,b,c$ with $\sin(b-a)\ne0$,
+ 1220  \[
+ 1221    \sin(b-a)\,v(c)=\sin(b-c)\,v(a)+\sin(c-a)\,v(b):
+ 1222  \]
+ 1223  both sides are linear in $(\cos c,\sin c)$ and agree at $c=a$ and $c=b$, and $(\cos a,\sin a)$, $(\cos b,\sin b)$ form a basis of $\R^2$, as
+ 1224  $\sin(b-a)\ne0$. With
+ 1225  $a=k\pi/K$, $b=(k+K-1)\pi/K$ (so $\sin(b-a)=\sin(\pi/K)$) and $c=(k+i)\pi/K$ this gives, for $1\le i\le K-2$,
+ 1226  \[
+ 1227    q_{k+i}=\gamma_iq_k+\gamma'_iq_{k+K-1},\qquad \gamma_i=\frac{\sin((i+1)\pi/K)}{\sin(\pi/K)}>0,\quad
+ 1228    \gamma'_i=\frac{\sin(i\pi/K)}{\sin(\pi/K)}>0 .
+ 1229  \]
+ 1230  (For $K=4$: $q_{k+1}=\sqrt2\,q_k+q_{k+3}$ and $q_{k+2}=q_k+\sqrt2\,q_{k+3}$.) Their sum is
+ 1231  $g_i=\gamma_i+\gamma'_i=\sin((2i+1)\pi/(2K))/\sin(\pi/(2K))$ (sum-to-product, and
+ 1232  $\sin(\pi/K)=2\sin(\pi/(2K))\cos(\pi/(2K))$). As $(2i+1)\pi/(2K)\in[\frac{3\pi}{2K},\pi-\frac{3\pi}{2K}]$,
+ 1233  \[
+ 1234    g_i\ \ge\ g:=\frac{\sin(3\pi/(2K))}{\sin(\pi/(2K))}=3-4s^2=1+2\cos(\pi/K).
+ 1235  \]
+ 1236  
+ 1237  \emph{Condition~\eqref{eq:caps-G}.} Let $k\in\Z_{2K}$ and $j=k+i$ with $1\le i\le K-2$, and take
+ 1238  $(\gamma,\gamma')=(\gamma_i,\gamma'_i)$. Then
+ 1239  $\nu=c_j-\gamma c_k-\gamma'c_{k+K-1}=(c_j-q_j)-\gamma(c_k-q_k)-\gamma'(c_{k+K-1}-q_{k+K-1})$ has
+ 1240  $|\nu|\le(1+g_i)\alpha$, and
+ 1241  \[
+ 1242    \gamma \tau_k+\gamma'\tau_{k+K-1}-|\nu|-\tau_j\ \ge\ g_i(s-\bar m)-(1+g_i)\alpha-(s+\bar m)=(g_i-1)s-(g_i+1)(\bar m+\alpha)\ \ge\ 0,
+ 1243  \]
+ 1244  as $(g_i-1)/(g_i+1)\ge(g-1)/(g+1)=\cos(\pi/K)/(1+\cos(\pi/K))$, so that $(g_i-1)s/(g_i+1)\ge s\cos(\pi/K)/(1+\cos(\pi/K))\ge \bar m+\alpha$. This
+ 1245  is~\eqref{eq:caps-G}, so Lemma~\ref{lem:caps} gives $x\in\Sph^{d-1}$ with $\dist(x,H_k)\ge s$ for all $k$. For the
+ 1246  last claim, the facet hyperplanes of $P$ are its spanned hyperplanes, and $x\in\Sph^{d-1}\subset\ball^d$.
+ 1247  \end{proof}
+ 1248  
+ 1249  \subsection{The exact value for \texorpdfstring{$d=3$}{d=3}}\label{sec:tetra}
+ 1250  
+ 1251  \begin{theorem}\label{thm:tetra}
+ 1252  Every $4$-point set $P\subset\ball^3$ has $\rho(P)\ge\sin(\pi/8)$. Hence, with Corollary~\ref{cor:simplex},
+ 1253  $\lambda_3(4)=\sin(\pi/8)$, and
+ 1254  Conjecture~\ref{conj:simplex} holds for $d=3$.
+ 1255  \end{theorem}
+ 1256  
+ 1257  The proof (Appendix~\ref{app:tetra}) is computer-assisted. As $\rho(P)$ depends only on the four facet planes, each
+ 1258  given by a unit normal and an offset (three parameters), and orthogonal maps remove three of the twelve, a normalised
+ 1259  tetrahedron corresponds to a point of a box $D\subset\R^9$ (the four offsets, the first stereographic coordinate of the second facet normal, and both
+ 1260  stereographic coordinates of the third and fourth; the first normal is $e_3$). We cover
+ 1261  $D$ by boxes, each certified in exact rational arithmetic by one of five tests: three (DOM, ORD, INF) show that every point of the box violates
+ 1262  (N), one of (O1)--(O3), or (F) of Appendix~\ref{app:tetra}, respectively, and two show $\rho\ge\sin(\pi/8)$, by a witness point or by
+ 1263  Lemma~\ref{lem:caps}. Near the pencil the search relies on the latter test. At the extremal pencil $\rho=\sin(\pi/8)$ exactly, so a
+ 1264  witness point has no margin there to absorb the variation of the planes over a box. But
+ 1265  Lemma~\ref{lem:caps} asks for inequalities between the normals and offsets of the planes, not for a point, and~\eqref{eq:caps-G} holds
+ 1266  there, for the labelling with $c_k=q_k:=\cos(k\pi/4)\,e_1+\sin(k\pi/4)\,e_2$ ($k\in\Z_8$, as in Proposition~\ref{prop:window}) and $\tau_k=s$, with slack $\sqrt2\sin(\pi/8)$ for
+ 1267  $(\gamma,\gamma')=(\sqrt2,1)$ if $j=k+1$ and $(1,\sqrt2)$ if $j=k+2$, as in the proof of Proposition~\ref{prop:window}
+ 1268  with $K=4$; so, by continuity, the test WIN of Appendix~\ref{app:tetra}, which applies Lemma~\ref{lem:caps}, succeeds on every
+ 1269  small enough box near the pencil. No region needs a separate argument.

@@ -1,0 +1,2444 @@
+                                Planks through points:
+                           covering by spanned hyperplanes
+                                            Michael Werman
+           School of Computer Science and Engineering, The Hebrew University of Jerusalem,
+                    Edmond J. Safra Campus, Givat Ram, Jerusalem 9190401, Israel
+                         Email address: michael.werman@mail.huji.ac.il
+                                    ORCID: 0000-0002-0665-967X
+
+
+
+                                                   Abstract
+          We study coverings of the unit ball B by equal planks centred on the hyperplanes spanned
+                                               d
+
+      by affinely independent d-subsets of n points of B d ; λd (n)
+                                                                  is the infimum, over all
+                                                                                         n-point sets,
+      of the half-width needed. Bang’s plank theorem gives nd λd (n) ≥ 1; we prove nd λd (n) ≥ 1 + 45 1
+
+      for all n > d ≥ 2, so Bang’s bound is never sharp. We conjecture that, as n → ∞ and
+      for simplices (n = d + 1), spanned hyperplanes do no better than equally many hyperplanes
+      through the centre, whose optimum is given by the zone theorem of Jiang and Polyanskii. For
+      simplices this value, sin(π/(2(d + 1))), is an upper bound for all d and is exact for d = 2, 3:
+      λ2 (3) = 12 and, by a computer-assisted proof in exact arithmetic, λ3 (4) = sin(π/8). By the zone
+      theorem and a theorem of Glazyrin, Karasev and Polyanskii, both conjectured bounds hold in
+      the limit when all spanned hyperplanes approach the centre, so a configuration beating either of
+      them needs spanned hyperplanes bounded away from the centre. A moment-curve construction
+      makes the limiting directions of the spanned hyperplanes prescribed sums of angles. This reduces
+      the asymptotic upper bounds to restricted additive bases of cyclic groups, and random   bases
+      come within a factor (2 + o(1)) d log d of the conjectured asymptotic value π2 of nd λd (n) as
+      d → ∞. We also determine the order of magnitude of the least covering radius by spanned
+      j-flats, 1 ≤ j ≤ d − 1, in any compact set with nonempty interior.
+
+Keywords. Plank problem; covering by slabs; spanned hyperplanes; zone conjecture; restricted
+additive bases; moment curve.
+Mathematics Subject Classification (2020). 52C17, 52A40, 52C35, 11B13.
+
+
+1    Introduction and results
+Choose n points in the unit ball B d . How small can the largest distance from a point of the ball
+to the nearest hyperplane spanned by d of them be? A plank, or slab, is the closed region between
+two parallel hyperplanes; its width is their distance, and its half-width is half of that. So this is a
+plank problem in which each plank is centred on a hyperplane spanned by d of the points.
+
+Notation. We write B d for the closed unit ball, S d−1 for the unit sphere and ZN = Z/N Z;
+logarithms are natural. A j-flat is a j-dimensional affine subspace. Let P ⊂ Rd be finite. A
+d-subset of P is independent if it is affinely independent, and dependent otherwise. The spanned
+hyperplanes of P are the hyperplanes through its independent d-subsets, and HP is the set of them.
+For affine subspaces H1 , . . . , Hk and compact Ω ⊂ Rd , the covering radius of H1 , . . . , Hk in Ω is
+
+
+                                                      1
+maxx∈Ω mini dist(x, Hi ); for Ω = B d we call it simply their covering radius. For P ⊂ B d , let ρ(P )
+be the covering radius of HP ,
+                                   ρ(P ) = max min dist(x, H),
+                                           x∈B d H∈HP
+with ρ(P ) = ∞ if HP is empty. The maximum is attained, so ρ(P ) is the least ε such that the
+closed slabs of half-width ε around the spanned hyperplanes cover B d . Let λd (n) = inf{ρ(P ) : P ⊂
+B d , |P | = n} and K = nd .
+
+1.1   Bang’s bound, pencils and two conjectures
+Planks covering a disc have total width at least its diameter (Tarski [37, Theorem A], with Moese’s
+proof [26]). Planks covering a convex body have total width at least its minimal width, the least
+distance between two parallel supporting hyperplanes, which is 2 for B d (Bang [6, 7]). See [5] for
+relative widths in symmetric bodies, and the survey [39]. So closed slabs of half-width ε around
+k hyperplanes cover B d only if ε ≥ 1/k, and ε = 1/k suffices for k parallel, equally spaced slabs.
+Since at most K hyperplanes are spanned, Kλd (n) ≥ 1; we call this Bang’s bound. We state all
+bounds on λd (n) for Kλd (n).
+    Unless the points lie in a hyperplane, some two spanned hyperplanes meet: replacing one of d
+independent points by a point off their hyperplane gives a spanned hyperplane meeting theirs. So
+spanned hyperplanes cannot imitate the parallel slabs that attain Bang’s bound. A hyperplane, or
+a slab, is central if it, or its middle hyperplane, passes through the centre. The natural alternative
+to parallel slabs is a pencil: central hyperplanes through a common (d − 2)-flat (for d = 2, lines
+through the centre). A pencil of k hyperplanes is regular if consecutive ones meet at angle π/k. Since
+dist(tx, H) = t dist(x, H) for t ≥ 0 and central H, central slabs cover B d if and only if they cover
+the sphere. A zone is the part of the sphere between two parallel hyperplanes symmetric about the
+centre; a central slab of half-width ε meets the sphere in a zone of angular width 2 arcsin ε. Zones
+covering the sphere have total angular width at least π: this is Fejes Tóth’s zone conjecture [11],
+proved by Jiang and Polyanskii [23, Theorem 1], which we call the zone theorem (for equal zones
+see also [29, 40]). So k central hyperplanes have covering radius at least sin(π/(2k)), attained by
+the regular pencil. Since k sin(π/(2k)) → π2 , this is asymptotically a factor π2 worse than parallel
+slabs.
+    So the question is where Kλd (n) lies between Bang’s 1 and the pencil’s K sin(π/(2K)), which
+tends to π2 . We conjecture that, as n → ∞ and for simplices (K = d + 1), spanned hyperplanes
+do no better than the regular pencil of K hyperplanes; Bang’s bound gives only 1 and 1/(d + 1),
+respectively.
+Conjecture 1. For every d ≥ 2, lim inf n→∞ nd λd (n) ≥ π2 .
+                                                 
+
+Conjecture 2. For every d ≥ 2, λd (d + 1) = sin(π/(2(d + 1))).
+    Why only n → ∞ and n = d + 1? For fixed n > d + 1, sin(π/(2K)) is not in general a lower
+bound: for d = 2 and n = 4, a centred square has ρ < sin(π/12) (Remark 4.13). One might guess
+that the inscribed regular simplex is extremal. This holds for d = 2 but fails for d ≥ 3: the antipode
+of a vertex is at distance 1 − 1/d ≥ 2/d from the hyperplane of the opposite facet and 2/d from the
+others, so ρ ≥ 2/d > π/(2(d + 1)) > sin(π/(2(d + 1))) ≥ λd (d + 1), the last by Main Theorem (c)
+below.
+
+1.2   Upper bounds: clusters and additive bases
+Let E be a (d − 2)-flat through the centre. A cluster near E is a point set whose orthogonal
+projections onto E are in general position in E, and whose distances from E are small compared
+
+                                                     2
+                    s = 0:3: four points near the line E       limit s ! 0, seen along E
+
+
+
+                                                                        ¼=4                sin(¼=8)
+                                                                  ¼=4         ¼=4
+                          p1
+                                 p2           p4       E       ¼=4
+                                                                         E
+                                      p3
+
+
+
+
+Figure 1: Four points in B 3 near a line E through the centre, with their facet planes (left), and
+the limits of these planes as the points approach E (right, seen along E): four planes through E at
+angles π/4, a regular pencil. The marked point is at distance sin(π/8) from the two nearest planes.
+This is the construction of Corollary 2.3 for d = 3, drawn with θk = (k − 21 )π/4, η = 14 and s = 0.3
+in Lemma 2.2; at s = 0.3, ρ ≈ 0.49 (floating point).
+
+
+with the spacing of these projections (Figure 1). For d = 2, E is the centre and a cluster is simply
+a set of points near the centre. Each spanned hyperplane of a cluster is then close to a hyperplane
+containing E. Such a hyperplane meets the plane E ⊥ in a line through the centre, its trace, and is
+determined by the direction of its trace, an angle mod π. The largest gap G of finitely many angles
+mod π is the length of the longest arc into which their distinct values cut the circle R/πZ (G = π
+if all agree). If the traces have largest gap G, the spanned hyperplanes have covering radius close
+to sin(G/2) (Lemma 2.1).
+    Our construction (Lemma 2.2) prescribes the traces. Given distinct θ1 , . . . , θn ∈ (0, π), it places
+the points so that, as they approach E, the hyperplane spanned by a d-subset F tends to the
+hyperplane containing E whose trace has direction − k∈F θk mod π. (In Lemma 2.2 this trace
+                                                           P
+
+is spanned by a vector wF ; the normal of the hyperplane in E ⊥ has direction π2 − k∈F θk .) A
+                                                                                           P
+
+common shift or a change of sign of the θk leaves the gaps of these sums unchanged. For d = 2 this
+is the chord rule: on any circle, the chord between the points at angles α and β, measured about
+the circle’s own centre, has direction α+β  2 + 2 mod π (Figure 2). In Lemma 2.2 with d = 2, the
+                                                 π
+
+point with parameter θk lies on a circle through the centre of the ball, at angle π2 − 2θk about that
+circle’s centre, so the chord rule gives the directions −(θk + θl ) directly.
+    So good constructions come from angles whose d-sums are spread evenly mod π. For n >
+d, let pd (n) be the largest N such that some n-subset of ZN has every residue as a sum of d
+distinct elements, that is, is a restricted additive basis of order d of ZN [2]. By Proposition 3.1(a),
+n ≤ pd (n) ≤ K. If {b1 , . . . , bn } is such a basis with N = pd (n) and 0 ≤ bk < N , the angles
+θk = πbk /N + θ0 , with 0 < θ0 < π/N , have d-sums in all N equally spaced directions mod π, so
+G = π/pd (n). The following is proved in Section 2.2.
+
+Construction Theorem. Let d ≥ 2, n ≥ d, and let θ1 , . . . , θn ∈ (0, π) be distinct. If the sums
+  k∈F θk over the d-subsets F have largest gap G mod π, then λd (n) ≤ sin(G/2). In particular
+P
+
+λd (n) ≤ sin(π/(2pd (n))) for n > d.
+
+    We do not know whether angles whose d-sums are not equally spaced can give a largest gap
+below π/pd (n). Clusters on a circle built from additive bases are not always best: a five-point
+cluster off a circle gives λ2 (5) ≤ 0.1705 < sin(π/18) (Section 8).
+
+                                                           3
+                      b=2                   b=1                  sin(¼=12)         0
+                                 1+2 ´ 3                                       1        5
+
+                                                                           2                 4
+                                     0+2 ´ 2 0+1 ´ 1
+                                                                                       ¼=6
+                          2+4 ´ 0 1+4 ´ 5              b=0             3                         3
+
+                                     0+4 ´ 4
+                                                                           4                 2
+
+                                                                               5        1
+                      b=4                                                          0
+
+Figure 2: Left: points at angles 2πbk /6, (b1 , . . . , b4 ) = (0, 1, 2, 4), on a circle about the centre (a
+simpler variant of Lemma 2.2; there the circle passes through the centre). The chord through the
+points labelled b and b′ has direction π(b + b′ )/6 + π/2 mod π and label b + b′ mod 6, and the six
+pair sums are all the residues mod 6. Right: as the points shrink to the centre, the six lines tend to
+the regular pencil, with all gaps π/6; each line is labelled at both ends by its residue, in its chord’s
+colour. The marked point is at distance sin(π/12) from the two nearest lines, so ρ → sin(π/12). In
+the notation of Section 1.2, N = 6 and θk = πbk /6, up to a common shift and a sign.
+
+
+    Let σd = limn→∞ pd (n)/ nd . This limit exists and equals supn>d d! pd (n)/nd ≤ 1 (Proposi-
+                                     
+
+tion 3.1(c)). An n0 -subset of ZN0 whose sums of d distinct elements cover ZN0 is a seed (n0 , N0 ).
+If n0 > d, then pd (n0 ) ≥ N0 , so σd ≥ d! N0 /nd0 . For example, pd (d + 1) = d + 1 gives σd ≥
+d! (d + 1)1−d > 0, and Haanpää’s seed (12, 56) [18] gives σ2 ≥ 97 (Lemma 3.2).
+
+1.3    Results
+Main Theorem. Let d ≥ 2.
+                          n
+                          d λd (n) ≥ 1 + 45 .
+                                         1
+ (a) For all n > d,
+
+ (b) lim supn→∞ nd λd (n) ≤ π/(2σd ).
+                      
+
+
+ (c) λd (d + 1) ≤ sin(π/(2(d + 1))).
+
+ (d) λ2 (3) = 12 and λ3 (4) = sin(π/8); that is, Conjecture 2 holds for d = 2 and d = 3.
+                                                                 d−1
+    The constant in (b) satisfies π/(2σd ) ≤ π(d+1)
+                                                  2 d!  , π/(2σ2 ) ≤ 9π
+                                                                     14 ≈ 2.02, and π/(2σd ) ≤ (π +
+o(1)) d log d as d → ∞. Since σd ≤ 1, it is at least the conjectured π2 ; if σd = 1 and Conjecture 1
+holds, then limn nd λd (n) = π2 .
+    Part (a) is Proposition 4.7, and Corollary 4.8 improves it to a constant κd > 1 for large n. Even
+Kλd (n) > 1 is not automatic, since points may merge in the limit: for n > d we know that λd (n) is
+attained only for (d, n) = (2, 3). Part (b) and the bounds on σd are proved in Section 3, and (c) is
+Corollary 2.3. Part (d) is Proposition 5.3 with the computer-assisted Theorem 5.9 (Appendix C).
+
+The near-central barrier. A sequence (Pi ) of point sets in B d is near-central if all spanned
+hyperplanes of Pi pass within δi of the centre, for some δi → 0. The conjectured bounds hold for
+such sequences, and this is a barrier for constructions.
+
+
+                                                             4
+             Bang   Lower bound          Upper bound                        Conjecture     Source
+                                                          d−1
+                                               π(d+1)
+ λd (n),
+ n
+             1      κd ; κ2 ≈ 1.028,      π
+                                                        ;                   ≥ π2           Cor. 4.8;
+  
+ d                                       2σd ≤    2 d!
+n→∞                 κd ↑ 1.043 (d → ∞)   2σ2 ≤ 14 ≈ 2.02;
+                                          π    9π
+                                                                                           Main Thm. (b)
+                                         2σd ≤ (π + o(1)) d log d (d → ∞)
+                                          π
+
+
+λd (d + 1)    1
+             d+1    2 if d = 2;
+                    1
+                                         sin 2(d+1)
+                                                π
+                                                                            = sin 2(d+1)
+                                                                                     π
+                                                                                           Main Thm.
+                    sin π8 if d = 3;                                                       (d), (a), (c)
+                    45 · d+1 if d ≥ 4
+                    46     1
+
+
+
+Table 1: Bounds on λd (n). Top row: bounds on lim inf n (lower bound, conjecture) and lim supn
+(upper bound) of nd λd (n), with κd as in Corollary 4.8 and σd as in Section 1.2. Bottom row:
+simplices; the value for d = 3 is computer-assisted.
+
+
+Barrier Theorem. Let d ≥ 2.
+
+ (a) If n > d and Pi ⊂ B d are n-point sets whose spanned        hyperplanes all pass within δi of the
+                                                           n
+     centre, with δi → 0, then lim inf i ρ(Pi ) ≥ sin(π/(2 d )).
+                                                                                            d/2
+  (b) Let ni → ∞, 0 ≤ δ < 1, and let Pi ⊂ B d be ni -point sets of which      at most√o(ni ) spanned
+       hyperplanes are farther than δ from the centre. Then lim inf i ndi ρ(Pi ) ≥ π2 1 − δ 2 .
+                                                                          
+
+                                               √
+     The hypothesis of (b) holds if at most o( ni ) points of Pi are farther than δ from the centre. If
+all spanned hyperplanes of Pi pass within δi of the centre, with lim supi δi ≤ δ, the conclusion of (b)
+still holds. So, in the limit, near-central sequences, such as clusters near a flat through the centre
+(Section 1.2), cannot beat the bound of Conjecture 2 for n = d + 1, by (a), nor that of Conjecture 1
+as n → ∞, by the previous sentence with δ = 0. The clusters behind       Main Theorem (b), with scale
+                                                                 ni 
+tending to 0 fast enough, are near-central and give lim supi d ρ(Pi ) ≤ π/(2σd ). We derive both
+parts of the Barrier Theorem from a covering theorem of Glazyrin, Karasev and Polyanskii [13,
+Corollary 1.15] via Proposition 4.10 (Section 4.3); part (a) also follows from the zone theorem by
+compactness. So a configuration beating either conjectured bound must have spanned hyperplanes
+bounded away from the centre (Remark 4.12).
+
+Status. Conjecture 1 is open even for d = 2, and Conjecture 2 for d ≥ 4; there we know the
+conjectured bound only for near-central simplices (Barrier Theorem (a)) and near the extremal
+pencil, the regular pencil of d + 1 hyperplanes (Proposition 5.8). Table 1 summarises the bounds.
+For 1 ≤ j ≤ d−1 and n points in a compact Ω ⊂ Rd with nonempty interior, the least covering radius
+in Ω of the j-flats through j + 1 affinely independent points has order n−(j+1)/(d−j) (Theorem 6.1).
+
+1.4    Related work and contributions
+We know [12], [20] and [22] only from their zbMATH reviews, and report them as the reviews do.
+
+Frankl and Maehara. Frankl and Maehara [12] study how well the directions of the lines
+spanned by n points of Rd can approximate every direction. Their quantity ρFM d (n), defined through
+orthogonal projections onto hyperplanes, is the infimum over n-point sets X ⊂ Rd of the covering
+radius of the central lines parallel to the lines spanned by X. These central lines are the limits of
+the lines spanned by sX as s → 0, so ρFM   d (n) is the cluster version of our problem
+                                                                                     √ for lines (for
+d = 2, of λ2 (n)). The review gives ρFM  2  (3) =  2 , ρ2 (4) = sin 15 , ρ3 (4) = 1/ 2, bounds for
+                                                   1    FM            ◦   FM
+
+
+
+                                                      5
+ 2 (n), and a conjecture that the regular simplex is extremal for ρd (d + 1); unlike Conjecture 2,
+ρFM                                                                FM
+
+this concerns lines spanned by clusters. We credit to [12] the cluster case of λ2 (3) = 12 and the
+cluster value sin(π/12) for n = 4, and possibly the planar bound λ2 (n) ≤ sin(π/(2p2 (n))).
+
+Planks and directions. Directions determined by point sets have been studied since Scott’s
+question [35] (see [38], and [30, 31] in 3-space); here what matters is how evenly they are spread.
+For parallel chords and equal sums of angles on conics, see [32, Proposition 2.2]. Other constrained
+plank theorems are in [33, 4, 13, 14] (see [39, Section 4]). Hunter [20] characterises equality in Bang’s
+inequality in two special planar cases: two planks covering a convex body, and three planks covering
+a triangle. Bakaev and Yehudayoff [3] prove volume stability for plank covers leaving a small
+uncovered hole. Neither strictly improves Bang’s bound for complete covers; Main Theorem (a)
+does so for planks centred on spanned hyperplanes. Lower bounds for covers by neighbourhoods of
+arbitrary flats (cylinders) are due to Bezdek and Litvak [9] and Akopyan, Karasev and Petrov [1];
+Theorem 6.1(a) is an elementary volume bound of this kind.
+
+Additive bases and covering codes. The number p2 (n) is Graham and Sloane’s nγ (n) [15],
+Haanpää’s n′ss (n) [18] and OEIS A004131 [28] (values for n ≤ 11; the OEIS entry cites [12]). See
+also [19] (the packing counterpart) and [27, 24] (finite sets of nonnegative integers whose sums of
+two elements, repetitions allowed, cover an interval [0, m]). For an additive basis A of order d of
+ZN , the relevant quantity is |A|d /(d! N ); for |A| = n and N = pd (n) it tends to 1/σd , the factor
+by which Main Theorem (b) exceeds π2 . The bounds on it that we found in the literature are
+exponential in d: the explicit bases of [2, Proposition B.11], and those of [22], which exist in every
+finite abelian group of order N , allow repeated summands and have |A| ≤ d(1 + 2−1/d )1/d N 1/d .
+Seeds are analogues of parity-check matrices of linear covering codes (on covering codes see [16, 10]),
+and Lemma 3.3 is the additive analogue of the random covering codes of Krivelevich, Sudakov and
+Vu [25]; for linear covering codes even the optimal asymptotic density is open [17, Problem 40] (see
+also Open problem 6).
+
+Contributions. To our knowledge the following are new: (i) the improvement of Bang’s bound
+(Main Theorem (a), that is, Proposition 4.7, and Corollary 4.8); (ii) the value of λ3 (4) (Theo-
+rem 5.9) and the bound near the extremal pencil (Proposition 5.8); (iii) the order of magnitude
+for flats (Theorem 6.1); (iv) apart from what [12] may contain, the moment-curve construction for
+hyperplanes in all dimensions (Lemma 2.2) and the Construction Theorem, and Main Theorem (b)
+and (c) for d ≥ 3; (v) for restricted additive bases (distinct summands), the existence of the limiting
+density σd , by the blow-up of seeds (Proposition 3.1(b)), for which we found no analogue for ZN
+with distinct summands; (vi) the bound |A|d /(d! N ) ≤ (2 + o(1)) d log d from random seeds and
+the blow-up (Lemma 3.3, Propositions 3.4 and 3.1(c)), the first bound of polynomial order in d
+that we know of. Item (vi) holds only for N = pd (n), for all large n, and as d → ∞, so it does
+not answer [2, Problem B.16]. The near-central barrier (the Barrier Theorem, Proposition 4.10
+and Corollary 4.11) is a short consequence of [13, Corollary 1.15], and Lemma 3.3 is a variant of
+Sándor’s random bases [34, Theorem 1.2], which concern fixed d and N → ∞ and allow repeated
+summands; we need distinct summands and explicit dependence on d.
+
+Organisation. Section 2 gives the cluster constructions, including the Construction Theorem and
+Main Theorem (c). Section 3 treats restricted additive bases and proves Main Theorem (b). Sec-
+tion 4 proves the lower bounds, including Main Theorem (a), and the Barrier Theorem (Section 4.3).
+Section 5 treats simplices and proves Main Theorem (d). Section 6 treats lower-dimensional flats
+
+
+                                                   6
+and other bodies, and Section 7 gives open problems and the computations. The appendices contain
+four longer proofs.
+
+
+2      Geometric constructions
+This section proves the Construction Theorem and Corollary 2.3. For nonzero vectors x, y we write
+∠(x, y) ∈ [0, π] for the angle between them, and ∠(x, Ry) = min{∠(x, y), ∠(x, −y)} ∈ [0, π2 ] for the
+angle between x and the line Ry.
+
+2.1     Clusters
+Lemma 2.1 makes the cluster picture of Section 1.2 precise (Figure 1). For j = d − 1 (the case
+used until Section 6) the limiting flats are hyperplanes containing E0 = Rd−2 × {0}, the flat E of
+Section 1.2, and w is a vector in the plane E0⊥ .
+
+Lemma 2.1 (Limits of cluster flats). Let 1 ≤ j ≤ d − 1 and m = d − j + 1; write Rd = Rj−1 × Rm ,
+where R0 is a point, and E0 = Rj−1 × {0}. Let the base points t0 , . . . , tj ∈ Rj−1 affinely span
+Rj−1 . Their affine dependencies, the vectors c ∈ Rj+1 with i ci = 0 and i ci ti = 0, then form
+                                                                         P            P
+
+a line; fix a nonzero c on it. Let the lifts a0 , . . . , aj ∈ Rm satisfy w := i ci ai ̸= 0. For s > 0 put
+                                                                                  P
+
+yi = (ti , sai ) and let Ms be the affine hull of y0 , . . . , yj . Let Lw = Rj−1 × Rw, the subspace spanned
+by E0 and (0, w). Then:
+
+    (i) the yi are affinely independent, so Ms is a j-flat;
+
+ (ii) dist(·, Ms ) → dist(·, Lw ) as s → 0, uniformly on bounded sets;
+
+(iii) let I be a finite nonempty set and, for each F ∈ I, let tFi , cF , aFi be data as above, with the
+      same j and not depending on s (so wF := i cFi aFi ̸= 0), and let MFs be the j-flat through
+                                                    P
+
+      the points (tFi , saFi ). Let Ω ⊂ Rd be nonempty and compact, and put
+
+                    RE0 (Ω) = max dist(x, E0 ),       ϕ∗ = max min ∠(v, RwF ) ∈ [0, π2 ].
+                                x∈Ω                         v∈S m−1 F ∈I
+
+       Then, as s → 0, the covering radius maxx∈Ω minF ∈I dist(x, MFs ) tends to a limit that is at
+       most RE0 (Ω) sin ϕ∗ , and equals sin ϕ∗ if Ω = B d ;
+
+ (iv) in (iii), if j = d − 1 (so m = 2), then ϕ∗ = G/2, where G is the largest gap of the directions of
+      the wF ∈ R2 (their arguments mod π), that is, the length of the longest arc into which these
+      directions cut R/πZ.
+
+Proof. Rescaling c by a nonzero factor rescales w, which changes neither Lw nor ϕ∗ ; so the choice
+of c does not matter. For j = 1, c is a multiple of (1, −1).
+    (i) We parametrise the direction space of the affine hull of the yi by an injective linear map Bs ,
+continuous in s ≥ 0; this proves (i) and is the tool for (ii). Let Λ = {β ∈ Rj+1 : i βi = 0}. The
+                                                                                      P
+
+vectors i βi yi = i≥1 βi (yi − y0 ), β ∈ Λ, form the direction space. Since i βi ti = i≥1 βi (ti − t0 )
+          P        P                                                         P         P
+
+and the ti affinely span Rj−1 , the map β 7→ i βi ti sends Λ, of dimension j, onto Rj−1 ; so its
+                                                P
+
+kernel, the set of affine dependencies, is a line Rc. Let T be a linear right inverse of this map,
+and C(u) = i T (u)i ai ∈ Rm . Every β ∈ Λ is T (u) + κc with u = i βi ti and κ ∈ R, and then
+               P                                                          P
+
+  i βi yi = (u, sC(u) + sκw). With κ = sκ, the direction space is therefore the image of the linear
+P                                     ′
+
+map
+                       Bs : Rj−1 × R → Rd ,      Bs (u, κ′ ) = (u, κ′ w + sC(u)).
+
+                                                     7
+It is injective since w ̸= 0, so the direction space has dimension j, and the yi are affinely independent.
+     (ii) By (i), Ms = y0 + Bs (Rj−1 × R), and Lw = p + B0 (Rj−1 × R) with p = (t0 , 0). Each Bs ,
+s ≥ 0, is injective, and Bs → B0 as s → 0. So the orthogonal projector Πs = Bs (BsT Bs )−1 BsT onto
+the image of Bs tends to Π0 . Now dist(x, Ms ) = |(I − Πs )(x − y0 )|, dist(x, Lw ) = |(I − Π0 )(x − p)|,
+and the difference of these two vectors is (Π0 − Πs )(x − y0 ) + (I − Π0 )(p − y0 ). Let r > 0. Since
+∥I − Π0 ∥ ≤ 1 in operator norm and |y0 − p| = s|a0 |, every x with |x| ≤ r satisfies
+
+               | dist(x, Ms ) − dist(x, Lw )| ≤ ∥Πs − Π0 ∥ (r + |t0 | + s|a0 |) + s|a0 | → 0.
+
+   (iii) By (ii), gF = dist(·, MFs ) tends uniformly on Ω to fF = dist(·, LwF ). The map (gF )F 7→
+maxΩ minF gF is 1-Lipschitz in the sup norm, so the covering radius tends to maxx∈Ω minF fF (x).
+Let x = (z1 , z2 ) ∈ Ω with z1 ∈ Rj−1 and z2 ∈ Rm , so that |z2 | = dist(x, E0 ) ≤ RE0 (Ω). Since LwF =
+Rj−1 × RwF , we have fF (x) = dist(z2 , RwF ). This is 0 if z2 = 0. Otherwise it is |z2 | sin ∠(z2 , RwF )
+with the angle in [0, π/2], where sin is increasing; so, with v = z2 /|z2 | ∈ S m−1 ,
+
+                         min fF (x) = |z2 | sin min ∠(v, RwF ) ≤ RE0 (Ω) sin ϕ∗ ,
+                           F                     F
+
+and this also holds for z2 = 0. The maximum defining ϕ∗ exists, since v 7→ minF ∠(v, RwF ) is
+continuous on S m−1 . For Ω = B d we have RE0 (Ω) = 1, and the bound is attained at x = (0, v) for
+a unit vector v attaining ϕ∗ .
+    (iv) Let j = d − 1. The angle from v ∈ S 1 to RwF is the distance in R/πZ between their
+directions. So ϕ∗ is the largest distance in R/πZ from a point to the finite set of directions of the
+wF . This is G/2: a point in a gap of length g is within g/2 of an end of that gap, and the gap’s
+midpoint is at distance exactly g/2.
+
+2.2    Hyperplanes: moment curves
+By Lemma 2.1 with j = d − 1, the limiting hyperplane of a d-subset F of a cluster is determined
+by the direction of one vector wF = k∈F cFk ak ∈ R2 : the affine dependency cF of the base points
+                                         P
+
+of F , applied to their lifts ak . We want this direction to be a prescribed sum of angles, − k∈F θk
+                                                                                              P
+
+mod π, for all nd subsets F at once. The idea is to identify R2 with C, where arguments add under
+multiplication, and to make each wF a product; partial fractions do this. Put the base points on
+a scaled moment curve, at η(xk , . . . , xkd−2 ) with distinct reals xk . Then the affine dependencies
+of the base points of F are spanned by the divided-difference weights cFk = 1/ l∈F, l̸=k (xk − xl ),
+                                                                                     Q
+
+k ∈ F (see the proof of Lemma 2.2), and these are the coefficients of the partial-fraction expansion
+1/ k∈F (z − xk ) = k∈F cFk /(z − xk ). Taking as lifts the values ak = 1/(i − xk ) at z = i therefore
+   Q                  P
+
+makes wF a product. Choosing xk = − cot θk with 0 < θk < π, so that i − xk = i + cot θk =
+eiθk / sin θk , gives
+                                  cFk        1           Y            P
+                     wF =              =Q              =      sin θk e−i k∈F θk .                      (2.1)
+                            X
+
+                            k∈F
+                                i − xk   k∈F (i − xk )    k∈F
+
+So the direction of wF is − k∈F θk mod π, and good constructions come from angles whose d-
+                               P
+
+sums are spread evenly mod π. For d = 2, (2.1) is the chord rule of Section 1.2 applied to the
+lifts: ak = sin θk e−iθk = − 2i + 12 ei(π/2−2θk ) lies at angle π2 − 2θk on the circle about − 2i through the
+centre.
+Lemma 2.2 (Moment-curve clusters). Let d ≥ 2, n ≥ d, and let θ1 , . . . , θn ∈ (0, π) be distinct; put
+xk = − cot θk . Fix η > 0 with η 2 |(xk , . . . , xd−2
+                                                   k )| < 2 for every k, and for s > 0 put
+                                                       2  1
+
+
+              yk (s) = η (xk , . . . , xd−2
+                                        k ), s/(i − xk ) ∈ R
+                                                             d−2
+                                                                 × C = Rd ,      k = 1, . . . , n
+                                                      
+
+
+                                                     8
+                                                 √
+(for d = 2, yk (s) = s/(i − xk )). For 0 < s ≤ 1/ 2 let Ps = {y1 (s), . . . , yn (s)}. Then:
+
+ (a) Ps consists of n distinct points of B d , and any d of them are affinely independent;
+
+ (b) for each d-subset F , Lemma 2.1 applies to the yk (s), k ∈ F , with j = d − 1, base points
+                     k ), lifts
+     η(xk , . . . , xd−2        ak = 1/(i − xk ) and affine dependency cFk = 1/ l∈F, l̸=k (xk − xl ), and
+                                                                               Q
+
+     wF has direction − k∈F θk mod π. So the limiting hyperplane LwF = Rd−2 × RwF meets the
+                              P
+
+     plane E0⊥ = {0} × C in the line RwF , and has normal direction π2 − k∈F θk mod π in E0⊥ ;
+                                                                               P
+
+
+ (c) if the sums k∈F θk over the d-subsets F have largest gap G mod π, then ρ(Ps ) → sin(G/2)
+                   P
+
+     as s → 0; in particular λd (n) ≤ sin(G/2).
+
+Proof. Since cot is injective on (0, π), the xk are distinct, so the last components s/(i − xk ) are
+distinct too. Since |1/(i − xk )| = sin θk ≤ 1, the choice of η gives |yk (s)|2 < 12 + s2 ≤ 1.
+    Fix a d-subset F = {k0 , . . . , kd−1 }. By partial fractions,
+
+                                1          X cF         X X           
+                                         =        k
+                                                      =         cFk xek z −e−1 ;
+                           k∈F (z − xk )       z − xk
+                         Q
+                                           k∈F          e≥0 k∈F
+
+the first equality holds for z ∈    / {xk : k ∈ F }, the second for |z| > maxk∈F |xk |. The left side is
+O(|z|−d ), so k∈F cFk xek = 0 for 0 ≤ e ≤ d − 2. That is, cF is an affine dependency of the base
+               P
+
+                              ki ). These affinely span R
+points tFi = η(xki , . . . , xd−2                         d−2 by the Vandermonde determinant (trivially
+
+if d = 2), and cF ̸= 0; so cF spans their affine dependencies. Since the xk are real, the first equality
+holds at z = i, which gives (2.1). So wF = k∈F cFk ak ̸= 0, and its argument is − k∈F θk , since
+                                                   P                                     P
+
+   k∈F sin θk > 0. Hence Lemma 2.1 applies with j = d − 1, E0 = R
+Q                                                                        d−2 × {0}, base points tF , lifts
+                                                                                                 i
+aFi = aki and ci = cFki (0 ≤ i ≤ d − 1). This proves (b); the normal direction is that of RwF rotated
+by π2 .
+     By Lemma 2.1(i), the yk (s), k ∈ F , are affinely independent, which proves (a). So HPs is
+the set of the MFs ; different F may give the same hyperplane, which does not affect ρ. Thus
+ρ(Ps ) is the covering radius of Lemma 2.1(iii) with Ω = B d and I the set of d-subsets. Negation
+preserves gaps, so the directions of the wF have largest gap G mod π, and Lemma 2.1(iii), (iv) give
+ρ(Ps ) → sin(G/2). Letting s → 0 in λd (n) ≤ ρ(Ps ) gives the last claim.
+
+Proof of the Construction Theorem. The first statement is Lemma 2.2(c). For the second, let n > d;
+then N = pd (n) is well defined by Proposition 3.1(a). Let b1 , . . . , bn be distinct elements of ZN
+such that every residue is a sum of d distinct bk , and identify each bk with its representative in
+{0, . . . , N − 1}. Put θk = θ0 + πbk /N with 0 < θ0 < π/N . These are distinct points of (0, π), since
+0 ≤ bk ≤ N − 1. Their sums k∈F θk = dθ0 + (π/N ) k∈F bk are, mod π, the N equally spaced
+                                 P                       P
+
+directions dθ0 + lπ/N , l ∈ ZN . So G = π/N , and Lemma 2.2(c) gives λd (n) ≤ sin(π/(2N )).
+
+    Since pd (d + 1) = d + 1 (Proposition 3.1(a)), the bound in Corollary 2.3 is also the case n = d + 1
+of the Construction Theorem; the corollary adds that it is reached by near-central simplices.
+
+Corollary 2.3 √ (Simplices). For every d ≥ 2 there are affinely independent (d + 1)-point sets Ps ⊂
+B d , 0 < s ≤ 1/ 2, such that every spanned hyperplane of Ps passes within a distance δ(s) of the
+centre, where δ(s) → 0 and ρ(Ps ) → sin(π/(2(d+1))) as s → 0. Hence λd (d+1) ≤ sin(π/(2(d+1))).
+
+Proof. Take θk = (k − 12 )π/(d + 1), k = 1, . . . , d + 1, in Lemma 2.2. The sum over the d-subset
+that omits l is θ̄ − θl , with θ̄ = k θk . These d + 1 sums are consecutive at spacing π/(d + 1)
+                                   P
+
+and span an arc of length dπ/(d + 1); so mod π all d + 1 gaps are π/(d + 1), and G = π/(d + 1).
+Hence ρ(Ps ) → sin(π/(2(d + 1))) < 1 by Lemma 2.2(c). By Lemma 2.1(ii) at x = 0, dist(0, MFs ) →
+
+                                                    9
+dist(0, LwF ) = 0 for each F ; so every spanned hyperplane passes within δ(s) = maxF dist(0, MFs )
+of the centre, and δ(s) → 0.
+    Finally, Ps is affinely independent. The invertible linear map (u, v) 7→ (u, (s′ /s)v) of Rd−2 × R2
+sends yk (s) to yk (s′ ), so it suffices to check this for one s. If Ps lay in a hyperplane H0 , then H0 would
+be its only spanned hyperplane, since any d of its points are affinely independent (Lemma 2.2(a));
+so ρ(Ps ) = 1 + dist(0, H0 ) ≥ 1. This fails for small s, since ρ(Ps ) → sin(π/(2(d + 1))) < 1.
+
+
+3    Additive bases
+Recall (Section 1.2) that, for n > d, pd (n) is the largest N such that some n-subset of ZN has
+every residue as a sum of d distinct elements; such an n0 -subset of ZN0 is a seed (n0 , N0 ) (for the
+fixed d). A seed bounds pd at a single n only. The blow-up (Proposition 3.1(b)) turns it into good
+sets for all large n, and so shows that σd = limn pd (n)/ nd exists and equals supn>d d! pd (n)/nd
+(Proposition 3.1(c)). Each seed (n0 , N0 ) with n0 > d then gives σd ≥ d! N0 /nd0 . We use an explicit
+seed for d = 2 (Lemma 3.2) and random seeds for large d (Lemma 3.3, Proposition 3.4), and then
+prove the Main Theorem (b).
+
+Proposition 3.1 (Basic facts and blow-up).
+
+ (a) For n > d, pd (n) is well defined and n ≤ pd (n) ≤ nd .
+                                                                
+
+
+ (b) Blow-up of a seed. If n0 ≥ d and there is a seed (n0 , N0 ), then lim inf n→∞ pd (n)/nd ≥ N0 /nd0 .
+
+ (c) Hence σd = limn→∞ pd (n)/ nd exists, and σd = supn>d d! pd (n)/nd ≤ 1.
+                                      
+
+
+Proof. (a) If an n-subset of ZN has every residue as a sum of d distinct elements, then n ≤ N ≤ nd ,
+                                                                                                            
+
+since the map from d-subsets to sums is onto. For N = n, {0, . . . , n−1} works. Its sums of d distinct
+elements are all integers from d(d−1)/2 to d(d−1)/2+d(n−d): starting from {0, . . . , d−1}, raise the
+largest element step by step to n−1, then the second largest to n−2, and so on, each step raising the
+sum by 1. These are d(n−d)+1 ≥ n consecutive integers, since d(n−d)+1−n = (d−1)(n−d−1) ≥ 0,
+so they cover every residue mod n. Hence the admissible N form a nonempty finite set, and pd (n)
+is well defined.
+    (b) is proved in Appendix A. The idea: each seed element is replaced by about ν elements of
+ZN0 × ZM ∼    = ZN0 M , with M ≥ ν d coprime to N0 ; so about n0 ν elements cover a cyclic group of
+order at least N0 ν d , and the ratio is N0 /nd0 .
+    (c) Let S = supm>d d! pd (m)/md . A set realising pd (m), m > d, is a seed (m, pd (m)), so
+by (b), liminf n d! pd (n)/nd ≥ S ≥ lim supn d! pd(n)/nd . So d! pd(n)/nd → S, and S ≤ 1 since
+pd (n) ≤  nd ≤ nd /d! by (a). Finally, pd (n)/ nd = d! pd (n)/nd · nd / d! nd tends to S, since
+nd / d! nd = i<d (1 − i/n)−1 → 1.
+               Q
+
+
+   Haanpää [18, Table 4] gives a 12-element subset A56 of Z56 whose sums of two distinct elements
+cover Z56 , and shows that p2 (12) = 56 [18, Table 1]. For completeness we verify the covering.
+
+Lemma 3.2 (A seed in Z56 , after Haanpää). Every residue of Z56 is a sum of two distinct elements
+of A56 = {0, 1, 12, 15, 22, 29, 32, 43, 44, 48, 50, 52}. Hence p2 (12) ≥ 56 and σ2 ≥ 2 · 56/144 = 7/9.
+
+Proof. The sums 0 + b (b ∈ A56 \ {0}) and 1 + b (b ∈ A56 \ {0, 1}) give 11 + 10 − 1 = 20 residues,
+since only 44 = 0 + 44 = 1 + 43 occurs twice. Each of the other 36 residues is r ≡ a + b (mod 56)
+
+
+
+
+                                                     10
+for some a < b in A56 with a ≥ 12; the table lists, for each such a, the pairs b 7→ r:
+              12 157→27, 227→34, 297→41, 437→55,            32 437→19, 447→20, 487→24,
+                 447→0, 487→4, 507→6, 527→8                    507→26, 527→28
+              15 227→37, 327→47, 437→2, 447→3,              43 447→31, 487→35, 527→39
+                 487→7, 507→9, 527→11                       44 487→36, 507→38, 527→40
+              22 327→54, 447→10, 487→14, 527→18             48 507→42
+              29 327→5, 447→17, 487→21, 527→25              50 527→46
+The bound on σ2 follows from Proposition 3.1(c), since 12 > 2.
+
+Lemma 3.3 (Random      seeds). Let d ≥ 3 and 0 < δ ≤ 14 , and let n0 , N be positive integers such
+                n0 
+that, with µ := d /N ,
+          (H1) µ ≥ (1 + 2δ) log(2N ),         (H2) µd2 ≤ δ(n0 − d + 1),          (H3) n20 ≤ N.
+Then some n0 -subset of ZN is a seed (n0 , N ).
+   Idea of the proof (details in Appendix B). Choose x1 , . . . , xn0 ∈ ZN independently and uni-
+formly. A fixed residue has on average µ representations as a sum of xi over d distinct indices.
+By Suen’s inequality [36, 21], it has none with probability at most 1/(2N ): (H1) makes µ large,
+and (H2) makes the dependence between overlapping d-subsets of indices negligible. By the union
+bound, every residue is represented with probability at least 21 . By (H3), the xi are distinct with
+probability more than 12 ; so some outcome is a seed.
+Proposition 3.4. σd ≥ (1 + o(1))/(2d log d) as d → ∞, with o(1) = O(log log d/ log d).
+Proof. We choose n0 and the largest N allowed by (H1) (Step 1), show that (H2) and (H3) hold
+for large d and bound µ (Step 2), and turn the resulting seed into a bound on σd (Step 3).
+    Step 1 (parameters). Let d ≥ 55, δ = 1/ log d and n0 = ⌈d3 (log d)3 ⌉; then δ ≤ 41 and 1 + 2δ ≤ 23 ,
+since log 55 > 4. Let   N be the largest positive integer satisfying (H1). It exists, since N = 1
+satisfies (H1) by nd0 ≥ n0 > 32 log 2, and every N ≥ 2 satisfying (H1) has µ ≥ log 4 > 1, that is,
+                      
+
+N < nd0 . Hence N ≤ nd0 ≤ nd0 /d! ≤ (en0 /d)d .
+    Step 2 ((H2) and (H3)    for large d). (i) A first bound on µ. By the maximality of N , N + 1
+violates (H1). Since nd0 /N = (1 + N1 ) nd0 /(N + 1) and 2N + 2 ≤ 4N ,
+                                           
+
+               µ < (1 + 2δ) 1 + N1 log(2N + 2) ≤ (1 + 2δ) 1 + N1         log 4 + d log end0 ,
+                                                                                         
+
+
+where log end0 ≤ 1 + 2 log d + 3 log log d + log(1 + d−3 (log d)−3 ) = 2 log d 1 + O( logloglogd d ) . So
+                                                                                                  
+
+µ = O(d log d), using 1 + N1 ≤ 2.
+     (ii) (H3). Since    n0 /d ≥ d2 and n20 µ = O(d7 (log d)7 ), for large d we have n20 ≤ d2d /µ ≤
+(n0 /d) /µ ≤ d /µ = N .
+         d      n0 
+
+     (iii) The sharp bound on µ, and (H2). By (ii), 1 + N1 ≤ 1 + n−20 ≤ 1 + d . Since also 1 + 2δ =
+                                                                               −6
+
+1 + O(1/ log d) and log 4 = O(1), (i) gives µ ≤ (2 + o(1)) d log d with o(1) = O(log log d/ log d).
+Hence µd2 /δ ≤ (2 + o(1)) d3 (log d)2 ≤ n0 − d + 1 for large d, which is (H2). So (H1)–(H3) hold, and
+Lemma 3.3 gives a seed (n0 , N ).
+     Step 3 (bound on σd ). Thus pd (n0 ) ≥ N , and n0 > d. By Proposition 3.1(c), and since
+ n0 
+  d d!/n0 =      i<d (1 − i/n0 ) ≥ 1 − d /(2n0 ),
+           d   Q                        2
+
+
+                                                                    1 + o(1)
+                                          !
+                           d! N         n0 d! .           d2 .
+                       σd ≥ d =                 µ ≥   1 −        µ≥          ,
+                            n0          d n0d             2n0       2d log d
+
+with the same o(1), since d2 /(2n0 ) = O(1/(d(log d)3 )).
+
+                                                   11
+Proof  of the Main  Theorem (b). For n > d, the Construction Theorem          and sin x ≤ x give
+ n
+ d λd (n) ≤ 2 d /pd (n). The first item below shows σd > 0, so d /pd (n) → 1/σd by Proposi-
+              π n                                                    n
+                  
+
+tion 3.1(c). Hence lim supn nd λd (n) ≤ π/(2σd ), and it remains to bound σd from below.
+• All d: pd (d + 1) = d + 1, since d + 1 ≤ pd (d + 1) ≤ d+1      = d + 1 by Proposition 3.1(a). So
+                                                               
+                                                            d
+   σd ≥ d! pd (d+1)/(d+1)d = d! (d+1)1−d by Proposition 3.1(c), and π/(2σd ) ≤ π(d+1)d−1 /(2 d!).
+• d = 2: σ2 ≥ 7/9 by Lemma 3.2, so π/(2σ2 ) ≤ 9π/14.
+• d → ∞: 1/σd ≤ (2 + o(1)) d log d by Proposition 3.4, since 1/(1 + o(1)) = 1 + o(1). So π/(2σd ) ≤
+   (π + o(1)) d log d.
+
+
+Remark 3.5 (Origin of the factor 2). The factor 2 in Proposition 3.4, which gives π rather than π2
+in the last bound, comes from (H2). Heuristically, (H1) needs µ ≳ log N ≈ d log(n0 /d); so (H2)
+forces n0 ≥ d3+o(1) , and then µ ≥ (2 +o(1)) d log d. It is a loss in the seeds, not in the geometry:
+any bound σd ≥ c > 0 gives lim supn nd λd (n) ≤ π/(2c).
+
+
+4     Lower bounds
+This section proves lower bounds for all n > d, simplices included; Section 5 treats simplices in
+more detail. The idea is a stability version of Bang’s bound Kρ(P ) ≥ 1: if Kρ(P ) is close to
+1, the spanned hyperplanes must be nearly parallel and the points nearly at one height, and this
+is impossible. The height of x is ⟨x, v⟩ for a unit vector v, and the argument has three steps.
+(1) Bang’s sign argument (Lemma 4.1) gives a v to which the normals of the spanned hyperplanes
+are, on average, nearly parallel (Lemma 4.2). (2) Each spanned hyperplane passes through d of
+the points; so nearly horizontal ones stay close, in mean square, to the mean height of the points
+(Lemma 4.4). (3) But Bang’s bound, applied to balls in B d below and above that height, needs
+many hyperplanes that are tilted or far from it (Lemma 4.5). Together (Lemma 4.6) the three
+steps give Kλd (n) ≥ 1 + 45 1
+                              for all d ≥ 2 and n > d (Proposition 4.7), and the larger constant
+κd as n → ∞ (Corollary 4.8). Section 4.3, which is independent of Sections 4.1 and 4.2, treats
+near-central configurations.
+
+4.1    Bang’s sign argument and the tilt budget
+Lemma 4.1 (Bang’s sign argument). Let Hi = {⟨x, ui ⟩ = mi }, i = 1, . . . , k, be k ≥ 1 hyperplanes,
+not necessarily distinct, with |ui | = 1. If the closed ε-slabs {x : dist(x, Hi ) ≤ ε} cover B d , then
+ε · max|v|=1 ki=1 |⟨ui , v⟩| ≥ 1; in particular ε ≥ 1/k.
+            P
+
+
+Proof. This is Bang’s argument [7]; see also [39, Lemma 2.5 of arXiv:2203.05540v2]. The maximum
+exists by compactness. Let ε′ > ε, and choose ξ ∈ {±1}k maximising f (ξ) = |x|2 − 2ε′ i ξi mi ,
+                                                                                                  P
+
+where x = x(ξ) = ε′ i ξi ui . Flipping ξl changes f by 4ε′ ξl (ml − ⟨x, ul ⟩) + 4ε′2 ≤ 0, so ξl (⟨x, ul ⟩ −
+                        P
+
+ml ) ≥ ε′ , that is, dist(x, Hl ) ≥ ε′ > ε, for every l. So x lies in no closed ε-slab, and |x| > 1. With
+y = x/|x|, we get 1 < |x| = ε′ i ξi ⟨ui , y⟩ ≤ ε′ max|v|=1 i |⟨ui , v⟩|. Let ε′ ↓ ε. The last claim holds
+                                  P                          P
+
+since i |⟨ui , v⟩| ≤ k.
+      P
+
+
+   From now on, up to the end of Section 4.2, n > d ≥ 2, P ⊂ B d is an n-point set with
+ε = ρ(P ) < ∞, K = nd and θn,d = n(d−1)  n−d
+                                              . The letter F ranges over the K d-subsets of P ,
+dependent ones included, and H(F ) is the hyperplane of an independent F . For H ∈ HP write
+H = {⟨x, uH ⟩ = mH } with |uH | = 1; nothing below depends on the sign of (uH , mH ).
+
+
+
+                                                    12
+   Given a unit vector v, the height of x ∈ Rd is t(x) = ⟨x, v⟩, and tp = t(p) for p ∈ P . The tilt of
+H ∈ HP is the angle ψH ∈ [0, π2 ] between v and the normal line of H, so cos ψH = |⟨uH , v⟩|. Put
+ψF = ψH(F ) if F is independent and ψF = π2 if F is dependent.
+
+Lemma 4.2 (Tilt budget). ε > 0, and there is a unit vector v with
+                                                          1
+                                                  cos ψF ≥ .                                       (4.1)
+                                               X
+
+                                                F
+                                                          ε
+
+Proof. Since ε < ∞, some F is independent. Every x ∈ B d is within ε of some H ∈ HP , so the
+closed ε-slabs around the hyperplanes H(F ), F independent, listed with repetition, cover B d . By
+Lemma 4.1, some unit vector v satisfies ε F indep |⟨uH(F ) , v⟩| ≥ 1. Hence ε > 0, and (4.1) holds,
+                                             P
+
+since cos ψF = |⟨uH(F ) , v⟩| for independent F and cos ψF = 0 for dependent F .
+
+4.2   Two second moments and the proof of the Main Theorem (a)
+In this subsection v is any unit vector, except in the last step of the proof of Lemma 4.6, where it
+is chosen as in Lemma 4.2. Let t̄ = n1 p∈P tp be the mean height of the points. For H ∈ HP put
+                                       P
+
+
+                           sH = sin ψH ,     τH = mH ⟨uH , v⟩,          ∆H = t̄ − τH .
+
+So sH is the sine of the angle between H and the horizontal hyperplanes {t(x) = const}; τH ,
+the level of H, is the height of the point mH uH of H nearest the centre; and ∆H is the signed
+distance of this level from t̄. For a d-subset F put (sF , τF ) = (sH(F ) , τH(F ) ) if F is independent
+and (sF , τF ) = (1, 0) if F is dependent, and ∆F = t̄ − τF ; thus sF = sin ψF for every F . Replacing
+v by −v keeps every sH and negates the heights, t̄, every τH and every ∆H .
+    For ε < 1 we shall prove the chain
+
+ 1 − ε2 − 2ε3                                                           2 + θn,d       1 
+                    (s2H + ∆2H ) ≤   (s2F + ∆2F ) ≤ (2 + θn,d )                             . (4.2)
+                 X                 X                            X
+              <                                                   s2F ≤            Kε −
+      6ε        H∈H                F                            F
+                                                                           ε            Kε
+                       P
+
+
+The first inequality is Lemma 4.5 (step (3) above), the third is Lemma 4.4 (step (2)), and the last,
+the only one that uses the choice of v, is the tilt budget (step (1)) in the form (4.5). All rest on
+the following lemma: within B d , a hyperplane H stays within height sH of its level.
+
+Lemma 4.3 (Localisation). Let v be a unit vector, H ∈ HP , and F a d-subset of P .
+
+  (i) If y ∈ B d and dist(y, H) ≤ ε, then |t(y) − τH | ≤ sH + ε.
+
+ (ii) If p ∈ F , then |tp − τF | ≤ sF .
+
+Proof. (i) Write u = uH and cH = mH u ∈ H, and let y ′ = y − (⟨y, u⟩ − mH )u be the point of H
+nearest y. Then y ′ − cH = y − ⟨y, u⟩ u is orthogonal to u, and |y ′ − cH |2 = |y|2 − ⟨y, u⟩2 ≤ 1. Also
+|v − ⟨u, v⟩ u|2 = 1 − ⟨u, v⟩2 = s2H and t(cH ) = τH . Hence
+
+                     |t(y ′ ) − τH | = |⟨y ′ − cH , v⟩| = |⟨y ′ − cH , v − ⟨u, v⟩ u⟩| ≤ sH .       (4.3)
+
+Finally, |t(y) − t(y ′ )| = |⟨u, v⟩| |⟨y, u⟩ − mH | ≤ dist(y, H) ≤ ε.
+   (ii) For independent F , take H = H(F ) and y = p in (i); then y ′ = p, and (4.3) gives the claim.
+For dependent F , |tp | ≤ |p| ≤ 1 = sF and τF = 0.
+
+Lemma 4.4 (Incidences). For every unit vector v,              F ∆F ≤ (1 + θn,d )
+                                                                 2
+                                                            P                    P 2
+                                                                                  F sF .
+
+
+                                                       13
+Proof. Put Xp = tp − t̄, so p Xp = 0, and for each F let AF = d1                  p∈F Xp and X̄F = d
+                                                                                       2           1P
+                                                                                                     p∈F Xp .
+                               P                                               P
+
+Since tp − τF = Xp + ∆F , Lemma 4.3(ii) gives
+                                      1X
+                              s2F ≥         (Xp + ∆F )2 = AF + 2∆F X̄F + ∆2F .
+                                      d p∈F
+
+Let q = d(n−1)
+         n−d
+               ∈ (0, 1); this choice makes the terms AF cancel after summation. Since 2∆F X̄F ≥
+−q∆2F − X̄F2 /q, we get (1 − q)∆2F ≤ s2F − AF + X̄F2 /q. Each point lies in n−1
+                                                                             d−1 sets F and each pair
+                                                                                          
+              n−2                                 2      n−1    n−2
+of points in d−2 . Since p̸=p′ Xp Xp′ = − p Xp and d−1 − d−2 = d−1 = n−d    n−2        n−1
+                                                                                   n−1 d−1 ,
+                           P                P
+
+
+                                   1 n−2 X 2    q n−1 X 2
+                                              !                        !
+                        X̄F2 =             Xp =         Xp = q
+                    X                                          X
+                                                                 AF .
+                    F
+                                   d d−1 p
+                                    2           d d−1 p        F
+
+                                                                d(n−1)
+Summing over F gives (1 − q)           F ∆F ≤
+                                          2
+                                               F sF , and 1−q = n(d−1) = 1 + θn,d .
+                                                           1
+                                   P          P 2
+
+
+   If all spanned hyperplanes were horizontal at height t̄, the part of B d far below that height
+would be uncovered. Bang’s bound, applied to balls in that part, shows that many hyperplanes
+must reach it, and those have large sH or ∆H .
+      4.5 (Two balls). For every unit vector v: if ε < 1, then                    H∈HP (sH + ∆H ) > 6ε
+                                                                                         2    2     1
+                                                                                                         1 − ε2 −
+                                                                              P
+Lemma
+2ε .
+  3
+    
+
+
+Proof. Put LH = sH + ∆H and UH = sH − ∆H , for the balls in the lower and in the upper part of
+Bd.
+    Claim. For every j ≥ 1 with (2j − 1)ε < 1 + t̄, at least j hyperplanes H ∈ HP have LH ≥
+1 + t̄ − (2j − 1)ε.
+    Proof of the claim. Let 0 < a < 1+ t̄−(2j −1)ε, let Na be the number of H with LH ≥ a, and put
+R = 21 (1+ t̄−a−ε). Then R > (j −1)ε ≥ 0 by the choice of a, and R < 1 since t̄ ≤ 1 and a, ε > 0. So
+the ball Q = {x : |x+(1−R)v| ≤ R} lies in B d , and t(x) ≤ 2R−1 = t̄−a−ε for x ∈ Q. Let y ∈ Q be
+within ε of some H with LH < a. Then Lemma 4.3(i) gives t(y) ≥ τH −sH −ε = t̄−LH −ε > t̄−a−ε,
+which is impossible. So the closed ε-slabs around the Na hyperplanes with LH ≥ a cover Q. The
+map x 7→ (x + (1 − R)v)/R takes Q onto B d and these slabs to slabs of half-width ε/R. Since
+Q ̸= ∅, Na ≥ 1, and Lemma 4.1 gives Na ≥ R/ε > j − 1, that is, Na ≥ j. This holds for every such
+a, and HP is finite; so the claim follows.
+    Replacing v by −v swaps LH and UH . So the claim for −v says: for every j ≥ 1 with (2j −1)ε <
+1 − t̄, at least j hyperplanes have UH ≥ 1 − t̄ − (2j − 1)ε.
+                                                         2
+    Summation. Let Ξ(α) = j≥1 (α − (2j − 1)ε)+ for α ≥ 0, where x+ = max{x, 0} and
+                                 P
+
+x2+ = (x+ )2 . List the LH in decreasing order. By the claim, the jth exists and is at least 1 +
+t̄ − (2j − 1)ε > 0 for every j ≥ 1 with (2j − 1)ε < 1 + t̄; so H (LH )2+ ≥ Ξ(1 + t̄). Likewise
+                                                                    P
+
+   H (UH )+ ≥ Ξ(1 − t̄). Since |t̄| ≤ 1 and Ξ is convex, Ξ(1 + t̄) + Ξ(1 P
+                                                                         − t̄) ≥ 2Ξ(1). Since sH ≥ 0,
+P          2
+
+(LH )+ + (UH )+ ≤ (sH + |∆H |) + (sH − |∆H |) = 2(sH + ∆H ). Hence H (s2H + ∆2H ) ≥ Ξ(1). Let J
+       2        2               2               2      2     2
+
+be the largest j with (2j − 1)ε < 1; then J ≥ 1 and 1 − ε ≤ 2Jε < 1 + ε, and Ξ(1) = j≤J (1 − bj )2
+                                                                                        P
+                                        R bj +ε
+with bj = (2j − 1)ε. We have             bj −ε (1 − x)
+                                                         2 dx   = 2ε(1 − bj )2 + 32 ε3 , and these intervals tile
+[0, 2Jε] ⊇ [0, 1 − ε]. So
+                              Z 1−ε
+               3 (1 − ε ) =           (1 − x)2 dx ≤ 2ε Ξ(1) + 23 Jε3 < 2ε Ξ(1) + 13 (1 + ε)ε2 ,
+               1       3
+                               0
+
+and Ξ(1) > 6ε
+           1
+              (1 − ε2 − 2ε3 ).
+
+                                                          14
+Lemma 4.6 (Second moments).  Let n > d ≥ 2, and let P ⊂ B d be an n-point set with ε = ρ(P ) <
+                  n
+∞. Then, with K = d and θn,d = n(d−1)
+                                 n−d
+                                      ,
+
+                                              1    1 − ε2 − 2ε3
+                                      Kε −       >               .                                 (4.4)
+                                              Kε    6(2 + θn,d )
+
+Proof. If ε ≥ 1, the left side is nonnegative, since Kε ≥ 1, and the right side is negative. So let
+ε < 1, and take v as in Lemma 4.2.
+   Tilts. For every F , s2F = 1 − cos2 ψF . By Cauchy–Schwarz and (4.1),              F cos ψF ≥
+                                                                                           2
+                                                                                    P
+                2
+     F cos ψF     ≥ Kε2 , so
+ 1                   1
+   P          
+K
+                                                1     1       1 
+                                                    =                                         (4.5)
+                                 X
+                                    s2F ≤ K −            Kε −      .
+                                  F
+                                               Kε2    ε       Kε
+    Conclusion. For each H ∈ HP choose an independent FH with H(FH ) = H. Distinct hyper-
+planes get distinct sets, and (sH , ∆H ) = (sFH , ∆FH ); since all terms are nonnegative, this gives the
+second inequality of (4.2). The other three are Lemmas 4.5 and 4.4 and (4.5). Comparing the two
+ends of (4.2) gives (4.4).
+
+Proposition 4.7 (Main Theorem (a)). For all n > d ≥ 2,          n
+                                                                d λd (n) ≥ 1 + 45 .
+                                                                               1
+
+
+Proof. Let P ⊂ B d be an n-point set with ε = ρ(P ) < ∞; sets with ρ(P ) = ∞ do not affect
+λd (n). By Lemma 4.2, ε > 0. Suppose that Kε < 45        46
+                                                            . Since K ≥ d + 1 ≥ 3, ε < 135
+                                                                                         46
+                                                                                             < 0.342,
+so ε + 2ε < 0.342 + 2 · 0.342 < 0.117 + 0.081 < 0.2. Since θn,d < d−1 ≤ 1, 6(2 + θn,d ) < 18.
+     2      3         2            3                                         1
+
+So the right side of (4.4) is larger than 0.8
+                                            18 = 45 . Since x 7→ x − 1/x is increasing on (0, ∞), the
+                                                  2
+
+left side is less than 46
+                        45 − 46 = 2070 . But 2070 < 45 , since 91 · 45 = 4095 < 4140 = 2 · 2070. This
+                             45     91        91      2
+
+contradicts (4.4). So Kε ≥ 45 , and taking the infimum over P gives the claim. This step is also
+                                46
+
+checked in exact arithmetic (Section 8).
+
+    With only K ≥ 3 and θn,d < 1, this argument does not give 44  1
+                                                                    in place of 45
+                                                                                1
+                                                                                   . With the exact
+values of θn,d and K it gives a somewhat larger constant for each d and n. As n → ∞, θn,d → d−1 1
+                                                                                                  ,
+and ε → 0 if Kε stays bounded; so Lemma 4.6 gives a larger constant for large n.
+
+Corollary 4.8. For d ≥ 2, lim inf n→∞ nd λd (n) ≥ κd , where κd is the positive root of x − x1 =
+                                              
+                                          √                                           √
+6(2d−1) , so that κd > 1.   Thus κ2 = 1+ 361297 > 1 + 36 , and κd increases to 1+24577 > 1 + 24
+  d−1                                                 1                                      1
+                                                                                                as
+d → ∞.
+
+Proof. Fix d and put g = 6(2d−1)
+                           d−1
+                                 . Since θn,d < d−1
+                                                 1
+                                                    , we have 6(2 + θn,d ) < 6 2 + d−1
+                                                                                    1
+                                                                                       = g1 . Let n
+                                                                                          
+                                                                                      q
+be so large that K ≥ 4, put cK = (1 − 4K −2 − 16K −3 )g, and let xK = 21 cK + c2K + 4 be the
+                                                                                               
+
+positive root of x − x1 = cK . The map x 7→ x − x1 is increasing on (0, ∞) and takes the value 32 at
+2. Since cK < g < 121
+                       < 32 , it follows that xK < 2.
+    Let P be an n-point set with ε = ρ(P ) < ∞; we show Kε > xK . This is clear if Kε ≥ 2. If
+Kε < 2, then ε < 2/K, so 1 − ε2 − 2ε3 > 1 − 4K −2 − 16K −3 ≥ 12 . Then Lemma 4.6 gives Kε − Kε 1
+                                                                                                  >
+cK , that is, Kε > xK . Hence Kλd (n) ≥ xK . As n → ∞, cK → g and xK → 2 g + g 2 + 4 = κd ,
+                                                                              1
+                                                                                    p       
+
+which proves the first claim.
+    For the values: g increases to 12  1
+                                          as d → ∞, and κd increases with g; g = 18
+                                                                                  1
+                                                                                    for d = 2; and
+√                 √
+  1297 > 36 and 577 > 24.
+
+
+
+
+                                                   15
+4.3   Near-central configurations: a barrier
+We prove the Barrier Theorem of Section 1.3 from Proposition 4.10, a direct consequence of a
+theorem of Glazyrin, Karasev and Polyanskii [13, Corollary 1.15]: spherical segments (parts of
+S d−1 between two parallel hyperplanes) that cover S d−1 have total width at least π. Here {x ∈
+S d−1 : ϕ− ≤ ∠(x, u) ≤ ϕ+ }, with |u| = 1 and 0 ≤ ϕ− ≤ ϕ+ ≤ π, has width ϕ+ − ϕ− ; zones are the
+segments symmetric about the centre. For 0 ≤ ε < 1 and µ ≥ 0 put
+                       wε (µ) = arccos(min(1, µ − ε)) − arccos(min(1, µ + ε)).                    (4.6)
+A closed ε-slab at distance µ ≤ 1 − ε from the centre meets S d−1 in a segment of width wε (µ),
+                                                √
+which grows from 2 arcsin ε at µ = 0 to 2 arcsin ε at µ = 1 − ε (Lemma 4.9). So slabs far from the
+centre are more efficient, and the bound of the zone theorem survives if few spanned hyperplanes
+are far from the centre. For n = d + 1 the bound of the Barrier Theorem (a) is attained in the limit
+(Corollary 2.3 and Figure 1).
+Lemma 4.9. Let 0 ≤ ε < 1.
+  (i) The function wε is nondecreasing on [0, 1 − ε], where wε (µ) = arccos(µ − ε) − arccos(µ + ε),
+                                                                         √
+      and nonincreasing on [1 − ε, ∞). So 0 ≤ wε ≤ wε (1 − ε) = 2 arcsin ε.
+ (ii) If ε > 0 and 0 ≤ µ < 1 − ε, then wε (µ) = 2ε/ 1 − y 2 for some y with |y − µ| < ε.
+                                                        p
+
+Proof. Since arccos is decreasing, wε ≥ 0. On [0, 1 − ε], wε (µ) = arccos(µ − ε) − arccos(µ + ε)
+is continuous. On [0, 1 − ε) its derivative (1 − (µ + ε)2 )−1/2 − (1 − (µ − ε)2 )−1/2 is nonnegative,
+since |µ + ε| ≥ |µ − ε|. On [1 − ε, ∞), wε (µ) = arccos(min(1, µ − ε)) is nonincreasing. Hence
+                                               √
+wε ≤ wε (1 − ε) = arccos(1 − 2ε) = 2 arcsin ε. For (ii), apply the mean value theorem to arccos,
+whose derivative is −(1 − y 2 )−1/2 , on [µ − ε, µ + ε] ⊂ (−1, 1).
+
+Proposition 4.10 (Slabs near and far from the centre). Let d ≥ 2 and 0 ≤ ε < 1. If the closed
+ε-slabs around the hyperplanes of a finite family H in Rd cover S d−1 , then
+                                            wε (dist(0, H)) ≥ π.
+                                      X
+
+                                      H∈H
+
+Proof. Finitely many hyperplanes do not cover S d−1 , so ε > 0. Write the slab around H as
+{x : |⟨x, u⟩ − m| ≤ ε} with |u| = 1 and m = dist(0, H) ≥ 0. A slab with m − ε ≥ 1 meets
+S d−1 at most in u. The other slabs are closed and cover the complement of a finite set, which
+is dense in S d−1 ; so they cover S d−1 . Each of them has −1 < m − ε < 1, since m ≥ 0 and
+ε < 1. It meets S d−1 in {x : ϕ− ≤ ∠(x, u) ≤ ϕ+ }, where ϕ+ = arccos(m − ε) ∈ (0, π) and
+ϕ− = arccos(min(1, m + ε)) ∈ [0, ϕ+ ). Let ϕ0 = (ϕ− + ϕ+ )/2 ∈ (0, π) and H ′ = {⟨x, u⟩ = cos ϕ0 },
+so that S d−1 ∩ H ′ = {x : ∠(x, u) = ϕ0 }. The geodesic distance from x ∈ S d−1 to S d−1 ∩ H ′ is
+|∠(x, u) − ϕ0 |: it is at least this by the triangle inequality for angles, with equality along a great
+circle through u and x. So the set above is the closed geodesic (ϕ+ − ϕ− )/2-neighbourhood of
+S d−1 ∩ H ′ , that is, a spherical segment of width ϕ+ − ϕ− = wε (m) [13, Definition 1.14]. Segments
+covering S d−1 have total width at least π [13, Corollary 1.15]. For d = 2 this is elementary: each
+segment here is two possibly abutting arcs of S 1 , each as long as its width, so the total width is at
+least 2π/2 = π. The discarded slabs add terms wε ≥ 0.
+
+Proof of the Barrier Theorem. Write εi = ρ(Pi ) and wi = wεi . If εi < 1, the closed εi -slabs around
+the hyperplanes of HPi cover B d ⊃ S d−1 , and Proposition 4.10 gives
+
+                                              wi (dist(0, H)) ≥ π.                                (4.7)
+                                       X
+
+                                      H∈HPi
+
+
+                                                   16
+By Lemma 4.9(i), all terms are nonnegative, a hyperplane at distance at most µ′ ≤ 1 − εi from the
+                                                                                       √
+centre contributes at most wi (µ′ ), and every hyperplane contributes at most 2 arcsin εi .
+    Part (a). Here n is fixed, K = nd , and all spanned hyperplanes of Pi pass within δi of the
+centre, where δi → 0. Pass to a subsequence with εi → ε∗ = lim inf i εi , and assume ε∗ < 1;
+otherwise there is nothing to prove. For large i, εi + δi < 1. Then each of the at most K terms
+of (4.7) is at most wi (δi ), so
+
+                        π ≤ Kwi (δi ) = K arccos(δi − εi ) − arccos(δi + εi ) .
+                                                                                          
+
+
+The bracket tends to arccos(−ε∗ ) − arccos(ε∗ ) = 2 arcsin ε∗ . So 2K arcsin ε∗ ≥ π, that is, ε∗ ≥
+sin(π/(2K)).
+                                                         d/2
+    Part (b), Step 1: set-up. Let Ki = ndi , let hi = o(ni ) be the number of spanned hyperplanes
+                                           
+
+of Pi farther than δ from the centre, and let C∗ = lim inf i Ki εi , which we may assume finite. Pass
+to a subsequence with Ki εi → C∗ ; then Ki εi ≤ C∗ + 1 for large i. Since Ki ≥ (ni /d)d → ∞, εi → 0;
+so εi < 1 − δ for large i.
+    Step 2: splitting the sum. In (4.7), each of the at most Ki hyperplanes within δ of the centre
+                                                                         √
+contributes at most wi (δ), and each of the hi others at most 2 arcsin εi . So
+                                                                     √
+                                        π ≤ Ki wi (δ) + 2hi arcsin       εi .                     (4.8)
+
+   Step 3: the far hyperplanes. Since arcsin is convex on [0, 1], 2 arcsin y ≤ πy for 0 ≤ y ≤ 1. So
+                                     √      √                −d/2
+the last term of (4.8) is at most πhi εi ≤ π C∗ + 1 dd/2 hi ni q  , which tends to 0.
+     Step 4: the near hyperplanes. By Lemma 4.9(ii), wi (δ) = 2εi / 1 − yi2 for some yi with |yi −δ| <
+εi . With (4.8) and Step 3,
+                                    q                         √                    p
+                      Ki εi ≥   1
+                                2   1 − yi2 π − 2hi arcsin     εi −→            π
+                                                                                2       1 − δ2,
+             √
+so C∗ ≥ π2 1 − δ 2 .
+                                                                                         √
+      The two consequences stated after the theorem. First suppose that at most ki = o( ni ) points
+of Pi are farther than δ from the centre. A spanned hyperplane farther than δ from the centre
+contains only points farther than δ, so it is spanned by d of these ki points. There are at most
+ ki                  d/2
+  d ≤ ki /d! = o(ni ) such hyperplanes, so the hypothesis of (b) holds. Next suppose that all
+           d
+
+spanned hyperplanes of Pi pass within δi of the centre, where lim supi δi ≤ δ. For δ ′ ∈ (δ, 1) and
+large i, no spanned hyperplane is farther than δ ′ from the centre. So (b) holds with δ ′ in place of
+δ; let δ ′ ↓ δ. For near-central sequences (δ = 0) this gives lim inf i Ki ρ(Pi ) ≥ π2 .
+
+   The hypothesis of the Barrier Theorem (b) can be weakened: most spanned hyperplanes need
+only tend to the centre, provided few of them approach the boundary. Open problem 5(i) asks
+whether near-optimal configurations satisfy this.
+
+Corollary 4.11 (A further barrier bound). Let d ≥ 2, let ni → ∞, and let Pi ⊂ B d be ni -point
+sets. Suppose that, for every η > 0, at most o(ndi ) spanned hyperplanes of Pi are farther than η
+                                                                d/2
+from the centre,     and that, for some c0 ∈ (0, 1), at most o(ni ) are farther than 1 − c0 . Then
+lim inf i ndi ρ(Pi ) ≥ π2 .
+             
+
+
+Proof. Define εi , wi , Ki and C∗ as in the proof of the Barrier Theorem, assume C∗ < ∞, and pass
+to the subsequence of Step 1 there; so Ki εi ≤ C∗ + 1 for large i, and εi → 0. Fix η ∈ (0, 1 − c0 ).
+For large i, εi < c0 /2, so εi < 1 − η and 1 − c0 < 1 − εi . Split the spanned hyperplanes into
+three classes. (1) At most Ki are within η of the centre; each contributes at most wi (η) to (4.7).
+
+                                                      17
+(2) At most h′i are at distance in (η, 1 − c0 ], where h′i = o(ndi ) is the number of spanned hyperplanes
+                                                                                      d/2
+farther than η; each contributes at most wi (1 − c0 ). (3) At most h′′i = o(ni ) are farther than
+                                            √                                                       √
+1 − c0 ; each contributes at most 2 arcsin εi . So π ≤ Ki wi (η) + h′i wi (1 −q  c0 ) + 2h′′i arcsin εi . The
+last term tends to 0, as in Step 3. By Lemma 4.9(ii), wi (1 − c0 ) = 2εi / 1 − yi2 for some yi with
+|yi − (1 − c0 )| < εi < c0 /2. Since c0 < 1, this gives −(1 − c0 /2) < 1 − 23 c0 < yi < 1 − c0 /2. So
+
+                                                 2h′i εi           2(C∗ + 1)       h′i
+                      h′i wi (1 − c0 ) ≤ p                    ≤                  ·     ,
+                                             1 − (1 − c0 /2)2    1 − (1 − c0 /2)2 Ki
+                                                                p
+
+
+which tends to 0, since h′i = o(ndi ) and Ki ≥ p
+                                               (ni /d)d . Hence π ≤ Ki wi (η) + o(1), and the argument
+of Step 4, with η in place of δ, gives C∗ ≥ π2 1 − η 2 . Let η ↓ 0.
+
+Remark 4.12 (Hyperplanes far from the centre). Sets that beat the bound of the regular pencil by
+a fixed factor have spanned hyperplanes bounded away from the centre: for every ε0 ∈ (0, 1) there
+are δ0 = δ0 (d, ε0 ) > 0, c = c(d, ε0 ) > 0 and n1 = n1 (d, ε0 ) with the following property. Let P ⊂ B d
+be an n-point set, n > d, with
+                                                                           !
+                                                        π                 n
+                                 ρ(P ) ≤ (1 − ε0 ) sin    ,       K=        .                          (4.9)
+                                                       2K                 d
+
+Then P has a spanned hyperplane farther than δ0 from the centre, and at least cnd/2 of them if
+n ≥ n1 . For n = d + 1 this concerns Conjecture 2. Since K sin(π/(2K)) → π2 , (4.9) holds for large
+n whenever Kρ(P ) ≤ (1 − 2ε0 ) π2 ; this concerns Conjecture 1.
+
+Proof. For every n > d, Kρ(P ) ≤ (1 − ε0 )K sin(π/(2K)) < (1 − ε0 ) π2 under (4.9), since sin x < x
+for x > 0.
+    One hyperplane. If no δ0 > 0 works,         then for each j ≥ 1 some nj -point set Pj ⊂ B d with
+                                          nj 
+nj > d satisfies (4.9), with Kj = d , and has all its spanned hyperplanes within 1/j of the
+centre. If nj = n for infinitely many j, the Barrier Theorem (a) along these j, with δj = 1/j,
+gives lim inf ρ(Pj ) ≥ sin(π/(2K)), which contradicts (4.9). Otherwise nj → ∞, and the Barrier
+Theorem (b) with δ = 0, in its form for spanned hyperplanes within δj = 1/j of the centre, gives
+lim inf j Kj ρ(Pj ) ≥ π2 ; this contradicts Kj ρ(Pj ) < (1 − ε0 ) π2 . So some δ0 > 0 works, and so does
+                                         q
+every smaller one; we take one with 1 − δ02 > 1 − ε0 .
+    Many hyperplanes. If no c > 0 and n1 work for this δ0 , then for each j ≥ 1 some nj -point set
+                                                                       d/2
+Pj ⊂ B d with nj > d and nj ≥ j satisfies (4.9) and has fewer than nj /j spanned hyperplanes
+farther
+  q     than δ0 from the centre. The Barrier Theorem (b) with δ = δ0 gives lim inf j Kj ρ(Pj ) ≥
+π
+2   1 − δ02 > (1 − ε0 ) π2 , which again contradicts Kj ρ(Pj ) < (1 − ε0 ) π2 .
+
+Remark 4.13 (Four points). For d = 2 and n = 4, the natural extension λd (n) = sin(π/(2 nd )) of
+                                                                                                      
+
+Conjecture 2 fails; here 42 = 6. By the Barrier Theorem (a), four-point sets in B 2 whose spanned
+                           
+
+lines all
+       q tend to  the centre have lim inf ρ ≥ sin(π/12). The square P with vertices (±h, ±h),
+               √                                                                √     √
+h = 1/ 10 + 4 2, does better: ρ(P ) = h < 0.2528 < 0.2588 < sin(π/12) = ( 6 − 2)/4. Indeed,
+the symmetry group of P permutes its six lines x1 = ±h, x2 = ±h, x2 = ±x1 . So it suffices to
+take x ∈ B 2 with 0 ≤ x2 ≤ x1 and to check  √ the lines x2 = h and x2√= x1 . If x is farther than
+h from both, then x2 > 2h and x1 > x2 + 2 h, so |x|2 > (4 + (2 + 2)2 )h2 =√1. So√ρ(P ) ≤ h,
+with equality at (0, 1), whose distances to the six lines are h, h, 1 − h, 1 + h, 1/ 2, 1/ 2. Hence
+λ2 (4) ≤ h < sin(π/12). The Main Theorem (a) gives only λ2 (4) ≥ 135    23
+                                                                            > 0.170; we do not know
+whether the square is optimal for n = 4.
+
+                                                        18
+5     Simplices
+This section proves lower bounds for simplices, n = d + 1, to be compared with the upper bound
+sin(π/(2(d + 1))) of Corollary 2.3. Section 5.1 settles d = 2 by hand. Section 5.2 proves the bound
+for all d near the extremal pencil, and Section 5.3 combines its main tool with a computer search
+to settle d = 3.
+
+5.1    Three points in the plane
+The three side lines of a triangle in B 2 cut the unit circle into at most six arcs (Figure 3), and
+we show that the midpoint of one of these arcs is at distance at least 21 from all three lines. The
+reduction has three steps. First, the distance from the midpoint to a side line is 2ς(c)ς(w − c),
+where ς(u) = sin(πu), 2πc ≤ 2π(w − c) are the angles of the arcs from the midpoint to the two
+endpoints of that line’s chord, and 2πw is the total angle of three consecutive arcs, one of them the
+arc of the midpoint. Second, this product is at least 41 whenever (c, w) lies in a hexagon cut out
+by linear inequalities (Lemma 5.1). Third, these inequalities become linear conditions on the arc
+lengths (Lemma 5.2), a statement about six numbers that does not involve the geometry.
+
+Lemma 5.1 (Sine products). Let ς(u) = sin(πu). If c ≤ w2 , w ≤ 1 and
+
+                     12c ≥ 1,             2c + 2w ≥ 1,                6c + w ≥ 1,            3w ≤ 12c + 1,                   (5.1)
+
+then ς(c)ς(w − c) ≥ 41 .
+
+Proof. These conditions define the convex hexagon in the (c, w)-plane with vertices
+
+                           ( 16 , 31 ),   ( 10
+                                            1 2
+                                               , 5 ),   ( 12
+                                                          1 1
+                                                             , 2 ),    ( 12
+                                                                         1 2
+                                                                            , 3 ),   ( 16 , 1),   ( 21 , 1),
+
+on which 0 < c ≤ w −c < 1. At the last vertex ς(c)ς(w −c) = 1. At the others, since ς(u) = ς(1−u),          √
+the pairs {c, w − c} reduce to { 61 , 61 }, { 10
+                                              1 3
+                                                 , 10 } and { 12 , 12 }. Here sin π6 = 21 , sin 10
+                                                               1 5                              π
+                                                                                                   sin 3π
+                                                                                                       10 =   5−1
+                                                                                                              4   ·
+√
+ 5+1
+  4   and sin 12
+               π
+                 sin 5π
+                     12 = 2 sin 6 , so ς(c)ς(w − c) = 4 at these vertices. The function log ς is concave
+                          1     π                     1
+
+on (0, 1), with second derivative −π / sin (πu). So log ς(c) + log ς(w − c) is a concave function of
+                                        2    2
+
+(c, w) on the hexagon, and it is at least log 41 there.
+
+    If the arc of the midpoint has angle 2πα, then c ≥ α2 , and the conditions (5.1) persist when c
+increases. With c = α2 they read 6α ≥ 1, α + 2w ≥ 1, 3α + w ≥ 1 and 3w ≤ 6α + 1. These are the
+conditions (5.2), which the next lemma provides for one arc and the three blocks w containing it.
+
+Lemma 5.2 (Six arcs). Let t0 , . . . , t5 ≥ 0 with t0 + · · · + t5 = 1, indices mod 6, and let wi =
+ti + ti+1 + ti+2 . We call the wi blocks; wk−2 , wk−1 and wk are the three blocks containing tk . Then
+there is k such that α = tk satisfies
+
+      6α ≥ 1    and, for w = wk−2 , wk−1 , wk :               3w ≤ 6α + 1,            α + 2w ≥ 1,              3α + w ≥ 1.   (5.2)
+
+Proof. Write a block containing tk as w = α + u, where u is the sum of its other two entries, and let
+v = 1 − w be the sum of the three ti outside it. Then the last two conditions in (5.2) say v ≤ 2α + u
+and v ≤ 3α, that is, v ≤ 2α + min(α, u). Given 6α ≥ 1, these two conditions hold if w ≥ 21 , since
+then v ≤ 21 ≤ 3α and v ≤ 21 ≤ w = α + u ≤ 2α + u.
+    A large arc. Suppose first that α = maxi ti ≥ 31 , and choose k with tk = α. Then 6α ≥ 2, and
+every block satisfies 3w ≤ 3 ≤ 6α + 1. Each of the three blocks containing tk satisfies w ≥ α ≥ 13 ,
+so v = 1 − w ≤ 23 ≤ 2α ≤ 2α + min(α, u). So k satisfies (5.2). From now on ti < 13 for all i.
+
+                                                                  19
+     Normalisation. The statement is invariant under shifting the indices and under the reversal
+ti 7→ t2−i , which maps wi to w−i and the blocks containing tk to those containing t2−k . So we may
+assume w0 ≥ wi for all i. The reversal exchanges t0 and t2 and fixes w0 , so we may also assume
+t0 ≥ t2 . Write (t0 , . . . , t5 ) = (p, q, r, x, y, z) and h = 3p + 2(y + z) − 1. The normalised t form the
+union of the four pieces
+
+        I: q ≥ p;      II: p ≥ q, h ≥ 0;      III: p ≥ q ≥ r, h ≤ 0;       IV: p ≥ r ≥ q, h ≤ 0.
+
+Each piece is also subject to the standing conditions t ≥ 0, i ti = 1, w0 ≥ w1 , . . . , w5 , p ≥ r and
+                                                                  P
+
+ti < 13 . In this notation the conditions w0 ≥ wi read p ≥ x, p + q ≥ x + y, p + q + r ≥ 12 ≥ x + y + z,
+q + r ≥ y + z and r ≥ z. We show that (5.2) holds with k = 1 on I and III, k = 0 on II and k = 2
+on IV.
+    The rule behind this choice is as follows. We take k in the heaviest block w0 , so that w0 ≥ 12 is
+one of the blocks containing tk : k = 0 on II, and on the other pieces k is the index of max(q, r).
+Here h = 2p + (y + z) − (q + r + x), so for k = 0 the condition h ≥ 0 is the condition v ≤ 2α + u
+for the block w4 = p + (y + z).
+    Pieces I and II. Let α = max(p, q, r), that is, α = q in I and α = p in II. Then 3α ≥ w0 ≥ 12 , so
+6α ≥ 1, and every block satisfies 3w ≤ 3w0 ≤ 9α < 6α + 1.
+    Pieces III and IV. Let α = max(q, r), that is, α = q in III and α = r in IV. Here h ≤ 0, which
+reads q + r + x ≥ 2p + y + z. Hence 1 − w1 = p + y + z ≤ w1 − p, so w1 ≥ 12 . Since x ≤ p, it also
+gives q + r ≥ p + y + z ≥ x + y + z. So 1 − p = (q + r) + (x + y + z) ≤ 2(q + r) ≤ 4α, and p < 13
+gives 6α > 1. Every block satisfies 3w ≤ 3w0 ≤ 3p + 6α < 6α + 1.
+    In each piece α = tk with k as stated, and w0 (in III and IV also w1 ) is a block containing tk
+with w ≥ 12 . So it remains to check v ≤ 2α + min(α, u) for the other blocks containing tk :
+
+   • I (k = 1, α = q ≥ p ≥ r): for w1 = q +(r +x), v = p+y +z ≤ q +(q +r) and r ≤ min(q, r +x);
+     for w5 = q + (z + p), v = r + x + y ≤ p + (p + q) ≤ 2q + p and p ≤ min(q, z + p).
+
+   • II (k = 0, α = p): for w4 = p + (y + z), v = q + r + x ≤ 3p, and v ≤ 2p + y + z is h ≥ 0; for
+     w5 = p + (z + q), v = r + x + y ≤ p + (p + q) and q ≤ min(p, z + q).
+
+   • III (k = 1, α = q ≥ r): the remaining block is w5 = q + (z + p), where z + p ≥ q. Since
+     x + y ≤ x + y + z ≤ q + r, we get v = r + x + y ≤ r + (q + r) ≤ 3q.
+
+   • IV (k = 2, α = r ≥ q): the remaining block is w2 = r + (x + y), and v = p + q + z. From
+     q + r ≥ p + y + z we get v ≤ 2q + r − y ≤ 3r, since q ≤ r and y ≥ 0. From q + r + x ≥ 2p + y + z
+     we get v ≤ 2q + r + x − p − y ≤ 2r + x + y, since 2q ≤ p + r.
+
+
+
+Proposition 5.3 (Three points). The three side lines of a triangle with vertices in B 2 cut the unit
+circle into at most six arcs, and the midpoint of one of these arcs is at distance at least 12 from all
+three side lines. Moreover, ρ(P ) ≥ 21 for every set P of three points of B 2 , and λ2 (3) = 21 , attained
+by the inscribed equilateral triangle.
+
+Proof. First let the vertices be noncollinear. We use two facts about points X, Y, Z of the unit circle
+with Y ̸= Z. If either arc from X to Y has angle 2πu, then |XY | = 2ς(u). And dist(X, Y Z) =
+2 |XY | |XZ|, where Y Z is the line through Y and Z (the chord identity). Indeed, if X ∈ / {Y, Z}, the
+1
+
+triangle XY Z has circumradius 1, so |XY | = 2 sin ∠XZY by the law of sines, and dist(X, Y Z) =
+|XZ| sin ∠XZY . If X ∈ {Y, Z}, both sides are 0.
+
+
+                                                    20
+                                                         Q1
+                                                                        Q0
+                                                                   t0
+                                 M1
+
+                                      t1                                          t5
+
+
+                            Q2
+                                       t2
+
+                                                                         t4            Q5
+                                     Q3
+                                                         t3
+                                                                        Q4
+
+
+Figure 3: The six arcs in the proof of Proposition 5.3. The side lines of a triangle (shaded) cut the
+circle in chords [Qk , Qk+3 ], k = 0, 1, 2; the arc from Qk to Qk+1 has angle 2πtk . The midpoint M1
+of the arc from Q1 to Q2 is at distance at least 12 from all three lines (dotted perpendiculars).
+
+
+     Labelling the endpoints. Each side line contains two vertices, so it meets B 2 in a chord with two
+distinct endpoints on the circle, and any two of the three chords meet, at a common vertex. Two
+meeting chords interleave: if [A, A′ ] and [C, C ′ ] meet, then C and C ′ do not both lie in one open arc
+of the circle minus {A, A′ }, since the two open arcs lie on opposite sides of the line AA′ . We use this
+to label the endpoints. Fix one chord [A, A′ ]. By interleaving, each other chord has an endpoint on
+each of the closed counter-clockwise arcs from A to A′ and from A′ to A; call them D, D′ for one
+chord and E, E ′ for the other. An endpoint equal to A or A′ lies on both closed arcs; we put it on
+the arc that does not contain the other endpoint of its chord, which is not A or A′ , since distinct
+side lines share at most one point. Name the two chords so that D does not come after E on the
+first arc and, if D = E, D′ does not come after E ′ on the second. If D ̸= E, then D′ does not
+come after E ′ either: otherwise E and E ′ both lie in the open counter-clockwise arc from D to D′ ,
+and the two chords would not meet. So (Q0 , . . . , Q5 ) = (A, D, E, A′ , D′ , E ′ ), indices mod 6, lie in
+weak counter-clockwise order, with coincidences allowed, and the chords are [Qk , Qk+3 ], k = 0, 1, 2
+(Figure 3). Let 2πtk ≥ 0 be the angle of the arc from Qk to Qk+1 in this order, with tk = 0 if
+Qk = Qk+1 . Then t = (t0 , . . . , t5 ) lies in the simplex T = {t ∈ R6 : t ≥ 0, t0 + · · · + t5 = 1}.
+     The distances. Let Mk be the midpoint of the arc from Qk to Qk+1 . The arcs from Mk to Qk
+and to Qk+1 have angle 2π · t2k . Going counter-clockwise, those to Qk+2 and Qk+3 have angles 2π
+times t2k + tk+1 and t2k + tk+1 + tk+2 . Going clockwise, those to Qk−1 and Qk−2 have angles 2π times
+ 2 + tk−1 and 2 + tk−1 + tk−2 . So, by the two facts, the distances from Mk to the lines Qk Qk+3 ,
+tk               tk
+
+Qk+1 Qk−2 and Qk+2 Qk−1 are 2Fk1 (t), 2Fk2 (t) and 2Fk3 (t), where
+
+Fk1 = ς t2k ς t2k + tk+1 + tk+2 ,          Fk2 = ς t2k ς t2k + tk−1 + tk−2 ,           Fk3 = ς t2k + tk−1 ς t2k + tk+1 .
+                                                                                                                 
+
+
+It therefore suffices to show that every t ∈ T lies in one of the sets
+
+                                 Gk = {t ∈ T : Fk1 (t), Fk2 (t), Fk3 (t) ≥ 41 }.
+
+                                                              21
+Then tk > 0, since Fk1 (t) > 0, so Mk is the midpoint of an arc of positive length.
+     Reduction to Lemma 5.2. With wi the blocks of Lemma 5.2, the two arguments of Fk1 , Fk2
+and Fk3 have sums wk , wk−2 and wk−1 , the three blocks containing tk , and both arguments are at
+least t2k . With c = α2 and α = tk , the conditions (5.1) are exactly (5.2), and they persist when c
+increases. So, if α = tk satisfies (5.2), Lemma 5.1, applied with c the smaller argument and w the
+block, gives t ∈ Gk ; here c ≤ w2 and w ≤ 1. By Lemma 5.2 some k satisfies (5.2), which proves the
+first claim.
+     The rest. For noncollinear points the spanned lines are the side lines, so ρ ≥ 12 . Three collinear
+points span one line L, and the midpoint of the larger arc cut off by L ∩ B 2 is at distance 1 +
+dist(0, L) ≥ 1 from it. Hence λ2 (3) ≥ 21 . For the inscribed equilateral triangle with vertices a1 , a2 , a3
+the side lines are {⟨x, ai ⟩ = − 21 }. For x ∈ B 2 some ⟨x, ai ⟩ lies in [−1, 0], since i ⟨x, ai ⟩ = 0 and
+                                                                                       P
+
+|⟨x, ai ⟩| ≤ 1; so |⟨x, ai ⟩ + 12 | ≤ 12 , and ρ ≤ 12 .
+
+Remark 5.4 (Three examples of equality). For d = 2, the value 21 of Proposition 5.3 is reached by
+three quite different kinds of triangle: near-central ones and tiny ones at a boundary point, both
+in the limit, and the inscribed equilateral one. Up to shifting and reversing the indices, their arc
+vectors are t = ( 13 , 0, 31 , 0, 13 , 0) for the inscribed equilateral triangle, and t = ( 61 , . . . , 16 ) for near-
+central triangles (Corollary 2.3), such as small equilateral triangles at the centre. The side lines of
+the latter tend to three lines through the centre at angles π3 , a regular pencil, with covering radius
+sin π6 = 21 (Section 1). For tiny triangles at the boundary point b = (1, 0) the side lines tend to the
+three lines through b of directions 0 and ± π6 (the limit lines), and t = ( 13 , 16 , 16 , 13 , 0, 0).
+     Tiny triangles at the boundary. For 0 < ε ≤ 2 the triangle Tε = {(1 − ε, 0), b, (1 − 2ε , 2√              ε
+                                                                                                                 3
+                                                                                                                   )} lies
+                                                                             2
+in B 2 , since |1 − ε| ≤ 1 and its apex has squared norm 1 − ε + ε3 ≤ 1. Two side lines of Tε are limit
+lines, and the third is parallel to one at distance 2ε . So, once we check that the three limit lines
+have covering radius at most 12 , we get ρ(Tε ) ≤ 21 + 2ε ; with Proposition 5.3, ρ(Tε ) → 12 as ε → 0.
+Write x ∈ B 2 as x = b + r(− cos θ, sin θ) with r ≥ 0 and |θ| ≤ π2 , which is possible since its first
+coordinate is at most 1. The three lines are symmetric under reflection in the first axis, so we may
+assume θ ≥ 0. Then r ≤ 2 cos θ, so the distances from x to the lines of directions 0 and − π6 are at
+most sin 2θ and | sin(2θ − π6 ) − 12 |. The first is at most 21 if θ ≤ 12
+                                                                       π
+                                                                          , and the second otherwise, since
+                                                        √                     √
+then 0 < 2θ − π6 ≤ 5π
+                    6 . Equality holds at ( 2 , 2 ), at distances
+                                            1    3
+                                                                                 2 , 1, 2 from the lines of directions
+                                                                                  3     1
+
+0, π6 , − π6 .
+
+5.2    Near the extremal pencil
+Proposition 5.8 proves the lower bound sin(π/(2(d + 1))) of Conjecture 2 for every configuration in
+an explicit neighbourhood of the extremal pencil. Figure 1 shows the pencil for d = 3. Neither the
+conditions nor the proofs use the fact that the hyperplanes are spanned by points. The main tool
+is Lemma 5.6, which the proof of Theorem 5.9 also uses.
+    For an integer K ≥ 3 write sK = sin(π/(2K)), so that 2K arcsin         sK = π; for example, s4 =
+sin(π/8). Throughout this subsection d ≥ 2 and K = d+1 = d+1         , the number of facet hyperplanes
+                                                                   
+                                                                 d
+of a simplex in Rd . For c ∈ S d−1 and −1 < τ < 1 let C(c, τ ) = {x ∈ S d−1 : ⟨x, c⟩ ≥ τ }, the closed
+cap with centre c and angular radius arccos τ = π2 − arcsin τ .
+    The idea. A hyperplane H = {y : ⟨y, u⟩ = m} with |u| = 1 gives two caps of the sphere, one
+on each side, of points at distance at least sK from H, namely C(u, sK + m) and C(−u, sK − m).
+The K hyperplanes give 2K caps, which we number cyclically by Z2K so that any K consecutive
+caps (a window) belong to the K hyperplanes, one cap each. A point common to the caps of one
+window is at distance at least sK from every hyperplane. Near the pencil, the caps of a window
+are spread along a half great circle, and at the pencil itself the two extreme caps of each window
+
+                                                            22
+just touch. We show that the two extreme caps of some window still meet (Step 1, an averaging
+argument, Lemma 5.5), and that the middle caps then contain any common point of these two
+(Step 2, the linear condition (5.4)).
+    Labellings. We formalise the numbering of the caps. Let I be a set of K indices for the
+hyperplanes. A labelling is a pair (ι, ζ) of a bijection ι : {0, . . . , K −1} → I and signs ζ0 , . . . , ζK−1 ∈
+{1, −1}. For k ∈ Z2K we write ι(k) for the value of ι at the residue of k mod K, and put ζk+K = −ζk .
+Given hyperplanes Hi = {y ∈ Rd : ⟨y, ui ⟩ = mi }, i ∈ I, with |ui | = 1, and a labelling, put
+
+                             ck = ζk uι(k) ,    τk = sK + ζk mι(k)       (k ∈ Z2K ).                      (5.3)
+
+Cap k is Ck = C(ck , τk ), the cap of Hι(k) on the side of the normal ck . Caps k and k + K belong
+to the same hyperplane, on opposite sides, and the K caps k, . . . , k + K − 1 of a window belong to
+different hyperplanes.
+    Admissible offsets. An offset m changes the angular radii of the two caps of a hyperplane from
+π
+2 −  arcsin sK each to π2 − arcsin(sK + m) and π2 − arcsin(sK − m). For |t| ≤ 1 − sK put
+
+ ∆(t) = arcsin(sK + t) − arcsin(sK − t),            χ(t) = arcsin(sK + t) + arcsin(sK − t) − 2 arcsin sK ,
+
+so that ∆(m) is the difference of the two radii and χ(m) the decrease of their sum.                       Since
+2K arcsin sK = π,
+
+           WK (t) = ∆(t) − Kχ(t) = π − (K − 1) arcsin(sK + t) − (K + 1) arcsin(sK − t).
+
+Call µ ≥ 0 admissible if µ < 1 − sK and WK ≥ 0 on [0, µ]; then every µ′ ∈ [0, µ] is admissible too.
+The averaging in Lemma 5.5 needs this: the gain ∆ from unequal radii must outweigh the total
+loss Kχ. Let f (y) = (1 − y 2 )−1/2 = arcsin′ (y) for |y| < 1; f is even, f ≥ 1, and f is increasing on
+[0, 1).
+     The next lemma is Step 1 in terms of numbers. In Lemma 5.6, ℓj will be the angle between
+the cap centres cj and cj+1 , and π2 − βk the radius of cap k, so that Φj ≥ 0 says that the nearly
+opposite caps j and j + K + 1 meet.
+Lemma 5.5 (Two nearly opposite caps). Let (ι, ζ) be a labelling and mi ∈ R, i ∈ I, with maxi |mi |
+admissible. Let τk be as in (5.3), and put βk = arcsin τk for k ∈ Z2K ; this is defined, since
+|τk | ≤ sK + maxi |mi | < 1. Let ℓ0 , . . . , ℓK−1 be real numbers with ℓ0 + · · · + ℓK−1 ≥ π, and put
+ℓj+K = ℓj , so that ℓj is defined for j ∈ Z2K . Then Φj := ℓj − βj − βj+K+1 ≥ 0 for some j ∈ Z2K .
+Proof. Let µ0 = maxi |mi |. Put Ai = arcsin(sK + mi ) + arcsin(sK − mi ) and δk = βk − βk+K .
+Since τk+K = sK − ζk mι(k) , we have βk + βk+K = Aι(k) , δk+K = −δk and δk = ∆(ζk mι(k) ). The
+function ∆ is odd and increasing on [sK − 1, 1 − sK ], since its derivative f (sK + t) + f (sK − t) is
+positive on the open interval; so |δk | = ∆(|mι(k) |). Hence Φj + Φj+K = 2ℓj − Aι(j) − Aι(j+1) and
+Φj − Φj+K = δj+1 − δj , so
+
+                        max(Φj , Φj+K ) = ℓj − 21 Aι(j) + Aι(j+1) + 21 |δj+1 − δj |.
+                                                                     
+
+
+As j runs over 0, . . . , K − 1, both ι(j) and ι(j + 1) run over I. So averaging over these j gives
+
+                                      1h                             1 K−1             i
+                     max Φj ≥           ℓ0 + · · · + ℓK−1 −     Ai +
+                                                            X          X
+                                                                           |δj+1 − δj | .
+                     j∈Z2K            K                     i∈I
+                                                                     2 j=0
+
+We bound the three terms. First, ℓ0 +· · ·+ℓK−1 ≥ π by hypothesis. Second, i Ai = 2K arcsin sK +
+                                                                                       P
+
+ i χ(mi ) = π + i χ(mi ). Here χ is even, and χ (t) = f (sK + t) − f (sK − t) ≥ 0 for 0 ≤ t < 1 − sK ,
+P              P                                ′
+
+
+
+                                                       23
+since |sK − t| ≤ sK + t; so i χ(mi ) ≤ Kχ(µ0 ). Third, the summands |δj+1 − δj | are K-periodic
+                                  P
+
+in j. So for every a their sum over j = 0, . . . , K − 1 equals the sum over j = a, . . . , a + K − 1,
+which is at least |δa+K − δa | = 2|δa |. Choosing a ∈ {0, . . . , K − 1} with |δa | maximal gives
+    j |δj+1 − δj | ≥ maxi ∆(|mi |) = ∆(µ0 ). Therefore
+1P
+2
+
+                                         1                  1
+                           max Φj ≥        ∆(µ0 ) − Kχ(µ0 ) = WK (µ0 ) ≥ 0,
+                                                           
+                          j∈Z2K          K                   K
+since µ0 is admissible.
+
+    Condition (5.4) below says that the centre cj of each middle cap of a window is, up to an
+error term, a nonnegative combination γck + γ ′ ck+K−1 of the centres of the two extreme caps, with
+room to spare in the levels τ . At the extremal pencil the error term vanishes (see the proof of
+Proposition 5.8).
+
+Lemma 5.6 (Caps). Let (ι, ζ) be a labelling, and let Hi = {y ∈ Rd : ⟨y, ui ⟩ = mi }, i ∈ I, be K
+hyperplanes with |ui | = 1 and maxi |mi | admissible. Let ck and τk be as in (5.3). Suppose that for
+every k ∈ Z2K and j ∈ {k + 1, . . . , k + K − 2} there are γ, γ ′ ≥ 0 with
+
+                              γτk + γ ′ τk+K−1 − |cj − γck − γ ′ ck+K−1 | ≥ τj .                       (5.4)
+
+Then some x ∈ S d−1 has dist(x, Hi ) ≥ sK for all i ∈ I.
+
+Proof. Since |τk | ≤ sK + maxi |mi | < 1, the cap Ck = C(ck , τk ) is defined for k ∈ Z2K , and
+ck+K = −ck . If x ∈ Ck , then ζk (⟨x, uι(k) ⟩ − mι(k) ) ≥ sK , so dist(x, Hι(k) ) ≥ sK . The caps
+Ck , . . . , Ck+K−1 belong to Hι(k) , . . . , Hι(k+K−1) , which are all the Hi , each once. So it suffices to
+find a common point of the caps of one window.
+     Step 1 (two nearly opposite caps meet). Let ℓj = ∠(cj , cj+1 ) for j ∈ Z2K ; then ℓj+K = ℓj .
+The caps Cj and Cj+K+1 have centres cj and cj+K+1 = −cj+1 , at angle π − ℓj , and radii adding
+up to π − βj − βj+K+1 , with βk as in Lemma 5.5. Two closed caps whose centres are at angle
+ω at most the sum of their radii meet: the point at angle min(r, ω) from the first centre, r its
+radius, on a shortest great-circle arc to the second centre lies in both. So Cj and Cj+K+1 meet
+if Φj = ℓj − βj − βj+K+1 ≥ 0. Since ℓ0 + · · · + ℓK−1 ≥ π, being the length of a path from c0 to
+cK = −c0 , Lemma 5.5 gives such a j.
+     Step 2 (the middle caps contain the meeting point). Take such a j, put k = j + K + 1, so that
+k + K − 1 = j in Z2K , and take x ∈ Ck ∩ Ck+K−1 . For j ′ ∈ {k + 1, . . . , k + K − 2} and γ, γ ′ ≥ 0 as
+in (5.4), since |x| = 1,
+
+                      ⟨x, cj ′ ⟩ = γ⟨x, ck ⟩ + γ ′ ⟨x, ck+K−1 ⟩ + ⟨x, cj ′ − γck − γ ′ ck+K−1 ⟩
+                               ≥ γτk + γ ′ τk+K−1 − |cj ′ − γck − γ ′ ck+K−1 | ≥ τj ′ .
+
+So x lies in Ck , . . . , Ck+K−1 .
+
+  Part (a) of the next lemma is used in Proposition 5.8. Part (b) is used in Appendix C; for
+K = 4, part (a) gives only µ ≤ 45 − s4 ≈ 0.417.
+                                             √
+Lemma 5.7. (a) If µ ≥ 0 and sK + µ ≤ 2 K/(K + 1), then µ is admissible.
+
+ (b) For K = 4, µ = 35 is admissible.
+
+
+
+
+                                                         24
+                                                             √
+Proof. (a) Since (K + 1)2 − 4K = (K − 1)2 > 0, we have 2 K < K + 1, so sK + µ < 1. Let
+0 ≤ t ≤ µ. Since π = (K + 1) arcsin sK + (K − 1) arcsin sK ,
+                             Z sK                      Z sK +t
+       WK (t) = (K + 1)                  f − (K − 1)              f ≥ t (K + 1) − (K − 1)f (sK + t) ≥ 0.
+                                                                                                    
+                                 sK −t                  sK
+
+Here we used that f ≥ 1, that f is increasing on [sK , sK + t] ⊂ [0, 1), and that f (sK + t) ≤ K+1
+                                                                                               K−1 is
+equivalent to (sK + t) ≤ 1 − ( K+1 ) = (K+1)2 .
+                      2        K−1 2      4K
+
+    (b) Here s4 = sin(π/8) < 0.382684 < 25 , so 35 < 1 − s4 = 0.617 . . ., and W4 (t) = π − 3 arcsin(s4 +
+t) − 5 arcsin(s4 − t). We have W4 (0) = 0, and W4′ (t) = 5f (s4 − t) − 3f (s4 + t) for 0 ≤ t < 1 − s4 ,
+which is ≥ 0 if and only if 25(1 − (s4 + t)2 ) ≥ 9(1
+                                                 q − (s4 − t) ), that is, 16t + 68s4 t − 16(1 − s4 ) ≤ 0.
+                                                             2                2                   2
+
+So W4 increases up to the positive root t∗ = ( 64 + 225s24 − 17s4 )/8 = 0.4175 . . . of this quadratic
+and decreases on [t∗ , 1 − s4 ). Hence W4 ≥ min(W4 (0), W4 ( 35 )) on [0, 35 ]. Finally W4 ( 35 ) > 0. Indeed,
+arcsin y = π2 − arcsin 1 − y 2 for y ∈ [0, 1] and arcsin z ≥ z for z ∈ [0, 1], so
+                       p
+
+                             q                                                   q
+W4 ( 35 ) = − π2 +3 arcsin       1 − (s4 + 35 )2 +5 arcsin( 35 −s4 ) ≥ − π2 +3   1 − (s4 + 35 )2 +5( 35 −s4 ) > 0.07,
+
+using s4 < 0.382684 and π < 3.1416.
+
+Proposition 5.8 (Near the extremal pencil). Let d ≥ 2 and K = d + 1, and let Hk = {y ∈
+Rd : ⟨y, uk ⟩ = mk }, k = 0, . . . , K − 1, be hyperplanes with |uk | = 1 and |mk | ≤ m̄. Suppose
+that there are signs ζk ∈ {1, −1}, orthonormal vectors e1 , e2 ∈ Rd and α ≥ 0 such that, with
+qk = cos(kπ/K) e1 + sin(kπ/K) e2 ,
+                                                                                        sK cos(π/K)
+               |ζk uk − qk | ≤ α         (k = 0, . . . , K − 1)      and     m̄ + α ≤                .
+                                                                                        1 + cos(π/K)
+
+Then some x ∈ S d−1 has dist(x, Hk ) ≥ sK for k = 0, . . . , K − 1. In particular, ρ(P ) ≥ sin(π/(2(d +
+1))) for every affinely independent (d + 1)-point set P ⊂ B d whose facet hyperplanes, suitably
+numbered, satisfy these conditions.
+    That is, the normals are, up to sign, within α of those of the extremal pencil, whose hyperplanes
+contain the (d − 2)-flat {e1 , e2 }⊥ , and√each hyperplane is at distance at most m̄ from
+                                                                                      √ the centre.
+The bound on m̄ + α is 16 for d = 2, ( 2 − 1) sin(π/8) ≈ 0.159 for d = 3, and (5 − 5)/20 ≈ 0.138
+for d = 4. The constant sK cannot be increased, even for simplices: the pencil itself (m̄ = α = 0)
+is a regular pencil of K hyperplanes, with covering radius sK (Section 1), and the simplices of
+Corollary 2.3 have ρ tending to sK .
+
+Proof. Apply Lemma 5.6 with I = {0, . . . , K − 1}, ι the identity and the given signs. With the
+indices of u and m read mod K, this gives ck = ζk uk and τk = sK + ζk mk for k ∈ Z2K , and
+sK − m̄ ≤ τk ≤ sK + m̄.
+    maxk |mk | is admissible. Since m̄ ≤ sK cos(π/K)/(1 + cos(π/K)) < s2K and sK ≤ 2K π
+                                                                                        , we have
+                                   √
+sK + m̄ < 32 sK ≤ 4K  3π
+                         ≤ 2K+1K
+                                  . The last inequality, 3π(K + 1) ≤ 8K 3/2 , holds for K = 3, since
+                                                                                   √
+12π < 41, and its right side minus its left side increases in K, with derivative 12 K − 3π > 0. So
+m̄ is admissible by Lemma 5.7(a), and so is maxk |mk | ≤ m̄.
+    The pencil directions. Define qk by the formula in the statement for all integers k; then qk+K =
+−qk . Since also ck+K = −ck , the hypothesis gives |ck − qk | ≤ α for all k ∈ Z2K . For v(θ) =
+cos θ e1 + sin θ e2 and reals ϕ, ψ, θ with sin(ψ − ϕ) ̸= 0,
+
+                             sin(ψ − ϕ) v(θ) = sin(ψ − θ) v(ϕ) + sin(θ − ϕ) v(ψ).
+
+                                                              25
+Indeed, both sides are linear in (cos θ, sin θ) and agree at θ = ϕ and θ = ψ, and (cos ϕ, sin ϕ),
+(cos ψ, sin ψ) form a basis of R2 , since sin(ψ − ϕ) ̸= 0. Take ϕ = kπ/K, ψ = (k + K − 1)π/K, so
+that sin(ψ − ϕ) = sin(π/K), and θ = (k + i)π/K. This gives, for 1 ≤ i ≤ K − 2,
+
+                                          sin((i + 1)π/K)               sin(iπ/K)
+          qk+i = γi qk + γi′ qk+K−1 ,    γi =                > 0, γi′ =           > 0.
+                                             sin(π/K)                   sin(π/K)
+                              √                                  √
+For K = 4 this reads qk+1 = 2 qk + qk+3 and qk+2 = qk + 2 qk+3 . By sum-to-product and
+sin(π/K) = 2 sin(π/(2K)) cos(π/(2K)), the sum of the coefficients is gi = γi + γi′ = sin((2i +
+1)π/(2K))/ sin(π/(2K)). Since (2i + 1)π/(2K) ∈ [ 2K
+                                                  3π       3π
+                                                     , π − 2K ],
+
+                                    sin(3π/(2K))
+                       gi ≥ g :=                 = 3 − 4s2K = 1 + 2 cos(π/K).
+                                     sin(π/(2K))
+
+   Condition (5.4). Let k ∈ Z2K and j = k + i with 1 ≤ i ≤ K − 2, and take (γ, γ ′ ) = (γi , γi′ ).
+Then ν = cj − γck − γ ′ ck+K−1 = (cj − qj ) − γ(ck − qk ) − γ ′ (ck+K−1 − qk+K−1 ) has |ν| ≤ (1 + gi )α,
+and
+
+γτk + γ ′ τk+K−1 − |ν| − τj ≥ gi (sK − m̄) − (1 + gi )α − (sK + m̄) = (gi − 1)sK − (gi + 1)(m̄ + α) ≥ 0.
+
+The last step holds since (gi − 1)/(gi + 1) ≥ (g − 1)/(g + 1) = cos(π/K)/(1 + cos(π/K)), so that
+(gi − 1)sK /(gi + 1) ≥ m̄ + α. This is (5.4), so Lemma 5.6 gives x ∈ S d−1 with dist(x, Hk ) ≥ sK for
+all k. For the last claim, the facet hyperplanes of P are its spanned hyperplanes, and x ∈ S d−1 ⊂
+Bd.
+
+5.3   The exact value for d = 3
+Theorem 5.9. Every 4-point set P ⊂ B 3 has ρ(P ) ≥ sin(π/8). Hence, with Corollary 2.3,
+λ3 (4) = sin(π/8), and Conjecture 2 holds for d = 3.
+
+    The proof (Appendix C) is computer-assisted. Degenerate sets are handled directly: a coplanar
+P spans at most one plane, so ρ(P ) ≥ 1. For a tetrahedron, ρ(P ) depends only on its four facet
+planes, each given by a unit normal and an offset in [−1, 1]. Up to orthogonal maps, signs and
+the order of the planes, the first normal is (0, 0, 1), the second has second coordinate 0, and all
+have nonnegative third coordinate, hence stereographic coordinates in the closed unit disc. So
+the tetrahedron gives a point of a box D ⊂ R9 : four offsets and five stereographic coordinates.
+We bisect D and certify each sub-box in exact rational arithmetic: either the box contains no
+normalised tetrahedron, or ρ ≥ sin(π/8) on the whole box, shown by a common witness point or
+by Lemma 5.6. At the extremal pencil ρ = sin(π/8) exactly, so a witness point has no margin
+there. Lemma 5.6 does have margin there: for the labelling with ck = qk (k ∈ Z    √8 ) and τk = s4 ,
+as in the proof of Proposition 5.8 with K = 4, condition (5.4) holds with slack 2 sin(π/8). So,
+by continuity, Lemma 5.6 certifies every small enough box near the pencil, and no region needs a
+separate argument.
+
+
+6     Lower-dimensional flats and other bodies
+This section extends the problem to j-flats and to other bodies; no other section depends on it. For
+n points in a compact set Ω ⊂ Rd with nonempty interior, the least covering radius of the j-flats
+they span has order n−(j+1)/(d−j) for fixed d, j and Ω (Theorem 6.1). The exponent comes from
+counting. There are at most j+1 n
+                                     ≤ nj+1 spanned j-flats, and the ρ-neighbourhood of a j-flat
+
+                                                  26
+meets Ω in volume O(ρd−j ), so covering Ω needs nj+1 ρd−j bounded below. Part (a) of the theorem
+makes this precise, and parts (b) and (c) give constructions of this order. Only the exponent is
+determined, not the constants. For hyperplanes, part (c) transfers the constructions of Sections 2
+and 3 to Ω, and Bang’s bound to convex Ω. For j < d − 1 the constants are cruder (see (6.1) and
+Open problem 7). The limiting flats are then indexed by lines in Rd−j+1 , where d − j + 1 ≥ 3,
+and for these we know no analogue of the additive structure of angles mod π; so we use grids of
+directions instead of additive bases. Remark 6.3 restates the problem for ellipsoids.
+    Throughout, Ω ⊂ Rd is compact with nonempty interior, 1 ≤ j ≤ d − 1, and m = d − j + 1, so
+that Rd = Rj−1 × Rm as in Lemma 2.1. We write |Ω| for the volume of Ω and ωk for that of the
+unit ball of Rk . For finite P ⊂ Rd , let Fj (P ) be the set of j-flats through j + 1 affinely independent
+points of P , and
+                                               (j)
+   ρΩ,j (P ) = max min dist(x, Λ),            λΩ (n) = inf{ρΩ,j (P ) : P ⊂ Ω, |P | = n}       (n ≥ j + 1),
+               x∈Ω Λ∈Fj (P )
+
+                                                                               (d−1)
+with ρΩ,j (P ) = ∞ if Fj (P ) is empty. Since Fd−1 (P ) = HP , we have λB d            (n) = λd (n) for n ≥ d.
+                                              (j)
+Adding a point of Ω to P only adds flats, so λΩ is nonincreasing in n.
+   The upper bounds depend on how far Ω reaches from a (j − 1)-flat through an interior point.
+For o ∈ int Ω and a (j − 1)-dimensional linear subspace E, let Ro,E (Ω) = maxx∈Ω dist(x, o + E),
+and let Rj (Ω) be the infimum of Ro,E (Ω) over all such o and E.
+                                                                                                             (j)
+Theorem 6.1. Let Ω ⊂ Rd be compact with nonempty interior and 1 ≤ j ≤ d − 1, with ρΩ,j , λΩ ,
+|Ω|, ωk and Rj (Ω) as above.
+
+ (a) For every n-point P ⊂ Rd with n ≥ j + 1,              n 
+                                                          j+1 ρΩ,j (P )             j d−j ( 2 diam Ω) ).
+                                                                        d−j ≥ |Ω|/(ω ω      1        j        In
+                  (j)                                             1/(d−j)
+      particular λΩ (n) ≥                                  n
+                               |Ω|/(ωj ωd−j ( 21 diam Ω)j j+1  )
+                                                               
+                                                                          .
+                                  (j)                                 √                   (j+1)/(d−j)
+ (b) lim supn→∞ n(j+1)/(d−j) λΩ (n) ≤ Ud,j Rj (Ω), where Ud,j =        d − j (d−j+1)(j+1)              .
+
+ (c) For hyperplanes (j = d − 1): if n > d, then
+
+                                                                                 πRd−1 (Ω)
+                                                                          !
+              (d−1)                        π                          n (d−1)
+             λΩ (n) ≤ Rd−1 (Ω) sin               ,    so      lim sup   λΩ (n) ≤           .
+                                         2pd (n)                 n    d            2σd
+
+                                                                              (d−1)
+      If, moreover, Ω is a convex body of minimal width W , then λΩ                   (n) ≥ W/(2 nd ) for all
+                                                                                                    
+
+      n ≥ d.
+                                  (j)
+Hence, for fixed d, j and Ω, λΩ (n) = Θ(n−(j+1)/(d−j) ) as n → ∞.
+
+Proof of Theorem 6.1(a). Let ρ = ρΩ,j (P ). If ρ = ∞ there is nothing to prove, since j+1n
+                                                                                             ≥ 1; so
+                                                                                                     
+
+let ρ < ∞, and let Λ be a j-flat. The orthogonal projection onto Λ is 1-Lipschitz, so it maps Ω
+onto a compact set of diameter at most diam Ω, whose j-volume is at most ωj ( 12 diam Ω)j by the
+isodiametric inequality. By Fubini’s theorem, the closed ρ-neighbourhood of Λ meets    Ω in a set of
+                                                                                 n 
+volume at most ωj ( 12 diam Ω)j ωd−j ρd−j . These neighbourhoods of the at most j+1  flats of Fj (P )
+                    n 
+cover Ω, so |Ω| ≤ j+1   ωj ( 12 diam Ω)j ωd−j ρd−j .
+
+   Rescaling. For o ∈ int Ω and a (j − 1)-dimensional linear subspace E, fix an orthogonal map
+V with V E0 = E, where E0 = Rj−1 × {0}, and r0 > 0 with o + r0 B d ⊆ Ω. Put Ψ(x) = o + r0 V x
+and Ω′ = Ψ−1 (Ω), a compact set containing B d . Since Ψ is an affine bijection that multiplies
+
+
+                                                     27
+distances by r0 , it maps Fj (P ) onto Fj (Ψ(P )), so ρΩ,j (Ψ(P )) = r0 ρΩ′ ,j (P ) for finite P ⊂ Rd . Since
+Ψ(E0 ) = o + E, also r0 RE0 (Ω′ ) = Ro,E (Ω), where RE0 (Ω′ ) = R0,E0 (Ω′ ) is as in Lemma 2.1(iii).
+    Constructions. For (b) and (c) we rescale and use clusters near E0 (Lemma 2.1): for (c) their
+limiting directions come from additive bases, for (b) from a grid of directions in each of m charts
+(Proposition D.2 in Appendix D, where the construction is explained).
+                                                                                (j)
+Proof of Theorem 6.1(b) and the order. By    √ Proposition D.2, λΩ (nM ) ≤ Rj (Ω) ϑM for M ≥ 2,
+with nM = m(j + 1)M m−1 and ϑM = m − 1/(M j+1 − 1). For large n let M = ⌊(n/(m(j +
+                                              (j)                        (j)
+1)))1/(m−1) ⌋ ≥ 2. Then nM ≤ n, so λΩ (n) ≤ Rj (Ω)ϑM , since λΩ is nonincreasing. Since
+⌊y⌋/y → 1 as y → ∞, M ∼ (n/(m(j + 1)))1/(m−1) ; with m − 1 = d − j this gives n(j+1)/(d−j) ϑM →
+√                                                                   (j)
+  d − j (m(j + 1))(j+1)/(d−j) = Ud,j . Hence lim supn n(j+1)/(d−j) λΩ (n) ≤ Ud,j Rj (Ω). With (a) and
+  n       j+1 /(j + 1)! this gives λ(j) (n) = Θ(n−(j+1)/(d−j) ).
+    
+ j+1 ≤ n                            Ω
+
+   For j = d − 1, parts (b) and (c) have the same exponent d but very different constants. Since
+                                              (d−1)
+nd /(d! nd ) → 1, part (c) gives lim supn nd λΩ (n) ≤ d! πRd−1 (Ω)/(2σd ) ≤ π2 (d + 1)d−1 Rd−1 (Ω),
+          
+
+by the bound σd ≥ d! (d + 1)1−d of Section 3, whereas (b) gives Ud,d−1 Rd−1 (Ω) = (2d)d Rd−1 (Ω).
+
+Proof of Theorem 6.1(c). Upper bound. Let N = pd (n), and let o, E, r0 , V , Ψ, Ω′ be as above,
+with j = d − 1. Take distinct θ1 , . . . , θn ∈ (0, π) whose d-sums have largest gap G = π/N mod π, as
+in the proof of the Construction Theorem, and let Ps ⊂ B d ⊆ Ω′ be the n-point sets of Lemma 2.2
+for these θk . By Lemma 2.2(a),(b), HPs consists of the hyperplanes MFs of Lemma 2.1(iii) with
+j = d − 1, and the directions − k∈F θk of the wF have largest gap π/N mod π, since negation
+                                    P
+
+preserves gaps. Since Ψ(Ps ) ⊂ Ω, Lemma 2.1(iii) and (iv) for Ω′ give
+      (d−1)                                                                                  π                 π
+    λΩ        (n) ≤ lim ρΩ,d−1 (Ψ(Ps )) = r0 lim ρΩ′ ,d−1 (Ps ) ≤ r0 RE0 (Ω′ ) sin             = Ro,E (Ω) sin    .
+                     s→0                        s→0                                         2N                2N
+                                                                                (d−1)
+Take the infimum  over o and E. Since sin x ≤ x, this gives nd λΩ (n) ≤ πRd−1 (Ω) nd /(2pd (n)),
+                                                                                                           
+
+and pd (n)/ nd → σd > 0 (Proposition 3.1(c)).
+              
+
+    Lower bound. Let P ⊂ Ω have n points and ρ = ρΩ,d−1 (P ). If ρ = ∞ there is nothing to prove;
+so let ρ < ∞. Then ρ > 0, since finitely many hyperplanes cannot cover Ω, and the closed ρ-slabs
+around the at most nd hyperplanes of HP , planks of width 2ρ, cover Ω. So 2ρ nd ≥ W by Bang’s
+                                                                                
+
+plank theorem [6, 7]. Take the infimum over P .
+
+Remark 6.2 (Better constants for the ball). For the ball, Rj (B d ) = 1. Indeed, for o = 0, dist(x, E) ≤
+|x| ≤ 1. Conversely, for any o and E some unit x ⊥ E has ⟨x, o⟩ ≤ 0; with Π the orthogonal
+projection onto E ⊥ ∋ x, then dist(x, o+E) = |Π(x−o)| ≥ ⟨x, Π(x−o)⟩ = ⟨x, x−o⟩ = 1−⟨x, o⟩ ≥ 1.
+    Known bounds for coverings by neighbourhoods of arbitrary flats [7, 9, 1] improve Theo-
+rem 6.1(a) for the ball: if the closed ρ-neighbourhoods of k j-flats cover B d , then kρd−j ≥ βd,j ,
+where βd,1 = βd,d−1 = 1 and βd,j = Γ( 2j )Γ( d−j 2 + 1)/Γ( 2 ) for 2 ≤ j ≤ d − 2. For j = 1 this is the
+                                                           d
+
+ellipsoid (“moreover”) part of [9, Theorem 3.1]; for j = d − 1 it is Bang’s bound (Lemma 4.1); for
+2 ≤ j ≤ d−2 it is [1, Theorem 8.2] with all weights 1 (for j = 2, [1, Corollary 8.3], extending    a proof
+of Moese [26]). Apply it to the closed ρB d ,j (P )-neighbourhoods of the at most j+1 n 
+                                                                                          flats of Fj (P ),
+                                                                    (j)
+                                                      n
+for each n-point P with ρB d ,j (P ) < ∞. This gives j+1 λB d (n)d−j ≥ βd,j for all n ≥ j + 1. With
+  n     j+1 /(j + 1)! and Theorem 6.1(b), where R (B d ) = 1, it follows that, for 1 ≤ j ≤ d − 2,
+ j+1 ≤ n                                            j
+
+                                                      j+1                             j+1
+                                                             (j)                            (j)
+                  ((j + 1)! βd,j )1/(d−j) ≤ lim inf n d−j λB d (n) ≤ lim sup n d−j λB d (n) ≤ Ud,j ;             (6.1)
+                                               n                           n
+
+
+
+
+                                                            28
+the case j = d − 1 is that of Table 1. For 2 ≤ j ≤ d − 2 the constant of (a) for the ball is
+ωd /(ωj ωd−j ) = dj βd,j . So the bound kρd−j ≥ βd,j improves the constant of (a) by the factor d/j,
+and the liminf constant in (6.1) by (d/j)1/(d−j) .
+Remark 6.3 (Ellipsoids). Let C = Φ(B d ) be an ellipsoid, with Φ affine and invertible, and call the
+width of a plank divided by the width of C in its normal direction its relative width in C; in B d ,
+which has width 2 in every direction, this is the half-width. Since Φ preserves affine independence
+and the ratios of distances between parallel hyperplanes, λd (n) is also the infimum, over n-point sets
+P ⊂ C, of the least ε such that the planks of relative width ε centred on the spanned hyperplanes
+of P cover C.
+
+
+7     Open problems
+The conjectures.
+
+    1. Prove Conjecture    1, lim inf n nd λd (n) ≥ π2 , even for d = 2 (bounds in Table 1); even
+                                        
+                 n
+       lim inf n 2 λ2 (n) > κ2 (Corollary 4.8) would be progress. For d = 2 one might try the
+       arcs and the chord identity of the proof of Proposition 5.3, or the covering of the circle by
+       the arcs of the slabs.
+
+    2. Conjecture 2 for d ≥ 4 (status in Section 1.3), and a proof by hand for d = 3. The planar proof
+       uses the cyclic order of the chord endpoints on the circle and the chord identity dist(X, Y Z) =
+       2 |XY | |XZ| for X, Y, Z on the unit circle; neither is available for d ≥ 3. For d = 4, the 14-
+       1
+
+       dimensional space of five facet hyperplanes up to rotation is probably out of reach of the
+       computer search of Appendix C.
+                                                                                          q      √
+    3. Small n > d + 1. Is the square of Remark 4.13 optimal, that is,     is λ2 (4) = 1/  10 + 4 2?
+       More generally, for which d and n > d + 1 is λd (n) < sin(π/(2 nd ))?
+                                                                        
+
+
+    4. Does limn nd λd (n) exist?
+                   
+
+
+Structure of near-optimal configurations.
+
+    5. Stability. Let Pn ⊂ B d be n-point sets with nd (ρ(Pn ) − λd (n)) → 0. (i) For every δ > 0,
+                                                         
+
+       do all but o(nd ) spanned hyperplanes pass within δ of the centre and, for some c0 ∈ (0, 1),
+       all but o(nd/2 ) within 1 − c0 ? If so, Corollary 4.11 gives the lower bound of Conjecture 1; by
+       Remark 4.12, sets beating it need many spanned hyperplanes far from the centre. (ii) If so, do
+       the normals of all but o(nd ) spanned hyperplanes approach a great circle, with equidistributed
+       directions, as in our constructions? For d = 2, equidistribution modulo π of the directions
+       of the lines spanned by Pn , counted with multiplicity, would already give the bound π2 of
+       Conjecture 1, by Lemma 4.1.
+
+Additive combinatorics.
+
+    6. Determine σd (bounds: Lemma 3.2, Propositions 3.4 and    3.1(c)). Is σd bounded away from
+                                                             n
+       0 as d → ∞? If so, then with Bang’s bound lim supn d λd (n) = Θ(1) as d → ∞        (for linear
+       covering codes see Section 1.4). The bound σ d ≤ 1 comes only from  p d (n) ≤ n
+                                                                                     d  . For d = 2,
+       p2 (n) < n2 for n ≥ 5 ([15, Theorem 5]; [18, Theorem 2.1] for all abelian groups), but we
+                  
+
+       know of no asymptotic upper bound below 1 for σ2 .
+
+
+                                                  29
+Flats.
+                                                 (j)
+    7. For 1 ≤ j ≤ d − 2, does limn n(j+1)/(d−j) λB d (n) exist, and what is it? The bounds of (6.1) are
+                                   √          √
+       far apart (for d = 3, j = 1: 2 and 6 2), and the grid construction (Appendix D) uses only
+       a small fraction of the spanned flats. The inequality kρd−j ≥ 1, that of Remark 6.2 with βd,j
+       replaced by 1, holds for j = 1, 2 (and, by Bang, for j = d − 1), where βd,j = 1. It is open for
+       3 ≤ j ≤ d − 2, where βd,j < 1 by strict log-convexity of Γ; there it is the case of equal round
+       tubes in a conjecture of Akopyan, Karasev and Petrov [1, Conjecture 8.4], which restates a
+       problem of Bezdek [8].
+
+
+8     Computations
+Two results depend on a computer; all other proofs, including their numerical steps, are by hand. All
+links to files in this paper point to commit 2518222 of the repository github.com/michael-werman/
+planks. Programs and logs are in its folder certificates/, and every script, path, parameter and
+runtime is listed in its file paper1/COMPUTATIONS.md.
+• Computer-dependent results. The bound λ2 (5) ≤ 0.1705 below, which nothing else uses, is
+   checked in exact rational arithmetic, with an independent second check. Theorem 5.9, the case
+   d = 3 of the Main Theorem (d), is proved by an exact branch and bound with an independent
+   second implementation; the method and the run are described in Appendix C.
+• Confirmation only. Exact rational arithmetic confirms the arithmetic of the hand proofs of
+   Proposition 4.7 and Corollary 4.8 (check_one_case.py in certificates/second_moment/) and
+   of Lemma 3.2. Further checks for Proposition 5.3, not used in its proof, are an exact enumeration
+   of the vertices of the four pieces in the proof of Lemma 5.2 (without the condition ti < 13 ),
+   confirming the sine-product bounds there, and two independent exact branch-and-bound checks
+   of the statement away from the equality cases, the second also with interval arithmetic.
+• Evidence only (floating point). All the rest, such as the search for simplices below.
+
+The bound λ2 (5) ≤ 0.1705. Clusters on a circle built from additive bases are not always best.
+For n = 5 the Construction Theorem gives λ2 (5) ≤ sin(π/18) ≈ 0.1736, since p2 (5) = 9: the sums
+of two distinct elements of {0, 1, 2, 4, 7} cover Z9 , and p2 (5) ≤ 9 by [15, Theorem 5]. A tiny cluster
+of five points not on a circle does better: the set
+
+           10−12 {(0, 0), (106 , 0), (686808, 111689), (134167, −477248), (619207, −873598)}
+
+has covering radius at most 0.1705, checked in exact rational arithmetic (certificates/lambda2_
+five/cert_lambda2_five.py), so λ2 (5) ≤ 0.1705. This does not settle whether angles with un-
+equally spaced d-sums can beat π/pd (n), since the five points are not of the form of Lemma 2.2.
+
+Simplices (floating point; evidence only). For Conjecture 2 with d = 4, and as a check for
+d = 3 (Theorem 5.9), we minimised ρ over simplices numerically, by differential evolution followed
+by Nelder–Mead (64 runs for d = 3, 40 for d = 4). The best values found are 0.38307 for d = 3 and
+0.31170 for d = 4, compared with sin(π/8) = 0.38268 . . . and sin(π/10) = 0.30902 . . . (ratios 1.0010
+and 1.0087); nothing below the conjectured values was found. The best simplices have all vertices
+close to a line (d = 3) or a 2-plane (d = 4) through the centre, as in Corollary 2.3.
+
+
+
+
+                                                   30
+A     Blow-up of seeds: proof of Proposition 3.1(b)
+                                                                                         ∼ ZN M , where
+Idea of the proof. We blow up a seed {l1 , . . . , ln0 } ⊂ ZN0 into a subset of ZN0 × ZM =   0
+M = a1 · · · ad is a product of pairwise coprime moduli ak ≈ ν. Each lj is replaced by {lj }×Xj , where
+Xj ⊂ ZM is an arithmetic progression of length about ν whose generator is ≡ j k−1 (mod ak ) for
+each k. For the d seed indices chosen to represent a residue r, these generators form a Vandermonde
+system that is invertible mod M . The key step, Lemma A.1, shows that then the d progressions
+add up to all of ZM . So about n0 ν elements cover a group of order about N0 ν d , which gives
+pd (n)/nd ≳ N0 /nd0 .
+Lemma A.1. Let M ≥ 1, let χ : Zd → ZM be a surjective homomorphism, and let Θ be an integral
+d × d matrix with det Θ ̸= 0 and ΘZd ⊆ ker χ. Let Tk be the ℓ1 -norm of row k of Θ, let T be an
+integer with T ≥ 1 + maxk Tk , and let BT = {0, . . . , T − 1}d . Then χ(BT ) = ZM .
+Proof. Let Tk− be the sum of the negative entries of row k of Θ. Since det Θ ̸= 0, a coset z0 + ΘZd
+(z0 ∈ Zd ) contains z = z0 − Θ⌊Θ−1 z0 ⌋ = Θv with v = Θ−1 z0 − ⌊Θ−1 z0 ⌋ ∈ [0, 1)d . Each zk =
+                                                                −    −                   −            −
+  s Θks vs is an integer, since z ∈ z0 + ΘZ ⊆ Z , and lies in [Tk , Tk + Tk ]. Let b = (T1 , . . . , Td ).
+P                                          d   d
+
+Since T − 1 ≥ Tk for every k, the box b + BT meets every coset of ΘZ , hence of ker χ. So
+                                                                               d
+
+χ(b + BT ) = χ(Zd ) = ZM and, translating, χ(BT ) = ZM .
+
+Proof of Proposition 3.1(b). Set-up. Let {l1 , . . . , ln0 } ⊂ ZN0 be the seed (n0 , N0 ), with distinct
+lj . For each r ∈ ZN0 fix a d-subset Jr ⊂ {1, . . . , n0 } with j∈Jr lj = r, and let J = {Jr }. Put
+                                                                      P
+
+uj = (1, j, . . . , j d−1 ) (1 ≤ j ≤ n0 ), and for J = {j1 < · · · < jd } let VJ be the d × d matrix with
+columns uj1 , . . . , ujd , that is, (VJ )ks = jsk−1 . Let DJ = |det VJ |, a positive integer (a Vandermonde
+determinant in distinct integers), and W0 = lcm(N0 , (d − 1)!, DJ : J ∈ J ). The seed, the sets Jr ,
+W0 and C0 below are fixed; only ν varies.
+     Moduli. For ν ≥ 1 with ν ≡ 1 (mod W0 ) put ak = ν + (k − 1)W0 (1 ≤ k ≤ d) and M = a1 · · · ad .
+Each ak is ≡ 1 (mod W0 ), so it is coprime to W0 and hence to N0 and to every DJ . A prime
+dividing ak and ak′ , k < k ′ , divides (k ′ − k)W0 but not W0 , so it divides k ′ − k ≤ d − 1 and hence
+(d − 1)!, which divides W0 : a contradiction. So the ak are pairwise coprime, and gcd(M, N0 ) = 1.
+     The homomorphisms χJ . By the Chinese remainder theorem, ZM ∼                  = k Zak .PLet gj ∈ ZM
+                                                                                        Q
+
+satisfy gj ≡ (uj )k (mod ak ) for every k, and for J ∈ J let χJ : Zd → ZM , χJ (z) = s zs gjs , whose
+kth component is (VJ z)k mod ak . Since gcd(det VJ , M ) = 1, VJ is invertible mod M . So for an
+integer w some z ∈ Zd has VJ z ≡ (w, . . . , w) (mod M ); then χJ (z) ≡ w (mod ak ) for every k, so
+χJ (z) = w, and χJ is onto.
+     A sublattice of the kernel. With Υ = diag(0, . . . , d − 1) and a = (a1 , . . . , ad ) we have diag(a) =
+νI + W0 Υ. So ΘJ = VJ−1 diag(a)VJ = νI + W0 VJ−1 ΥVJ is integral, since VJ−1 = adj(VJ )/ det VJ
+and DJ | W0 . Coordinate k of VJ ΘJ z = diag(a)VJ z is ≡ 0 (mod ak ), so ΘJ Zd ⊆ ker χJ .
+     A box meets every coset. Let TJ,k be the ℓ1 -norm of row k of ΘJ , T = 1 + maxJ,k TJ,k and BT =
+{0, . . . , T − 1}d . For J ∈ J , χJ is onto, ΘJ is integral with det ΘJ = M ̸= 0 and ΘJ Zd ⊆ ker χJ ,
+and T ≥ 1 + maxk TJ,k . So Lemma A.1 (with χ = χJ and Θ = ΘJ ) gives χJ (BT ) = ZM . That is,
+with Xj = {i gj : 0 ≤ i < T } ⊂ ZM , Xj1 + · · · + Xjd = ZM for every J ∈ J . Also T ≤ ν + C0 with
+C0 = 1 + W0 maxJ,k s (VJ−1 ΥVJ )ks independent of ν.
+                           P
+
+     Lift. Since gcd(N0 , M ) = 1, ZN0 × ZM ∼         = ZN0 M . Let S = {(lj , x) : 1 ≤ j ≤ n0 , x ∈ Xj }, so
+|S| ≤ n0 T . Given (r, w), write w = x1 + · · · + xd with xs ∈ Xjs , where Jr = {j1 < · · · < jd }; then
+(r, w) = s (ljs , xs ), and the summands are distinct because their first coordinates are. Adding
+              P
+
+elements of ZN0 M to S keeps every element a sum of d distinct elements. So pd (n) ≥ N0 M ≥ N0 ν d
+whenever n ≥ d + 1 and n0 (ν + C0 ) ≤ n ≤ N0 M . For n ≥ max{d + 1, n0 (1 + C0 )} take the largest
+ν ≡ 1 (mod W0 ) with n0 (ν + C0 ) ≤ n; then ν ≥ 1 and ν ≥ n/n0 − C0 − W0 . If n ≤ N0 M , then
+
+                                                     31
+pd (n) ≥ N0 M ≥ N0 ν d by the above; otherwise pd (n) ≥ n > N0 M ≥ N0 ν d by Proposition 3.1(a).
+Hence
+                     pd (n)        1    C0 + W 0 d
+                            ≥  N0     −                 (n ≥ n0 (C0 + W0 )).
+                       nd          n0       n
+Here n ≥ n0 (C0 + W0 ) implies n ≥ max{d + 1, n0 (1 + C0 )}, since C0 , W0 ≥ 1 and n0 ≥ d ≥ 1.
+Letting n → ∞ gives lim inf pd (n)/nd ≥ N0 /nd0 .
+
+
+B     Random seeds: proof of Lemma 3.3
+The idea is sketched after Lemma 3.3. We use Suen’s inequality [36] in Janson’s form [21, Theo-
+rem 2]: if events Ai have a dependency graph Γ (for disjoint index sets I, I ′ with no edge of Γ between
+them, the families (Ai )i∈I and (Ai′ )i′ ∈I ′ are independent), then Pr(no Ai ) ≤ exp(−µ + ∆e¯ 2δ̄ ). Here
+µ = i Pr(Ai ), ∆
+    P             ¯ is the sum of Pr(Ai ∩ Ai′ ) over the edges {i, i } of Γ (unordered pairs, as in [21]),
+                                                                    ′
+
+and δ̄ = maxi i′ ∼i Pr(Ai′ ).
+               P
+
+
+Proof of Lemma 3.3. Let x1 , . . . , xn0 be independent and uniform in ZN , fix b ∈ ZN , and for each
+d-subset J ⊆ {1,   . . . , n0 } let AJ be the event i∈J xi = b. Then Pr(AJ ) = 1/N , so Janson’s µ
+                                                   P
+
+is the µ = nd0 /N of the lemma. For J ̸= J ′ , conditioning on (xj )j̸=i for some i ∈ J \ J ′ gives
+               
+
+Pr(AJ ∩ AJ ′ ) = 1/N 2 . Join J ̸= J ′ by an edge if J ∩ J ′ ̸= ∅. If two disjoint families of d-subsets
+have no edge between them, the unions of their members are disjoint, so the two families of events
+are independent: this is a dependency graph.
+     Since N ≥ 1, (H1) gives µ ≥ (1 + 2δ) log(2N ) ≥ log 2. So, by (H2) and δ ≤ 14 , n0 − d + 1 ≥
+µd /δ ≥ 4 log 2 · d2 ≥ d + 1, that is, n0 ≥ 2d. Hence d/(n0 − d + 1) ≤ 1, as Bernoulli’s inequality
+   2
+
+below requires. Each J meets nd0 − n0d−d − 1 ≤ nd0 d2 /(n0 − d + 1) other d-subsets, since
+ n0 −d n0                                d          d2
+       / d = i<d n0n−d−i     ≥ 1 − n0 −d+1
+                                       d
+                                              ≥ 1 − n0 −d+1 . Hence, by (H2), δ̄ ≤ µd2 /(n0 − d + 1) ≤ δ
+               Q
+   d                   0 −i
+
+and ∆ ¯ ≤ 1 n0 · n0        2            δµ
+                   d n0 −d+1 · N 2 ≤ 2 . Since e
+                          d     1                  2δ ≤ e1/2 < 1.65, we have (1 + 2δ)(1 − δ e2δ ) ≥
+                    
+           2 d                                                                                  2
+(1 + 2δ)(1 − 0.825δ) = 1 + 1.175δ − 1.65δ 2 ≥ 1; in particular 1 − 2δ e2δ > 0. So Suen’s inequality and
+(H1) give
+
+                                  ¯ 2δ̄ ≤ exp −µ(1 − δ e2δ ) ≤ exp(− log(2N )) =           1
+            Pr(no AJ ) ≤ exp −µ + ∆e
+                                                                
+                                                                                             .
+                                                     2                                    2N
+By the union bound over b, some residue is not a sum of xiover d distinct indices with probability
+at most 21 , while, by (H3), Pr(xi = xj for some i < j) ≤ n20 /N < 12 . So some outcome has distinct
+xi whose sums of d distinct elements cover ZN .
+
+
+C     The tetrahedron: proof of Theorem 5.9
+Let K = 4 and s4 = sin(π/8), the value of sK = sin(π/(2K)) for K = 4. Planes are written
+H = {y : ⟨y, u⟩ = m} with |u| = 1, so that dist(x, H) = |⟨x, u⟩ − m|.
+    Outline. We follow the plan of Section 5.3. Degenerate sets are handled directly. A tetrahedron
+is normalised to a point p of a box D ⊂ R9 that satisfies five conditions, (F), (N) and (O1)–(O3),
+listed below. A bisection of D then runs until every box Q passes one of five tests, each checked in
+exact arithmetic:
+
+
+
+
+                                                   32
+                       Test     name                     conclusion, at every point of Q
+                       DOM      domain                   (N) fails
+                       ORD      order                    (O1), (O2) or (O3) fails
+                       INF      infeasible               (F) fails
+                       WIT      witness point            ρ ≥ s4
+                       WIN      window (Lemma 5.6)       ρ ≥ s4
+
+    Degenerate sets. If P is collinear, it spans no plane, so ρ(P ) = ∞. If P is affinely dependent
+but not collinear, it lies in a plane H0 = {⟨y, u⟩ = m}, and every affinely independent triple of P
+spans H0 ; so ρ(P ) = max|x|≤1 |⟨x, u⟩ − m| = 1 + |m| > s4 . Now let P be a tetrahedron. Its spanned
+planes are its four facet planes H1 , . . . , H4 . Since Hi contains a vertex, |mi | ≤ 1; and any three
+facet planes have a common point in B 3 , the vertex they share.
+    Normalisation. Relabel so that |⟨u1 , u2 ⟩| ≤ |⟨ui , uj ⟩| for all i ̸= j (the normal lines of H1 and
+H2 make the largest angle), |m1 | ≥ |m2 | and |m3 | ≥ |m4 |. Replacing (ui , mi ) by (−ui , −mi ) does
+not change Hi , and an orthogonal map g fixes B 3 and sends {⟨y, u⟩ = m} to {⟨y, gu⟩ = m}; neither
+changes ρ(P ) or the common points of the planes in B 3 . So we may apply, in order:
+   (i) a sign change of (u1 , m1 ) so that m1 ≥ 0, and a rotation taking u1 to e3 = (0, 0, 1);
+  (ii) sign changes of (ui , mi ), i = 2, 3, 4, so that u2 , u3 , u4 have nonnegative third coordinates;
+ (iii) a rotation about e3 after which u2 has second coordinate 0 and nonnegative first coordinate;
+ (iv) if needed, (y1 , y2 , y3 ) 7→ (y1 , −y2 , y3 ), which fixes e3 , u2 , the offsets and the third coordinates,
+       so that u3 has nonnegative second coordinate.
+A unit vector with nonnegative third coordinate is St(a, b) = (2a, 2b, 1 − a2 − b2 )/(1 + a2 + b2 ) for
+exactly one (a, b) with a2 + b2 ≤ 1. So P gives a point p = (m1 , m2 , m3 , m4 , a2 , a3 , b3 , a4 , b4 ) of the
+box
+                         D = [0, 1] × [−1, 1]3 × [0, 1] × [−1, 1] × [0, 1] × [−1, 1]2 ,
+with u2 = St(a2 , 0), u3 = St(a3 , b3 ) and u4 = St(a4 , b4 ). The point p satisfies the following
+conditions.
+ (F) For each set L of three indices, the equations ⟨x, ul ⟩ = ml (l ∈ L) have a common solution
+      x ∈ B3.
+ (N) a23 + b23 ≤ 1 and a24 + b24 ≤ 1.
+(O1) |⟨ui , uj ⟩| ≥ ⟨u1 , u2 ⟩ = (1 − a22 )/(1 + a22 ) for all i ̸= j.
+(O2) m1 ≥ |m2 |.
+(O3) |m3 | ≥ |m4 |.
+Moreover ρ(P ) = ρ(p) := maxx∈B 3 mini |⟨x, ui ⟩ − mi |. So it suffices to show ρ(p) ≥ s4 for every
+p ∈ D that satisfies (F), (N) and (O1)–(O3). Boundary cases such as a2 = 1, m1 = 0, a23 + b23 = 1
+and equality in (O1)–(O3) do occur. So DOM, ORD and INF below discard a box only when a
+condition fails, with strict inequality, at every point of the closed box.
+   Boxes. Let Q ⊂ D be a closed box with centre p0 and half-side lengths h. A superscript 0
+denotes a quantity at p0 , and hmi , hai , hbi are the half-side lengths in the coordinates mi , ai , bi ,
+with b2 = hb2 = 0. For p ∈ Q, |mi − m0i | ≤ hmi and |ui − u0i | ≤ ri , where r1 = 0 and, for i = 2, 3, 4,
+                                                     q
+                                                    2 h2ai + h2bi
+                                        ri =                             .
+                                               1 + minQ a2i + minQ b2i
+Indeed St is conformal, with |d St | = 2|d(a, b)|/(1 + a2 + b2 ). Integrateqalong the segment from
+(a0i , b0i ) to (ai , bi ), which lies in the projection of Q, has length at most h2ai + h2bi , and on which
+a2i ≥ minQ a2i and b2i ≥ minQ b2i .
+    Tests. A box Q is certified if one of the following holds.
+
+                                                       33
+DOM: minQ a23 + minQ b23 > 1, or the same for (a4 , b4 ). Then (N) fails on Q.
+ORD: |⟨u0i , u0j ⟩| + ri + rj < (1 − ā2 )/(1 + ā2 ) for some pair {i, j} ≠ {1, 2}, where ā = maxQ a2 ; or
+      minQ |m2 | > maxQ m1 ; or maxQ |m3 | < minQ |m4 |. Then (O1), (O2) or (O3) fails on Q. For
+      the first case, note that |⟨u, v⟩| − |⟨u0 , v 0 ⟩| ≤ |⟨u − u0 , v⟩| + |⟨u0 , v − v 0 ⟩| ≤ |u − u0 | + |v − v 0 |
+      for unit vectors, and that (1 − a2 )/(1 + a2 ) decreases on [0, 1].
+ INF: for some set L of three indices and some rationals ξl (l ∈ L),                     l∈L (ξl ml − |ξl |hml ) >
+                                                                                                   0
+                                                                                      P
+
+      | l∈L ξl u0l | + l∈L |ξl |rl . Then (F) fails on Q. Indeed, a common point y ∈ B 3 of the three
+       P                 P
+
+      planes would give          ξl ml = ⟨y, ξl ul ⟩ ≤ | ξl ul |, whereas        ξl ml ≥ (ξl m0l − |ξl |hml ) >
+                              P              P             P                  P             P
+
+      | ξl u0l | + |ξl |rl ≥ | ξl ul |. One ξl may vanish; then two of the planes have no common
+       P             P             P
+
+      point in B 3 .
+WIT: for some x ∈ B 3 with rational coordinates (|x| ≤ 1 checked exactly), |⟨x, u0i ⟩ − m0i | − hmi −
+      |x|ri ≥ s4 for i = 1, . . . , 4. Then dist(x, Hi ) ≥ s4 for all i at every point of Q, since |⟨x, ui ⟩ −
+      mi | ≥ |⟨x, u0i ⟩ − m0i | − |x| |ui − u0i | − |mi − m0i |; so ρ ≥ s4 on Q.
+WIN: maxQ |mi | ≤ 53 for all i, and there is a labelling (ι, ζ) as in Lemma 5.6, fixed for the whole
+      box, such that for every k ∈ Z8 and j ∈ {k + 1, k + 2} there are γ, γ ′ ≥ 0 with
+
+                γ(τk0 − h̃k − r̃k ) + γ ′ (τk+3
+                                            0
+                                                − h̃k+3 − r̃k+3 ) − |c0j − γc0k − γ ′ c0k+3 | ≥ τj0 + h̃j + r̃j .
+
+        Here ck = ζk uι(k) and τk = s4 + ζk mι(k) as in Lemma 5.6, c0k , τk0 are their values at p0 ,
+        h̃k = hmι(k) and r̃k = rι(k) ; since K = 4, the indices k + K − 1 and k + 1, . . . , k + K − 2
+        of (5.4) are k + 3 and k + 1, k + 2. Since τk ≥ τk0 − h̃k , τj ≤ τj0 + h̃j and |cj − γck − γ ′ ck+3 | ≤
+        |c0j − γc0k − γ ′ c0k+3 | + r̃j + γ r̃k + γ ′ r̃k+3 , condition (5.4) then holds at every point of Q, with
+        the same γ, γ ′ . The bound maxQ |mi | ≤ 35 is the hypothesis maxi |mi | ≤ µ of Lemma 5.6 for
+        µ = 35 , which is admissible by Lemma 5.7(b). So Lemma 5.6 gives ρ ≥ s4 on Q.
+     The computation. The program bisects D at exact dyadic midpoints (coordinates in 2−50 Z)
+ until every box is certified. To guarantee termination, a box with all sides below 2−30 is never
+ split, and an uncertified box of that size would make the run fail. This rule never applied: no box
+ with all sides below 2−5 needed splitting. The proof uses only that the run ended with every box
+ certified, not any argument for why it does (Section 5.3 explains why the extremal pencil is no
+ obstruction). Floating-point arithmetic only chooses the coordinate to bisect, which test to try,
+ and the test’s data (x, ξ, the labelling and γ, γ ′ ). Every test is then checked in exact rational
+ arithmetic (Python integers and fractions). Since p0 is dyadic and St is a rational map, the u0i , m0i
+ and h are rational. The only irrational quantities are s4 and the Euclidean norms: in ri , in INF
+ and WIN, and |x| in WIT. Each one is replaced by a rational upper or lower bound, chosen so that
+ the rational inequality implies the real one; for s4 the two bounds are less than 10−30 apart. A
+ proposal that fails the exact check leads to a further bisection. The certified boxes are the leaves
+ of the bisection tree of D, so they cover D, with disjoint interiors.
+     The run (these statistics are not needed for the proof). It processed 27 066 615 boxes, of which
+ 13 533 308 were certified (DOM 137 686, ORD 2 272 016, INF 2 923 504, WIT 8 131 320, WIN 68 782).
+ As consistency checks, there is one more leaf than splits, and the exact leaf volumes add up to the
+ volume of D. It took about 40 minutes on four cores. A second, independently written exact
+ checker (with a sharper radius bound for St), driven by the same floating-point proposal code but
+ with a different bisection, also certifies all of D (13 372 144 certified boxes). Programs and logs are
+ in certificates/lambda3_four/; each log records the SHA-256 hashes of the scripts it ran.
+     Conclusion. Every p ∈ D satisfying (F), (N) and (O1)–(O3) lies in a certified box. DOM, ORD
+ and INF boxes contain no point satisfying all these conditions, since each test excludes the whole
+ closed box. So p lies in a WIT or WIN box, and ρ(p) ≥ s4 . With Corollary 2.3, λ3 (4) = sin(π/8).
+
+
+
+                                                           34
+D     The grid construction for flats
+We use the notation of Section 6.
+    Idea. By Lemma 2.1(ii) and (iii), clusters near E0 give limiting flats E0 ⊕ R(0, w), and their
+covering radius is governed by how well the lines Rw ⊂ Rm approximate every line of Rm . We cover
+these lines by m charts and give each chart a block of j + 1 groups of M m−1 points. A transversal
+of a block (one point from each group) spans a j-flat whose w is a sum with one term from each
+group. Base-M digits, with group l supplying digit l, make these sums run over a grid of step
+about 2M −(j+1) in the chart (Lemma D.1). So nM = m(j + 1)M m−1 points give lines within angle
+           −(j+1)/(m−1)
+of order nM                of every line of Rm , the order of Theorem 6.1(a), since m − 1 = d − j.
+    Charts. Let S be the cyclic shift of coordinates of Rm . For i = 0, . . . , m − 1, chart i consists
+of the lines R S i (x′ , xm ) with (x′ , xm ) ∈ Rm−1 × R, xm > 0 and |xh | ≤ xm for h < m; the chart
+coordinate of such a line is x′ /xm ∈ [−1, 1]m−1 . Every line through 0 lies in some chart: move a
+coordinate of largest absolute value to the last place and make it positive.
+
+Lemma D.1 (Chart sumset). For integers j ≥ 1, m ≥ 2, M ≥ 2 let ΓM = {0, . . . , M − 1}m−1 ,
+ν = (M j+1 −1)/2 (a half-integer if M is even) and X = {k−ν : 0 ≤ k < M j+1 }. In Rm = Rm−1 ×R,
+with 1 = (1, . . . , 1) ∈ Rm−1 , let B0 = {(g − ν1, ν) : g ∈ ΓM } and Bl = {(M l g, 0) : g ∈ ΓM }
+(1 ≤ l ≤ j). Then B0 + ·√    · · + Bj = {(ξ, ν) : ξ ∈ X m−1 }, and each p ∈ [−1, 1]m−1 has some
+ξ∈X   m−1 with |p − ξ/ν| ≤ m − 1/(2ν).
+
+Proof. For b0 = (g0 − ν1, ν) and bl = (M l gl , 0), gl ∈ ΓM , l bl = (g0 + M g1 + · · · + M j gj − ν1, ν).
+                                                                  P
+
+By base-M expansion, in each coordinate g0 + M g1 + · · · + M j gj runs exactly over the integers
+0 ≤ k < M j+1 , independently of the other coordinates. Since 2ν = M j+1 − 1, X/ν is the grid of
+step 1/ν from −1 to 1, so some ξ ∈ X m−1 has |ph − ξh /ν| ≤ 1/(2ν) for all h.
+
+Proposition D.2. Let Ω, j, m and Rj (Ω) be as in Section 6, let M ≥ 2 be an integer, and put
+                             √                            (j)
+nM = m(j + 1)M m−1 and ϑM = m − 1/(M j+1 − 1). Then λΩ (nM ) ≤ Rj (Ω) ϑM .
+
+Proof. Reduction to the ball. Fix o ∈ int Ω and a (j − 1)-dimensional linear subspace E, and
+let V , r0 , Ψ and Ω′ be as in Section 6. For 0 < s ≤ s∗ , with s∗ chosen below, we find sets
+Ps ⊂ B d of at most nM points with lim sups→0 ρΩ′ ,j (Ps ) ≤ RE0 (Ω′ ) ϑM . Then Ψ(Ps ) ⊂ Ω and
+lim sups→0 ρΩ,j (Ψ(Ps )) ≤ r0 RE0 (Ω′ ) ϑM = Ro,E (Ω) ϑM .
+     The points. Let tl = η(l, l2 , . . . , lj−1 ) ∈ Rj−1 and cl = 1/ l′ ̸=l (l − l′ ) (0 ≤ l, l′ ≤ j), with η > 0
+                                                                     Q
+
+fixed below. The tl affinely span Rj−1 (Vandermonde), and l cl = l cl tl = 0, since l cl f (l) is
+                                                                     P           P                     P
+
+the jth divided difference of f , which vanishes for polynomials of degree below j. With ΓM , ν, X,
+Bl as in Lemma D.1, Ps has m blocks i = 0, . . . , m − 1 (one per chart) of j + 1 groups l = 0, . . . , j;
+group l of block i is the set of points tl , sS i b/cl , b ∈ Bl . Choose η with all |tl | < 1 (no condition
+if j = 1) and then s∗ > 0 so that for 0 < s ≤ s∗ all points lie in B d ; some of them may coincide.
+     Transversals. One point from each group of block i, with bl ∈ Bl , gives a transversal T . Let I
+be the set of all transversals of all blocks. Each T ∈ I plays the role of F in Lemma 2.1(iii) (we
+write wT for wF ), with al = S i bl /cl , so wT = S i l bl . By Lemma D.1, the wT of block i are exactly
+                                                         P
+
+the S i (ξ, ν), ξ ∈ X m−1 . So wT ̸= 0, since ν > 0, and T spans a flat of Fj (Ps ) (Lemma 2.1(i)).
+     sin ϕ∗ ≤ ϑM . Recall ϕ∗ = maxv∈S m−1 minT ∈I ∠(v, RwT ) from Lemma 2.1(iii). Let v ∈ S m−1 .
+For some i and some sign, u = ±S −i v has |uh | ≤ um for h < m, so um = maxh |uh | > 0, and u is
+a positive multiple of q = (p, 1) with p ∈ [−1, 1]m−1 . Take ξ as in Lemma D.1 and q ′ = (ξ/ν, 1).
+Since
+√       |q| ≥ 1 and 2ν = M j+1 − 1, sin ∠(v, RS i q ′ ) = sin ∠(q, Rq ′ ) = dist(q, Rq ′ )/|q| ≤ |q − q ′ | ≤
+   m − 1/(2ν) = ϑM , and S i q ′ is a positive multiple of one of the wT . Since sin is increasing on
+[0, π/2], this gives sin ϕ∗ ≤ ϑM .
+
+
+                                                       35
+     Covering. The transversal flats form a subfamily of Fj (Ps ), and enlarging a family does not in-
+crease its covering radius; so by Lemma 2.1(iii) lim sups→0 ρΩ′ ,j (Ps ) ≤ RE0 (Ω′ ) sin ϕ∗ ≤ RE0 (Ω′ ) ϑM .
+                                                                                      (j)
+A transversal is affinely independent, so |Ψ(Ps )| = |Ps | ≥ j + 1. Since λΩ is nonincreasing,
+ (j)           (j)                                                  (j)
+λΩ (nM ) ≤ λΩ (|Ps |) ≤ ρΩ,j (Ψ(Ps )) for 0 < s ≤ s∗ . Hence λΩ (nM ) ≤ lim sups→0 ρΩ,j (Ψ(Ps )) ≤
+Ro,E (Ω) ϑM , and we take the infimum over o and E.
+
+
+A note on the use of AI
+This paper was prepared with substantial help from Claude (Anthropic), used through Claude
+Code. The author set the problem and direction and decided what to keep; the AI wrote and
+revised much of the text, proposed several of the arguments, and wrote the scripts of Section 8.
+The author has checked and verified every proof and takes full responsibility for the content. Every
+proof was also checked line by line by separate AI referee sessions (each given only the statement,
+the proof and the definitions it needs) and was revised in response. The certificates use exact
+integer and rational arithmetic (one independent check also uses interval arithmetic). References
+were checked against the sources rather than taken from the model’s memory, with the following
+qualifications. We were unable to obtain [12] and know it only from its review in zbMATH. [37]
+was checked through secondary sources. The theorem and problem numbers cited from [39], [9],
+[1], [13] and [2] were checked in their arXiv versions. [21] was checked in Janson’s preprint, [25]
+and [34] in the authors’ preprints, and [17] in its December 2025 version. [26] was checked only
+through [1], and [8] in its arXiv version. [27] was checked in a scan of the journal. For [16], [10],
+[19], [24] and [36], only the bibliographic data were checked (Crossref, zbMATH).
+
+
+Statements and Declarations
+Funding.     The author received no specific funding for this work.
+
+Competing interests.        The author has no competing interests to declare.
+
+Data and code availability. The certificates, scripts and floating-point experiments described
+in Section 8 (with parameters, logs and file hashes) are available in the repository https://github.
+com/michael-werman/planks.
+
+
+References
+ [1] A. Akopyan, R. Karasev and F. Petrov, Bang’s problem and symplectic invariants, J. Symplectic
+     Geom. 17 (2019), no. 6, 1579–1611, https://doi.org/10.4310/JSG.2019.v17.n6.a1;
+     arXiv:1404.0871.
+ [2] B. Bajnok, Additive Combinatorics: A Menu of Research Problems, CRC Press, Boca Raton, 2018,
+     https://doi.org/10.1201/9781351137621; arXiv:1705.07444.
+ [3] E. Bakaev and A. Yehudayoff, Volume stability of plank covers, arXiv:2609.30409 (2026),
+     https://doi.org/10.48550/arXiv.2609.30409.
+ [4] A. Balitskiy, A multi-plank generalization of the Bang and Kadets inequalities, Israel J. Math. 245
+     (2021), no. 1, 209–230, https://doi.org/10.1007/s11856-021-2210-5; arXiv:2003.06707.
+ [5] K. Ball, The plank problem for symmetric bodies, Invent. Math. 104 (1991), no. 3, 535–543,
+     https://doi.org/10.1007/BF01245089.
+
+
+                                                    36
+ [6] T. Bang, On covering by parallel-strips, Mat. Tidsskr. B (1950), 49–53; Zbl 0039.39103.
+ [7] T. Bang, A solution of the “plank problem”, Proc. Amer. Math. Soc. 2 (1951), no. 6, 990–993,
+     https://doi.org/10.1090/S0002-9939-1951-0046672-4.
+ [8] K. Bezdek, Tarski’s plank problem revisited, in: I. Bárány, K. J. Böröczky, G. Fejes Tóth and J. Pach
+     (eds.), Geometry—Intuitive, Discrete, and Convex, Bolyai Soc. Math. Stud. 24, Springer and János
+     Bolyai Math. Soc., Berlin and Budapest, 2013, 45–64,
+     https://doi.org/10.1007/978-3-642-41498-5_2; arXiv:0903.4637.
+ [9] K. Bezdek and A. E. Litvak, Covering convex bodies by cylinders and lattice points by flats, J. Geom.
+     Anal. 19 (2009), no. 2, 233–243, https://doi.org/10.1007/s12220-008-9063-6; arXiv:0903.4842.
+[10] G. Cohen, I. Honkala, S. Litsyn and A. Lobstein, Covering Codes, North-Holland Math. Library 54,
+     North-Holland, Amsterdam, 1997, https://doi.org/10.1016/S0924-6509(97)X8001-8.
+[11] L. Fejes Tóth, Exploring a planet, Amer. Math. Monthly 80 (1973), no. 9, 1043–1044,
+     https://doi.org/10.1080/00029890.1973.11993441.
+[12] P. Frankl and H. Maehara, Projecting a finite point-set into a hyperplane, Ryukyu Math. J. 8 (1995),
+     27–35; Zbl 0847.51023.
+[13] A. Glazyrin, R. Karasev and A. Polyanskii, Covering by planks and avoiding zeros of polynomials, Int.
+     Math. Res. Not. IMRN 2023, no. 13, 11684–11700, https://doi.org/10.1093/imrn/rnac259;
+     arXiv:2112.05382v5 (the numbering cited).
+[14] A. Glazyrin, R. Karasev and A. Polyanskii, Extensions of polynomial plank covering theorems, Bull.
+     Lond. Math. Soc. 56 (2024), no. 3, 1014–1028, https://doi.org/10.1112/blms.12979;
+     arXiv:2211.10886.
+[15] R. L. Graham and N. J. A. Sloane, On additive bases and harmonious graphs, SIAM J. Algebraic
+     Discrete Methods 1 (1980), no. 4, 382–404, https://doi.org/10.1137/0601045.
+[16] R. L. Graham and N. J. A. Sloane, On the covering radius of codes, IEEE Trans. Inform. Theory 31
+     (1985), no. 3, 385–401, https://doi.org/10.1109/TIT.1985.1057039.
+[17] B. Green, 100 open problems, manuscript, version of December 2025,
+     https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf, accessed 2 December 2026.
+[18] H. Haanpää, Minimum sum and difference covers of abelian groups, J. Integer Seq. 7 (2004), no. 2,
+     Article 04.2.6, https://cs.uwaterloo.ca/journals/JIS/VOL7/Haanpaa/haanpaa.html; Zbl
+     1068.11016.
+[19] H. Haanpää, A. Huima and P. R. J. Östergård, Sets in Zn with distinct sums of pairs, Discrete Appl.
+     Math. 138 (2004), no. 1–2, 99–106, https://doi.org/10.1016/S0166-218X(03)00273-7.
+[20] H. F. Hunter, Some special cases of Bang’s inequality, Proc. Amer. Math. Soc. 117 (1993), no. 3,
+     819–821, https://doi.org/10.1090/S0002-9939-1993-1145419-5.
+[21] S. Janson, New versions of Suen’s correlation inequality, Random Structures Algorithms 13 (1998),
+     no. 3–4, 467–483,
+     https://doi.org/10.1002/(SICI)1098-2418(199810/12)13:3/4<467::AID-RSA15>3.0.CO;2-W;
+     Zbl 0964.60011.
+[22] X.-D. Jia, Thin bases for finite abelian groups, J. Number Theory 36 (1990), no. 2, 254–256,
+     https://doi.org/10.1016/0022-314X(90)90077-5.
+[23] Z. Jiang and A. Polyanskii, Proof of László Fejes Tóth’s zone conjecture, Geom. Funct. Anal. 27
+     (2017), no. 6, 1367–1377, https://doi.org/10.1007/s00039-017-0427-6; arXiv:1703.10550.
+[24] J. Kohonen, An improved lower bound for finite additive 2-bases, J. Number Theory 174 (2017),
+     518–524, https://doi.org/10.1016/j.jnt.2016.11.011; arXiv:1606.04770.
+
+
+
+                                                    37
+[25] M. Krivelevich, B. Sudakov and V. H. Vu, Covering codes with improved density, IEEE Trans. Inform.
+     Theory 49 (2003), no. 7, 1812–1815, https://doi.org/10.1109/TIT.2003.813490.
+[26] H. Moese, Przyczynek do problemu A. Tarskiego: “O stopniu równoważności wielokątów” [A
+     contribution to the problem of A. Tarski “On the degree of equivalence of polygons”], Parametr 2
+     (1932), 305–309 (in Polish).
+[27] A. Mrose, Untere Schranken für die Reichweiten von Extremalbasen fester Ordnung, Abh. Math. Sem.
+     Univ. Hamburg 48 (1979), 118–124, https://doi.org/10.1007/BF02941296.
+[28] OEIS Foundation, The On-Line Encyclopedia of Integer Sequences, sequence A004131,
+     https://oeis.org/A004131, accessed 29 November 2026.
+[29] O. Ortega-Moreno, An optimal plank theorem, Proc. Amer. Math. Soc. 149 (2021), no. 3, 1225–1237,
+     https://doi.org/10.1090/proc/15228; arXiv:1906.04126.
+[30] J. Pach, R. Pinchasi and M. Sharir, On the number of directions determined by a three-dimensional
+     points set, J. Combin. Theory Ser. A 108 (2004), no. 1, 1–16,
+     https://doi.org/10.1016/j.jcta.2004.04.010.
+[31] J. Pach, R. Pinchasi and M. Sharir, Solution of Scott’s problem on the number of directions
+     determined by a point set in 3-space, Discrete Comput. Geom. 38 (2007), no. 2, 399–441,
+     https://doi.org/10.1007/s00454-007-1344-5.
+[32] C. Pilatte, On the sets of n points forming n + 1 directions, Electron. J. Combin. 27 (2020), no. 1,
+     Paper No. P1.24, https://doi.org/10.37236/8308; arXiv:1811.01055.
+[33] A. Polyanskii, A cap covering theorem, Combinatorica 41 (2021), no. 5, 695–702,
+     https://doi.org/10.1007/s00493-021-4554-1; arXiv:2006.02192.
+[34] C. Sándor, Random Bh sets and additive bases in Zn , Integers 7 (2007), no. 1, Paper A32; Zbl
+     1176.11001.
+[35] P. R. Scott, On the sets of directions determined by n points, Amer. Math. Monthly 77 (1970), no. 5,
+     502–505, https://doi.org/10.1080/00029890.1970.11992527.
+[36] W. C. S. Suen, A correlation inequality and a Poisson limit theorem for nonoverlapping balanced
+     subgraphs of a random graph, Random Structures Algorithms 1 (1990), no. 2, 231–242,
+     https://doi.org/10.1002/rsa.3240010210.
+[37] A. Tarski, Uwagi o stopniu równoważności wielokątów [Remarks on the degree of equivalence of
+     polygons], Parametr 2 (1932), 310–314 (in Polish).
+[38] P. Ungar, 2N noncollinear points determine at least 2N directions, J. Combin. Theory Ser. A 33
+     (1982), no. 3, 343–347, https://doi.org/10.1016/0097-3165(82)90045-0.
+[39] W. Verreault, Plank theorems and their applications: a survey, Bull. Lond. Math. Soc. 58 (2026),
+     no. 1, e70230, https://doi.org/10.1112/blms.70230; arXiv:2203.05540.
+[40] Y. Zhao, Exploring a planet, revisited, Amer. Math. Monthly 129 (2022), no. 7, 678–680,
+     https://doi.org/10.1080/00029890.2022.2071569; arXiv:2110.04376.
+
+
+
+
+                                                     38
+
