@@ -68,8 +68,7 @@ between two parallel supporting hyperplanes, which is $2$ for $\ball^d$ (Bang~\c
 relative widths in symmetric bodies, and the survey~\cite{Verreault}. So closed slabs of half-width $\eps$ around $k$
 hyperplanes cover $\ball^d$ only if $\eps\ge1/k$, and $\eps=1/k$ suffices for $k$ parallel, equally spaced slabs.
 Since at most $K$ hyperplanes are spanned, $K\lambda_d(n)\ge1$; we call this \emph{Bang's bound}. For large $n$ we
-state bounds on $\lambda_d(n)$ as bounds on $K\lambda_d(n)$; bounds for simplices, $n=d+1$, are stated for
-$\lambda_d(d+1)$ itself.
+state bounds on $\lambda_d(n)$ as bounds on $K\lambda_d(n)$; for simplices, $n=d+1$, we bound $\lambda_d(d+1)$ itself.
 
 Unless the points lie in a hyperplane, some two spanned hyperplanes meet: replacing one of $d$ independent points by a
 point off their hyperplane gives a spanned hyperplane meeting theirs. So spanned hyperplanes cannot imitate the
@@ -93,6 +92,9 @@ For every $d\ge2$, $\liminf_{n\to\infty}\binom nd\lambda_d(n)\ge\frac\pi2$.
 \begin{conjecture}\label{conj:simplex}
 For every $d\ge2$, $\lambda_d(d+1)={\sin(\pi/(2(d+1)))}$.
 \end{conjecture}
+
+Conjecture~\ref{conj:asymp} compares $\lambda_d(n)$ with the regular pencil only to first order, as $K\sin(\pi/(2K))\to\frac\pi2$;
+Conjecture~\ref{conj:simplex} is exact, for one simplex, and only its lower bound is open (Main Theorem~(c) below).
 
 Why only $n\to\infty$ and $n=d+1$? For fixed $n>d+1$, $\sin(\pi/(2K))$ is not in general a lower bound: for $d=2$ and
 $n=4$, a centred square has $\rho<\sin(\pi/12)$ (Remark~\ref{rem:square}). The inscribed regular simplex is extremal for
@@ -135,7 +137,7 @@ Lemma~\ref{lem:B-moment} the circle passes through the centre. The chord through
 direction $\pi(b+b')/6+\pi/2$ mod $\pi$ and label $b+b'$ mod $6$; the six pair sums are all the residues mod $6$.
 Right: as the points shrink to the centre, the six lines tend to the regular pencil; each is labelled at both ends by
 its residue, in its chord's colour. The marked point is at distance $\sin(\pi/12)$ from the two nearest lines. In
-Section~\ref{sec:intro-upper}'s notation, $N=6$ and $\theta_k=\pi b_k/6$, up to a common shift and a sign.}%
+Section~\ref{sec:intro-upper}'s notation, $N=6$ and $\theta_k=\pi b_k/6$, up to shift and sign.}%
 \label{fig:sums}
 \end{figure}
 
@@ -446,8 +448,8 @@ $j=d-1$, $E_0=\R^{d-2}\times\{0\}$, base points $t^F_i$, lifts $a^F_i=a_{k_i}$ a
 By Lemma~\ref{lem:B-lemma2-flats}(i), the $y_k(s)$, $k\in F$, are affinely independent, which proves (a). So
 $\mathcal H_{P_s}$ is the set of the $\mathcal M^F_s$, possibly with repeats, and $\rho(P_s)$ is the covering radius of Lemma~\ref{lem:B-lemma2-flats}(iii) with $\Omega=\ball^d$ and
 $\mathcal I$ the set of $d$-subsets. Negation preserves gaps, so the directions of the $w_F$ have largest gap $G$ mod
-$\pi$, and Lemma~\ref{lem:B-lemma2-flats}(iii),~(iv) give $\rho(P_s)\to\sin(G/2)$. Letting $s\to0$ in
-$\lambda_d(n)\le\rho(P_s)$ gives the last claim.
+$\pi$, and Lemma~\ref{lem:B-lemma2-flats}(iii),~(iv) give $\rho(P_s)\to\sin(G/2)$; as
+$\lambda_d(n)\le\rho(P_s)$, the last claim follows.
 \end{proof}
 
 \begin{proof}[Proof of the Construction Theorem]
@@ -623,7 +625,7 @@ hyperplane passes through $d$ of the points, so nearly horizontal ones stay clos
 of the points (Lemma~\ref{lem:incidences}). But Bang's plank theorem, applied to balls in $\ball^d$ below and above
 that height, needs many hyperplanes that are tilted or far from it (Lemma~\ref{lem:two-caps}). Lemma~\ref{lem:second-moment}
 combines the three and gives Proposition~\ref{prop:alld} and Corollary~\ref{cor:bang-large-n}.
-Section~\ref{sec:barrier} is independent of Sections~\ref{sec:bang} and~\ref{sec:alld}.
+Section~\ref{sec:barrier} does not use Sections~\ref{sec:bang}--\ref{sec:alld}.
 
 \subsection{Bang's sign argument and the tilt budget}\label{sec:bang}
 
@@ -936,7 +938,7 @@ points, so there are at most $\binom{k_i}d\le k_i^d/d!=o(n_i^{d/2})$ of them, an
 eventually $0$. So~(b) holds with $\delta'$ in place of $\delta$; let $\delta'\downarrow\delta$.
 \end{proof}
 
-Corollary~\ref{cor:barrier} needs only that most spanned hyperplanes tend to the centre and few approach the
+Corollary~\ref{cor:barrier} needs only that most spanned hyperplanes tend to the centre and few to the
 boundary.
 
 \begin{corollary}[A further barrier bound]\label{cor:barrier}
@@ -975,8 +977,7 @@ $K\sin(\pi/(2K))\to\frac\pi2$.
 \end{corollary}
 
 \begin{proof}
-For every $n>d$, $K\rho(P)\le(1-\eps_0)K\sin(\pi/(2K))<(1-\eps_0)\frac\pi2$ under~\eqref{c3:contra-hyp}, since
-$\sin x<x$ for $x>0$.
+Under~\eqref{c3:contra-hyp}, $K\rho(P)\le(1-\eps_0)K\sin(\pi/(2K))<(1-\eps_0)\frac\pi2$, as $\sin x<x$ for $x>0$.
 
 \emph{One hyperplane.} If no $\delta_0>0$ works, then for each $i\ge1$ some $n_i$-point set $P_i\subset\ball^d$ with
 $n_i>d$ satisfies~\eqref{c3:contra-hyp}, with $K_i=\binom{n_i}d$ in place of $K$, and has all its spanned hyperplanes
@@ -1001,7 +1002,7 @@ $(\pm a,\pm a)$, $a=1/\sqrt{10+4\sqrt2}$, has $\rho(P)=a<0.2528<0.2588<\sin(\pi/
 its six lines $x_1=\pm a$, $x_2=\pm a$, $x_2=\pm x_1$. So it suffices to take $x\in\ball^2$ with $0\le x_2\le x_1$
 and to check the lines $x_2=a$ and $x_2=x_1$. If $x$ is farther than $a$ from both, then $x_2>2a$ and
 $x_1>x_2+\sqrt2\,a$, so $|x|^2>(4+(2+\sqrt2)^2)a^2=1$. So $\rho(P)\le a$, with equality at $(0,1)$, whose distances
-to the six lines are $a,a,1-a,1+a,1/\sqrt2,1/\sqrt2$. Hence $\lambda_2(4)\le a<\sin(\pi/12)$. Main
+to the six lines are $a,a,1-a,1+a,1/\sqrt2,1/\sqrt2$. Thus $\lambda_2(4)\le a$, while Main
 Theorem~(a) gives only $\lambda_2(4)\ge\frac{23}{135}>0.170$.
 \end{remark}
 \section{Simplices}\label{sec:simplices}
@@ -1232,7 +1233,7 @@ s_K=\pi$,
 \]
 Call $\mu\ge0$ \emph{admissible} if $\mu<1-s_K$ and $W_K\ge0$ on $[0,\mu]$; then every $\mu'\in[0,\mu]$ is admissible
 too. The averaging in Lemma~\ref{lem:opposite-caps} needs this: the gain $\Delta$ from unequal radii must outweigh the
-total loss $K\chi$. Let $f(y)=(1-y^2)^{-1/2}=\arcsin'(y)$ for $|y|<1$; $f$ is even, $f\ge1$, and $f$ is increasing on
+total loss $K\chi$. Let $f(y)=(1-y^2)^{-1/2}=\arcsin'(y)$ for $|y|<1$; it is even, at least $1$ and increasing on
 $[0,1)$.
 
 The next lemma is Step~1 in numbers. In Lemma~\ref{lem:caps}, $\ell_j=\angle(c_j,c_{j+1})$, cap $k$ has radius
@@ -1290,7 +1291,7 @@ Then some $x\in\Sph^{d-1}$ has $\dist(x,H_i)\ge s_K$ for all $i\in I$.
 \begin{proof}
 Since $|\tau_k|\le s_K+\max_i|m_i|<1$, the cap $C_k=C(c_k,\tau_k)$ is defined for $k\in\Z_{2K}$, and $c_{k+K}=-c_k$. If
 $x\in C_k$, then $\zeta_k(\ip x{u_{\iota(k)}}-m_{\iota(k)})\ge s_K$, so $\dist(x,H_{\iota(k)})\ge s_K$. The caps of a
-window belong to all the $H_i$, one each, so it suffices to find a common point of the caps of one window.
+window belong to all the $H_i$, one each, so it suffices that the caps of one window meet.
 
 \emph{Step 1 (two nearly opposite caps meet).} Let $\ell_j=\angle(c_j,c_{j+1})$ for $j\in\Z_{2K}$; then
 $\ell_{j+K}=\ell_j$. The caps $C_j$ and $C_{j+K+1}$ have centres $c_j$ and $c_{j+K+1}=-c_{j+1}$, at angle $\pi-\ell_j$,
@@ -1419,7 +1420,7 @@ normals give a point of a box $D\subset\R^9$. We bisect $D$ and certify each sub
 either no point of it comes from a normalised tetrahedron, or $\rho\ge s_4$ on all of it, by a common witness point
 or by Lemma~\ref{lem:caps}. At the extremal pencil, where $\rho=s_4$ and a witness point has no margin,
 condition~\eqref{eq:caps-G} holds with slack $\sqrt2s_4$, as in the proof of Proposition~\ref{prop:window} with $K=4$;
-so, by continuity, Lemma~\ref{lem:caps} certifies every small enough box near the pencil.
+so Lemma~\ref{lem:caps}, by continuity, certifies all small boxes near the pencil.
 \section{Lower-dimensional flats and other bodies}\label{sec:flats}
 
 This section extends the problem to $j$-flats and to other bodies; no other section depends on it.
@@ -1564,7 +1565,9 @@ least $\eps$ such that the planks of relative width $\eps$ centred on the spanne
 Even $\liminf_n\binom n2\lambda_2(n)>\kappa_2$ (Corollary~\ref{cor:bang-large-n}) would be progress.
 \item\label{op:simplex} Conjecture~\ref{conj:simplex} for $d\ge4$, and a proof by hand for $d=3$. The planar proof
 uses the cyclic order of the chord endpoints on the circle, which has no analogue for $d\ge3$, and for $d=4$ the
-computer search of Appendix~\ref{app:tetra} is probably out of reach.
+computer search of Appendix~\ref{app:tetra} is probably out of reach. A converse of
+Proposition~\ref{prop:window} would settle each $d$: is there $\eta>0$ such that every simplex $P\subset\ball^d$ with
+$\rho(P)\le{\sin(\pi/(2(d+1)))}+\eta$ satisfies its hypotheses?
 \item\label{op:small} Small $n>d+1$. Is the square of Remark~\ref{rem:square} optimal, that is, is
 $\lambda_2(4)=1/\sqrt{10+4\sqrt2}$? More generally, for which $d$ and $n>d+1$ is $\lambda_d(n)<\sin(\pi/(2\binom nd))$?
 \item\label{op:limit} Does $\lim_n\binom nd\lambda_d(n)$ exist?
@@ -1580,6 +1583,7 @@ from the centre.
 (ii) If so, do the normals of all but $o(n^d)$ spanned hyperplanes approach a great circle, with equidistributed
 directions, as in our constructions? For $d=2$, equidistribution modulo $\pi$ of the directions of the spanned lines, counted with
 multiplicity, would already give the bound $\frac\pi2$, by Lemma~\ref{lem:bang}.
+(iii) Must all but $o(n)$ points of $P_n$ approach a $(d-2)$-flat through the centre, as in our constructions?
 \end{enumerate}
 \paragraph{Additive combinatorics.}
 \begin{enumerate}[resume]
