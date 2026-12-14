@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Figure fig:d3 of the short version: the construction of Lemma lem:B-moment / Corollary cor:simplex for d = 3.
 E = first coordinate axis; points y_k(s) = (eta*tau_k, s/(i - tau_k)), theta_k = (k - 1/2) pi/4, tau_k = -cot theta_k.
-Left: the simplex for a moderate s with its four facet planes (discs of radius 1 about the foot of the centre);
+Left: the simplex for a moderate scale (s = 0.3 in the code) with its four facet planes (discs of radius 1 about the foot of the centre);
 right: the limit s -> 0 seen along E: four planes containing E, normals spaced pi/4, rho -> sin(pi/8).
 Plotting only (floating point); no result depends on it.  Outputs: fig5_d3_pencil.pdf (vector), fig5_d3_pencil.png.
 Sized for inclusion at 0.78\\textwidth (about 5.1 in) or wider."""
@@ -51,17 +51,17 @@ for l, (u, m) in enumerate(facets(P)):
     t = np.linspace(0, 2 * np.pi, 200)                                   # boundary circle of the facet disc
     ax.plot(*(c0[:, None] + R * (np.outer(a, np.cos(t)) + np.outer(b, np.sin(t)))), color=cols[l], lw=1.1, ls=lss[l], alpha=0.9)
 ax.plot([-1.2, 1.2], [0, 0], [0, 0], color='k', lw=1.8)                 # the central line E
-ax.text(1.12, 0, 0.1, '$E$', fontsize=16, ha='center', va='bottom')
+ax.text(1.12, 0, 0.1, '$E$', fontsize=18, ha='center', va='bottom')
 for i in range(4):
     for j in range(i + 1, 4):
         ax.plot(*zip(P[i], P[j]), color='k', lw=1.1)
 ax.scatter(P[:, 0], P[:, 1], P[:, 2], color='k', s=22, depthshade=False)
-offs = [(-0.02, 0, 0.11), (-0.07, 0, 0.09), (0.0, 0, -0.17), (0.04, 0, 0.11)]
+offs = [(-0.02, 0, 0.13), (-0.10, 0, -0.24), (0.06, 0, -0.24), (0.05, 0, 0.13)]
 for k in range(4):
-    ax.text(*(P[k] + np.array(offs[k])), '$p_%d$' % (k + 1), fontsize=13, ha='center')
+    ax.text(*(P[k] + np.array(offs[k])), '$p_%d$' % (k + 1), fontsize=18, ha='center')
 ax.set_box_aspect((1, 1, 1), zoom=1.38); ax.set_axis_off(); ax.view_init(elev=22, azim=-70)
 ax.set_xlim(-1, 1); ax.set_ylim(-1, 1); ax.set_zlim(-1, 1)
-fig.text(0.25, 0.95, '$s=0.3$: four points near the line $E$', fontsize=13, ha='center')
+fig.text(0.25, 0.95, 'four points near the line $E$', fontsize=16, ha='center')
 
 # ---- right: the limit r -> 0 in the plane E^perp ------------------------------------------------------------------
 ax2 = fig.add_subplot(gs[1])
@@ -77,7 +77,7 @@ for i in range(4):
     a0, a1 = ends[i], ends[i + 1]; am = 0.5 * (a0 + a1)
     rr = 0.3
     s = np.linspace(a0, a1, 50); ax2.plot(rr * np.cos(s), rr * np.sin(s), color='0.2', lw=0.9)
-    ax2.text(0.47 * np.cos(am), 0.47 * np.sin(am), r'$\pi/4$', fontsize=13, ha='center', va='center')
+    ax2.text(0.47 * np.cos(am), 0.47 * np.sin(am), r'$\pi/4$', fontsize=16, ha='center', va='center')
 mid = ang[0] + np.pi / 8
 p = np.array([np.cos(mid), np.sin(mid)])
 for a_ in (ang[0], ang[1]):                                               # perpendiculars to the two nearest traces
@@ -85,13 +85,15 @@ for a_ in (ang[0], ang[1]):                                               # perp
     ax2.plot(*np.array([p, f]).T, color='k', lw=1, ls='--')
 ax2.plot(*p, 'ko', ms=6, zorder=5)
 f0 = (p @ np.array([np.cos(ang[0]), np.sin(ang[0])])) * np.array([np.cos(ang[0]), np.sin(ang[0])])
-ax2.annotate(r'$\sin(\pi/8)$', 0.5 * (p + f0), xytext=(0.5 * (p + f0)) + np.array([0.3, -0.1]), fontsize=14,
+ax2.annotate(r'$\sin(\pi/8)$', 0.5 * (p + f0), xytext=(0.5 * (p + f0)) + np.array([0.3, -0.1]), fontsize=17,
              ha='left', va='center', arrowprops=dict(arrowstyle='-', color='0.3', lw=0.7, shrinkA=1, shrinkB=2))
 ax2.plot(0, 0, 'k.', ms=7, zorder=6)                                    # the trace of E
-ax2.text(0.0, -0.1, '$E$', fontsize=14, ha='center', va='top')
+ame = ends[2] + np.pi / 8 + np.pi                                        # a free gap on the other half-turn
+ax2.annotate('$E$', (0, 0), xytext=(0.42 * np.cos(ame), 0.42 * np.sin(ame)), fontsize=17, ha='center', va='center',
+             arrowprops=dict(arrowstyle='-', color='0.3', lw=0.7, shrinkA=6, shrinkB=3))
 ax2.set_aspect('equal'); ax2.set_axis_off()
 ax2.set_xlim(-1.06, 1.5); ax2.set_ylim(-1.06, 1.06)
-fig.text(0.71, 0.95, r'limit $s\to0$, seen along $E$', fontsize=13, ha='center')
+fig.text(0.71, 0.95, r'the limit, seen along $E$', fontsize=16, ha='center')
 fig.subplots_adjust(left=0.0, right=1.0, top=0.93, bottom=0.02)
 plt.savefig('fig5_d3_pencil.png', dpi=200, bbox_inches='tight', pad_inches=0.03)
 plt.savefig('fig5_d3_pencil.pdf', bbox_inches='tight', pad_inches=0.03)

@@ -133,8 +133,11 @@ equality allowed), so it is not in such a leaf. So it is in a WIN or WIT leaf, a
 
 ## 4. Run
 
-All runs on 2026-12-04, Python 3.13.18, 4 cores, base commit 6bf74aea (the scripts in this folder are not yet
-committed, so the logs record "untracked"; re-run after committing to tie the logs to a commit).
+Python 3.13.18, 4 cores. The main certificate was rerun on 2026-12-06 after the referee fixes; the independent check
+and the mutation tests are from 2026-12-04, base commit 6bf74aea, when the scripts were not yet committed (the logs record
+"untracked"). The log of the independent check records the hash of `verify_independent.py` only, not of the
+`proposals.py` it imports, which was first committed on 2026-12-05 (56f0a16). Proposals are untrusted, so this does not
+affect soundness, but the proposal code behind the count 13 372 144 is not pinned by a hash.
 
 **Main certificate (after referee fixes).** `cd certificates/lambda3_four && python3 -I ../run_logged.py --log
 cert_lambda3_four.log.txt --params "..." cert_lambda3_four.py 4 4096 30 500000`. Log: `cert_lambda3_four.log.txt`,
