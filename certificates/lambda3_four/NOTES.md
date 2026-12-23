@@ -90,8 +90,8 @@ Then some x in S^2 has dist(x, H_i) >= s for all i.
 
 (Here zeta_{k+4} := -zeta_k, so C_k = {x in S^2 : zeta_k(<x,u_{pi(k mod 4)}> - m_{pi(k mod 4)}) >= s} for all k in Z_8.)
 
-*Proof.* Step 1 (Paper I, proof of prop:window, Step 1). Renumber H'_k := H_{pi(k)}, so that the statement is in the
-numbering used there; max|m'| = max|m| and the conclusion is symmetric. Step 1 uses only c_{k+4} = -c_k, the form
+*Proof.* Step 1 (Paper I, Lemma lem:opposite-caps, used in Step 1 of the proof of Lemma lem:caps, which allows any
+labelling). Step 1 uses only c_{k+4} = -c_k, the form
 t_k = s + zeta_k m, t_{k+4} = s - zeta_k m, and |t_k| < 1 (here s + 3/5 < 1 and s - 3/5 > -1, so every cap has radius
 arccos t_k in (0, pi)); the length Lambda >= pi of the path c_0, .., c_4 = -c_0 holds for any unit vectors by the triangle
 inequality on S^2. So it applies to any labelling (pi, zeta): some j in Z_8 has Phi_j >= 0, i.e. C_j and C_{j+5} meet, provided
@@ -108,7 +108,7 @@ So x lies in C_k, .., C_{k+3}, which belong to the four distinct planes pi(k mod
 bijection), and |<x,u> - m| >= s for each, i.e. dist(x, H_i) >= s for all i. QED
 
 (Remark: the hypotheses of prop:window imply those of Lemma G with (a,b) = (sqrt2, 1) for mid = k+1 and (1, sqrt2) for
-mid = k+2: this is exactly the paper's Step 2. So Lemma G contains prop:window; at the extremal pencil (G2') holds with
+mid = k+2: this is exactly the paragraph "Condition (eq:caps-G)" in Paper I's proof of prop:window. So Lemma G contains prop:window; at the extremal pencil (G2') holds with
 slack sqrt2 s.)
 
 The robust inequality of WIN implies (G2') at every point of Q (a, b chosen at the centre are reused on all of Q,

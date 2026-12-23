@@ -88,8 +88,8 @@ also appear in the appendix, which remains the reference for the proof.
   splitting; CAP = 500000 cells per task, which only bounds memory). Requires numpy for
   the proposals. Log `cert_lambda3_four.log.txt` (2026-12-06); it records the SHA-256 hashes of
   `cert_lambda3_four.py` and of the modules it imports (`exact.py`, `proposals.py`,
-  `check_step1.py`). These four hashes equal those of the files at commit 477ad96, the
-  commit the paper links to.
+  `check_step1.py`). These four hashes equal those of the files in the repository
+  (unchanged since commit 477ad96).
 - Runtime: 2374 s, about 40 minutes, on four cores.
 - Independent implementation: `python3 verify_independent.py 4 4096 30 500000`. The tests are
   implemented separately, with a sharper radius bound for St and a different bisection, driven
