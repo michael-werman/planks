@@ -137,12 +137,20 @@ statement are independent and not used in the proof:
 
 Paper: Section "Two second moments and the proof of Main Theorem (a)" (`sec:alld`); in
 `main_short.tex` Main Theorem (a) was Proposition `prop:alld`. Since 2026-12-07 these follow from inequality `eq:second-moment` (formerly Lemma `lem:second-moment`)
-(K eps - 1/(K eps) > (1 - eps^2 - 2 eps^3)/(6(2+theta)), theta = (n-d)/(n(d-1))), proved by hand: 1/45 for all
-n > d >= 2 (one rational comparison, using theta < 1 and K >= 3), and liminf C(n,d) lambda_d(n) >= kappa_d.
+(K eps - 1/(K eps) > (1 - eps^2 - 2 eps^3)/(6(2+theta)), theta = (n-d)/(n(d-1))), proved by hand. Since round 14
+(2026-12-23) Main Theorem (a) is C(n,d) lambda_d(n) >= kappa_2 = (1+sqrt(1297))/36 > 1.028 for all n > d >= 2
+(previously 46/45): if K eps <= kappa_2, then 1 - theta >= 3(eps^2 + 2 eps^3) (separately for d >= 3 and d = 2), so
+the right side of `eq:second-moment` is at least 1/18. The corollary gives liminf C(n,d) lambda_d(n) >= kappa_d.
 
-- `certificates/second_moment/check_one_case.py`: exact check of the one comparison of the proof (and that 1/44
-  fails it), of 23/135 > 0.170 (Remark `rem:square`) and of the arithmetic facts of the corollary. Command
-  `python3 check_one_case.py`; runtime under 0.1 s; log `check_one_case.log.txt`.
+- `certificates/second_moment/check_kappa2.py`: exact check (Python Fractions/ints) of the numerical steps of the
+  current proof of Main Theorem (a) (36.01^2 < 1297 < 36.02^2, 1.028 < kappa_2 < 1.03, the bounds used for d >= 3 and
+  for d = 2, the latter also checked directly on finite windows of n), of kappa_2/6 > 0.171 (Remark `rem:square`) and
+  of the bounds 24^2 < 577 < 24.03^2 on kappa_d in the corollary. Run with `certificates/run_logged.py`: command
+  `python3 -I -B ../run_logged.py --log check_kappa2.log.txt --params "none (exact arithmetic; finite windows as
+  stated)" check_kappa2.py` from `certificates/second_moment/`; runtime 0.081 s; log `check_kappa2.log.txt`.
+- `certificates/second_moment/check_one_case.py`: exact check of the one comparison of the earlier 46/45 proof (and
+  that 1/44 fails it), of 23/135 > 0.170 and of arithmetic facts of the corollary; no longer quoted, kept for the
+  record. Command `python3 check_one_case.py`; runtime under 0.1 s; log `check_one_case.log.txt`.
 - `certificates/second_moment/check_second_moment.py`: the earlier seven-case version of the proposition (1/36 for
   d >= 2, 1/30 for d >= 3, 1/26 for d >= 8, 1/25 for d >= 11), no longer quoted; kept for the record, with its log.
 - `experiments/bang_second_moment/`: the proof as first found (1/134; Bang on one cap, Minkowski), its floating-point
