@@ -27,7 +27,7 @@ In `main_lean.tex` only Theorem `thm:tetra` depends on a computer (in `main_shor
 | Proposition `prop:three`: λ₂(3) = 1/2 (Section `sec:three`) | proof by hand; exact vertex enumeration of its last step, not used in the proof | `certificates/lambda2_three_sixarc/` |
 | Proposition `prop:three` (statement) | two independent exact branch-and-bound checks, not used in the proof | `certificates/lambda2_three/`, `certificates/lambda2_three_independent/` |
 | Main Theorem (a) (formerly Proposition `prop:alld`), Corollary `cor:bang-large-n` | exact arithmetic check of a hand proof | `certificates/second_moment/` |
-| Lemmas `lem:two-caps`, `lem:incidences`, `lem:second-moment` | proof by hand; exact and floating-point tests of its steps, not used in the proof | `experiments/bang_second_moment/` |
+| Lemmas `lem:two-caps`, `lem:incidences`, `lem:tilt` and inequality `eq:second-moment` (formerly Lemma `lem:second-moment`) | proof by hand; exact and floating-point tests of its steps, not used in the proof | `experiments/bang_second_moment/` |
 | Lemma `lem:B-seed` | exact arithmetic check of a hand proof | `certificates/blowup_bases/` |
 | Optimised constants for the earlier pole-ball method (not quoted in the paper) | floating point | `experiments/uniform_threshold/` |
 | Simplices, Conjecture `conj:simplex` for d = 3, 4 | floating point; evidence only | `experiments/simplex_d3/` |
@@ -136,7 +136,7 @@ statement are independent and not used in the proof:
 ## Main Theorem (a) and Corollary `cor:bang-large-n`
 
 Paper: Section "Two second moments and the proof of Main Theorem (a)" (`sec:alld`); in
-`main_short.tex` Main Theorem (a) was Proposition `prop:alld`. Since 2026-12-07 these follow from Lemma `lem:second-moment`
+`main_short.tex` Main Theorem (a) was Proposition `prop:alld`. Since 2026-12-07 these follow from inequality `eq:second-moment` (formerly Lemma `lem:second-moment`)
 (K eps - 1/(K eps) > (1 - eps^2 - 2 eps^3)/(6(2+theta)), theta = (n-d)/(n(d-1))), proved by hand: 1/45 for all
 n > d >= 2 (one rational comparison, using theta < 1 and K >= 3), and liminf C(n,d) lambda_d(n) >= kappa_d.
 
