@@ -2,8 +2,10 @@
 
 Companion repository to two papers:
 
-- **Paper I**: *Planks through points: covering by spanned hyperplanes*. Source `paper1/main_short.tex` (pdfLaTeX,
-  with `paper1/macros.tex` and `paper1/figures/`).
+- **Paper I**: *Planks through points: covering by spanned hyperplanes*. Source `paper1/main_lean.tex` (pdfLaTeX,
+  with `paper1/macros.tex` and `paper1/figures/`). Earlier versions (`paper1/main_short.tex`, the long
+  `paper1/main.tex` and their submission copies) were removed from the working tree on 2026-12-23; they remain in the
+  git history, for example at commit `9b51d6b`.
 - **Paper II**: *The covering radius of flats spanned by random points in a convex body*. Source `paper2/main.tex`.
 
 The sections below concern Paper I. `paper1/COMPUTATIONS.md` lists every computation behind it: the script, the
@@ -82,7 +84,7 @@ cd certificates/lambda2_five && python3 ../run_logged.py --log my.log.txt --para
 The following folders support earlier versions of the papers. The current Paper I does not cite them; they are kept
 for the record.
 
-- `paper1/main.tex`: an earlier long version of Paper I.
+- `paper1/main.tex` (in the git history only, e.g. commit `9b51d6b`): an earlier long version of Paper I.
 - `certificates/gamma6_gamma5/`: interval and integer bounds on the hexagon angles γ₆ and γ₅ (see its `RECORD.txt`
   and `soundness.tex`).
 - `certificates/qd/`: the constants of the long version's Theorem A and appendix.

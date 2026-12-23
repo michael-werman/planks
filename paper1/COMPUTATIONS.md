@@ -4,7 +4,8 @@ This file lists the computations behind *Paper I* (`paper1/main_lean.tex`; label
 of that file): which script supports which result, where it lives, and how it was run. The
 paper's Appendix "Computations" (label `sec:comp`) states only what was certified and points here.
 The bound λ₂(5) ≤ 0.1705 appeared only in the earlier version `paper1/main_short.tex`; its
-record is kept below.
+record is kept below. That file is no longer in the working tree; it is in the git history, for example at
+commit `9b51d6b`.
 
 All paths are relative to the root of the repository
 <https://github.com/michael-werman/planks>.
@@ -62,8 +63,8 @@ its Section 8, "Computations"); `main_lean.tex` does not contain this bound.
 
 ## Theorem `thm:tetra`: λ₃(4) = sin(π/8)
 
-Paper: Section "The exact value for d=3" (`sec:tetra`) and Appendix "Proof of Theorem
-`thm:tetra`" (`app:tetra`). This is the case d = 3 of Main Theorem (c). The run figures below
+Paper: Section "The exact value for d=3" (`sec:tetra`) and Appendix "The tetrahedron: proof of
+Theorem `thm:tetra`" (`app:tetra`). This is the case d = 3 of Main Theorem (c). The run figures below
 also appear in the appendix, which remains the reference for the proof.
 
 - Directory: `certificates/lambda3_four/`
@@ -71,12 +72,12 @@ also appear in the appendix, which remains the reference for the proof.
 - Independent second implementation: `certificates/lambda3_four/verify_independent.py`
 - Notes: `certificates/lambda3_four/NOTES.md` (proof refereed in four parts 2026-12-05/06,
   fixes applied).
-- Method: exact branch and bound over the box D ⊂ R⁹. The program bisects D at exact dyadic
+- Method: exact branch and bound over the box Ω ⊂ R⁹. The program bisects Ω at exact dyadic
   midpoints (coordinates in 2⁻⁵⁰ Z) until every box is certified by one of the tests DOM, ORD,
   INF, WIT, WIN. Floating-point arithmetic only proposes which test to try and its data (x, ξ,
   the labelling and γ, γ′). Every test is then checked in exact rational arithmetic (Python
   integers and fractions), with square roots replaced by rational bounds in the safe direction
-  and s = sin(π/8) by rational bounds less than 10⁻³⁰ apart. A proposal that fails the exact
+  and s₄ = sin(π/8) by rational bounds less than 10⁻³⁰ apart. A proposal that fails the exact
   check leads to a further bisection.
 - Run: 27 066 615 boxes processed, of which 13 533 308 certified
   (DOM 137 686, ORD 2 272 016, INF 2 923 504, WIN 68 782, WIT 8 131 320). The certified
@@ -106,10 +107,11 @@ also appear in the appendix, which remains the reference for the proof.
 Paper: Section "Three points in the plane" (`sec:three`). The proof is by hand; nothing below is used in it.
 
 Since 2026-12-07 the proof is the six-arc proof: the midpoint of one of the arcs cut from the circle by the chord
-endpoints works. The claim reduces to four pieces of the simplex of half-arc lengths. A first version showed that each
+endpoints works. The claim reduces to four pieces I–IV of the simplex 𝒯 of arc lengths t (Appendix `app:sixarc`). A first version showed that each
 piece lies in the right set by listing the pieces' vertices by computer and checking three sine products at each
 vertex (log-concavity). The same day this step was replaced by a hand argument: a one-variable lemma on sine products
-and linear inequalities ("Sine products", "A linear condition", "The four pieces"). The vertex check now only confirms
+and linear inequalities (Lemma `c4:lem:sine` "Sine products", Lemma `lem:sixarc` "Six arcs" and Appendix
+`app:sixarc`, pieces I–IV). The vertex check now only confirms
 that step:
 
 - Directory: `certificates/lambda2_three_sixarc/`
@@ -191,8 +193,8 @@ Proposition `prop:alld` and Corollary `cor:bang-large-n`; the record is kept her
 
 ## Simplices: Conjecture `conj:simplex` for d = 3, 4 (floating point; evidence only)
 
-Paper: Appendix "Computations" (`sec:comp`), paragraph "Simplices", and open problem
-`op:simplex`.
+Paper: Appendix "Computations" (`sec:comp`), paragraph "Simplices", and Section 1.1 (paragraph after
+Conjecture `conj:simplex`).
 
 - Directory: `experiments/simplex_d3/`; the search script is `search.py`, with logs
   `log_d3_seeds0-63.txt` (d = 3) and `log_d4_seeds0-39.txt` (d = 4) and a results file for
