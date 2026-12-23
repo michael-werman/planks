@@ -1,8 +1,10 @@
 # Computations for Paper I
 
-This file lists the computations behind *Paper I* (`paper1/main_short.tex`): which script
-supports which result, where it lives, and how it was run. The paper's Section "Computations"
-(label `sec:comp`) states only what was certified and points here.
+This file lists the computations behind *Paper I* (`paper1/main_lean.tex`; labels below are those
+of that file): which script supports which result, where it lives, and how it was run. The
+paper's Appendix "Computations" (label `sec:comp`) states only what was certified and points here.
+The bound λ₂(5) ≤ 0.1705 appeared only in the earlier version `paper1/main_short.tex`; its
+record is kept below.
 
 All paths are relative to the root of the repository
 <https://github.com/michael-werman/planks>.
@@ -15,15 +17,16 @@ All paths are relative to the root of the repository
 
 ## Summary
 
-Two results depend on a computer. All other proofs, including their numerical steps, are by hand.
+In `main_lean.tex` only Theorem `thm:tetra` depends on a computer (in `main_short.tex` also
+λ₂(5) ≤ 0.1705). All other proofs, including their numerical steps, are by hand.
 
 | Result in the paper | Kind | Location |
 |---|---|---|
-| λ₂(5) ≤ 0.1705 (stated in Section 1.2, `sec:intro-upper`; certified in Section 8, `sec:comp`) | exact rational arithmetic, with an independent second check | `certificates/lambda2_five/` |
+| λ₂(5) ≤ 0.1705 (`main_short.tex` only; not in `main_lean.tex`) | exact rational arithmetic, with an independent second check | `certificates/lambda2_five/` |
 | Theorem `thm:tetra`: λ₃(4) = sin(π/8) (Appendix `app:tetra`) | exact branch and bound, with an independent second implementation | `certificates/lambda3_four/` |
 | Proposition `prop:three`: λ₂(3) = 1/2 (Section `sec:three`) | proof by hand; exact vertex enumeration of its last step, not used in the proof | `certificates/lambda2_three_sixarc/` |
 | Proposition `prop:three` (statement) | two independent exact branch-and-bound checks, not used in the proof | `certificates/lambda2_three/`, `certificates/lambda2_three_independent/` |
-| Proposition `prop:alld`, Corollary `cor:bang-large-n` | exact arithmetic check of a hand proof | `certificates/second_moment/` |
+| Main Theorem (a) (formerly Proposition `prop:alld`), Corollary `cor:bang-large-n` | exact arithmetic check of a hand proof | `certificates/second_moment/` |
 | Lemmas `lem:two-caps`, `lem:incidences`, `lem:second-moment` | proof by hand; exact and floating-point tests of its steps, not used in the proof | `experiments/bang_second_moment/` |
 | Lemma `lem:B-seed` | exact arithmetic check of a hand proof | `certificates/blowup_bases/` |
 | Optimised constants for the earlier pole-ball method (not quoted in the paper) | floating point | `experiments/uniform_threshold/` |
@@ -31,8 +34,8 @@ Two results depend on a computer. All other proofs, including their numerical st
 
 ## The bound λ₂(5) ≤ 0.1705
 
-Paper: stated in Section 1.2 (`sec:intro-upper`) and certified in Section 8, "Computations"
-(`sec:comp`); nothing else in the paper uses this bound.
+Paper: only in the earlier version `main_short.tex` (stated in its Section 1.2 and certified in
+its Section 8, "Computations"); `main_lean.tex` does not contain this bound.
 
 - Directory: `certificates/lambda2_five/`
 - Certificate script: `certificates/lambda2_five/cert_lambda2_five.py`
@@ -60,7 +63,7 @@ Paper: stated in Section 1.2 (`sec:intro-upper`) and certified in Section 8, "Co
 ## Theorem `thm:tetra`: λ₃(4) = sin(π/8)
 
 Paper: Section "The exact value for d=3" (`sec:tetra`) and Appendix "Proof of Theorem
-`thm:tetra`" (`app:tetra`). This is the case d = 3 of Main Theorem (d). The run figures below
+`thm:tetra`" (`app:tetra`). This is the case d = 3 of Main Theorem (c). The run figures below
 also appear in the appendix, which remains the reference for the proof.
 
 - Directory: `certificates/lambda3_four/`
@@ -130,9 +133,10 @@ statement are independent and not used in the proof:
   `python3 verify_independent.py --max-depth 120 --audit 50`; runtime 2.8 s (1.1 s without
   the floating-point audit); logs `run_main.log`, `run_main_noaudit.log`.
 
-## Proposition `prop:alld` and Corollary `cor:bang-large-n`
+## Main Theorem (a) and Corollary `cor:bang-large-n`
 
-Paper: Section "Two second moments" (`sec:alld`). Since 2026-12-07 these follow from Lemma `lem:second-moment`
+Paper: Section "Two second moments and the proof of Main Theorem (a)" (`sec:alld`); in
+`main_short.tex` Main Theorem (a) was Proposition `prop:alld`. Since 2026-12-07 these follow from Lemma `lem:second-moment`
 (K eps - 1/(K eps) > (1 - eps^2 - 2 eps^3)/(6(2+theta)), theta = (n-d)/(n(d-1))), proved by hand: 1/45 for all
 n > d >= 2 (one rational comparison, using theta < 1 and K >= 3), and liminf C(n,d) lambda_d(n) >= kappa_d.
 
@@ -162,6 +166,7 @@ Paper: Section "Additive bases" (`sec:pd`). Exact arithmetic check of the hand p
   the earlier normalisation σ₂ = lim p₂(n)/n². The paper now uses σ₂ = lim p₂(n)/C(n,2),
   under which the same bound reads σ₂ ≥ 7/9. The folder `certificates/sigma2_seven_eighteenths/`
   is named after the earlier normalisation.
+- The paper's Appendix "Computations" names this script.
 - The script does not check the residue table printed in the proof of Lemma `lem:B-seed`; that
   table was checked separately in integer arithmetic during the final review
   (`experiments/final_review_2026-12-14/F2_report.md`).
@@ -178,7 +183,7 @@ Proposition `prop:alld` and Corollary `cor:bang-large-n`; the record is kept her
 
 ## Simplices: Conjecture `conj:simplex` for d = 3, 4 (floating point; evidence only)
 
-Paper: Section "Computations" (`sec:comp`), paragraph "Simplices", and open problem
+Paper: Appendix "Computations" (`sec:comp`), paragraph "Simplices", and open problem
 `op:simplex`.
 
 - Directory: `experiments/simplex_d3/`; the search script is `search.py`, with logs
@@ -206,5 +211,5 @@ Paper: Section "Computations" (`sec:comp`), paragraph "Simplices", and open prob
 ## Archiving
 
 A fixed version (git tag or Zenodo DOI, with commit) is still to be archived before
-submission; see the TODO comments in the paper's Section `sec:comp` and its Data and code
+submission; see the TODO comments in the paper's Appendix `sec:comp` and its Data and code
 availability statement.
