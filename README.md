@@ -13,29 +13,27 @@ command, the parameters, the runtime and the log. That file is the reference. Th
 
 ## Paper I: what depends on a computer
 
-Two results of Paper I depend on a computer. Both are checked in exact arithmetic (Python integers and fractions):
+One result of Paper I depends on a computer. It is checked in exact arithmetic (Python integers and fractions):
 
-- `certificates/lambda3_four/`: Theorem 5.9, λ₃(4) = sin(π/8) (the case d = 3 of Main Theorem (d); Appendix C). This
+- `certificates/lambda3_four/`: Theorem 6.6, λ₃(4) = sin(π/8) (the case d = 3 of Main Theorem (c); Appendix D). This
   is an exact branch and bound over a box in R⁹, with an independently written second checker. The main run takes
   about 40 minutes on four cores.
-- `certificates/lambda2_five/`: the bound λ₂(5) ≤ 0.1705 (Sections 1.2 and 8), which is used nowhere else. This is an
-  exact quadtree check, with an independent second checker. It runs in under a second.
 
 All other proofs in Paper I are by hand, including their numerical steps. The following exact checks only confirm
 steps of hand proofs; no proof uses them:
 
-- `certificates/second_moment/check_one_case.py`: the rational comparison that ends the proof of Proposition 4.7, and
-  the numerical facts of Corollary 4.8 and Remark 4.13.
+- `certificates/second_moment/check_kappa2.py`: the numerical steps of the proof of Main Theorem (a), the bounds on
+  κ_d in Corollary 4.6, and κ₂/6 > 0.171 in Remark 5.5.
 - `certificates/blowup_bases/check_seed56.py`: the seed A₅₆ of Lemma 3.2. Its output still uses the earlier
   normalisation σ₂ = lim p₂(n)/n², under which the bound reads σ₂ ≥ 7/18. The paper now uses
   σ₂ = lim p₂(n)/C(n,2), under which the same bound reads σ₂ ≥ 7/9.
 - `certificates/lambda2_three_sixarc/`: an exact vertex enumeration that confirms the last step of the hand proof of
-  Proposition 5.3, λ₂(3) = 1/2.
+  Proposition 6.3, λ₂(3) = 1/2 (pieces I–IV of Appendix B).
 - `certificates/lambda2_three/` and `certificates/lambda2_three_independent/`: two independent exact branch-and-bound
-  checks of Proposition 5.3 away from its equality cases.
+  checks of Proposition 6.3 away from its equality cases.
 
-Floating-point experiments (evidence only) are in `experiments/`. The simplex search quoted in Section 8 is in
-`experiments/simplex_d3/`.
+Floating-point experiments (evidence only) are in `experiments/`. The simplex search quoted in Section 1.1 and
+Appendix E is in `experiments/simplex_d3/`.
 
 Every log in `certificates/` was written by `certificates/run_logged.py`. A log records:
 
@@ -53,19 +51,17 @@ Run each command from the repository root. They need Python 3, plus:
 - mpmath for `lambda2_three_independent`;
 - sympy for `lambda2_three_sixarc/verify_independent.py`.
 
-The two computer-dependent results:
+The computer-dependent result:
 
 ```
 cd certificates/lambda3_four && python3 cert_lambda3_four.py 4 4096 30 500000     # about 40 min on 4 cores
 cd certificates/lambda3_four && python3 verify_independent.py 4 4096 30 500000    # independent check, about 30 min
-cd certificates/lambda2_five && python3 cert_lambda2_five.py 40 341/2000          # under 1 s
-cd certificates/lambda2_five && python3 cert_lambda2_five_indep.py 341/2000 25    # independent check, under 1 s
 ```
 
 The confirmation-only checks:
 
 ```
-cd certificates/second_moment && python3 check_one_case.py                         # under 1 s
+cd certificates/second_moment && python3 check_kappa2.py                           # under 1 s
 cd certificates/blowup_bases && python3 check_seed56.py                            # under 1 s
 cd certificates/lambda2_three_sixarc && python3 check_sixarc.py                    # about 1 s
 cd certificates/lambda2_three_sixarc && python3 verify_independent.py check_sixarc.log.txt   # about 10 s
@@ -76,7 +72,7 @@ cd certificates/lambda2_three_independent && python3 verify_independent.py --max
 To write a log as the committed ones were written, run a check through the logger, for example:
 
 ```
-cd certificates/lambda2_five && python3 ../run_logged.py --log my.log.txt --params "maxdepth 40; eps 341/2000" cert_lambda2_five.py 40 341/2000
+cd certificates/second_moment && python3 ../run_logged.py --log my.log.txt --params "none" check_kappa2.py
 ```
 
 ## Other folders
@@ -85,6 +81,9 @@ The following folders support earlier versions of the papers. The current Paper 
 for the record.
 
 - `paper1/main.tex` (in the git history only, e.g. commit `9b51d6b`): an earlier long version of Paper I.
+- `certificates/lambda2_five/`: the bound λ₂(5) ≤ 0.1705 of the earlier version `paper1/main_short.tex` only (see
+  `paper1/COMPUTATIONS.md`). Exact quadtree check with an independent second checker, under a second each:
+  `python3 cert_lambda2_five.py 40 341/2000` and `python3 cert_lambda2_five_indep.py 341/2000 25`.
 - `certificates/gamma6_gamma5/`: interval and integer bounds on the hexagon angles γ₆ and γ₅ (see its `RECORD.txt`
   and `soundness.tex`).
 - `certificates/qd/`: the constants of the long version's Theorem A and appendix.

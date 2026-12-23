@@ -7,10 +7,14 @@ inside the driver, stall timeout, progress file outside the repository). Main ce
 (Section 4); the independent check is unchanged (same sha256) and its earlier run stands. Paper I: Theorem thm:tetra
 and Appendix app:tetra (appendix refereed separately, fixes applied).
 
+Names in the current paper (`paper1/main_lean.tex`, updated 2026-12-23): Lemma G below is Lemma `lem:caps`
+(Appendix `app:window`) and its condition (G2') is `eq:caps-G`; Step 1 is Lemma `lem:opposite-caps`, and the bound
+h(3/5) > 0 is Lemma `lem:W4` (h = W_4); the upper bound is Corollary `cor:simplex`; the box D is called Omega.
+
 ## 1. Statement
 
 **Theorem.** Let s = sin(pi/8). Every set T of four points of the closed unit ball B of R^3 has rho(T) >= s.
-With Main Theorem (c) of Paper I (lambda_d(d+1) <= sin(pi/(2(d+1)))), lambda_3(4) = sin(pi/8).
+With Corollary cor:simplex of Paper I (lambda_d(d+1) <= sin(pi/(2(d+1)))), lambda_3(4) = sin(pi/8).
 
 Notation as in Paper I: rho(T) = max_{x in B} min_{H} dist(x, H) over the planes H spanned by affinely independent
 triples of T (the minimum over an empty set is +infinity); dist(x, {<y,u> = m}) = |<x,u> - m| for |u| = 1.
@@ -91,13 +95,13 @@ numbering used there; max|m'| = max|m| and the conclusion is symmetric. Step 1 u
 t_k = s + zeta_k m, t_{k+4} = s - zeta_k m, and |t_k| < 1 (here s + 3/5 < 1 and s - 3/5 > -1, so every cap has radius
 arccos t_k in (0, pi)); the length Lambda >= pi of the path c_0, .., c_4 = -c_0 holds for any unit vectors by the triangle
 inequality on S^2. So it applies to any labelling (pi, zeta): some j in Z_8 has Phi_j >= 0, i.e. C_j and C_{j+5} meet, provided
-h(mu) := pi - 3 arcsin(s+mu) - 5 arcsin(s-mu) >= 0 for mu = max|m_i|. The paper proves this for mu <= (sqrt2-1)s; for
-mu <= 3/5 it is `experiments/simplex_d3/local_lemma.md`, "Addendum: Step 1 for offsets up to 3/5" (refereed
-2026-12-03; h(0) = 0, h is unimodal on [0, 1-s), and h(3/5) = 0.0836 > 0). The value h(3/5) > 0 is re-checked by
+h(mu) := pi - 3 arcsin(s+mu) - 5 arcsin(s-mu) >= 0 for mu = max|m_i|. Paper I now proves this by hand for mu <= 3/5
+(Lemma lem:W4). It was first proved in `experiments/simplex_d3/local_lemma.md`, "Addendum: Step 1 for offsets up to
+3/5" (refereed 2026-12-03; h(0) = 0, h is unimodal on [0, 1-s), and h(3/5) = 0.0836 > 0). The value h(3/5) > 0 is re-checked by
 `check_step1.py` with rigorous rational bounds: Maclaurin partial sums (lower bounds for arcsin on (0,1]), Machin's
 formula with alternating arctan partial sums (upper bound for pi), s replaced by its rational upper bound and square
 roots rounded down where this lowers the bound; the driver runs this check before it can print CERTIFIED. (Notation:
-the addendum's delta, e, tau_k are Paper I's Delta, chi, delta_k; Paper I's W(t) is unrelated to Lemma G.) Step 2: put k = j + 5, so k + 3 = j, and take x in C_k cap C_{k+3}. For mid in {k+1, k+2} and the
+the addendum's notation differs from Paper I's; Paper I's W_K is the function h here for K = 4.) Step 2: put k = j + 5, so k + 3 = j, and take x in C_k cap C_{k+3}. For mid in {k+1, k+2} and the
 a, b >= 0 of (G2'), as |x| = 1,
 <x, c_mid> = a<x,c_k> + b<x,c_{k+3}> + <x, c_mid - a c_k - b c_{k+3}> >= a t_k + b t_{k+3} - |c_mid - a c_k - b c_{k+3}| >= t_mid.
 So x lies in C_k, .., C_{k+3}, which belong to the four distinct planes pi(k mod 4), .., pi(k+3 mod 4) (pi is a
@@ -114,7 +118,7 @@ which is allowed since (G2') only asks for existence), since t_k >= t_k^0 - hm_k
 **2.5 The computation.** `cert_lambda3_four.py` bisects D (exact integer bisection, coordinates integer / 2^50)
 until every cell is a DOM, ORD, INF, WIN or WIT leaf, each verified by `exact.py` in exact rational arithmetic
 (Python ints and fractions.Fraction; square roots replaced by rational upper bounds via math.isqrt; s by rational bounds
-S_LO < s < S_HI with S_HI - S_LO < 1e-29, derived from integer bounds for sqrt 2). Floating point (`proposals.py`) only
+S_LO < s < S_HI with S_HI - S_LO < 1e-30 (about 2.6e-31), derived from integer bounds for sqrt 2). Floating point (`proposals.py`) only
 proposes which test to try and its data (witness x, multipliers lambda, labelling and a, b); a proposal that fails the
 exact check just causes a further split. The run fails if a cell with all sides < 2^-30 is undecided.
 
@@ -124,9 +128,9 @@ equality allowed), so it is not in such a leaf. So it is in a WIN or WIT leaf, a
 
 ## 3. What is used from elsewhere
 
-- Paper I, Main Theorem (c) (upper bound) and the argument for affinely dependent T.
-- Step 1 of the proof of prop:window (Paper I) with the extension to offsets <= 3/5 (`experiments/simplex_d3/local_lemma.md`,
-  addendum, refereed 2026-12-03).
+- Paper I, Corollary cor:simplex (upper bound) and the argument for affinely dependent T.
+- Paper I, Lemmas lem:opposite-caps and lem:W4 (Step 1 for offsets <= 3/5), proved by hand; first proved in
+  `experiments/simplex_d3/local_lemma.md` (addendum, refereed 2026-12-03).
 - Not used: E4-E6 of `experiments/stability/NOTES.md` and the statement of prop:window. The neighbourhood of the
   extremal pencil, where rho - s -> 0, is covered by WIN leaves (Lemma G, checked cell by cell), so no region is cut out
   of the branch and bound and there is no matching of regions to check.

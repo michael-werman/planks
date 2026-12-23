@@ -81,18 +81,20 @@ also appear in the appendix, which remains the reference for the proof.
   check leads to a further bisection.
 - Run: 27 066 615 boxes processed, of which 13 533 308 certified
   (DOM 137 686, ORD 2 272 016, INF 2 923 504, WIN 68 782, WIT 8 131 320). The certified
-  boxes are the leaves of the bisection tree of D, so they cover D with disjoint interiors;
-  as a check, their exact volumes add up to the volume of D.
+  boxes are the leaves of the bisection tree of Ω (called D in the logs and code comments), so they cover Ω with disjoint
+  interiors; as a check, their exact volumes add up to the volume of Ω.
 - Command: `python3 cert_lambda3_four.py 4 4096 30 500000` (4 worker processes, 4096 initial
   work items, MINLOG2 = 30: the run stops if a box with all sides below 2⁻³⁰ would need
   splitting; CAP = 500000 cells per task, which only bounds memory). Requires numpy for
   the proposals. Log `cert_lambda3_four.log.txt` (2026-12-06); it records the SHA-256 hashes of
   `cert_lambda3_four.py` and of the modules it imports (`exact.py`, `proposals.py`,
-  `check_step1.py`).
+  `check_step1.py`). These four hashes equal those of the files at commit 477ad96, the
+  commit the paper links to.
 - Runtime: 2374 s, about 40 minutes, on four cores.
 - Independent implementation: `python3 verify_independent.py 4 4096 30 500000`. The tests are
   implemented separately, with a sharper radius bound for St and a different bisection, driven
-  by the same floating-point proposal code; it also certifies all of D (13 372 144 boxes).
+  by the same floating-point proposal code; it also certifies all of Ω (13 372 144 boxes). This count depends on the
+  proposal code, whose version is not pinned in this log (see below); the certification does not.
   Runtime 1835 s on four cores. Log `verify_independent.log.txt` (2026-12-04); it records the
   hash of `verify_independent.py` only, not of the `proposals.py` it imports, which was first
   committed later (56f0a16, 2026-12-05). Proposals are untrusted, so this does not affect
@@ -132,7 +134,7 @@ statement are independent and not used in the proof:
   (maximum depth 60); runtime 1.7 s; log `cert_lambda2_three.log.txt`.
 - `certificates/lambda2_three_independent/`: a second, independent branch-and-bound check,
   in exact rational arithmetic and also with interval arithmetic (mpmath). Command
-  `python3 verify_independent.py --max-depth 120 --audit 50`; runtime 2.8 s (1.1 s without
+  `python3 verify_independent.py --max-depth 120 --audit 50`; runtime 3.3 s (0.9 s without
   the floating-point audit); logs `run_main.log`, `run_main_noaudit.log`.
 
 ## Main Theorem (a) and Corollary `cor:bang-large-n`
