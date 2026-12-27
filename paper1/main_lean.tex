@@ -106,7 +106,7 @@ Section~\ref{sec:intro-results}). For $d\ge4$ we prove its upper bound, and Prop
 lower bound for simplices whose facet hyperplanes are close to a regular pencil; for $d=4$ a floating-point search
 over simplices (Appendix~\ref{sec:comp}) found nothing below $\sin(\pi/10)$. We state
 Conjecture~\ref{conj:simplex} for simplices only, because for $d=2$ and $n=4$ a centred square has
-$\rho<0.253<\sin(\pi/12)=\sin(\pi/(2K))$ (Remark~\ref{rem:square}); we know no such example for large $n$.
+$\rho<0.253<\sin(\pi/12)=\sin(\pi/(2K))$ (Proposition~\ref{prop:square}); we know no such example for large $n$.
 
 \subsection{Clusters and additive bases}\label{sec:intro-upper}
 
@@ -295,8 +295,8 @@ whose trace is $\R w$. Then:
 The points $y_i$ lie at distance proportional to $s$ from $E_0$. The vectors $\sum_i\beta_iy_i$ with
 $\sum_i\beta_i=0$ span the directions of $\mathcal M_s$. When $\sum_i\beta_it_i\ne0$, such a vector is close to a
 vector of $E_0$ for small $s$. The affine dependency $c$ kills the first component: $\sum_ic_iy_i=(0,sw)$, which has
-direction $w$ for every $s$. So $\mathcal M_s$ tends to the hyperplane spanned by $E_0$ and $w$. For $d=2$,
-$c=(1,-1)$ and $w=a_0-a_1$ is the direction of the chord.
+direction $w$ for every $s$. So $\mathcal M_s$ tends to the hyperplane spanned by $E_0$ and $w$. For $d=2$ one may take
+$c=(1,-1)$; then $w=a_0-a_1$ is the direction of the chord.
 
 \begin{proof}
 (i) The linear map $\beta\mapsto\sum_i\beta_it_i$ sends $\{\beta\in\R^d:\sum_i\beta_i=0\}$, of dimension $d-1$,
@@ -732,19 +732,9 @@ $\rho(P)\le(1-c)\sin(\pi/(2K))$ with $0<c<1$, then by~(a) some spanned hyperplan
 $c\sin(\pi/(2K))$ from the centre. If $K\rho(P)\le(1-c)\frac\pi2$, then by~(b) some spanned hyperplane is at distance
 at least $\sqrt{c(2-c)}-\rho(P)$ from the centre, which is positive once $n$ is large in terms of $c$.
 
-\begin{remark}\label{rem:square}
-For $d=2$ and $n=4$ the analogue $\lambda_d(n)=\sin(\pi/(2\binom nd))$ of Conjecture~\ref{conj:simplex} fails. Let $P$ be the square with
-vertices $(\pm a,\pm a)$, $a=1/\sqrt{10+4\sqrt2}<0.2528<\sin(\pi/12)$. By symmetry it suffices to take $x\in\ball^2$
-with $0\le x_2\le x_1$ and, of the six lines $x_1=\pm a$, $x_2=\pm a$, $x_2=\pm x_1$, to check $x_2=a$ and $x_2=x_1$.
-A point farther than $a$ from both has $x_2>2a$ and $x_1>x_2+\sqrt2\,a$, hence $|x|^2>(4+(2+\sqrt2)^2)a^2=1$.
-So $\rho(P)\le a$, with equality at $(0,1)$, whose distances to the six lines are $a,a,1-a,1+a,1/\sqrt2,1/\sqrt2$.
-Thus $\lambda_2(4)\le a$, while Main Theorem~(a) gives only $\lambda_2(4)\ge\kappa_2/6>0.171$. The four lines $x_1=\pm a$, $x_2=\pm a$ are at
-distance $a$ from the centre; Proposition~\ref{prop:barrier}(a) requires only $\delta(P)\ge\sin(\pi/12)-a>0.006$.
-\end{remark}
-
 \section{Simplices}\label{sec:simplices}
 
-In this section $n=d+1$, so that $K=\binom{d+1}d=d+1$, and Corollary~\ref{cor:simplex} gives the upper bound $\lambda_d(d+1)\le\sin(\pi/(2(d+1)))$.
+Except in Section~\ref{sec:square}, $n=d+1$ in this section, so that $K=\binom{d+1}d=d+1$, and Corollary~\ref{cor:simplex} gives the upper bound $\lambda_d(d+1)\le\sin(\pi/(2(d+1)))$.
 The inscribed equilateral triangle attains it, but for $d\ge3$ the inscribed regular simplex
 does not: the antipode of a vertex is at distance $1-1/d\ge2/d$ from the hyperplane of the opposite facet and $2/d$
 from the others, so $\rho\ge2/d>\pi/(2(d+1))>\sin(\pi/(2(d+1)))$.
@@ -915,6 +905,26 @@ margin $\sqrt2\,s_4$ (end of Appendix~\ref{app:window}), so by continuity it cov
 in advance; that the bisection terminates is shown by the run (Appendix~\ref{app:tetra}). Main Theorem~(c)
 follows from Corollary~\ref{cor:simplex}, Proposition~\ref{prop:three} and Theorem~\ref{thm:tetra}.
 
+\subsection{Four points in the plane}\label{sec:square}
+
+For $n>d+1$ the analogue $\lambda_d(n)=\sin(\pi/(2\binom nd))$ of Conjecture~\ref{conj:simplex} can fail.
+
+\begin{proposition}\label{prop:square}
+The square $P$ with vertices $(\pm a,\pm a)$, $a=1/\sqrt{10+4\sqrt2}$, has $\rho(P)=a$. Hence
+$\lambda_2(4)\le a<0.2528<\sin(\pi/12)$.
+\end{proposition}
+
+\begin{proof}
+The spanned lines are $x_1=\pm a$, $x_2=\pm a$ and $x_2=\pm x_1$. By symmetry it suffices to show that every
+$x\in\ball^2$ with $0\le x_2\le x_1$ is within $a$ of the line $x_2=a$ or of the line $x_2=x_1$. A point farther than
+$a$ from both has $x_2>2a$ and $x_1>x_2+\sqrt2\,a$, hence $|x|^2>(4+(2+\sqrt2)^2)a^2=1$. So $\rho(P)\le a$, with
+equality at $(0,1)$, whose distances to the six lines are $a,a,1-a,1+a,1/\sqrt2,1/\sqrt2$.
+\end{proof}
+
+Main Theorem~(a) gives only $\lambda_2(4)\ge\kappa_2/6>0.171$, and we do not know the value of $\lambda_2(4)$ (Open
+problem~\ref{op:square}). Four of the six lines of the square are at distance $a$ from the centre, far more than
+the $\delta(P)\ge\sin(\pi/12)-a>0.006$ that Proposition~\ref{prop:barrier}(a) requires.
+
 \section{Open problems}\label{sec:open}
 
 \begin{enumerate}
@@ -928,7 +938,7 @@ circle, which has no analogue for $d\ge3$.
 $P\subset\ball^d$ with $\rho(P)\le(1+c)\sin(\pi/(2(d+1)))$ satisfies the hypotheses of Proposition~\ref{prop:window}?
 This would prove Conjecture~\ref{conj:simplex} for that $d$. For $d=2$ no such $c$ exists (Remark~\ref{rem:boundary}).
 \item\label{op:square} Is $\lambda_2(4)=1/\sqrt{10+4\sqrt2}$, attained by the centred square of
-Remark~\ref{rem:square}?
+Proposition~\ref{prop:square}?
 \item\label{op:sigma} Determine $\sigma_d$. We know $d!\,(d+1)^{1-d}\le\sigma_d\le1$, the upper bound from
 $p_d(n)\le\binom nd$, and $\sigma_2\ge\frac79$. Is $\sigma_d$ bounded away from $0$ as $d\to\infty$? By Main Theorem~(b)
 this would give $\limsup_n\binom nd\lambda_d(n)\le C$ for an absolute constant $C$. If $\sigma_d=1$ and
@@ -1367,10 +1377,10 @@ or INF box, since these exclude the whole closed box. So $p$ lies in a WIT or WI
 \begin{sloppypar}
 Only Theorem~\ref{thm:tetra} (Appendix~\ref{app:tetra}) depends on a computer; all other proofs, including their
 numerical steps, are by hand. All repository links in this appendix
-point to commit \texttt{1cb8247} of
-\href{https://github.com/michael-werman/planks/tree/1cb82474249dceef19121f204a06e0c1650ca57e}{\nolinkurl{github.com/michael-werman/planks}}.
+point to commit \texttt{b362da4} of
+\href{https://github.com/michael-werman/planks/tree/b362da49ebcfe89be735d3d10e3a6284d50f760d}{\nolinkurl{github.com/michael-werman/planks}}.
 Programs and logs are in its folder \nolinkurl{certificates/}, and every script, path, parameter and runtime is listed in its file
-\href{https://github.com/michael-werman/planks/blob/1cb82474249dceef19121f204a06e0c1650ca57e/paper1/COMPUTATIONS.md}{\nolinkurl{paper1/COMPUTATIONS.md}}.
+\href{https://github.com/michael-werman/planks/blob/b362da49ebcfe89be735d3d10e3a6284d50f760d/paper1/COMPUTATIONS.md}{\nolinkurl{paper1/COMPUTATIONS.md}}.
 
 All other computations, such as the search for simplices below, are in floating point and
 serve only as evidence.
@@ -1389,18 +1399,20 @@ $d=4$, are above $\sin(\pi/8)=0.38268\ldots$ and $\sin(\pi/10)=0.30902\ldots$. T
 % model version and the dates of use if the journal asks for them.
 This paper was prepared with substantial help from Claude (Anthropic), used through Claude Code. The author set the
 problem and direction and decided what to keep; the AI wrote and revised much of the text, proposed several of the
-arguments, and wrote the scripts of Section~\ref{sec:comp}. The author has checked and verified every proof and takes full
+arguments, and wrote the scripts of Appendix~\ref{sec:comp}. The author has checked and verified every proof and takes full
 responsibility for the content. Every proof was also checked line by line by separate AI referee sessions (each given
 only the statement, the proof and the definitions it needs) and was revised in response. The certificates use exact integer
-and rational arithmetic (one independent check also uses interval arithmetic). References were checked against the sources
+and rational arithmetic (one independent check of Proposition~\ref{prop:three}, which its proof does not use, also uses interval arithmetic). References were checked against the sources
 rather than taken from the model's memory, with the following qualifications. We
 were unable to obtain \cite{FM} and know it only from its review in zbMATH.
-\cite{Tarski} was checked through secondary sources. The theorem and problem numbers cited from \cite{Verreault}, \cite{GKP}
-and~\cite{Bajnok} were checked in their arXiv versions. \cite{Moese} was checked only through a secondary source. For~\cite{HHO},
-only the bibliographic data were checked (Crossref, zbMATH).
-% TODO (author): Propositions B-random, uniform and alld, Corollaries barrier and farpoints, and Lemma heights
-% (added or changed 2026-12-01/02) were checked by AI referee sessions only; check them
-% yourself before keeping the sentence "The author has checked and verified every proof".
+\cite{Tarski} and~\cite{Moese} were read in a scan of the 1932 issue of \emph{Parametr}. The theorem numbers cited
+from~\cite{Verreault} and~\cite{GKP} were checked in their arXiv versions, and \cite{Bajnok} was consulted in its
+arXiv version. \cite{HHO} was read in its accepted version.
+% TODO (author): Main Theorem (a) and Corollary barrier (changed 2026-12-01/02), and the proofs rewritten on
+% 2026-12-27 (Lemma B-lemma2-flats, Corollary bang-large-n, Proposition barrier (b), Proposition three), were
+% checked by AI referee sessions only; check them yourself before keeping the sentence "The author has checked and
+% verified every proof". The statements above on Tarski, Moese and HHO follow
+% experiments/refcheck_2026-12-08/README.md (reading done by AI agents); confirm or revert.
 
 \section*{Statements and Declarations}
 
@@ -1408,10 +1420,11 @@ only the bibliographic data were checked (Crossref, zbMATH).
 
 \paragraph{Competing interests.} The author has no competing interests to declare.
 
-\paragraph{Data and code availability.} The certificates, scripts and floating-point experiments described in Section~\ref{sec:comp} (with parameters,
-logs and file hashes) are available in the repository \url{https://github.com/michael-werman/planks}.
+\paragraph{Data and code availability.} The certificates, scripts and floating-point experiments described in
+Appendix~\ref{sec:comp} are available in the repository \url{https://github.com/michael-werman/planks}, at the commit
+given there; its file \nolinkurl{paper1/COMPUTATIONS.md} lists parameters, logs and file hashes.
 % TODO (author): archive a fixed version (git tag or Zenodo DOI, with commit) before submission and cite it here and in
-% Section~\ref{sec:comp}.
+% Appendix~\ref{sec:comp}.
 
 {\raggedright\small
 \begin{thebibliography}{99}
