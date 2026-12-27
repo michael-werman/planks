@@ -148,7 +148,7 @@ the right side of `eq:second-moment` is at least 1/18. The corollary gives limin
 
 - `certificates/second_moment/check_kappa2.py`: exact check (Python Fractions/ints) of the numerical steps of the
   current proof of Main Theorem (a) (36.01^2 < 1297 < 36.02^2, 1.028 < kappa_2 < 1.03, the bounds used for d >= 3 and
-  for d = 2, the latter also checked directly on finite windows of n), of kappa_2/6 > 0.171 (Remark `rem:square`) and
+  for d = 2, the latter also checked directly on finite windows of n), of kappa_2/6 > 0.171 (after Proposition `prop:square`) and
   of the bounds 24^2 < 577 < 24.03^2 on kappa_d in the corollary. Run with `certificates/run_logged.py`: command
   `python3 -I -B ../run_logged.py --log check_kappa2.log.txt --params "none (exact arithmetic; finite windows as
   stated)" check_kappa2.py` from `certificates/second_moment/`; runtime 0.081 s; log `check_kappa2.log.txt`.

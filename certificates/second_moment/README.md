@@ -9,7 +9,7 @@ K eps - 1/(K eps) > (1 - eps^2 - 2 eps^3)/(6(2 + theta)), theta = (n-d)/(n(d-1))
 - `check_one_case.py` (current paper): Proposition `prop:alld` in one case. With theta < 1 and K >= 3, K eps < 46/45
   would give eps < r = 46/135 and 46/45 - 45/46 > (1 - r^2 - 2r^3)/18, which is false. The script checks this exactly,
   that 1/44 fails the same comparison, the bounds on theta and K used (on a finite window; the general facts are by
-  hand), 23/135 > 0.170 (Remark `rem:square`), and the arithmetic facts of Corollary `cor:bang-large-n`.
+  hand), 23/135 > 0.170 (then Remark `rem:square`; now the text after Proposition `prop:square`), and the arithmetic facts of Corollary `cor:bang-large-n`.
   Command: `python3 ../run_logged.py --log check_one_case.log.txt --params TEXT check_one_case.py` from this folder;
   exit status 0 means all checks passed. Log: `check_one_case.log.txt`.
 - `check_second_moment.py` (earlier version, kept for the record): the criterion

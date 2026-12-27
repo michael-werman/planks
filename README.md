@@ -23,7 +23,7 @@ All other proofs in Paper I are by hand, including their numerical steps. The fo
 steps of hand proofs; no proof uses them:
 
 - `certificates/second_moment/check_kappa2.py`: the numerical steps of the proof of Main Theorem (a), the bounds on
-  κ_d in Corollary 4.6, and κ₂/6 > 0.171 in Remark 5.3.
+  κ_d in Corollary 4.6, and κ₂/6 > 0.171 after Proposition 6.8.
 - `certificates/blowup_bases/check_seed56.py`: the seed A₅₆ of Lemma 3.2. Its output still uses the earlier
   normalisation σ₂ = lim p₂(n)/n², under which the bound reads σ₂ ≥ 7/18. The paper now uses
   σ₂ = lim p₂(n)/C(n,2), under which the same bound reads σ₂ ≥ 7/9.
