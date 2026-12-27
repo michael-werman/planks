@@ -28,8 +28,8 @@ $K\lambda_d(n)$ is bounded in $n$ for each fixed $d$. The constructions for the 
 placed according to restricted additive bases of cyclic groups; for $d=2$ they give $K\lambda_2(n)\le9\pi/14+o(1)$.
 We conjecture that $K\lambda_d(n)$ is asymptotically at least $\frac\pi2$, the value forced on central slabs by the
 zone theorem, and that $\lambda_d(d+1)=\sin(\pi/(2(d+1)))$. We prove the upper bound of the second conjecture in every
-dimension, and equality for $d=2$ and, by a computer-assisted proof in exact arithmetic, for $d=3$. The zone
-theorem and its extension by Glazyrin, Karasev and Polyanskii show that both conjectured lower bounds hold in the
+dimension, and equality for $d=2$ and, by a computer-assisted proof in exact arithmetic, for $d=3$. An extension of the zone
+theorem by Glazyrin, Karasev and Polyanskii shows that both conjectured lower bounds hold in the
 limit for configurations whose spanned hyperplanes all pass close to the centre; all our general constructions are
 of this kind.
 \end{abstract}
@@ -73,7 +73,8 @@ hyperplanes} of $P$ are the hyperplanes through its independent $d$-subsets, and
 The \emph{covering radius} of hyperplanes $H_1,\dots,H_k$ is $\max_{x\in\ball^d}\min_i\dist(x,H_i)$. For
 $P\subset\ball^d$, $\rho(P)$ is the covering radius of $\mathcal H_P$, that is, the least $\eps$ for which the closed
 slabs of half-width $\eps$ around the spanned hyperplanes cover $\ball^d$; if $\mathcal H_P$ is empty,
-$\rho(P)=\infty$. Let $\lambda_d(n)=\inf\{\rho(P):P\subset\ball^d,\ |P|=n\}$ and $K=\binom nd$. There are at most $K$ spanned
+$\rho(P)=\infty$. If $P$ lies in a hyperplane, then $\rho(P)\ge1$: there is at most one spanned hyperplane, and one of
+its two unit normal vectors is at distance at least $1$ from it. For $n\ge d$ let $\lambda_d(n)=\inf\{\rho(P):P\subset\ball^d,\ |P|=n\}$ and $K=\binom nd$. There are at most $K$ spanned
 hyperplanes, so Bang's theorem gives $K\lambda_d(n)\ge1$.
 
 \subsection{Pencils and two conjectures}
@@ -84,8 +85,7 @@ $\eps$ meets the sphere in a \emph{zone} of angular width $2\arcsin\eps$. Fejes 
 proved by Jiang and Polyanskii~\cite[Theorem~1]{JP}, says that zones covering the sphere have total angular width at
 least $\pi$; we call this the \emph{zone theorem} (for equal zones see also~\cite{OM,Zhao}). So $k$ central slabs of
 half-width $\eps$ cover $\ball^d$ only if $\eps\ge\sin(\pi/(2k))$. Equality holds for the \emph{regular pencil}: $k$
-central hyperplanes through a common $(d-2)$-flat, consecutive ones meeting at angle $\pi/k$ (its covering radius is $\sin(\pi/(2k))$, by the computation in the
-proof of Lemma~\ref{lem:B-lemma2-flats}(iii)). For $d=2$ these are $k$ lines through the centre at equal angles. Since $k\sin(\pi/(2k))\to\frac\pi2$, a pencil of many hyperplanes is worse
+central hyperplanes through a common $(d-2)$-flat, consecutive ones meeting at angle $\pi/k$ (its covering radius is $\sin(\pi/(2k))$, by Lemma~\ref{lem:pencil}). For $d=2$ these are $k$ lines through the centre at equal angles. Since $k\sin(\pi/(2k))\to\frac\pi2$, a pencil of many hyperplanes is worse
 than parallel slabs by a factor of about $\frac\pi2$. We conjecture that for many points, and for simplices, spanned
 hyperplanes do no better than the regular pencil.
 
@@ -120,7 +120,7 @@ Each spanned hyperplane of a cluster is close to a hyperplane containing $E$. Su
 line in which it meets the plane $E^\perp$ through the centre; we call this line its \emph{trace} and record it by its
 direction, an angle mod $\pi$. The \emph{largest gap} $G$ of finitely many angles mod $\pi$ is the length of the
 longest arc into which their distinct values cut the circle $\R/\pi\Z$ ($G=\pi$ if all agree). If the traces have largest gap $G$, the spanned hyperplanes have covering radius close to
-$\sin(G/2)$ (Lemma~\ref{lem:B-lemma2-flats}). For the regular pencil of $K$ hyperplanes, $G=\pi/K$.
+$\sin(G/2)$ (Lemma~\ref{lem:pencil}). For the regular pencil of $K$ hyperplanes, $G=\pi/K$.
 
 \begin{figure}[t]
 \centering
@@ -187,9 +187,9 @@ $\liminf_nK\lambda_d(n)\ge\kappa_d$, where $\kappa_d$ is the positive root of $x
 \paragraph{A barrier.} The constructions of Section~\ref{sec:upper} are near-central, and this limits what they can give. Every $n$-point set
 $P\subset\ball^d$ with $n>d\ge2$ satisfies
 \begin{equation}\label{eq:barrier-intro}
-  \rho(P)+\delta(P)\ \ge\ \sin\frac\pi{2K}\qquad\text{and}\qquad\bigl(\rho(P)+\delta(P)\bigr)^2\ \ge\ 1-\Bigl(\frac{2K\rho(P)}\pi\Bigr)^2
+  \Bigl(\frac{\rho(P)}{\sin(\pi/(2K))}\Bigr)^2+\Bigl(\frac{\delta(P)}{\cos(\pi/(2K))}\Bigr)^2\ \ge\ 1
 \end{equation}
-(Proposition~\ref{prop:barrier}); the first inequality comes from the zone theorem, the second from a theorem of
+(Proposition~\ref{prop:barrier}); this follows from an extension of the zone theorem by
 Glazyrin, Karasev and Polyanskii~\cite[Corollary~1.15]{GKP}. So near-central sequences satisfy
 the lower bounds of both conjectures in the limit (Corollary~\ref{cor:barrier}), and in a counterexample to either
 conjecture some spanned hyperplane must stay away from the centre.
@@ -269,79 +269,33 @@ $d$-subsets $F$ have largest gap $G$ mod $\pi$, then $\lambda_d(n)\le\sin(G/2)$.
 $\lambda_d(n)\le\sin(\pi/(2p_d(n)))$ for $n>d$.
 \end{thmK}
 
-\subsection{Clusters}\label{sec:clusters}
+We write $\R^d=\R^{d-2}\times\mathbb C$, where $\R^0$ is a point, and denote its points by $(z,\zeta)$. The flat
+$E_0=\R^{d-2}\times\{0\}$ plays the role of $E$ from Section~\ref{sec:intro-upper}. For $w\in\mathbb C\setminus\{0\}$ let
+$L_w=\R^{d-2}\times\R w$, the hyperplane containing $E_0$ whose trace is $\R w$.
 
-In the next lemma the flat $E_0=\R^{d-2}\times\{0\}$ plays the role of $E$ from Section~\ref{sec:intro-upper}.
-
-\begin{lemma}[Limits of cluster hyperplanes]\label{lem:B-lemma2-flats}
-Let $d\ge2$, write $\R^d=\R^{d-2}\times\R^2$, where $\R^0$ is a point, and let $E_0=\R^{d-2}\times\{0\}$. Let the
-\emph{base points} $t_0,\dots,t_{d-1}\in\R^{d-2}$ affinely span $\R^{d-2}$. Their \emph{affine dependencies}, the
-vectors $c\in\R^d$ with $\sum_ic_i=0$ and $\sum_ic_it_i=0$, then form a line; fix a nonzero $c$ on it. Let the
-\emph{lifts} $a_0,\dots,a_{d-1}\in\R^2$ satisfy $w:=\sum_ic_ia_i\ne0$. For $s>0$ put $y_i=(t_i,sa_i)$ and let
-$\mathcal M_s$ be the affine hull of $y_0,\dots,y_{d-1}$. Let $L_w=\R^{d-2}\times\R w$, the hyperplane containing $E_0$
-whose trace is $\R w$. Then:
-\begin{enumerate}[label=(\roman*)]
-  \item the $y_i$ are affinely independent, so $\mathcal M_s$ is a hyperplane;
-  \item $\dist(\cdot,\mathcal M_s)\to\dist(\cdot,L_w)$ as $s\to0$, uniformly on bounded sets, and $\mathcal M_s$ has a
-    unit normal that tends to a unit normal of $L_w$;
-  \item let $\mathcal I$ be a finite nonempty set, and for each $F\in\mathcal I$ let $t^F_i$, $c^F$, $a^F_i$ be base
-    points, a nonzero affine dependency and lifts as above, not depending on $s$, let $w_F=\sum_ic^F_ia^F_i$, and let
-    $\mathcal M^F_s$ be the hyperplane through the points $(t^F_i,sa^F_i)$. If the directions of the $w_F$ mod $\pi$
-    have largest gap $G$, then $\max_{x\in\ball^d}\min_{F\in\mathcal I}\dist(x,\mathcal M^F_s)\to\sin(G/2)$ as
-    $s\to0$.
-\end{enumerate}
+\begin{lemma}[Pencils]\label{lem:pencil}
+Let $w_F$, $F\in\mathcal I$, be finitely many nonzero complex numbers whose directions mod $\pi$ have largest gap $G$. Then the
+hyperplanes $L_{w_F}$ have covering radius $\sin(G/2)$.
 \end{lemma}
 
-The points $y_i$ lie at distance proportional to $s$ from $E_0$. The vectors $\sum_i\beta_iy_i$ with
-$\sum_i\beta_i=0$ span the directions of $\mathcal M_s$. When $\sum_i\beta_it_i\ne0$, such a vector is close to a
-vector of $E_0$ for small $s$. The affine dependency $c$ kills the first component: $\sum_ic_iy_i=(0,sw)$, which has
-direction $w$ for every $s$. So $\mathcal M_s$ tends to the hyperplane spanned by $E_0$ and $w$. For $d=2$ one may take
-$c=(1,-1)$; then $w=a_0-a_1$ is the direction of the chord.
-
 \begin{proof}
-(i) The linear map $\beta\mapsto\sum_i\beta_it_i$ sends $\{\beta\in\R^d:\sum_i\beta_i=0\}$, of dimension $d-1$,
-onto $\R^{d-2}$, since the $t_i$ affinely span $\R^{d-2}$; so the affine dependencies form a line $\R c$. If
-$\sum_i\beta_i=0$ and $\sum_i\beta_iy_i=0$, then $\sum_i\beta_it_i=0$ and $s\sum_i\beta_ia_i=0$; so $\beta=\gamma c$
-for some $\gamma\in\R$, and $s\gamma w=0$, hence $\gamma=0$.
-
-(ii) Write points of $\R^d$ as $(z,\zeta)$ with $z\in\R^{d-2}$ and $\zeta\in\R^2$, and let $w^\perp\in\R^2$ be $w$
-rotated by $\frac\pi2$. The map sending an affine function $\varphi(z)=\ip gz+\varphi_0$ on $\R^{d-2}$ to
-$(\varphi(t_0),\dots,\varphi(t_{d-1}))$ is injective, since the $t_i$ affinely span $\R^{d-2}$, and its image is
-orthogonal to $c$. The affine functions and $c^\perp$ both have dimension $d-1$, so the image is $c^\perp$. As
-$\sum_ic_i\ip{a_i}{w^\perp}=\ip w{w^\perp}=0$, some $\varphi$ has $\varphi(t_i)=\ip{a_i}{w^\perp}$ for all $i$. Then
-every $y_i$ satisfies $\ip\zeta{w^\perp}-s\ip gz=s\varphi_0$. As $w^\perp\ne0$, this is the equation of a hyperplane,
-which is therefore $\mathcal M_s$:
-\[
-  \mathcal M_s=\{(z,\zeta):\ip\zeta{w^\perp}-s\ip gz=s\varphi_0\},\qquad L_w=\{(z,\zeta):\ip\zeta{w^\perp}=0\}.
-\]
-With $D_s=\sqrt{|w|^2+s^2|g|^2}$, the unit normal $(-sg,w^\perp)/D_s$ of $\mathcal M_s$ tends to the unit normal
-$(0,w^\perp)/|w|$ of $L_w$, and
-\[
-  \dist((z,\zeta),\mathcal M_s)=\frac{|\ip\zeta{w^\perp}-s\ip gz-s\varphi_0|}{D_s}\ \longrightarrow\
-  \frac{|\ip\zeta{w^\perp}|}{|w|}=\dist((z,\zeta),L_w)
-\]
-as $s\to0$, uniformly on bounded sets.
-
-(iii) By (ii), $h_F=\dist(\cdot,\mathcal M^F_s)$ tends uniformly on $\ball^d$ to $f_F=\dist(\cdot,L_{w_F})$. The map
-$(h_F)_F\mapsto\max_{\ball^d}\min_Fh_F$ is $1$-Lipschitz in the sup norm, so the covering radius tends to
-$\max_{x\in\ball^d}\min_Ff_F(x)$. Let $x=(z,\zeta)\in\ball^d$, so that $|\zeta|\le1$. Since
-$L_{w_F}=\R^{d-2}\times\R w_F$, we have $f_F(x)=\dist(\zeta,\R w_F)$, which is $0$ if $\zeta=0$ and
-$|\zeta|\sin\angle(\zeta,\R w_F)$ otherwise. For $v\in\Sph^1$, the angle $\angle(v,\R w_F)$ is the distance in
-$\R/\pi\Z$ between the directions of $v$ and $w_F$. So $\min_F\angle(v,\R w_F)\le G/2\le\frac\pi2$, with equality when the
-direction of $v$ is the midpoint of a largest gap, and $\min_Ff_F(x)\le|\zeta|\sin(G/2)\le\sin(G/2)$ for every
-$x\in\ball^d$, with equality at $x=(0,v)$ for such a $v$.
+Let $x=(z,\zeta)\in\ball^d$, so that $|\zeta|\le1$. Then $\dist(x,L_{w_F})=\dist(\zeta,\R w_F)$, which is $0$ if $\zeta=0$ and
+$|\zeta|\sin\angle(\zeta,\R w_F)$ otherwise, and $\angle(\zeta,\R w_F)$ is the distance in $\R/\pi\Z$ between the directions of
+$\zeta$ and $w_F$. Some $w_F$ has this distance at most $G/2\le\frac\pi2$, so
+$\min_F\dist(x,L_{w_F})\le\sin(G/2)$. Equality holds for $x=(0,\zeta)$ with $|\zeta|=1$ and the direction of $\zeta$ the midpoint
+of a largest gap.
 \end{proof}
 
-\subsection{Clusters on a moment curve}\label{sec:hyperplanes}
-
-By Lemma~\ref{lem:B-lemma2-flats}, we need the vectors $w_F$ to have direction
-$-\sum_{k\in F}\theta_k$ mod $\pi$ for every $d$-subset $F$ at once. To arrange this, we identify $\R^2$ with $\mathbb C$, where
-arguments add under multiplication, and choose base points and lifts that make each $w_F$ a product.
-
-We put the base points on a scaled moment curve, at $\eta(x_k,\dots,x_k^{d-2})$ with $x_k=-\cot\theta_k$ and a
-small $\eta>0$, and take lifts $a_k=1/(\mathrm i-x_k)=\sin\theta_k\,e^{-\mathrm i\theta_k}$. For $d=2$ the points
-$y_k(s)=sa_k$ lie on the circle with centre $-\frac{\mathrm i}2s$ and radius $\frac s2$, at angle
-$\frac\pi2-2\theta_k$, and the lemma below is the chord rule of Section~\ref{sec:intro-upper}: on any circle, the
+We place the points on the curve
+\[
+  y(x)=\Bigl(\eta\,(x,x^2,\dots,x^{d-2}),\ \frac s{\mathrm i-x}\Bigr)\in\R^{d-2}\times\mathbb C,\qquad x\in\R,
+\]
+with small $\eta,s>0$. Multiplication by $1+x^2$ turns the affine functions on $\R^d$, restricted to this curve, into the
+polynomials in $x$ of degree at most $d$. So the hyperplane through $d$ points of the curve is given by the monic polynomial
+with roots at their parameters. As $s\to0$, this hyperplane tends to one containing $E_0$, whose trace is
+determined by the value of the polynomial at $\mathrm i$, a product, so arguments add. For $d=2$ the curve is $y(x)=s/(\mathrm i-x)$, and with $x=-\cot\theta$ we get
+$y(x)=s\sin\theta\,e^{-\mathrm i\theta}$, the point at angle $\frac\pi2-2\theta$ on the circle with centre $-\frac{\mathrm i}2s$
+and radius $\frac s2$. The lemma below is then the chord rule of Section~\ref{sec:intro-upper}: on any circle, the
 chord between the points at angles $\alpha$ and $\beta$ about the centre has direction
 $\frac{\alpha+\beta}2+\frac\pi2$ mod $\pi$ (for conics see~\cite[Proposition~2.2]{Pilatte}).
 
@@ -349,42 +303,60 @@ $\frac{\alpha+\beta}2+\frac\pi2$ mod $\pi$ (for conics see~\cite[Proposition~2.2
 Let $d\ge2$, $n\ge d$, and let $\theta_1,\dots,\theta_n\in(0,\pi)$ be distinct; put $x_k=-\cot\theta_k$. Fix $\eta>0$
 with $\eta^2|(x_k,\dots,x_k^{d-2})|^2<\frac12$ for every $k$, and for $s>0$ put
 \[
-  y_k(s)=\bigl(\eta\,(x_k,\dots,x_k^{d-2}),\,s/(\mathrm i-x_k)\bigr)\in\R^{d-2}\times\mathbb C=\R^d,\qquad k=1,\dots,n.
+  y_k(s)=\bigl(\eta\,(x_k,\dots,x_k^{d-2}),\,s/(\mathrm i-x_k)\bigr),\qquad k=1,\dots,n.
 \]
 For $0<s\le1/\sqrt2$ let $P_s=\{y_1(s),\dots,y_n(s)\}$. Then:
 \begin{enumerate}[label=(\alph*)]
-  \item $P_s$ consists of $n$ distinct points of $\ball^d$, and any $d$ of them are affinely independent;
-  \item for each $d$-subset $F$, Lemma~\ref{lem:B-lemma2-flats} applies to the $y_k(s)$, $k\in F$, and $w_F$ has
-    direction $-\sum_{k\in F}\theta_k$ mod $\pi$;
+  \item $P_s$ consists of $n$ distinct points of $\ball^d$, and any $d+1$ or fewer of them are affinely independent;
+  \item for a $d$-subset $F$ of the indices let $\mathcal M^F_s$ be the hyperplane through the $y_k(s)$, $k\in F$, and let
+    $w_F=e^{-\mathrm i\sum_{k\in F}\theta_k}$; then, as $s\to0$, $\dist(\cdot,\mathcal M^F_s)\to\dist(\cdot,L_{w_F})$ uniformly
+    on $\ball^d$, and $\mathcal M^F_s$ has a unit normal that tends to a unit normal of $L_{w_F}$;
   \item if the sums $\sum_{k\in F}\theta_k$ over the $d$-subsets $F$ have largest gap $G$ mod $\pi$, then
     $\rho(P_s)\to\sin(G/2)$ and $\delta(P_s)\to0$ as $s\to0$.
 \end{enumerate}
 \end{lemma}
 
 \begin{proof}
-The $x_k$ are distinct, and so are the last components $s/(\mathrm i-x_k)$. As $|1/(\mathrm i-x_k)|=\sin\theta_k\le1$, the choice of $\eta$ gives $|y_k(s)|^2<\frac12+s^2\le1$. The rest of (a) follows from (b).
+Since $\mathrm i-x_k=e^{\mathrm i\theta_k}/\sin\theta_k$, we have $|1/(\mathrm i-x_k)|\le1$, and the choice of $\eta$ gives
+$|y_k(s)|^2<\frac12+s^2\le1$.
 
-Fix a $d$-subset $F=\{k_0,\dots,k_{d-1}\}$. By partial fractions, there are real $c^F_k$ with
-\[
-\frac1{\prod_{k\in F}(z-x_k)}=\sum_{k\in F}\frac{c^F_k}{z-x_k}=\sum_{e\ge0}\Bigl(\sum_{k\in F}c^F_kx_k^e\Bigr)z^{-e-1},
-\]
-the second equality for large $|z|$. The left side is $O(|z|^{-d})$, so $\sum_{k\in F}c^F_kx_k^e=0$ for
-$0\le e\le d-2$, and $c^F$ is an affine dependency of the base points $t^F_i=\eta(x_{k_i},\dots,x_{k_i}^{d-2})$.
-These affinely span $\R^{d-2}$ by the Vandermonde determinant, and $c^F\ne0$. Evaluating the
-first equality at $z=\mathrm i$ gives, since $\mathrm i-x_k=e^{\mathrm i\theta_k}/\sin\theta_k$,
+For a real polynomial $\varphi(x)=\sum_{e=0}^{d-2}\varphi_ex^e$ let $\hat\varphi(z)=\varphi_0+\eta^{-1}\sum_{e=1}^{d-2}\varphi_ez_e$,
+the affine function on $\R^{d-2}$ with $\hat\varphi(\eta(x,\dots,x^{d-2}))=\varphi(x)$. Every affine function on $\R^d$ is
+$f(z,\zeta)=\hat\varphi(z)-\operatorname{Im}(\kappa\zeta)$ for exactly one such $\varphi$ and one $\kappa=A+B\mathrm i$ with
+$A,B\in\R$. As $1/(\mathrm i-x)=-(x+\mathrm i)/(1+x^2)$ for real $x$,
 \begin{equation}\label{eq:pf}
-  w_F=\sum_{k\in F}c^F_ka_k=\frac1{\prod_{k\in F}(\mathrm i-x_k)}
-  =\Bigl(\prod_{k\in F}\sin\theta_k\Bigr)\,e^{-\mathrm i\sum_{k\in F}\theta_k}.
+  (1+x^2)\,f(y(x))=(1+x^2)\,\varphi(x)+s(A+Bx).
 \end{equation}
-So $w_F\ne0$ has argument $-\sum_{k\in F}\theta_k$, and Lemma~\ref{lem:B-lemma2-flats} applies with base points
-$t^F_i$, lifts $a_{k_i}$ and $c_i=c^F_{k_i}$. This proves (b).
+By division with remainder by $1+x^2$, every real polynomial of degree at most $d$ is the right side for exactly
+one pair $(\varphi,\kappa)$.
 
-By Lemma~\ref{lem:B-lemma2-flats}(i), the $y_k(s)$, $k\in F$, are affinely independent, which proves (a). So
-$\mathcal H_{P_s}$ is the set of the $\mathcal M^F_s$, possibly with repeats, and $\rho(P_s)$ is the covering radius of Lemma~\ref{lem:B-lemma2-flats}(iii) with
-$\mathcal I$ the set of $d$-subsets. The directions $-\sum_{k\in F}\theta_k$ of the $w_F$ have largest gap $G$, so
-Lemma~\ref{lem:B-lemma2-flats}(iii) gives $\rho(P_s)\to\sin(G/2)$. By
-Lemma~\ref{lem:B-lemma2-flats}(ii) at $x=0$, $\dist(0,\mathcal M^F_s)\to\dist(0,L_{w_F})=0$ for each $F$, since
-$L_{w_F}$ contains $E_0$; so $\delta(P_s)\to0$.
+(a) Given at most $d+1$ of the $x_k$ and one of them, some polynomial of degree at most $d$ vanishes at all of these $x_k$
+except the chosen one. So some affine function vanishes at all of the corresponding points $y_k(s)$ except the chosen one. Hence
+these points are distinct and affinely independent.
+
+(b) Put $p_F(x)=\prod_{k\in F}(x-x_k)=(1+x^2)\,\varphi_F(x)+A_F+B_Fx$ and $\kappa_F=A_F+B_F\mathrm i$. Then
+\[
+  \kappa_F=p_F(\mathrm i)=\prod_{k\in F}(\mathrm i-x_k)=\frac{e^{\mathrm i\sum_{k\in F}\theta_k}}{\prod_{k\in F}\sin\theta_k}\ne0 .
+\]
+By~\eqref{eq:pf}, the affine function $f=\hat\varphi_F-\operatorname{Im}(\kappa_F\zeta)/s$ satisfies
+$(1+x^2)f(y(x))=p_F(x)$, so it vanishes at $y_k(s)$ for $k\in F$. As $\kappa_F\ne0$, its zero set is a hyperplane, which is
+therefore $\mathcal M^F_s$. Also $\kappa_Fw_F>0$, so $\zeta\in\R w_F$ if and only if $\operatorname{Im}(\kappa_F\zeta)=0$. Thus
+\[
+  \mathcal M^F_s=\{(z,\zeta):\operatorname{Im}(\kappa_F\zeta)=s\hat\varphi_F(z)\},\qquad
+  L_{w_F}=\{(z,\zeta):\operatorname{Im}(\kappa_F\zeta)=0\}.
+\]
+The linear function $\zeta\mapsto\operatorname{Im}(\kappa_F\zeta)$ has a gradient of length $|\kappa_F|$, and $\hat\varphi_F$ has a constant
+gradient $g_F$. So as $s\to0$, uniformly on $\ball^d$,
+\[
+  \dist((z,\zeta),\mathcal M^F_s)=\frac{|\operatorname{Im}(\kappa_F\zeta)-s\hat\varphi_F(z)|}{\sqrt{|\kappa_F|^2+s^2|g_F|^2}}
+  \ \longrightarrow\ \frac{|\operatorname{Im}(\kappa_F\zeta)|}{|\kappa_F|}=\dist((z,\zeta),L_{w_F}),
+\]
+and the unit normals converge likewise.
+
+(c) By (a), $\mathcal H_{P_s}$ is the set of the $\mathcal M^F_s$. The covering radius
+$\max_{x\in\ball^d}\min_F\dist(x,\mathcal M^F_s)$ tends to that of the $L_{w_F}$ by the uniform convergence in~(b), and the
+latter is $\sin(G/2)$ by Lemma~\ref{lem:pencil}, since the directions $-\sum_{k\in F}\theta_k$ of the $w_F$ have largest gap $G$.
+By~(b) at the centre, $\dist(0,\mathcal M^F_s)\to\dist(0,L_{w_F})=0$ for each of the finitely many $F$, so $\delta(P_s)\to0$.
 \end{proof}
 
 \begin{proof}[Proof of the Construction Theorem]
@@ -403,16 +375,11 @@ $\rho(P_s)\to\sin(\pi/(2(d+1)))$ as $s\to0$. Hence $\lambda_d(d+1)\le\sin(\pi/(2
 \end{corollary}
 
 \begin{proof}
-Take $\theta_k=(k-\frac12)\pi/(d+1)$, $k=1,\dots,d+1$, in Lemma~\ref{lem:B-moment}. The sum over the $d$-subset that
+Take $\theta_k=(k-\frac12)\pi/(d+1)$, $k=1,\dots,d+1$, in Lemma~\ref{lem:B-moment}. The set $P_s$ is affinely independent by
+part~(a). The sum over the $d$-subset that
 omits $l$ is $\bar\theta-\theta_l$, with $\bar\theta=\sum_k\theta_k$. These $d+1$ sums are consecutive at spacing
-$\pi/(d+1)$ and span an arc of length $d\pi/(d+1)$; so mod $\pi$ all $d+1$ gaps are $\pi/(d+1)$, and $G=\pi/(d+1)$.
-So $\rho(P_s)\to\sin(\pi/(2(d+1)))<1$ and $\delta(P_s)\to0$ by Lemma~\ref{lem:B-moment}(c).
-
-Also $P_s$ is affinely independent. The invertible linear map $(u,v)\mapsto(u,(s'/s)v)$ of $\R^{d-2}\times\R^2$
-sends $P_s$ to $P_{s'}$, so $P_s$ is affinely dependent for all $s$ or for none. If for all, then every $P_s$ lies in
-a hyperplane $H_s$, which is its only spanned hyperplane, since any $d$ of its points are affinely independent by
-Lemma~\ref{lem:B-moment}(a); so $\rho(P_s)=1+\dist(0,H_s)\ge1$ for all $s$, contradicting
-$\rho(P_s)\to\sin(\pi/(2(d+1)))<1$.
+$\pi/(d+1)$ and span an arc of length $d\pi/(d+1)$; so mod $\pi$ all $d+1$ gaps are $\pi/(d+1)$, and part~(c) with
+$G=\pi/(d+1)$ gives the limits.
 \end{proof}
 
 \section{Additive bases}\label{sec:pd}
@@ -629,16 +596,16 @@ $\alpha\ge0$, where $x_+=\max\{x,0\}$ and $x_+^2=(x_+)^2$. List the $L_H$ in dec
 $j$th exists and is at least $1+\bar t-(2j-1)\eps>0$ for every $j\ge1$ with $(2j-1)\eps<1+\bar t$; so
 $\sum_H(L_H)_+^2\ge\Xi(1+\bar t)$. Replacing $v$ by $-v$ keeps every $s_H$ and negates $\bar t$ and every $\Delta_H$, so it
 swaps $L_H$ and $U_H$; hence likewise $\sum_H(U_H)_+^2\ge\Xi(1-\bar t)$. Since $|\bar t|\le1$ and $\Xi$ is
-convex, $\Xi(1+\bar t)+\Xi(1-\bar t)\ge2\Xi(1)$. Since $s_H\ge0$,
-$(L_H)_+^2+(U_H)_+^2\le(s_H+|\Delta_H|)^2+(s_H-|\Delta_H|)^2=2(s_H^2+\Delta_H^2)$. Hence
+convex, $\Xi(1+\bar t)+\Xi(1-\bar t)\ge2\Xi(1)$. Since $x_+^2\le x^2$,
+$(L_H)_+^2+(U_H)_+^2\le L_H^2+U_H^2=2(s_H^2+\Delta_H^2)$. Hence
 $\sum_H(s_H^2+\Delta_H^2)\ge\Xi(1)$.
 
-To bound $\Xi(1)$, let $J$ be the largest $j$ with $(2j-1)\eps<1$; then $J\ge1$ and
-$1-\eps\le2J\eps<1+\eps$, and $\Xi(1)=\sum_{j\le J}(1-b_j)^2$ with $b_j=(2j-1)\eps$. We have
-$\int_{b_j-\eps}^{b_j+\eps}(1-x)^2\,dx=2\eps(1-b_j)^2+\frac23\eps^3$, and these intervals, $[2(j-1)\eps,2j\eps]$ for $j\le J$, tile
-$[0,2J\eps]\supseteq[0,1-\eps]$. So
+To bound $\Xi(1)$, put $g(x)=((1-x)_+)^2$ and $b_j=(2j-1)\eps$, so that $\Xi(1)=\sum_{j\ge1}g(b_j)$. The derivative of $g$ is
+Lipschitz with constant $2$, so $g(x)\le g(b_j)+g'(b_j)(x-b_j)+(x-b_j)^2$ and
+$\int_{b_j-\eps}^{b_j+\eps}g\le2\eps g(b_j)+\frac23\eps^3$. The intervals $[b_j-\eps,b_j+\eps]=[2(j-1)\eps,2j\eps]$ with
+$j\le J:=\lceil1/(2\eps)\rceil$ cover $[0,1]$, and $J<\frac1{2\eps}+1$. Hence
 \[
-\tfrac13(1-\eps^3)=\int_0^{1-\eps}(1-x)^2\,dx\le2\eps\,\Xi(1)+\tfrac23J\eps^3<2\eps\,\Xi(1)+\tfrac13(1+\eps)\eps^2,
+  \tfrac13=\int_0^1g\ \le\ 2\eps\,\Xi(1)+\tfrac23J\eps^3\ <\ 2\eps\,\Xi(1)+\tfrac13\eps^2+\tfrac23\eps^3,
 \]
 and $\Xi(1)>\frac1{6\eps}(1-\eps^2-2\eps^3)$.
 \end{proof}
@@ -690,26 +657,38 @@ sphere between two parallel hyperplanes; its \emph{width} is $\phi_+-\phi_-$. Eq
 $\phi_0=\frac12(\phi_-+\phi_+)\in(0,\pi)$, it is the closed geodesic $\frac12(\phi_+-\phi_-)$-neighbourhood of
 $\{x\in\Sph^{d-1}:\angle(x,u)=\phi_0\}$, and its radius is at most $\min(\phi_0,\pi-\phi_0)$; this is the form
 used in~\cite[Definition~1.14]{GKP}. Spherical segments covering $\Sph^{d-1}$ have total width at least
-$\pi$~\cite[Corollary~1.15]{GKP}.
+$\pi$~\cite[Corollary~1.15]{GKP}. For $d=2$ this is clear, since a spherical segment of width $\phi$ then consists of two arcs of
+length $\phi$.
 
 \begin{proposition}[Barrier]\label{prop:barrier}
-Let $n>d\ge2$, $K=\binom nd$, and let $P\subset\ball^d$ have $n$ points. Write $\rho=\rho(P)$ and $\delta=\delta(P)$. Then
-\begin{enumerate}[label=(\alph*)]
-  \item $\rho+\delta\ge\sin(\pi/(2K))$;
-  \item $(\rho+\delta)^2\ge1-(2K\rho/\pi)^2$.
-\end{enumerate}
+Let $d,k\ge2$, and let $H_1,\dots,H_k$ be hyperplanes in $\R^d$, not necessarily distinct, at distance at most $\delta$ from the
+centre and with covering radius $\rho$. Then
+\begin{equation}\label{eq:barrier}
+  \Bigl(\frac\rho{\sin(\pi/(2k))}\Bigr)^2+\Bigl(\frac\delta{\cos(\pi/(2k))}\Bigr)^2\ \ge\ 1 .
+\end{equation}
+In particular, \eqref{eq:barrier-intro} holds for every $n$-point set $P\subset\ball^d$ with $n>d$.
 \end{proposition}
 
 \begin{proof}
-If $\rho+\delta\ge1$ there is nothing to prove, so let $\rho+\delta<1$; then $\mathcal H_P$ is nonempty, and $\rho>0$,
-since finitely many hyperplanes do not cover $\ball^d$. The closed $\rho$-slabs around the at most $K$ hyperplanes of
-$\mathcal H_P$ cover $\ball^d$. Write such a hyperplane as $H=\{\ip xu=m\}$ with $|u|=1$ and $0\le m\le\delta$.
-For~(a), its $\rho$-slab lies in the central slab $\{|\ip xu|\le\rho+\delta\}$; so at most $K$ central slabs of
-half-width $\rho+\delta$ cover $\ball^d$, and the zone theorem gives $\rho+\delta\ge\sin(\pi/(2K))$. For~(b), since
-$-1<m-\rho<m+\rho\le\rho+\delta<1$, the $\rho$-slab meets $\Sph^{d-1}$ in the spherical segment
-$\{x:\arccos(m+\rho)\le\angle(x,u)\le\arccos(m-\rho)\}$. By the mean value theorem its width is
-$2\rho/\sqrt{1-y^2}$ for some $y$ with $m-\rho<y<m+\rho$, so $|y|<\rho+\delta$. These at most $K$ segments cover
-$\Sph^{d-1}$, so $\pi\le2K\rho/\sqrt{1-(\rho+\delta)^2}$ by~\cite[Corollary~1.15]{GKP}, which is~(b).
+Put $\omega=\pi/(2k)\in(0,\frac\pi4]$. By the Cauchy--Schwarz inequality,
+$(\rho+\delta)^2\le(\rho/\sin\omega)^2+(\delta/\cos\omega)^2$, so we may assume $\rho+\delta<1$. Also $\rho>0$, since finitely
+many hyperplanes do not cover $\ball^d$. Write $H_i=\{\ip x{u_i}=m_i\}$ with $|u_i|=1$ and $0\le m_i\le\delta$. As
+$-1<m_i-\rho<m_i+\rho<1$, the closed $\rho$-slab around $H_i$ meets $\Sph^{d-1}$ in the spherical segment
+$\{x:\arccos(m_i+\rho)\le\angle(x,u_i)\le\arccos(m_i-\rho)\}$, of width $\arcsin(m_i+\rho)-\arcsin(m_i-\rho)$. This width is
+nondecreasing in $m_i\ge0$, since $|m_i-\rho|\le m_i+\rho$ and the derivative $(1-y^2)^{-1/2}$ of $\arcsin y$ increases with
+$|y|$. The $k$ segments cover $\Sph^{d-1}$, so
+\[
+  \pi\le k\bigl(\arcsin(\delta+\rho)-\arcsin(\delta-\rho)\bigr).
+\]
+Let $\alpha$ and $\beta$ be half the difference and half the sum of $\arcsin(\delta+\rho)$ and $\arcsin(\delta-\rho)$. Then
+$\alpha\ge\omega$, $\beta\ge0$ (as $\delta-\rho\ge-(\delta+\rho)$) and $\alpha+\beta=\arcsin(\delta+\rho)<\frac\pi2$, so $\omega\le\alpha<\frac\pi2-\beta$. Moreover
+$\rho=\sin\alpha\cos\beta$ and $\delta=\cos\alpha\sin\beta$, so that $\rho^2-\delta^2=\sin^2\alpha+\cos^2\beta-1$, and
+\[
+  \frac{\rho^2}{\sin^2\omega}+\frac{\delta^2}{\cos^2\omega}-1
+  =\frac{(\sin^2\alpha-\sin^2\omega)(\cos^2\beta-\sin^2\omega)}{\sin^2\omega\cos^2\omega}\ \ge\ 0 .
+\]
+This proves~\eqref{eq:barrier}. For the last claim, if $\mathcal H_P$ is empty, then $\rho(P)=\infty$; otherwise list the at most $K$ spanned
+hyperplanes of $P$, with repetitions, as $H_1,\dots,H_K$.
 \end{proof}
 
 \begin{corollary}[Near-central sequences]\label{cor:barrier}
@@ -721,20 +700,21 @@ Let $d\ge2$, and let $(P_i)$ be a near-central sequence of point sets in $\ball^
 \end{corollary}
 
 \begin{proof}
-Part~(a) is immediate from Proposition~\ref{prop:barrier}(a). For~(b), let $C_*=\liminf_iK_i\rho(P_i)$ with
-$K_i=\binom{n_i}d$, assume $C_*<\infty$, and pass to a subsequence with $K_i\rho(P_i)\to C_*$. Then $\rho(P_i)\to0$,
-since $K_i\to\infty$, so the left side of Proposition~\ref{prop:barrier}(b) tends to $0$ and $1-(2C_*/\pi)^2\le0$, that is,
-$C_*\ge\frac\pi2$.
+Let $K_i=\binom{n_i}d$, with $n_i=n$ in~(a). Since $K_i\ge3$, we have $\cos^2(\pi/(2K_i))\ge\frac34$, so~\eqref{eq:barrier-intro} gives
+\[
+  \Bigl(\frac{\rho(P_i)}{\sin(\pi/(2K_i))}\Bigr)^2\ \ge\ 1-\tfrac43\,\delta(P_i)^2\ \longrightarrow\ 1 .
+\]
+This proves~(a), and also~(b),
+because $K_i\sin(\pi/(2K_i))\to\frac\pi2$.
 \end{proof}
 
-Proposition~\ref{prop:barrier} also says how far from the centre a counterexample to either conjecture must reach. If
-$\rho(P)\le(1-c)\sin(\pi/(2K))$ with $0<c<1$, then by~(a) some spanned hyperplane is at distance at least
-$c\sin(\pi/(2K))$ from the centre. If $K\rho(P)\le(1-c)\frac\pi2$, then by~(b) some spanned hyperplane is at distance
-at least $\sqrt{c(2-c)}-\rho(P)$ from the centre, which is positive once $n$ is large in terms of $c$.
+By~\eqref{eq:barrier-intro}, a set that beats the bound of either conjecture by a fixed factor has a spanned hyperplane
+far from the centre: if $n>d$ and $\rho(P)\le(1-c)\sin(\pi/(2K))$ with $0<c<1$, then some spanned hyperplane is at distance at least
+$\sqrt{c(2-c)}\cos(\pi/(2K))$ from the centre.
 
 \section{Simplices}\label{sec:simplices}
 
-Except in Section~\ref{sec:square}, $n=d+1$ in this section, so that $K=\binom{d+1}d=d+1$, and Corollary~\ref{cor:simplex} gives the upper bound $\lambda_d(d+1)\le\sin(\pi/(2(d+1)))$.
+We now take $n=d+1$, except in Section~\ref{sec:square}. Then $K=\binom{d+1}d=d+1$, and Corollary~\ref{cor:simplex} gives the upper bound $\lambda_d(d+1)\le\sin(\pi/(2(d+1)))$.
 The inscribed equilateral triangle attains it, but for $d\ge3$ the inscribed regular simplex
 does not: the antipode of a vertex is at distance $1-1/d\ge2/d$ from the hyperplane of the opposite facet and $2/d$
 from the others, so $\rho\ge2/d>\pi/(2(d+1))>\sin(\pi/(2(d+1)))$.
@@ -843,9 +823,8 @@ distance at least $\frac12$ from all three side lines, and $\rho(P)\ge\frac12$.
 Now let $P$ be any triangle in $\ball^2$, with side lines $\{\ip x{u_i}=m_i\}$, $|u_i|=1$; then $|m_i|\le1$, as
 each line contains a vertex. For $0<\eta<1$ the triangle $(1-\eta)P$ has its vertices in the open disc and side
 lines $\{\ip x{u_i}=(1-\eta)m_i\}$, and $\bigl||\ip x{u_i}-m_i|-|\ip x{u_i}-(1-\eta)m_i|\bigr|\le\eta$. So
-$\rho(P)\ge\rho((1-\eta)P)-\eta\ge\frac12-\eta$ for every $\eta$, and $\rho(P)\ge\frac12$. Three collinear points span
-one line $L$, and the midpoint of a larger arc cut off by $L\cap\ball^2$ is at distance $1+\dist(0,L)\ge1$ from it.
-Hence $\lambda_2(3)\ge\frac12$. For the inscribed equilateral triangle with vertices $a_1,a_2,a_3$ the side lines are
+$\rho(P)\ge\rho((1-\eta)P)-\eta\ge\frac12-\eta$ for every $\eta$, and $\rho(P)\ge\frac12$. Three collinear points have
+$\rho(P)\ge1$ (Section~\ref{sec:intro}). Hence $\lambda_2(3)\ge\frac12$. For the inscribed equilateral triangle with vertices $a_1,a_2,a_3$ the side lines are
 $\{\ip x{a_i}=-\frac12\}$. For $x\in\ball^2$ some $\ip x{a_i}$ lies in $[-1,0]$, since $\sum_i\ip x{a_i}=0$ and
 $|\ip x{a_i}|\le1$; so $|\ip x{a_i}+\frac12|\le\frac12$, and $\rho\le\frac12$.
 \end{proof}
@@ -864,11 +843,13 @@ $\frac12$ of one of the three lines, and $\rho\le\frac12+\frac a2$, while $\rho\
 
 \subsection{Near the regular pencil}\label{sec:window}
 
-Throughout this subsection $d\ge2$, $K=d+1$ and $s_K=\sin(\pi/(2K))$. For orthonormal $e_1,e_2\in\R^d$ put
+In this subsection and in Appendix~\ref{app:window}, $d\ge2$, $K\ge3$ is any integer, not necessarily $\binom nd$, and
+$s_K=\sin(\pi/(2K))$; for simplices $K=d+1$. For orthonormal $e_1,e_2\in\R^d$ put
 $q_k=\cos(k\pi/K)\,e_1+\sin(k\pi/K)\,e_2$ for $k\in\Z$, so that $q_{k+K}=-q_k$. The hyperplanes
 $\{y:\ip y{q_k}=0\}$, $k=0,\dots,K-1$, form a regular pencil: they contain the $(d-2)$-flat $\{e_1,e_2\}^\perp$, and
-consecutive ones meet at angle $\pi/K$. Proposition~\ref{prop:window} proves the lower bound of
-Conjecture~\ref{conj:simplex} in an explicit neighbourhood of this pencil (Figure~\ref{fig:d3} shows the case $d=3$).
+consecutive ones meet at angle $\pi/K$. By Proposition~\ref{prop:window}, no $K$ hyperplanes in an explicit neighbourhood
+of this pencil have a smaller covering radius than the pencil; for $K=d+1$ this proves the lower bound of
+Conjecture~\ref{conj:simplex} there (Figure~\ref{fig:d3} shows the case $d=3$).
 
 \begin{proposition}[Near the regular pencil]\label{prop:window}
 Let $H_k=\{y\in\R^d:\ip y{u_k}=m_k\}$, $k=0,\dots,K-1$, be hyperplanes with $|u_k|=1$, and let $\bar m\ge\max_k|m_k|$. Suppose
@@ -876,17 +857,16 @@ that there are orthonormal $e_1,e_2\in\R^d$, signs $\zeta_k\in\{1,-1\}$ and $\al
 \[
   |\zeta_ku_k-q_k|\le\alpha\quad(k=0,\dots,K-1)\qquad\text{and}\qquad \bar m+\alpha\le\frac{s_K\cos(\pi/K)}{1+\cos(\pi/K)} .
 \]
-Then some $x\in\Sph^{d-1}$ has $\dist(x,H_k)\ge s_K$ for $k=0,\dots,K-1$. In particular, $\rho(P)\ge s_K$ for every
-affinely independent $(d+1)$-point set $P\subset\ball^d$ whose facet hyperplanes, suitably numbered, satisfy these
-conditions.
+Then some $x\in\Sph^{d-1}$ has $\dist(x,H_k)\ge s_K$ for $k=0,\dots,K-1$. In particular, $\rho(P)\ge s_K$ for every finite set $P\subset\ball^d$ with exactly $K$ spanned hyperplanes that,
+suitably numbered, satisfy these conditions.
 \end{proposition}
 
-For $d=2,3,4$ the bound on $\bar m+\alpha$ is $\frac16$, $(\sqrt2-1)\sin(\pi/8)\approx0.159$ and
+For $K=3,4,5$ the bound on $\bar m+\alpha$ is $\frac16$, $(\sqrt2-1)\sin(\pi/8)\approx0.159$ and
 $(5-\sqrt5)/20\approx0.138$. The proof is in Appendix~\ref{app:window}.
 
 \begin{remark}\label{rem:window-sharp}
-The constant $s_K$ cannot be increased: the simplices of Corollary~\ref{cor:simplex} eventually satisfy the
-hypotheses, with $\bar m=\delta\to0$ and $\alpha\to0$ (Lemma~\ref{lem:B-lemma2-flats}(ii)), and their covering radii
+The constant $s_K$ in the conclusion cannot be increased, even for simplices, where $K=d+1$: those of Corollary~\ref{cor:simplex} eventually satisfy the
+hypotheses, with $\bar m=\delta\to0$ and $\alpha\to0$ (Lemma~\ref{lem:B-moment}(b)), and their covering radii
 tend to $s_K$.
 \end{remark}
 
@@ -922,8 +902,9 @@ equality at $(0,1)$, whose distances to the six lines are $a,a,1-a,1+a,1/\sqrt2,
 \end{proof}
 
 Main Theorem~(a) gives only $\lambda_2(4)\ge\kappa_2/6>0.171$, and we do not know the value of $\lambda_2(4)$ (Open
-problem~\ref{op:square}). Four of the six lines of the square are at distance $a$ from the centre, far more than
-the $\delta(P)\ge\sin(\pi/12)-a>0.006$ that Proposition~\ref{prop:barrier}(a) requires.
+problem~\ref{op:square}). By~\eqref{eq:barrier-intro}, every four-point set $P$ with $\rho(P)\le a$ has $\delta(P)>0.208$; the square has
+$\delta(P)=a>0.252$. By Proposition~\ref{prop:window} with $K=6$, four points whose six lines are close to a regular pencil have
+$\rho(P)\ge\sin(\pi/12)$.
 
 \section{Open problems}\label{sec:open}
 
@@ -1066,7 +1047,7 @@ This completes the proof of Lemma~\ref{lem:sixarc}.\qed
 
 \section{Caps and windows: proof of \texorpdfstring{Proposition~\ref{prop:window}}{the proposition near the regular pencil}}\label{app:window}
 
-We keep the notation of Section~\ref{sec:window}: $d\ge2$, $K=d+1$, $s_K=\sin(\pi/(2K))$, and $q_k$ for given
+We keep the notation of Section~\ref{sec:window}: $d\ge2$, $K\ge3$, $s_K=\sin(\pi/(2K))$, and $q_k$ for given
 orthonormal $e_1,e_2$. For $c\in\Sph^{d-1}$ and $-1<\tau<1$ let $C(c,\tau)=\{x\in\Sph^{d-1}:\ip xc\ge\tau\}$, the closed
 cap with centre $c$ and angular radius $\arccos\tau=\frac\pi2-\arcsin\tau$.
 
@@ -1075,8 +1056,8 @@ and $C(-u,s_K-m)$, one on each side of $H$ (when these are defined). A \emph{win
 is a run of $K$ consecutive caps, in a cyclic numbering of the $2K$ caps of $K$ hyperplanes, that contains one cap of
 each hyperplane; a common point of its caps is at distance at least $s_K$ from every hyperplane.
 
-We find a window whose two extreme caps meet (Lemma~\ref{lem:opposite-caps}) and show that their common point lies
-in the other caps of the window (Lemma~\ref{lem:caps}).
+We find a window whose two extreme caps meet (Lemma~\ref{lem:opposite-caps}) and show that every common point of
+these two lies in the other caps of the window (Lemma~\ref{lem:caps}).
 
 Appendix~\ref{app:tetra} applies Lemma~\ref{lem:caps} with several numberings, so we make the numbering
 explicit. Let the hyperplanes be indexed by a set $I$ with $|I|=K$. A
@@ -1098,93 +1079,67 @@ radii. Since $c_{j+K+1}=-c_{j+1}$, the caps $C_j$ and $C_{j+K+1}$, the extreme c
 $j+K+1,\dots,j+2K=j$, have centres at angle $\pi-\ell_j$ and radii adding up to $\pi-\beta_j-\beta_{j+K+1}$; so they
 meet if $\ell_j\ge\beta_j+\beta_{j+K+1}$.
 
-Moving a hyperplane off the centre makes one of its caps larger and the other smaller,
-and decreases the sum of their radii. The averaging in Lemma~\ref{lem:opposite-caps} needs the gain $D$ in the difference of the radii to be at least $K$ times the loss $S$ in their sum, where,
-for $|t|\le1-s_K$,
+For $|y|<1$ let $f(y)=(1-y^2)^{-1/2}=\arcsin'(y)$, which increases with $|y|$, and for $0\le t<1-s_K$ put
 \[
-  D(t)=\arcsin(s_K+t)-\arcsin(s_K-t),\qquad S(t)=\arcsin(s_K+t)+\arcsin(s_K-t)-2\arcsin s_K.
+  W_K(t)=\pi-(K-1)\arcsin(s_K+t)-(K+1)\arcsin(s_K-t).
 \]
-Since $2K\arcsin s_K=\pi$,
-\[
-  W_K(t)=D(t)-KS(t)=\pi-(K-1)\arcsin(s_K+t)-(K+1)\arcsin(s_K-t).
-\]
-Call $\mu\ge0$ \emph{admissible} if $\mu<1-s_K$ and $W_K\ge0$ on $[0,\mu]$; then every $\mu'\in[0,\mu]$ is admissible
-too.
-
-For $|y|<1$ let $f(y)=(1-y^2)^{-1/2}=\arcsin'(y)$; it is even, at least $1$, and increasing on $[0,1)$.
-
-The following bound on admissible offsets suffices for Proposition~\ref{prop:window}. For $K=4$ it gives only
-$\mu\le\frac45-s_4\approx0.417$; Lemma~\ref{lem:W4} below gives the sharper $\mu=\frac35$, used in
+Since $2K\arcsin s_K=\pi$, we have $W_K(0)=0$. Lemma~\ref{lem:opposite-caps} finds the window under the condition
+$W_K(\max_i|m_i|)\ge0$. The following lemma verifies this condition, in~(a) for Proposition~\ref{prop:window} and in~(b) for
 Appendix~\ref{app:tetra}.
 
-\begin{lemma}\label{lem:W}
-If $\mu\ge0$ and $s_K+\mu\le2\sqrt K/(K+1)$, then $\mu$ is admissible.
-\end{lemma}
-
-\begin{proof}
-Since $2\sqrt K<K+1$, we have $s_K+\mu<1$. Let $0\le t\le\mu$. Since
-$\pi=(K+1)\arcsin s_K+(K-1)\arcsin s_K$,
-\[
-  W_K(t)=(K+1)\int_{s_K-t}^{s_K}f-(K-1)\int_{s_K}^{s_K+t}f\ \ge\ t\bigl[(K+1)-(K-1)f(s_K+t)\bigr]\ \ge\ 0.
-\]
-Here we used that $f\ge1$, that $f$ is increasing on $[s_K,s_K+t]\subset[0,1)$, and that $f(s_K+t)\le\frac{K+1}{K-1}$
-is equivalent to $(s_K+t)^2\le1-(\frac{K-1}{K+1})^2=\frac{4K}{(K+1)^2}$.
-\end{proof}
-
 \begin{lemma}\label{lem:W4}
-For $K=4$, $\mu=\frac35$ is admissible.
+(a) $W_K\ge0$ on $[0,\frac12s_K]$. \ (b) $W_4\ge0$ on $[0,\frac35]$.
 \end{lemma}
 
 \begin{proof}
-Here $s_4=\sin(\pi/8)<0.382684<\frac25$, so $\frac35<1-s_4=0.617\ldots$, and
-$W_4(t)=\pi-3{\arcsin(s_4+t)}-5{\arcsin(s_4-t)}$. We have $W_4(0)=0$, and $W_4'(t)=5f(s_4-t)-3f(s_4+t)$ for $0\le t<1-s_4$,
-which is $\ge0$ if and only if $25(1-(s_4+t)^2)\ge9(1-(s_4-t)^2)$, that is, $16t^2+68s_4t-16(1-s_4^2)\le0$. So $W_4$
-increases up to the positive root $t^*$ of this quadratic and decreases on
-$[t^*,1-s_4)$. Hence $W_4\ge\min(W_4(0),W_4(\frac35))$ on $[0,\frac35]$. It remains to show $W_4(\frac35)>0$. Since
-$\arcsin y=\frac\pi2-\arcsin\sqrt{1-y^2}$ for $y\in[0,1]$ and $\arcsin z\ge z$ for $z\in[0,1]$,
+Write $s=s_K$; since $s\le\frac12$, the interval in~(a) lies in $[0,1-s)$. We have $W_K'(t)=(K+1)f(s-t)-(K-1)f(s+t)$, which is $\ge0$ if and only if
+$(K+1)^2(1-(s+t)^2)\ge(K-1)^2(1-(s-t)^2)$, that is,
+\begin{equation}\label{eq:Wprime}
+  K(1-s^2-t^2)\ \ge\ (K^2+1)\,st .
+\end{equation}
+
+(a) Let $0\le t\le\frac s2$. From $s\le\frac\pi{2K}$ and $\pi^2<10$ we get $s^2<\frac5{2K^2}$. So the left side
+of~\eqref{eq:Wprime} is at least $K(1-\frac54s^2)>K-\frac{25}{8K}>1.9$ and the right side is at most
+$\frac12(K^2+1)s^2<\frac54(1+\frac1{K^2})<1.4$, as $K\ge3$. Hence $W_K$ is nondecreasing on $[0,\frac s2]$, and $W_K(0)=0$.
+
+(b) Now $K=4$, and $s=\sin(\pi/8)<0.382684$, so $\frac35<1-s$. As $t$ increases, the left side of~\eqref{eq:Wprime} decreases and the right
+side increases, so on $[0,\frac35]$ the function $W_4$ first increases and then possibly decreases. Hence
+$W_4\ge\min(W_4(0),W_4(\frac35))$ there, and it remains to show $W_4(\frac35)>0$. Since
+$\arcsin y=\frac\pi2-\arcsin\sqrt{1-y^2}$ for $y\in[0,1]$ and $\arcsin y\ge y$ for $y\in[0,1]$,
 \[
-  W_4(\tfrac35)=-\tfrac\pi2+3\arcsin\sqrt{1-(s_4+\tfrac35)^2}+5\arcsin(\tfrac35-s_4)
-  \ \ge\ -\tfrac\pi2+3\sqrt{1-(s_4+\tfrac35)^2}+5(\tfrac35-s_4)\ >\ 0.07,
+  W_4(\tfrac35)=-\tfrac\pi2+3\arcsin\sqrt{1-(s+\tfrac35)^2}+5\arcsin(\tfrac35-s)
+  \ \ge\ -\tfrac\pi2+3\sqrt{1-(s+\tfrac35)^2}+5(\tfrac35-s)\ >\ 0.07,
 \]
-using $s_4<0.382684$ and $\pi<3.1416$.
+using $s<0.382684$ and $\pi<3.1416$.
 \end{proof}
 
 \begin{lemma}\label{lem:opposite-caps}
-Let $(\iota,\zeta)$ be a labelling and $m_i\in\R$, $i\in I$, with $\max_i|m_i|$ admissible, and let $\tau_k$ and
-$\beta_k$, $k\in\Z_{2K}$, be as above; they are defined, since $|\tau_k|\le s_K+\max_i|m_i|<1$. Let $\ell_0,\dots,\ell_{K-1}$ be real numbers with $\ell_0+\dots+\ell_{K-1}\ge\pi$,
+Let $(\iota,\zeta)$ be a labelling, let $m_i\in\R$, $i\in I$, and suppose that $\mu=\max_i|m_i|$ satisfies $\mu<1-s_K$ and
+$W_K(\mu)\ge0$. Let $\tau_k$ and
+$\beta_k$, $k\in\Z_{2K}$, be as above; they are defined, since $|\tau_k|\le s_K+\mu<1$. Let $\ell_0,\dots,\ell_{K-1}$ be real numbers with $\ell_0+\dots+\ell_{K-1}\ge\pi$,
 extended to $j\in\Z_{2K}$ by $\ell_{j+K}=\ell_j$. Then $\Phi_j:=\ell_j-\beta_j-\beta_{j+K+1}\ge0$ for some
 $j\in\Z_{2K}$.
 \end{lemma}
 
 \begin{proof}
-Let $\mu_0=\max_i|m_i|$. Put $A_i=\arcsin(s_K+m_i)+\arcsin(s_K-m_i)$ and $D_k=\beta_k-\beta_{k+K}$. Since
-$\tau_{k+K}=s_K-\zeta_km_{\iota(k)}$, we have $\beta_k+\beta_{k+K}=A_{\iota(k)}$, $D_{k+K}=-D_k$ and
-$D_k=D(\zeta_km_{\iota(k)})$. The function $D$ is odd and increasing on $[s_K-1,1-s_K]$, since its
-derivative $f(s_K+t)+f(s_K-t)$ is positive on the open interval; so $|D_k|=D(|m_{\iota(k)}|)$. Hence
-$\Phi_j+\Phi_{j+K}=2\ell_j-A_{\iota(j)}-A_{\iota(j+1)}$ and $\Phi_j-\Phi_{j+K}=D_{j+1}-D_j$, so
+Let $A(t)=\arcsin(s_K+t)+\arcsin(s_K-t)$. This function is even, and nondecreasing on $[0,1-s_K)$, since
+$A'(t)=f(s_K+t)-f(s_K-t)$ and $|s_K-t|\le s_K+t$. As $\tau_{k+K}=s_K-\zeta_km_{\iota(k)}$, we have
+$\beta_k+\beta_{k+K}=A(m_{\iota(k)})\le A(\mu)$ for every $k$, so $\sum_{k\in\Z_{2K}}\beta_k\le KA(\mu)$.
+
+Choose $a\in\Z_{2K}$ with $\zeta_am_{\iota(a)}=-\mu$; this is possible, since $k$ and $k+K$ have opposite signs $\zeta$. Then
+$\beta_a=\arcsin(s_K-\mu)$ and $\beta_{a+K}=\arcsin(s_K+\mu)$. We add up $\Phi_j$ over $j=a,a+1,\dots,a+K-1$. Here $j$ runs over
+$a,\dots,a+K-1$ and $j+K+1$ over $a+K+1,\dots,a+2K=a$, so together they take the value $a$ twice, the value $a+K$ never, and every
+other value in $\Z_{2K}$ once. Also $\sum_j\ell_j=\ell_0+\dots+\ell_{K-1}\ge\pi$ by periodicity. Hence
 \[
-  \max(\Phi_j,\Phi_{j+K})=\ell_j-\tfrac12\bigl(A_{\iota(j)}+A_{\iota(j+1)}\bigr)+\tfrac12|D_{j+1}-D_j| .
+  \sum_{j=a}^{a+K-1}\Phi_j\ \ge\ \pi-\sum_{k\in\Z_{2K}}\beta_k-\beta_a+\beta_{a+K}
+  \ \ge\ \pi-KA(\mu)-\arcsin(s_K-\mu)+\arcsin(s_K+\mu)=W_K(\mu)\ \ge\ 0,
 \]
-As $j$ runs over $0,\dots,K-1$, both $\iota(j)$ and $\iota(j+1)$ run over $I$. So averaging over these $j$ gives
-\[
-  \max_{j\in\Z_{2K}}\Phi_j\ \ge\ \frac1K\Bigl[\ell_0+\dots+\ell_{K-1}-\sum_{i\in I}A_i
-  +\frac12\sum_{j=0}^{K-1}|D_{j+1}-D_j|\Bigr].
-\]
-The first term is at least $\pi$ by hypothesis. For the second,
-$\sum_iA_i=2K\arcsin s_K+\sum_iS(m_i)=\pi+\sum_iS(m_i)$. Here $S$ is even, and $S'(t)=f(s_K+t)-f(s_K-t)\ge0$
-for $0\le t<1-s_K$, since $|s_K-t|\le s_K+t$; so $\sum_iS(m_i)\le KS(\mu_0)$. For the third, the summands
-$|D_{j+1}-D_j|$ are $K$-periodic in $j$, so for every $a$ their sum over $j=0,\dots,K-1$ equals the sum over
-$j=a,\dots,a+K-1$, which is at least $|D_{a+K}-D_a|=2|D_a|$. Choosing $a\in\{0,\dots,K-1\}$ with
-$|D_a|$ maximal gives $\frac12\sum_j|D_{j+1}-D_j|\ge\max_iD(|m_i|)=D(\mu_0)$. Hence, as $\mu_0$ is
-admissible,
-\begin{equation*}
-  \max_{j\in\Z_{2K}}\Phi_j\ \ge\ \frac1K\bigl[D(\mu_0)-KS(\mu_0)\bigr]=\frac1KW_K(\mu_0)\ \ge\ 0.
-\end{equation*}
+and some $\Phi_j$ is nonnegative.
 \end{proof}
 
 \begin{lemma}[Cap criterion]\label{lem:caps}
 Let $(\iota,\zeta)$ be a labelling, and let $H_i=\{y\in\R^d:\ip y{u_i}=m_i\}$, $i\in I$, be $K$ hyperplanes with
-$|u_i|=1$ and $\max_i|m_i|$ admissible. Let $c_k$ and $\tau_k$ be as in~\eqref{c4:eq:labels}. Suppose that for every
+$|u_i|=1$, and suppose that $\mu=\max_i|m_i|$ satisfies $\mu<1-s_K$ and $W_K(\mu)\ge0$. Let $c_k$ and $\tau_k$ be as in~\eqref{c4:eq:labels}. Suppose that for every
 $k\in\Z_{2K}$ and $j\in\{k+1,\dots,k+K-2\}$ there are $\gamma,\gamma'\ge0$ with
 \begin{equation}\label{eq:caps-G}
   \gamma \tau_k+\gamma'\tau_{k+K-1}-|c_j-\gamma c_k-\gamma'c_{k+K-1}|\ \ge\ \tau_j .
@@ -1193,7 +1148,7 @@ Then some $x\in\Sph^{d-1}$ has $\dist(x,H_i)\ge s_K$ for all $i\in I$.
 \end{lemma}
 
 \begin{proof}
-Since $|\tau_k|\le s_K+\max_i|m_i|<1$, every cap $C_k$ is defined. If
+Since $|\tau_k|\le s_K+\mu<1$, every cap $C_k$ is defined. If
 $x\in C_k$, then $\zeta_k(\ip x{u_{\iota(k)}}-m_{\iota(k)})\ge s_K$, so $\dist(x,H_{\iota(k)})\ge s_K$. The caps of a
 window belong to all the $H_i$, one each, so it suffices that the caps of one window meet.
 
@@ -1214,12 +1169,8 @@ Apply Lemma~\ref{lem:caps} with $I=\{0,\dots,K-1\}$, $\iota$ the identity and th
 and $m$ read mod $K$, this gives $c_k=\zeta_ku_k$ and $\tau_k=s_K+\zeta_km_k$ for $k\in\Z_{2K}$, and
 $s_K-\bar m\le \tau_k\le s_K+\bar m$.
 
-We have $\bar m\le s_K\cos(\pi/K)/(1+\cos(\pi/K))<\frac{s_K}2$ and $s_K\le\frac\pi{2K}$, and
-$K\ge3$ gives $\pi\le2\sqrt K$ and $3(K+1)\le4K$. Hence
-\[
-  s_K+\bar m<\tfrac32s_K\le\frac{3\pi}{4K}\le\frac3{2\sqrt K}\le\frac{2\sqrt K}{K+1}.
-\]
-So $\bar m$ is admissible by Lemma~\ref{lem:W}, and so is $\max_k|m_k|\le\bar m$.
+We have $\bar m\le s_K\cos(\pi/K)/(1+\cos(\pi/K))<\frac{s_K}2$, so $\mu=\max_k|m_k|$ satisfies $\mu<\frac{s_K}2<1-s_K$, as
+$s_K\le\frac12$, and $W_K(\mu)\ge0$ by Lemma~\ref{lem:W4}(a), as Lemma~\ref{lem:caps} requires.
 
 Since $q_{k+K}=-q_k$ and $c_{k+K}=-c_k$, the hypothesis gives $|c_k-q_k|\le\alpha$ for all $k\in\Z_{2K}$. For
 $v(\theta)=\cos\theta\,e_1+\sin\theta\,e_2$ and reals $\phi,\psi,\theta$ with $\sin(\psi-\phi)\ne0$,
@@ -1248,10 +1199,9 @@ $|\nu|\le(1+g_i)\alpha$, and
 \]
 The last step holds since $(g_i-1)/(g_i+1)\ge(g-1)/(g+1)=\cos(\pi/K)/(1+\cos(\pi/K))$, so that
 $(g_i-1)s_K/(g_i+1)\ge \bar m+\alpha$. At the pencil itself ($\bar m=\alpha=0$) these
-$\gamma,\gamma'$ give~\eqref{eq:caps-G} with margin $(g_i-1)s_K$; for $K=4$ we have $g_1=g_2=1+\sqrt2$, and this is the
-$\sqrt2\,s_4$ of Section~\ref{sec:tetra}. So Lemma~\ref{lem:caps} gives $x\in\Sph^{d-1}$ with
-$\dist(x,H_k)\ge s_K$ for all $k$. The last claim follows, since the facet hyperplanes of $P$ are its spanned
-hyperplanes.
+$\gamma,\gamma'$ give~\eqref{eq:caps-G} with margin $(g_i-1)s_K$; for $K=4$ we have $g_1=g_2=1+\sqrt2$, so the margin is
+$\sqrt2\,s_4$, as stated in Section~\ref{sec:tetra}. So Lemma~\ref{lem:caps} gives $x\in\Sph^{d-1}$ with
+$\dist(x,H_k)\ge s_K$ for all $k$. The last claim is the case where the $H_k$ are the spanned hyperplanes of $P$.
 \end{proof}
 
 \section{The tetrahedron: proof of Theorem~\ref{thm:tetra}}\label{app:tetra}
@@ -1259,9 +1209,7 @@ hyperplanes.
 Let $K=4$, so that $s_K=s_4=\sin(\pi/8)$. Planes are written $H=\{y:\ip yu=m\}$ with $|u|=1$, so that
 $\dist(x,H)=|\ip xu-m|$.
 
-\emph{Degenerate sets.} If $P$ is collinear, it spans no plane, so $\rho(P)=\infty$. If $P$ is affinely dependent but
-not collinear, it lies in a plane $H_0=\{\ip yu=m\}$, and every affinely independent triple of $P$ spans $H_0$; so
-$\rho(P)=\max_{|x|\le1}|\ip xu-m|=1+|m|>s_4$. Now let $P$ be a tetrahedron. Its spanned planes are its four facet planes
+If $P$ lies in a plane, then $\rho(P)\ge1>s_4$ (Section~\ref{sec:intro}). Now let $P$ be a tetrahedron. Its spanned planes are its four facet planes
 $H_1,\dots,H_4$. Since $H_i$ contains a vertex, $|m_i|\le1$; and any three facet planes have a common point in
 $\ball^3$, the vertex they share.
 
@@ -1345,8 +1293,8 @@ $\sqrt{h_{a_i}^2+h_{b_i}^2}$, and on which $a_i^2\ge\min_Qa_i^2$ and $b_i^2\ge\m
     and $k+1,\dots,k+K-2$ of~\eqref{eq:caps-G} are $k+3$ and $k+1,k+2$. Since $\tau_k\ge \tau_k^0-\tilde h_k$,
     $\tau_j\le \tau_j^0+\tilde h_j$ and
     $|c_j-\gamma c_k-\gamma'c_{k+3}|\le|c_j^0-\gamma c_k^0-\gamma'c_{k+3}^0|+\tilde r_j+\gamma\tilde r_k+\gamma'\tilde r_{k+3}$,
-    condition~\eqref{eq:caps-G} then holds at every point of $Q$, with the same $\gamma,\gamma'$. By Lemma~\ref{lem:W4}, $\frac35$ is
-    admissible, hence so is $\max_i|m_i|$, and Lemma~\ref{lem:caps} gives $\rho\ge s_4$ on $Q$.
+    condition~\eqref{eq:caps-G} then holds at every point of $Q$, with the same $\gamma,\gamma'$. By Lemma~\ref{lem:W4}(b),
+    $W_4(\max_i|m_i|)\ge0$, and Lemma~\ref{lem:caps} gives $\rho\ge s_4$ on $Q$.
 \end{itemize}
 
 \emph{The computation.} The program bisects $\Omega$ at exact dyadic midpoints (coordinates in $2^{-50}\Z$) until every box
