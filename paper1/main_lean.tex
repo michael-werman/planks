@@ -66,17 +66,15 @@ Maehara~\cite{FM} studied a closely related question for spanned lines (Section~
 fixed $d$, the answer is ``up to a constant factor, but never exactly''.
 
 \paragraph{Notation.} We write $\ball^d$ for the closed unit ball and $\Sph^{d-1}$ for the unit sphere, and call a
-$j$-dimensional affine subspace a \emph{$j$-flat}. For nonzero vectors $x,y$, $\angle(x,y)\in[0,\pi]$ is the angle
+$(d-2)$-dimensional affine subspace a \emph{$(d-2)$-flat}. For nonzero vectors $x,y$, $\angle(x,y)\in[0,\pi]$ is the angle
 between them, and $\angle(x,\R y)=\min\{\angle(x,y),\angle(x,-y)\}$ the angle between $x$ and the line $\R y$. For
 finite $P\subset\R^d$, a $d$-subset of $P$ is \emph{independent} if it is affinely independent; the \emph{spanned
 hyperplanes} of $P$ are the hyperplanes through its independent $d$-subsets, and $\mathcal H_P$ is the set of them.
-The \emph{covering radius} of affine subspaces $H_1,\dots,H_k$ is $\max_{x\in\ball^d}\min_i\dist(x,H_i)$. For
+The \emph{covering radius} of hyperplanes $H_1,\dots,H_k$ is $\max_{x\in\ball^d}\min_i\dist(x,H_i)$. For
 $P\subset\ball^d$, $\rho(P)$ is the covering radius of $\mathcal H_P$, that is, the least $\eps$ for which the closed
 slabs of half-width $\eps$ around the spanned hyperplanes cover $\ball^d$; if $\mathcal H_P$ is empty,
 $\rho(P)=\infty$. Let $\lambda_d(n)=\inf\{\rho(P):P\subset\ball^d,\ |P|=n\}$ and $K=\binom nd$. There are at most $K$ spanned
-hyperplanes, so Bang's theorem gives $K\lambda_d(n)\ge1$. We write $\delta(P)$ for the largest distance from the
-centre to a spanned hyperplane of $P$ ($\delta(P)=0$ if there is none), and call a sequence $(P_i)$
-\emph{near-central} if $\delta(P_i)\to0$, and similarly for a family $(P_s)$ as $s\to0$.
+hyperplanes, so Bang's theorem gives $K\lambda_d(n)\ge1$.
 
 \subsection{Pencils and two conjectures}
 
@@ -99,11 +97,14 @@ For every $d\ge2$, $\liminf_{n\to\infty}\binom nd\lambda_d(n)\ge\frac\pi2$.
 For every $d\ge2$, $\lambda_d(d+1)=\sin(\pi/(2(d+1)))$.
 \end{conjecture}
 
-Conjecture~\ref{conj:asymp} is open even for $d=2$. Our only evidence for it is Corollary~\ref{cor:barrier}(b):
-near-central sequences, which include the constructions of Section~\ref{sec:upper}, satisfy it. We do not know
+Conjecture~\ref{conj:asymp} is open even for $d=2$. Write $\delta(P)$ for the largest distance from the centre to
+a spanned hyperplane of $P$ ($\delta(P)=0$ if there is none), and call a sequence $(P_i)$ \emph{near-central} if
+$\delta(P_i)\to0$, and similarly for a family $(P_s)$ as $s\to0$. Our only evidence for Conjecture~\ref{conj:asymp}
+is Corollary~\ref{cor:barrier}(b): near-central sequences, which include the constructions of
+Section~\ref{sec:upper}, satisfy it. We do not know
 whether $\frac\pi2$ is the true value of the $\liminf$. For
 Conjecture~\ref{conj:simplex} we prove the upper bound in
-every dimension and the lower bound for $d=2,3$ (Main Theorem~(c)). We state
+every dimension and the lower bound for $d=2,3$ (Main Theorem~(c) in Section~\ref{sec:intro-results}). We state
 Conjecture~\ref{conj:simplex} for simplices only, because for $d=2$ and $n=4$ a centred square has
 $\rho<0.253<\sin(\pi/12)=\sin(\pi/(2K))$ (Remark~\ref{rem:square}); we know no such example for large $n$. For $d\ge4$,
 Proposition~\ref{prop:window} proves the lower bound for simplices whose facet hyperplanes are close to a regular
@@ -130,22 +131,36 @@ $\sin(G/2)$ (Lemma~\ref{lem:B-lemma2-flats}). For the regular pencil of $K$ hype
 \includegraphics[width=0.68\textwidth]{figures/fig5_d3_pencil.pdf}
 \caption{Four points in $\ball^3$ near a line $E$ through the centre, with their facet planes (left), and the limits of
 these planes as the points approach $E$ (right, seen along $E$): four planes through $E$ at angles $\pi/4$, a regular
-pencil. The marked point is at distance $\sin(\pi/8)$ from the two nearest planes. These are the sets $P_s$ of
-Corollary~\ref{cor:simplex} for $d=3$, with $\eta=\frac14$ and $s=0.3$ on the left.}\label{fig:d3}
+pencil. The marked point is at distance $\sin(\pi/8)$ from the two nearest planes. These are the simplices of
+Corollary~\ref{cor:simplex} for $d=3$.}\label{fig:d3}
 \end{figure}
 
 We control the traces by placing the points on a moment curve (Lemma~\ref{lem:B-moment}). Given distinct
 $\theta_1,\dots,\theta_n\in(0,\pi)$, the points can be placed so that, as they approach $E$, the hyperplane spanned by
-a $d$-subset $F$ tends to the hyperplane through $E$ whose trace has direction $-\sum_{k\in F}\theta_k$ mod $\pi$. We
+a $d$-subset $F$ tends to the hyperplane through $E$ whose trace has direction $-\sum_{k\in F}\theta_k$ mod $\pi$. For $d=2$ this is
+the classical chord rule: the points lie on a small circle through the centre, and the line through the points with
+angles $\theta_j$ and $\theta_k$ has direction $-(\theta_j+\theta_k)$ mod $\pi$, whatever the size of the circle
+(Figure~\ref{fig:sums}); for $d\ge3$ the moment curve plays the role of the circle. We
 therefore want angles whose \emph{$d$-sums}, the sums $\sum_{k\in F}\theta_k$ over $d$-subsets $F$, are spread evenly mod
 $\pi$.
 
 Write $\Z_N=\Z/N\Z$. A set $A\subset\Z_N$ is a \emph{restricted additive basis} of order $d$~\cite{Bajnok} if every
 residue is a sum of $d$ distinct elements of $A$. For $n>d$, let $p_d(n)$ be the largest $N$ for which $\Z_N$ has such
 a basis with $n$ elements; then $n\le p_d(n)\le K$ (Proposition~\ref{prop:B-blowup}(a)). For example, the pair sums of
-$\{0,1,2,4\}\subset\Z_6$ are $1,2,4,3,5,0$, so $p_2(4)=6=\binom42$, the largest possible (Figure~\ref{fig:sums}). Angles spaced by such a basis have
-$d$-sums at $p_d(n)$ equally spaced points mod $\pi$, and this gives $\lambda_d(n)\le\sin(\pi/(2p_d(n)))$ (Construction
+$\{0,1,2,4\}\subset\Z_6$ are $1,2,4,3,5,0$, so $p_2(4)=6=\binom42$, the largest possible (Figure~\ref{fig:sums}). Angles $\theta_k=\theta_0+\pi b_k/N$, where
+$\{b_1,\dots,b_n\}$ is such a basis of $\Z_N$ with $N=p_d(n)$, have $d$-sums at $N$ equally spaced points mod $\pi$,
+and this gives $\lambda_d(n)\le\sin(\pi/(2p_d(n)))$ (Construction
 Theorem, Section~\ref{sec:upper}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.74\textwidth]{figures/fig3_sums.pdf}
+\caption{Left: points at angles $2\pi b_k/6$, $(b_1,\dots,b_4)=(0,1,2,4)$, on a circle. The chord through the points
+labelled $b$ and $b'$ is labelled $b+b'$ mod $6$, and
+the six labels are all the residues mod $6$. Right: as the points shrink to the centre, the six lines tend to the
+regular pencil; each is labelled at both ends, in its chord's colour. The marked point is at distance $\sin(\pi/12)$
+from the two nearest lines.}\label{fig:sums}
+\end{figure}
 
 For large $n$ these constructions are governed by $\sigma_d=\lim_{n\to\infty}p_d(n)/\binom nd$, which measures how
 close a restricted additive basis can come to having all its $d$-sums distinct. The limit exists and equals
@@ -157,7 +172,7 @@ $\sigma_d\ge d!\,(d+1)^{1-d}$ and $\sigma_2\ge\frac79$.
 \begin{thmM}
 Let $d\ge2$.
 \begin{enumerate}[label=(\alph*)]
-  \item For all $n>d$, $\binom nd\lambda_d(n)\ge\kappa_2=\frac{1+\sqrt{1297}}{36}>1.028$.
+  \item For all $n>d$, $\binom nd\lambda_d(n)\ge\frac{1+\sqrt{1297}}{36}>1.028$.
   \item $\limsup_{n\to\infty}\binom nd\lambda_d(n)\le\pi/(2\sigma_d)$. In particular this $\limsup$ is at most
     $\pi(d+1)^{d-1}/(2\,d!)$, and at most $9\pi/14\approx2.02$ for $d=2$.
   \item $\lambda_d(d+1)\le\sin(\pi/(2(d+1)))$. Moreover $\lambda_2(3)=\frac12$, and $\lambda_3(4)=\sin(\pi/8)$ by a
@@ -165,9 +180,9 @@ Let $d\ge2$.
 \end{enumerate}
 \end{thmM}
 
-Thus $\lambda_d(n)=\Theta_d(n^{-d})$ for fixed $d$, but the constants are far apart (Table~\ref{tab:bounds}). For
-large $n$ the proof of~(a) gives $\liminf_nK\lambda_d(n)\ge\kappa_d$, where $\kappa_d$ is the positive root of
-$x-1/x=\frac{d-1}{6(2d-1)}$; this improves~(a) for $d\ge3$, but $\kappa_d<1.043$
+Thus $\lambda_d(n)=\Theta_d(n^{-d})$ for fixed $d$, but the constants are far apart (Table~\ref{tab:bounds}). The constant in~(a)
+is $\kappa_2$, the positive root of $x-1/x=\frac1{18}$. For large $n$ the proof of~(a) gives
+$\liminf_nK\lambda_d(n)\ge\kappa_d$, where $\kappa_d$ is the positive root of $x-1/x=\frac{d-1}{6(2d-1)}$; this improves~(a) for $d\ge3$, but $\kappa_d<1.043$
 (Corollary~\ref{cor:bang-large-n}). Our bound on $\pi/(2\sigma_d)$ grows exponentially in $d$
 (Open problem~\ref{op:sigma}). We do not know whether $\lambda_d(n)$ is attained in general: points may merge along a
 minimising sequence, and the only case with $n>d$ in which we know that the infimum is attained is $(d,n)=(2,3)$
@@ -182,7 +197,7 @@ $P\subset\ball^d$ with $n>d\ge2$ satisfies
 Glazyrin, Karasev and Polyanskii~\cite[Corollary~1.15]{GKP}. So a near-central sequence has
 $\liminf_i\rho(P_i)\ge\sin(\pi/(2K))$ if all $P_i$ have $n$ points, and $\liminf_i\binom{n_i}d\rho(P_i)\ge\frac\pi2$
 if $P_i$ has $n_i\to\infty$ points (Corollary~\ref{cor:barrier}). To beat either conjecture, some spanned hyperplane
-must stay away from the centre.
+must stay away from the centre, though this alone is not enough.
 
 \begin{table}[t]
 \centering\small
@@ -205,13 +220,22 @@ $n\to\infty$. Bottom row: simplices; the value for $d=3$ is computer-assisted (T
 
 \subsection{Idea of the lower bound}\label{sec:intro-lower}
 
-For Main Theorem~(a), suppose $K\rho(P)$ is close to $1$. The choice of signs in
-Bang's proof then gives a unit vector $v$ to which the normals of the spanned hyperplanes are nearly
-parallel on average. Think of $v$ as pointing up, and call a hyperplane nearly horizontal if its normal is close to $\pm v$. Each
+For Main Theorem~(a), suppose $K\rho(P)$ is close to $1$. Bang's argument
+(Lemma~\ref{lem:bang}) then gives a unit vector $v$ to which the normals of the spanned hyperplanes are nearly
+parallel on average (Lemma~\ref{lem:tilt}). Think of $v$ as pointing up, and call a hyperplane nearly horizontal if its normal is close to $\pm v$. Each
 spanned hyperplane passes through $d$ of the points, so in mean square the nearly horizontal ones stay close to the
 mean height of the points. On the other hand, applying Bang's theorem to a ball inside $\ball^d$ below this height and
 to one above it shows that many of the hyperplanes are tilted or far from this height. Section~\ref{sec:lower} turns
-both statements into inequalities between second moments, which together give~(a).
+both statements into bounds on the same sum of squared tilts and squared deviations from the mean height, from above
+and from below (the chain~\eqref{c3:chain}); together they give~(a).
+
+For Main Theorem~(c) the arguments are different. For a triangle, the side lines cut the unit circle into at most
+six arcs, and the midpoint of a suitable arc is at distance at least $\frac12$ from all three lines; finding the arc
+reduces to linear inequalities in the arc lengths (Section~\ref{sec:three}). Near a regular pencil, the points of the
+sphere far from a hyperplane form two caps, and an averaging argument finds $K$ consecutive caps, one for each facet,
+with a common point (Proposition~\ref{prop:window}). For $d=3$ we bisect a $9$-dimensional box of normalised
+tetrahedra and certify each piece in exact arithmetic, by a witness point or, near the pencil, by this cap criterion
+(Section~\ref{sec:tetra}).
 
 \subsection{Related work}\label{sec:related}
 
@@ -254,7 +278,11 @@ $\lambda_d(n)\le\sin(\pi/(2p_d(n)))$ for $n>d$.
 \subsection{Clusters}\label{sec:clusters}
 
 In the next lemma the flat $E_0=\R^{d-2}\times\{0\}$ plays the role of $E$ from Section~\ref{sec:intro-upper}, and the
-points $y_i=(t_i,sa_i)$ lie at distance proportional to $s$ from it.
+points $y_i=(t_i,sa_i)$ lie at distance proportional to $s$ from it. The idea is this. The vectors
+$\sum_i\beta_iy_i$ with $\sum_i\beta_i=0$ span the directions of the hyperplane through the $y_i$. When
+$\sum_i\beta_it_i\ne0$, such a vector is close to a vector of $E_0$ for small $s$. The affine dependency $c$ of the
+base points kills the first component: $\sum_ic_iy_i=(0,sw)$, which has direction $w$ for every $s$. So the hyperplane
+tends to the one spanned by $E_0$ and $w$. For $d=2$, $c=(1,-1)$ and $w=a_0-a_1$ is the direction of the chord.
 
 \begin{lemma}[Limits of cluster hyperplanes]\label{lem:B-lemma2-flats}
 Let $d\ge2$, write $\R^d=\R^{d-2}\times\R^2$, where $\R^0$ is a point, and let $E_0=\R^{d-2}\times\{0\}$. Let the
@@ -265,7 +293,8 @@ $\mathcal M_s$ be the affine hull of $y_0,\dots,y_{d-1}$. Let $L_w=\R^{d-2}\time
 whose trace is $\R w$. Then:
 \begin{enumerate}[label=(\roman*)]
   \item the $y_i$ are affinely independent, so $\mathcal M_s$ is a hyperplane;
-  \item $\dist(\cdot,\mathcal M_s)\to\dist(\cdot,L_w)$ as $s\to0$, uniformly on bounded sets;
+  \item $\dist(\cdot,\mathcal M_s)\to\dist(\cdot,L_w)$ as $s\to0$, uniformly on bounded sets, and $\mathcal M_s$ has a
+    unit normal that tends to a unit normal of $L_w$;
   \item let $\mathcal I$ be a finite nonempty set, and for each $F\in\mathcal I$ let $t^F_i$, $c^F$, $a^F_i$ be base
     points, a nonzero affine dependency and lifts as above, not depending on $s$, let $w_F=\sum_ic^F_ia^F_i$, and let
     $\mathcal M^F_s$ be the hyperplane through the points $(t^F_i,sa^F_i)$. If the directions of the $w_F$ mod $\pi$
@@ -278,29 +307,34 @@ whose trace is $\R w$. Then:
 Rescaling $c$ by a nonzero factor rescales $w$, which changes neither $L_w$ nor the direction of $w$ mod $\pi$; so the
 choice of $c$ does not matter.
 
-(i) Let $\Lambda=\{\beta\in\R^d:\sum_i\beta_i=0\}$. The vectors $\sum_i\beta_iy_i=\sum_{i\ge1}\beta_i(y_i-y_0)$,
-$\beta\in\Lambda$, form the direction space of the affine hull of the $y_i$. Since
-$\sum_i\beta_it_i=\sum_{i\ge1}\beta_i(t_i-t_0)$ and the $t_i$ affinely span $\R^{d-2}$, the map
-$\beta\mapsto\sum_i\beta_it_i$ sends $\Lambda$, of dimension $d-1$, onto $\R^{d-2}$; so its kernel, the set of affine
-dependencies, is a line $\R c$. Let $T$ be a linear right inverse of this map, and $C(u)=\sum_iT(u)_ia_i\in\R^2$. Every
-$\beta\in\Lambda$ is $T(u)+\gamma c$ with $u=\sum_i\beta_it_i$ and $\gamma\in\R$, and then
-$\sum_i\beta_iy_i=(u,sC(u)+s\gamma w)$. With $\gamma'=s\gamma$, the direction space is therefore the image of the
-linear map
-\[
-  \Theta_s:\R^{d-2}\times\R\to\R^d,\qquad \Theta_s(u,\gamma')=(u,\gamma'w+sC(u)).
-\]
-It is injective since $w\ne0$, so the direction space has dimension $d-1$, and the $y_i$ are affinely independent.
+(i) Since the $t_i$ affinely span $\R^{d-2}$, the linear map $\beta\mapsto\sum_i\beta_it_i$ sends
+$\{\beta\in\R^d:\sum_i\beta_i=0\}$, of dimension $d-1$, onto $\R^{d-2}$; so its kernel, the set of affine dependencies,
+is a line $\R c$. If $\sum_i\beta_i=0$ and $\sum_i\beta_iy_i=0$, then $\sum_i\beta_it_i=0$ and $s\sum_i\beta_ia_i=0$;
+so $\beta=\gamma c$ for some $\gamma\in\R$, and $s\gamma w=0$, hence $\gamma=0$. So the $y_i$ are affinely
+independent.
 
-(ii) By (i), $\mathcal M_s=y_0+\Theta_s(\R^{d-2}\times\R)$, and $L_w=p+\Theta_0(\R^{d-2}\times\R)$ with $p=(t_0,0)$.
-Each $\Theta_s$, $s\ge0$, is injective, as in (i), and $\Theta_s=\Theta_0+s(0,C(\cdot))$. In fixed bases, let
-$N_s\in\R^d$ be the vector with $\ip{N_s}y=\det(\Theta_s\mid y)$ for all $y\in\R^d$, the determinant of the matrix of
-$\Theta_s$ with the column $y$ appended. Then $N_s$ is orthogonal to the image of $\Theta_s$, nonzero since $\Theta_s$
-is injective, and polynomial in $s$; hence $\nu_s=N_s/|N_s|$ is a unit normal of $\mathcal M_s$, and $\nu_s\to\nu_0$, a
-unit normal of $L_w$, as $s\to0$. Now $\dist(x,\mathcal M_s)=|\ip{x-y_0}{\nu_s}|$ and $\dist(x,L_w)=|\ip{x-p}{\nu_0}|$.
-Let $r>0$. Since $|y_0-p|=s|a_0|$, every $x$ with $|x|\le r$ satisfies
+(ii) Write points of $\R^d$ as $(z,\zeta)$ with $z\in\R^{d-2}$ and $\zeta\in\R^2$, and let $n\in\R^2$ be $w$ rotated
+by $\frac\pi2$, so that $n\ne0$ and $\ip wn=0$. The map sending an affine function $\varphi(z)=\ip gz+\varphi_0$ on
+$\R^{d-2}$ to $(\varphi(t_0),\dots,\varphi(t_{d-1}))$ is injective, since the $t_i$ affinely span $\R^{d-2}$, and its
+image lies in $c^\perp$, since $\sum_ic_i\varphi(t_i)=\ip g{\sum_ic_it_i}+\varphi_0\sum_ic_i=0$. Both spaces have
+dimension $d-1$, so the image is $c^\perp$. As $\sum_ic_i\ip{a_i}n=\ip wn=0$, some affine $\varphi$ has
+$\varphi(t_i)=\ip{a_i}n$ for all $i$. Then every $y_i$ satisfies $\ip\zeta n-s\ip gz=s\varphi_0$. This equation defines a hyperplane, since $n\ne0$; it
+contains the $y_i$ and hence their affine hull, the hyperplane $\mathcal M_s$ of (i), so the two are equal:
 \[
-  |\dist(x,\mathcal M_s)-\dist(x,L_w)|\le|x-y_0|\,|\nu_s-\nu_0|+|y_0-p|\le(r+|t_0|+s|a_0|)\,|\nu_s-\nu_0|+s|a_0|\to0 .
+  \mathcal M_s=\{(z,\zeta):\ip\zeta n-s\ip gz=s\varphi_0\},\qquad L_w=\{(z,\zeta):\ip\zeta n=0\},
 \]
+with normals $N_s=(-sg,n)$ and $N_0=(0,n)$; for $d=2$ there is no $z$, and $\varphi=\varphi_0$ is constant. Hence
+$N_s/|N_s|\to N_0/|N_0|$, and for $x=(z,\zeta)$ with $|x|\le r$,
+\[
+  \dist(x,\mathcal M_s)=\frac{|\ip\zeta n-s\ip gz-s\varphi_0|}{\sqrt{|n|^2+s^2|g|^2}}\quad\text{and}\quad
+  \dist(x,L_w)=\frac{|\ip\zeta n|}{|n|}
+\]
+have numerators differing by at most $s(|g|r+|\varphi_0|)$, and $|\ip\zeta n|\le r|n|$. With
+$D_s=\sqrt{|n|^2+s^2|g|^2}\ge|n|$ we get
+\[
+  |\dist(x,\mathcal M_s)-\dist(x,L_w)|\le\frac{s(|g|r+|\varphi_0|)}{|n|}+r|n|\Bigl(\frac1{|n|}-\frac1{D_s}\Bigr),
+\]
+which tends to $0$ as $s\to0$, uniformly on $\{|x|\le r\}$.
 
 (iii) The hyperplanes $\mathcal M^F_s$ and $L_{w_F}$ may repeat for different $F$; repeats do not change a
 minimum over $F$. By (ii), $g_F=\dist(\cdot,\mathcal M^F_s)$ tends uniformly on $\ball^d$ to $f_F=\dist(\cdot,L_{w_F})$. The map
@@ -336,16 +370,6 @@ radius $\frac12$, and $a_k=\sin\theta_k\,e^{-\mathrm i\theta_k}$ lies on it at a
 (for parallel chords and equal sums of angles on conics, see~\cite[Proposition~2.2]{Pilatte}).
 Figure~\ref{fig:sums} shows the chord rule with the basis $\{0,1,2,4\}$ of $\Z_6$.
 
-\begin{figure}[t]
-\centering
-\includegraphics[width=0.74\textwidth]{figures/fig3_sums.pdf}
-\caption{Left: points at angles $2\pi b_k/6$, $(b_1,\dots,b_4)=(0,1,2,4)$, on a circle. The chord through the points
-labelled $b$ and $b'$ is labelled $b+b'$ mod $6$, and
-the six labels are all the residues mod $6$. Right: as the points shrink to the centre, the six lines tend to the
-regular pencil; each is labelled at both ends, in its chord's colour. The marked point is at distance $\sin(\pi/12)$
-from the two nearest lines.}\label{fig:sums}
-\end{figure}
-
 \begin{lemma}[Moment-curve clusters]\label{lem:B-moment}
 Let $d\ge2$, $n\ge d$, and let $\theta_1,\dots,\theta_n\in(0,\pi)$ be distinct; put $x_k=-\cot\theta_k$. Fix $\eta>0$
 with $\eta^2|(x_k,\dots,x_k^{d-2})|^2<\frac12$ for every $k$, and for $s>0$ put
@@ -355,16 +379,15 @@ with $\eta^2|(x_k,\dots,x_k^{d-2})|^2<\frac12$ for every $k$, and for $s>0$ put
 (for $d=2$, $y_k(s)=s/(\mathrm i-x_k)$). For $0<s\le1/\sqrt2$ let $P_s=\{y_1(s),\dots,y_n(s)\}$. Then:
 \begin{enumerate}[label=(\alph*)]
   \item $P_s$ consists of $n$ distinct points of $\ball^d$, and any $d$ of them are affinely independent;
-  \item for each $d$-subset $F$, Lemma~\ref{lem:B-lemma2-flats} applies to the $y_k(s)$, $k\in F$, with base
-    points $\eta(x_k,\dots,x_k^{d-2})$, lifts $a_k=1/(\mathrm i-x_k)$ and affine dependency
-    $c^F_k=1/\prod_{l\in F,\,l\ne k}(x_k-x_l)$, and $w_F$ has direction $-\sum_{k\in F}\theta_k$ mod $\pi$;
+  \item for each $d$-subset $F$, Lemma~\ref{lem:B-lemma2-flats} applies to the $y_k(s)$, $k\in F$, and $w_F$ has
+    direction $-\sum_{k\in F}\theta_k$ mod $\pi$;
   \item if the sums $\sum_{k\in F}\theta_k$ over the $d$-subsets $F$ have largest gap $G$ mod $\pi$, then
     $\rho(P_s)\to\sin(G/2)$ and $\delta(P_s)\to0$ as $s\to0$.
 \end{enumerate}
 \end{lemma}
 
 \begin{proof}
-The $x_k$ are distinct, and so are the last components $s/(\mathrm i-x_k)$. As $|1/(\mathrm i-x_k)|=\sin\theta_k\le1$, the choice of $\eta$ gives $|y_k(s)|^2<\frac12+s^2\le1$.
+The $x_k$ are distinct, and so are the last components $s/(\mathrm i-x_k)$. As $|1/(\mathrm i-x_k)|=\sin\theta_k\le1$, the choice of $\eta$ gives $|y_k(s)|^2<\frac12+s^2\le1$. The rest of (a) uses (b), which we prove next.
 
 Fix a $d$-subset $F=\{k_0,\dots,k_{d-1}\}$. By partial fractions,
 \[
@@ -457,7 +480,8 @@ Hence $p_2(12)\ge56$ and $\sigma_2\ge2\cdot56/144=7/9$.
 
 \begin{proof}
 The sums $0+b$ ($b\in\mathcal A_{56}\setminus\{0\}$) and $1+b$ ($b\in\mathcal A_{56}\setminus\{0,1\}$) give
-$11+10-1=20$ residues, since only $44=0+44=1+43$ occurs twice. Each of the other $36$ residues is $r\equiv a+b\pmod{56}$
+$11+10-1=20$ residues ($1$, $12$, $13$, $15$, $16$, $22$, $23$, $29$, $30$, $32$, $33$,
+$43$--$45$, $48$--$53$), since only $44=0+44=1+43$ occurs twice. Each of the other $36$ residues is $r\equiv a+b\pmod{56}$
 for some $a<b$ in $\mathcal A_{56}$ with $a\ge12$; the table lists, for each such $a$, the pairs $b\mapsto r$:
 \[\begin{array}{@{}l@{\quad}l@{\qquad}l@{\quad}l@{}}
   12 & 15{\mapsto}27,\ 22{\mapsto}34,\ 29{\mapsto}41,\ 43{\mapsto}55, & 32 & 43{\mapsto}19,\ 44{\mapsto}20,\ 48{\mapsto}24,\\
@@ -481,6 +505,10 @@ $\sigma_2\ge\frac79$ and hence the bound $9\pi/14$.
 
 % LEAN: remark on the origin of the factor 2 removed here.
 \section{Lower bounds}\label{sec:lower}
+
+This section proves Main Theorem~(a) along the lines of Section~\ref{sec:intro-lower}: Lemma~\ref{lem:tilt}
+chooses the vertical direction $v$, and the chain~\eqref{c3:chain} in Section~\ref{sec:alld} compares the two
+second moments.
 
 \subsection{Choosing the vertical direction}\label{sec:bang}
 
@@ -527,6 +555,15 @@ $\sum_F\cos^2\psi_F\ge\frac1K\bigl(\sum_F\cos\psi_F\bigr)^2\ge\frac1{K\eps^2}$, 
 \end{proof}
 
 \subsection{Two second moments and the proof of Main Theorem~(a)}\label{sec:alld}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.42\textwidth]{figures/fig9_twoballs.pdf}
+\caption{Lemma~\ref{lem:two-caps} for $d=2$, with $v$ pointing up. By Lemma~\ref{lem:localisation}(i), inside
+$\ball^2$ the $\eps$-slab of a spanned line $H$ (shaded) stays above height $\bar t-L_H-\eps$ (dotted). So if
+$L_H<a$, it misses the ball $Q$ that touches the circle at $-v$ and has its top at height $\bar t-a-\eps$.}
+\label{fig:twoballs}
+\end{figure}
 
 Let $\bar t=\frac1n\sum_{p\in P}t_p$ be the mean height of the points. For $H\in\mathcal H_P$ put
 \[
@@ -583,7 +620,8 @@ s_F^2\ge\frac1d\sum_{p\in F}(X_p+\Delta_F)^2=A_F+2\Delta_F\bar X_F+\Delta_F^2 .
 \]
 Let $q=\frac{n-d}{d(n-1)}\in(0,1)$; this choice makes the terms $A_F$ cancel after summation. Since
 $2\Delta_F\bar X_F\ge-q\Delta_F^2-\bar X_F^2/q$, we get $(1-q)\Delta_F^2\le s_F^2-A_F+\bar X_F^2/q$. Each point lies
-in $\binom{n-1}{d-1}$ sets $F$ and each pair of points in $\binom{n-2}{d-2}$. Since $\sum_{p\ne p'}X_pX_{p'}=-\sum_pX_p^2$
+in $\binom{n-1}{d-1}$ sets $F$ and each pair of points in $\binom{n-2}{d-2}$; in particular
+$\sum_FA_F=\frac1d\binom{n-1}{d-1}\sum_pX_p^2$. Since $\sum_{p\ne p'}X_pX_{p'}=-\sum_pX_p^2$
 and $\binom{n-1}{d-1}-\binom{n-2}{d-2}=\binom{n-2}{d-1}=\frac{n-d}{n-1}\binom{n-1}{d-1}$,
 \[
 \sum_F\bar X_F^2=\frac1{d^2}\binom{n-2}{d-1}\sum_pX_p^2=\frac qd\binom{n-1}{d-1}\sum_pX_p^2=q\sum_FA_F .
@@ -602,7 +640,12 @@ For every unit vector $v$: if $\eps<1$, then
 \end{lemma}
 
 \begin{proof}
-We first claim that, for every $j\ge1$ with $(2j-1)\eps<1+\bar t$, at least $j$ hyperplanes $H\in\mathcal H_P$ have
+\emph{Idea.} If $L_H<a$, the $\eps$-slab of $H$ stays above height $\bar t-a-\eps$ inside $\ball^d$, so it misses a
+small ball $Q$ that touches the sphere at $-v$ (Figure~\ref{fig:twoballs}). Bang's theorem for $Q$ therefore forces
+many hyperplanes with large $L_H$, and, with $-v$ in place of $v$, many with large $U_H$. Summing squares gives the
+bound.
+
+\emph{Step 1 (counting).} We claim that, for every $j\ge1$ with $(2j-1)\eps<1+\bar t$, at least $j$ hyperplanes $H\in\mathcal H_P$ have
 $L_H\ge1+\bar t-(2j-1)\eps$.
 
 To prove the claim, let $0<a<1+\bar t-(2j-1)\eps$, let $N_a$ be the number of $H$ with $L_H\ge a$, and put
@@ -615,16 +658,18 @@ slabs to slabs of half-width $\eps/R$. Since $Q\ne\emptyset$, $N_a\ge1$, and Lem
 $N_a\ge R/\eps>j-1$, that is, $N_a\ge j$. Since this holds for every such $a$ and $\mathcal H_P$ is finite, the
 claim follows.
 
-Now let $\Xi(\alpha)=\sum_{j\ge1}\bigl((\alpha-(2j-1)\eps)_+\bigr)^2$ for
+\emph{Step 2 (convexity).} Let $\Xi(\alpha)=\sum_{j\ge1}\bigl((\alpha-(2j-1)\eps)_+\bigr)^2$ for
 $\alpha\ge0$, where $x_+=\max\{x,0\}$ and $x_+^2=(x_+)^2$. List the $L_H$ in decreasing order. By the claim, the
 $j$th exists and is at least $1+\bar t-(2j-1)\eps>0$ for every $j\ge1$ with $(2j-1)\eps<1+\bar t$; so
 $\sum_H(L_H)_+^2\ge\Xi(1+\bar t)$. Replacing $v$ by $-v$ keeps every $s_H$ and negates $\bar t$ and every $\Delta_H$, so it
 swaps $L_H$ and $U_H$; hence likewise $\sum_H(U_H)_+^2\ge\Xi(1-\bar t)$. Since $|\bar t|\le1$ and $\Xi$ is
 convex, $\Xi(1+\bar t)+\Xi(1-\bar t)\ge2\Xi(1)$. Since $s_H\ge0$,
 $(L_H)_+^2+(U_H)_+^2\le(s_H+|\Delta_H|)^2+(s_H-|\Delta_H|)^2=2(s_H^2+\Delta_H^2)$. Hence
-$\sum_H(s_H^2+\Delta_H^2)\ge\Xi(1)$. Let $J$ be the largest $j$ with $(2j-1)\eps<1$; then $J\ge1$ and
+$\sum_H(s_H^2+\Delta_H^2)\ge\Xi(1)$.
+
+\emph{Step 3 (the integral).} Let $J$ be the largest $j$ with $(2j-1)\eps<1$; then $J\ge1$ and
 $1-\eps\le2J\eps<1+\eps$, and $\Xi(1)=\sum_{j\le J}(1-b_j)^2$ with $b_j=(2j-1)\eps$. We have
-$\int_{b_j-\eps}^{b_j+\eps}(1-x)^2\,dx=2\eps(1-b_j)^2+\frac23\eps^3$, and these intervals tile
+$\int_{b_j-\eps}^{b_j+\eps}(1-x)^2\,dx=2\eps(1-b_j)^2+\frac23\eps^3$, and these intervals, $[2(j-1)\eps,2j\eps]$ for $j\le J$, tile
 $[0,2J\eps]\supseteq[0,1-\eps]$. So
 \[
 \tfrac13(1-\eps^3)=\int_0^{1-\eps}(1-x)^2\,dx\le2\eps\,\Xi(1)+\tfrac23J\eps^3<2\eps\,\Xi(1)+\tfrac13(1+\eps)\eps^2,
@@ -643,12 +688,12 @@ nonnegative because $K\eps\ge1$ by Lemma~\ref{lem:tilt}.
 Let $P\subset\ball^d$ be an $n$-point set with $\eps=\rho(P)<\infty$; sets with $\rho(P)=\infty$ do not affect
 $\lambda_d(n)$ (if all of them have $\rho=\infty$, there is nothing to prove). By Lemma~\ref{lem:tilt}, $\eps>0$. The
 number $\kappa_2=(1+\sqrt{1297})/36$ is the positive root of $x-1/x=\frac1{18}$, and $1.028<\kappa_2<1.03$, since
-$36.01^2<1297<36.02^2$. Suppose that $K\eps\le\kappa_2$, so that $\eps<1.03/K$. We claim that
-$1-\vartheta_{n,d}\ge3(\eps^2+2\eps^3)$. If $d\ge3$, then $K\ge4$, so $\eps<0.2575$ and
+$36.01^2<1297<36.02^2$. Suppose that $K\eps\le\kappa_2$, so that $\eps<1.03/K$. Since
+$6(2+\vartheta_{n,d})=18-6(1-\vartheta_{n,d})$, the right side of~\eqref{eq:second-moment} is at least $\frac1{18}$ as
+soon as $1-\vartheta_{n,d}\ge3(\eps^2+2\eps^3)$; we check this. If $d\ge3$, then $K\ge4$, so $\eps<0.2575$ and
 $3(\eps^2+2\eps^3)<0.31<\frac12\le1-\frac1{d-1}<1-\vartheta_{n,d}$. If $d=2$, then $1-\vartheta_{n,2}=2/n$ and
 $\eps<2.06/(n(n-1))\le0.344$, so $3(\eps^2+2\eps^3)<3\cdot1.688\,\eps^2<21.5/(n^2(n-1)^2)\le2/n$, as $n(n-1)^2\ge12$.
-Since $6(2+\vartheta_{n,d})=18-6(1-\vartheta_{n,d})$, the claim gives $0<6(2+\vartheta_{n,d})\le18(1-\eps^2-2\eps^3)$,
-so the right side of~\eqref{eq:second-moment} is at least $\frac1{18}$. Then $K\eps-\frac1{K\eps}>\frac1{18}$, and
+Hence $0<6(2+\vartheta_{n,d})\le18(1-\eps^2-2\eps^3)$, so the right side of~\eqref{eq:second-moment} is at least $\frac1{18}$. Then $K\eps-\frac1{K\eps}>\frac1{18}$, and
 since $x\mapsto x-1/x$ is increasing on $(0,\infty)$, $K\eps>\kappa_2$, a contradiction. Hence $K\eps>\kappa_2$, and
 taking the infimum over $P$ gives the claim.
 \end{proof}
@@ -656,7 +701,7 @@ taking the infimum over $P$ gives the claim.
 For large $n$ the same inequality gives more: if $K\eps$ stays bounded, then $\eps\to0$, the terms $\eps^2+2\eps^3$
 disappear in the limit, and $\vartheta_{n,d}<\frac1{d-1}$.
 
-\begin{corollary}\label{cor:bang-large-n}
+\begin{corollary}[Large $n$]\label{cor:bang-large-n}
 For $d\ge2$, $\liminf_{n\to\infty}\binom nd\lambda_d(n)\ge\kappa_d$, where $\kappa_d$ is the positive root of
 $x-\frac1x=\frac{d-1}{6(2d-1)}$. Moreover $\kappa_d\ge\kappa_2=\frac{1+\sqrt{1297}}{36}>1.028$, with equality only for $d=2$, and
 $\kappa_d$ increases to $\frac{1+\sqrt{577}}{24}\in(1.0416,1.043)$ as $d\to\infty$.
@@ -685,7 +730,11 @@ The numerical claims follow from $36.01^2<1297$ and $24^2<577<24.03^2$.
 The zone theorem bounds the total width of central slabs. Glazyrin, Karasev and Polyanskii extended it to arbitrary
 slabs, measured on the sphere. A \emph{spherical segment} is a set
 $\{x\in\Sph^{d-1}:\phi_-\le\angle(x,u)\le\phi_+\}$ with $|u|=1$, $0\le\phi_-\le\phi_+\le\pi$ and $0<\phi_-+\phi_+<2\pi$, the part of the
-sphere between two parallel hyperplanes; its \emph{width} is $\phi_+-\phi_-$. Spherical segments covering
+sphere between two parallel hyperplanes; its \emph{width} is $\phi_+-\phi_-$. Equivalently, with
+$\phi_0=\frac12(\phi_-+\phi_+)\in(0,\pi)$, it is the closed geodesic $\frac12(\phi_+-\phi_-)$-neighbourhood of
+$\{x\in\Sph^{d-1}:\angle(x,u)=\phi_0\}$, and its radius is at most $\min(\phi_0,\pi-\phi_0)$. Indeed, the geodesic
+distance from $x\in\Sph^{d-1}$ to that set is $|\angle(x,u)-\phi_0|$: it is at least this by the triangle inequality
+for angles, with equality at the point of that set on a half great circle from $u$ through $x$ to $-u$. This is the form used in~\cite[Definition~1.14]{GKP}. Spherical segments covering
 $\Sph^{d-1}$ have total width at least $\pi$~\cite[Corollary~1.15]{GKP}. For $0\le\eps<1$ and $\mu\ge0$ put
 \begin{equation}\label{c3:weps}
 w_\eps(\mu)=\arccos(\min(1,\mu-\eps))-\arccos(\min(1,\mu+\eps)).
@@ -696,7 +745,7 @@ to $2\arcsin\sqrt\eps$ at $\mu=1-\eps$ (Lemma~\ref{c3:width}). Slabs off the cen
 sphere, and Proposition~\ref{prop:nearcentral} is as strong as the zone theorem only when every hyperplane passes
 close to the centre.
 
-\begin{lemma}\label{c3:width}
+\begin{lemma}[Segment widths]\label{c3:width}
 Let $0\le\eps<1$.
 \begin{enumerate}[label=(\roman*)]
   \item The function $w_\eps$ is nondecreasing on $[0,1-\eps]$ and nonincreasing on $[1-\eps,\infty)$. In particular $0\le w_\eps\le w_\eps(1-\eps)=2\arcsin\sqrt\eps$.
@@ -726,14 +775,8 @@ $\{x:|\ip xu-m|\le\eps\}$ with $|u|=1$ and $m=\dist(0,H)\ge0$. A slab with $m-\e
 in $u$. The other slabs are closed and cover the complement of a finite set, which is dense in $\Sph^{d-1}$; so they
 cover $\Sph^{d-1}$, and the discarded slabs only add terms $w_\eps\ge0$. Each remaining slab has $-1<m-\eps<1$, since $m\ge0$ and $\eps<1$. It meets $\Sph^{d-1}$ in
 $\{x:\phi_-\le\angle(x,u)\le\phi_+\}$, where $\phi_+=\arccos(m-\eps)\in(0,\pi)$ and
-$\phi_-=\arccos(\min(1,m+\eps))\in[0,\phi_+)$. Let $\phi_0=(\phi_-+\phi_+)/2\in(0,\pi)$ and
-$H'=\{\ip xu=\cos\phi_0\}$, so that $\Sph^{d-1}\cap H'=\{x:\angle(x,u)=\phi_0\}$. The geodesic distance from
-$x\in\Sph^{d-1}$ to $\Sph^{d-1}\cap H'$ is $|\angle(x,u)-\phi_0|$: it is at least this by the triangle inequality for
-angles, with equality along a great circle through $u$ and $x$. Hence the slab meets $\Sph^{d-1}$ in the closed geodesic
-$(\phi_+-\phi_-)/2$-neighbourhood of $\Sph^{d-1}\cap H'$; since $\phi_0-(\phi_+-\phi_-)/2=\phi_-\ge0$ and
-$\phi_0+(\phi_+-\phi_-)/2=\phi_+\le\pi$, this neighbourhood does not pass a pole. It is a spherical segment of width
-$\phi_+-\phi_-=w_\eps(m)$~\cite[Definition~1.14]{GKP}. Segments covering $\Sph^{d-1}$ have total width at least
-$\pi$~\cite[Corollary~1.15]{GKP}.
+$\phi_-=\arccos(\min(1,m+\eps))\in[0,\phi_+)$. So $0<\phi_-+\phi_+<2\pi$, and this is a spherical segment of width $\phi_+-\phi_-=w_\eps(m)$.
+Segments covering $\Sph^{d-1}$ have total width at least $\pi$~\cite[Corollary~1.15]{GKP}.
 \end{proof}
 
 \begin{proposition}[Barrier]\label{prop:barrier}
@@ -756,7 +799,7 @@ Lemma~\ref{c3:width}(ii), $w_\rho(\delta)=2\rho/\sqrt{1-y^2}$ for some $y$ with 
 $\pi\le2K\rho/\sqrt{1-(\rho+\delta)^2}$, which is~(b).
 \end{proof}
 
-\begin{corollary}\label{cor:barrier}
+\begin{corollary}[Near-central sequences]\label{cor:barrier}
 Let $d\ge2$, and let $(P_i)$ be a near-central sequence of point sets in $\ball^d$.
 \begin{enumerate}[label=(\alph*)]
   \item If every $P_i$ has $n$ points, where $n>d$, then $\liminf_i\rho(P_i)\ge\sin(\pi/(2\binom nd))$.
@@ -771,18 +814,14 @@ since $K_i\to\infty$, so the left side of Proposition~\ref{prop:barrier}(b) tend
 $C_*\ge\frac\pi2$.
 \end{proof}
 
-Reaching away from the centre ($\delta(P)>0$ for a single set, $\delta(P_i)\not\to0$ along a sequence;
-Proposition~\ref{prop:barrier}) is only a necessary condition for beating either conjecture; it says nothing about
-which configurations are extremal.
-
 Proposition~\ref{prop:barrier} also says how far from the centre a set that beats either conjecture must reach. If
 $\rho(P)\le(1-c)\sin(\pi/(2K))$ with $0<c<1$, then by~(a) some spanned hyperplane is at distance at least
 $c\sin(\pi/(2K))$ from the centre. If $K\rho(P)\le(1-c)\frac\pi2$, then by~(b) some spanned hyperplane is at distance
 at least $\sqrt{c(2-c)}-\rho(P)$ from the centre, which is positive once $n$ is large in terms of $c$.
 
 \begin{remark}[Four points]\label{rem:square}
-For $d=2$ and $n=4$, the extension $\lambda_d(n)=\sin(\pi/(2\binom nd))$ of Conjecture~\ref{conj:simplex}
-fails, although by Corollary~\ref{cor:barrier}(a) its lower bound holds in the limit for near-central sets. Let $P$ be the square with
+This is why Conjecture~\ref{conj:simplex} is stated for simplices only: for $d=2$ and $n=4$, the
+extension $\lambda_d(n)=\sin(\pi/(2\binom nd))$ of Conjecture~\ref{conj:simplex} fails, although by Corollary~\ref{cor:barrier}(a) its lower bound holds in the limit for near-central sets. Let $P$ be the square with
 vertices $(\pm a,\pm a)$, $a=1/\sqrt{10+4\sqrt2}<0.2528<\sin(\pi/12)$. By symmetry it suffices to take $x\in\ball^2$
 with $0\le x_2\le x_1$ and, of the six lines $x_1=\pm a$, $x_2=\pm a$, $x_2=\pm x_1$, to check $x_2=a$ and $x_2=x_1$.
 A point farther than $a$ from both has $x_2>2a$ and $x_1>x_2+\sqrt2\,a$, hence $|x|^2>(4+(2+\sqrt2)^2)a^2=1$.
@@ -803,9 +842,10 @@ from the others, so $\rho\ge2/d>\pi/(2(d+1))>\sin(\pi/(2(d+1)))$.
 The side lines of a triangle in $\ball^2$ cut the unit circle into at most six arcs (Figure~\ref{fig:sixarc}). We
 show that the midpoint of one of these arcs is at distance at least $\frac12$ from all three lines. Write
 $\varsigma(u)=\sin(\pi u)$. If the arcs from a point $M$ of the circle to the endpoints of a chord have angles $2\pi c$
-and $2\pi(w-c)$, then $M$ is at distance $2\varsigma(c)\varsigma(w-c)$ from the line of the chord. If $M$ is
-the midpoint of one of the six arcs, then for each side line $2\pi w$ is the total angle of three consecutive arcs, one
-of which is $M$'s own. Lemma~\ref{c4:lem:sine} shows that the distance is at least $\frac12$ when $(c,w)$ lies in a
+and $2\pi(w-c)$, then $M$ is at distance $2\varsigma(c)\varsigma(w-c)$ from the line of the chord. Since
+the side lines meet pairwise, the endpoints of their chords alternate around the circle (Lemma~\ref{lem:alternate}),
+so each chord has three consecutive arcs on each side. If $M$ is the midpoint of one of the six arcs, then for each
+side line $2\pi w$ is the total angle of the three arcs on $M$'s side, one of which is $M$'s own. Lemma~\ref{c4:lem:sine} shows that the distance is at least $\frac12$ when $(c,w)$ lies in a
 certain hexagon, and Lemma~\ref{lem:sixarc}, which involves only linear inequalities, finds an arc whose midpoint puts
 all three pairs $(c,w)$ in that hexagon.
 
@@ -818,7 +858,8 @@ then $\varsigma(c)\varsigma(w-c)\ge\frac14$.
 \end{lemma}
 
 \begin{proof}
-These conditions define the convex hexagon with vertices
+The lines $c=\frac w2$, $2c+2w=1$, $6c+w=1$, $12c=1$, $3w=12c+1$ and $w=1$ bound, in this cyclic
+order, the convex hexagon defined by these conditions; its vertices, where consecutive lines meet, are
 \[
   (\tfrac16,\tfrac13),\quad(\tfrac1{10},\tfrac25),\quad(\tfrac1{12},\tfrac12),\quad(\tfrac1{12},\tfrac23),
   \quad(\tfrac16,1),\quad(\tfrac12,1),
@@ -828,7 +869,8 @@ $\varsigma(u)=\varsigma(1-u)$, the pairs $\{c,w-c\}$ reduce to $\{\frac16,\frac1
 $\{\frac1{12},\frac5{12}\}$. Here $\sin\frac\pi6=\frac12$, $\sin\frac\pi{10}\sin\frac{3\pi}{10}=\frac{\sqrt5-1}4\cdot\frac{\sqrt5+1}4$ and
 $\sin\frac\pi{12}\sin\frac{5\pi}{12}=\frac12\sin\frac\pi6$, so $\varsigma(c)\varsigma(w-c)=\frac14$ at these vertices.
 The function $\log\varsigma$ is concave on $(0,1)$, with second derivative $-\pi^2/\sin^2(\pi u)$. So
-$\log\varsigma(c)+\log\varsigma(w-c)$ is concave on the hexagon, and at least $\log\frac14$ there.
+$\log\varsigma(c)+\log\varsigma(w-c)$ is concave on the hexagon. A concave function on a polygon attains its minimum at a vertex, so it is
+at least $\log\frac14$ there.
 \end{proof}
 
 If $M$ is the midpoint of an arc of angle $2\pi\alpha$, then $c\ge\frac\alpha2$ for each of the three lines. Putting
@@ -854,7 +896,18 @@ $w\ge\alpha\ge\frac13$, so $v=1-w\le\frac23\le2\alpha\le2\alpha+\min(\alpha,u)$,
 The case $\max_it_i<\frac13$ needs a case analysis, given in Appendix~\ref{app:sixarc}.
 \end{proof}
 
-\begin{proposition}\label{prop:three}
+\begin{lemma}[Alternating endpoints]\label{lem:alternate}
+Let three chords of the unit circle lie on distinct lines, let any two of them meet, and let no point lie on all
+three. Then their six endpoints can be named $Q_0,\dots,Q_5$, indices mod~$6$, in weak counter-clockwise order (one
+turn around the circle from $Q_0$ meets $Q_0,Q_1,\dots,Q_5$ and returns to $Q_0$; consecutive points, including $Q_5$
+and $Q_0$, may coincide), so that the chords are $[Q_k,Q_{k+3}]$, $k=0,1,2$.
+\end{lemma}
+
+If the six endpoints are distinct, this is the familiar fact that pairwise crossing chords have alternating
+endpoints. Two endpoints coincide when two chords meet on the circle; the proof, which covers this case, is in
+Appendix~\ref{app:sixarc}.
+
+\begin{proposition}[Three points]\label{prop:three}
 The three side lines of a triangle with vertices in $\ball^2$ cut the unit circle into at most six arcs, and the
 midpoint of one of these arcs is at distance at least $\frac12$ from all three side lines. Moreover, $\rho(P)\ge\frac12$
 for every set $P$ of three points of $\ball^2$, and $\lambda_2(3)=\frac12$, attained by the inscribed equilateral
@@ -868,20 +921,10 @@ $YZ$ is the line through $Y$ and $Z$. Indeed, if $X\notin\{Y,Z\}$, the triangle 
 circumradius $1$, so $|XY|=2\sin\angle XZY$ by the law of sines, and $\dist(X,YZ)=|XZ|\sin\angle XZY$. If
 $X\in\{Y,Z\}$, both sides are $0$.
 
-Since any two of the chords meet, their six endpoints can be named $Q_0,\dots,Q_5$ in counter-clockwise
-order so that the chords are $[Q_k,Q_{k+3}]$; we check this, allowing coincident endpoints. Each side line contains two vertices, so it meets $\ball^2$ in a chord with two
-distinct endpoints, and any two of the three chords meet, at a common vertex. Two meeting chords $[A,A']$ and $[C,C']$
-interleave: $C$ and $C'$ do not both lie in one open arc of the circle minus $\{A,A'\}$, since each of these arcs
-lies strictly on one side of the line $AA'$. Fix one chord $[A,A']$. Then each other chord has an endpoint on each of the closed
-counter-clockwise arcs from $A$ to $A'$ and from $A'$ to $A$; call them $D,D'$ for one chord and $E,E'$ for the other.
-If an endpoint of one of these chords is $A$ or $A'$, its other endpoint is neither, since distinct side lines share at
-most one point, and we put the first on the arc that does not contain the second. The two closed arcs
-meet only in $\{A,A'\}$, so if $E=D'$ or $E'=D$, that point is $A$ or $A'$ and lies on all three side lines; but no
-point does, since these meet pairwise in the three distinct vertices. So $E\ne D'$ and $E'\ne D$; and $D\ne D'$, $E\ne E'$, since each chord has two distinct endpoints. Name the two chords so that $D$ does not come after $E$ on the first arc and, if $D=E$,
-$D'$ does not come after $E'$ on the second. If $D\ne E$, then $D'$ does not come after $E'$ either: otherwise $E$ and
-$E'$ both lie in the open counter-clockwise arc from $D$ to $D'$, and the two chords would not meet. Thus
-$(Q_0,\dots,Q_5)=(A,D,E,A',D',E')$, indices mod~$6$, is such a labelling: these points lie in weak counter-clockwise
-order, and the chords are $[Q_k,Q_{k+3}]$, $k=0,1,2$. Let $2\pi t_k\ge0$ be the angle of the arc from $Q_k$ to $Q_{k+1}$, with $t_k=0$ if $Q_k=Q_{k+1}$. Then $t=(t_0,\dots,t_5)$ lies in the simplex $\mathcal T=\{t\in\R^6:t\ge0,\
+Each side line contains two vertices, so it meets $\ball^2$ in a chord with two distinct endpoints. The three
+chords lie on distinct lines, any two meet at a common vertex, and no point lies on all three, since the side lines
+meet pairwise in the three distinct vertices. By Lemma~\ref{lem:alternate} we can name the six endpoints
+$Q_0,\dots,Q_5$ in weak counter-clockwise order so that the chords are $[Q_k,Q_{k+3}]$, $k=0,1,2$. Let $2\pi t_k\ge0$ be the angle of the arc from $Q_k$ to $Q_{k+1}$, with $t_k=0$ if $Q_k=Q_{k+1}$. Then $t=(t_0,\dots,t_5)$ lies in the simplex $\mathcal T=\{t\in\R^6:t\ge0,\
 t_0+\dots+t_5=1\}$.
 
 \begin{figure}[t]
@@ -944,8 +987,10 @@ $q_k=\cos(k\pi/K)\,e_1+\sin(k\pi/K)\,e_2$ for $k\in\Z$, so that $q_{k+K}=-q_k$. 
 $\{y:\ip y{q_k}=0\}$, $k=0,\dots,K-1$, form a regular pencil: they contain the $(d-2)$-flat $\{e_1,e_2\}^\perp$, and
 consecutive ones meet at angle $\pi/K$. Proposition~\ref{prop:window} proves the lower bound of
 Conjecture~\ref{conj:simplex} in an explicit neighbourhood of this pencil (Figure~\ref{fig:d3} shows the case $d=3$).
+In words, its hypothesis says that every facet hyperplane is within $\bar m$ of the centre and has a unit normal
+within $\alpha$ of the corresponding normal $q_k$ of a regular pencil.
 
-\begin{proposition}\label{prop:window}
+\begin{proposition}[Near the regular pencil]\label{prop:window}
 Let $H_k=\{y\in\R^d:\ip y{u_k}=m_k\}$, $k=0,\dots,K-1$, be hyperplanes with $|u_k|=1$ and $|m_k|\le \bar m$. Suppose
 that there are orthonormal $e_1,e_2\in\R^d$, signs $\zeta_k\in\{1,-1\}$ and $\alpha\ge0$ such that
 \[
@@ -957,12 +1002,16 @@ conditions.
 \end{proposition}
 
 For $d=2,3,4$ the bound on $\bar m+\alpha$ is $\frac16$, $(\sqrt2-1)\sin(\pi/8)\approx0.159$ and
-$(5-\sqrt5)/20\approx0.138$. The constant $s_K$ cannot be increased, even for simplices: the simplices $P_s$ of Corollary~\ref{cor:simplex} have
+$(5-\sqrt5)/20\approx0.138$.
+
+\begin{remark}[Sharpness]\label{rem:window-sharp}
+The constant $s_K$ cannot be increased, even for simplices: the simplices $P_s$ of Corollary~\ref{cor:simplex} have
 $\rho(P_s)\to s_K$, and for all sufficiently small scales $s$ they satisfy the hypotheses. Indeed, number their facets by the directions of the
 limit traces and choose the signs $\zeta_k$ accordingly. Then one can take $\bar m=\delta(P_s)$, which tends to $0$ by
 the corollary. And $\alpha\to0$: by the proof of the corollary, the facet hyperplanes tend to the hyperplanes of a
-regular pencil, and by the proof of Lemma~\ref{lem:B-lemma2-flats}(ii) their unit normals converge, up to sign, to the
+regular pencil, and by Lemma~\ref{lem:B-lemma2-flats}(ii) their unit normals converge, up to sign, to the
 normals of these hyperplanes, which are $\pm q_k$ for a suitable orthonormal pair $e_1,e_2$ in the $\R^2$ factor.
+\end{remark}
 
 The proof, in Appendix~\ref{app:window}, uses caps. The points of $\Sph^{d-1}$ at distance at least $s_K$ from a
 hyperplane near the centre form two caps, one on each side of it. For the regular pencil, any $K$ consecutive caps
@@ -990,10 +1039,12 @@ follows from Corollary~\ref{cor:simplex}, Proposition~\ref{prop:three} and Theor
 \begin{enumerate}
 \item\label{op:dim} Prove Conjecture~\ref{conj:asymp}. For $d=2$ we know only
 $1.028<\liminf_n\binom n2\lambda_2(n)\le\limsup_n\binom n2\lambda_2(n)\le9\pi/14$.
-\item\label{op:simplex} Prove Conjecture~\ref{conj:simplex} for $d\ge4$, and find a proof by hand for $d=3$. The planar proof
-uses the cyclic order of the chord endpoints on the circle, which has no analogue for $d\ge3$. For $d=4$ the
+\item\label{op:simplex} Prove Conjecture~\ref{conj:simplex} for $d\ge4$. For $d=4$ the
 box searched in Appendix~\ref{app:tetra} would become $14$-dimensional instead of $9$-dimensional (five
-offsets and five normals in $\Sph^3$, modulo $O(4)$). For $d\ge3$, is there $c>0$ such that every simplex
+offsets and five normals in $\Sph^3$, modulo $O(4)$).
+\item Prove $\lambda_3(4)=\sin(\pi/8)$ by hand. The planar proof uses the cyclic order of the chord endpoints on the
+circle, which has no analogue for $d\ge3$.
+\item For $d\ge3$, is there $c>0$ such that every simplex
 $P\subset\ball^d$ with $\rho(P)\le(1+c)\sin(\pi/(2(d+1)))$ satisfies the hypotheses of Proposition~\ref{prop:window}?
 This would prove Conjecture~\ref{conj:simplex} for that $d$. For $d=2$ no such $c$ exists (Remark~\ref{rem:boundary}).
 \item\label{op:square} Is $\lambda_2(4)=1/\sqrt{10+4\sqrt2}$, attained by the centred square of
@@ -1084,17 +1135,18 @@ Letting $n\to\infty$ gives $\liminf p_d(n)/n^d\ge N_0/n_0^d$.
 \end{proof}
 
 % LEAN: appendix "Random seeds" removed here.
-\section{Six arcs: proof of Lemma~\ref{lem:sixarc} for small arcs}\label{app:sixarc}
+\section{Six arcs: proofs of Lemmas~\ref{lem:sixarc} and~\ref{lem:alternate}}\label{app:sixarc}
 
-This appendix completes the proof of Lemma~\ref{lem:sixarc} when $t_i<\frac13$ for all $i$, with the notation of
-that proof ($\alpha=t_k$, $w=\alpha+u$, $v=1-w$). Given $6\alpha\ge1$, the last two conditions
+This appendix completes the proof of Lemma~\ref{lem:sixarc} when $t_i<\frac13$ for all $i$, and then proves
+Lemma~\ref{lem:alternate}. We use the notation of the proof of Lemma~\ref{lem:sixarc} ($\alpha=t_k$, $w=\alpha+u$, $v=1-w$). Given $6\alpha\ge1$, the last two conditions
 in~\eqref{eq:sixarc-G}, $v\le2\alpha+\min(\alpha,u)$, hold if $w\ge\frac12$, since then
 $v\le\frac12\le3\alpha$ and $v\le\frac12\le w=\alpha+u\le2\alpha+u$.
 
 \emph{Normalisation.} The statement is invariant under shifting the indices and under the reversal
 $t_i\mapsto t_{2-i}$, which maps $w_i$ to $w_{-i}$ and the blocks containing $t_k$ to those containing $t_{2-k}$. So
 we may assume $w_0\ge w_i$ for all $i$, and then also $t_0\ge t_2$, since the reversal exchanges $t_0$ and $t_2$ and
-fixes $w_0$. Write $(t_0,\dots,t_5)=(p,q,r,x,y,z)$ and $h=3p+2(y+z)-1$. The normalised $t$ form four
+fixes $w_0$. Write $(t_0,\dots,t_5)=(p,q,r,x,y,z)$ and $h=3p+2(y+z)-1$; for $\alpha=p$
+and the block $w_4=p+(y+z)$, the condition $v\le2\alpha+u$ reads $h\ge0$. The normalised $t$ form four
 pieces
 \[
   \text{I: }q\ge p;\qquad\text{II: }p\ge q,\ h\ge0;\qquad\text{III: }p\ge q\ge r,\ h\le0;\qquad
@@ -1129,6 +1181,20 @@ $2q\le p+r$ and $y\ge0$.
 \end{itemize}
 This completes the proof of Lemma~\ref{lem:sixarc}.
 
+\emph{Proof of Lemma~\ref{lem:alternate}.} Two meeting chords $[A,A']$ and $[C,C']$
+interleave: $C$ and $C'$ do not both lie in one open arc of the circle minus $\{A,A'\}$, since each of these arcs
+lies strictly on one side of the line $AA'$. Fix one chord $[A,A']$. Then each other chord has an endpoint on each of the closed
+counter-clockwise arcs from $A$ to $A'$ and from $A'$ to $A$; call them $D,D'$ for one chord and $E,E'$ for the other.
+If an endpoint of one of these chords is $A$ or $A'$, its other endpoint is neither, since distinct lines share at
+most one point; we count that endpoint, which lies on both closed arcs, as lying on the arc that does not contain the
+chord's other endpoint. The two closed arcs
+meet only in $\{A,A'\}$, so if $E=D'$ or $E'=D$, that point is $A$ or $A'$ and lies on all three chords, which
+is excluded. So $E\ne D'$ and $E'\ne D$; and $D\ne D'$, $E\ne E'$, since each chord has two distinct endpoints. Name the two chords so that $D$ does not come after $E$ on the first arc and, if $D=E$,
+$D'$ does not come after $E'$ on the second. If $D\ne E$, then $D'$ does not come after $E'$ either: otherwise $E$ and
+$E'$ both lie in the open counter-clockwise arc from $D$ to $D'$, and the two chords would not meet. Thus
+$(Q_0,\dots,Q_5)=(A,D,E,A',D',E')$, indices mod~$6$, is such a labelling: these points lie in weak counter-clockwise
+order, and the chords are $[Q_k,Q_{k+3}]$, $k=0,1,2$.\qed
+
 \section{Caps and windows: proof of \texorpdfstring{Proposition~\ref{prop:window}}{the proposition near the regular pencil}}\label{app:window}
 
 We keep the notation of Section~\ref{sec:window}: $d\ge2$, $K=d+1$, $s_K=\sin(\pi/(2K))$, and $q_k$ for given
@@ -1139,6 +1205,11 @@ The points of the sphere at distance at least $s_K$ from $H=\{y:\ip yu=m\}$, $|u
 and $C(-u,s_K-m)$, one on each side of $H$ (when these are defined). A \emph{window}
 is a run of $K$ consecutive caps, in a cyclic numbering of the $2K$ caps of $K$ hyperplanes, that contains one cap of
 each hyperplane; a common point of its caps is at distance at least $s_K$ from every hyperplane.
+
+\emph{Plan.} It suffices to find a window whose caps have a common point (Lemma~\ref{lem:caps}). Step~1 makes the
+two extreme caps of some window meet, by averaging over the windows (Lemma~\ref{lem:opposite-caps}); this needs the
+offsets to be admissible in the sense defined below (Lemmas~\ref{lem:W} and~\ref{lem:W4}). Step~2 uses
+condition~\eqref{eq:caps-G} to put the meeting point in the middle caps of the window.
 
 Appendix~\ref{app:tetra} applies Lemma~\ref{lem:caps} with several numberings, so we make the numbering
 explicit. Let the hyperplanes be indexed by a set $I$ with $|I|=K$. A
@@ -1366,9 +1437,7 @@ with $u_2=\operatorname{St}(a_2,0)$, $u_3=\operatorname{St}(a_3,b_3)$ and $u_4=\
   \item[(O3)] $|m_3|\ge|m_4|$.
 \end{itemize}
 Moreover $\rho(P)=\rho(p):=\max_{x\in\ball^3}\min_i|\ip x{u_i}-m_i|$. So it suffices to show $\rho(p)\ge s_4$ for every
-$p\in\Omega$ that satisfies (F), (N) and (O1)--(O3). Since boundary cases such as $a_2=1$, $m_1=0$, $a_3^2+b_3^2=1$
-and equality in (O1)--(O3) occur, DOM, ORD and INF below discard a box only when a condition fails strictly at every
-point of the closed box. We bisect $\Omega$ until every box $Q$ passes one of the following tests, checked in exact
+$p\in\Omega$ that satisfies (F), (N) and (O1)--(O3). We bisect $\Omega$ until every box $Q$ passes one of the following tests, checked in exact
 arithmetic:
 \begin{center}\small
 \begin{tabular}{@{}lll@{}}
@@ -1383,6 +1452,8 @@ WIN & window (Lemma~\ref{lem:caps}) & $\rho\ge s_4$\\
 \bottomrule
 \end{tabular}
 \end{center}
+Since boundary cases such as $a_2=1$, $m_1=0$, $a_3^2+b_3^2=1$ and equality in (O1)--(O3) occur, DOM, ORD and INF
+discard a box only when a condition fails strictly at every point of the closed box.
 
 \emph{Boxes.} Let $Q\subset\Omega$ be a closed box with centre $p^0$ and half-side lengths $h$. A superscript $0$ denotes a
 quantity at $p^0$, and $h_{m_i}$, $h_{a_i}$, $h_{b_i}$ are the half-side lengths in the coordinates $m_i$, $a_i$,

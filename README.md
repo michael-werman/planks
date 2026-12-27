@@ -15,7 +15,7 @@ command, the parameters, the runtime and the log. That file is the reference. Th
 
 One result of Paper I depends on a computer. It is checked in exact arithmetic (Python integers and fractions):
 
-- `certificates/lambda3_four/`: Theorem 6.6, λ₃(4) = sin(π/8) (the case d = 3 of Main Theorem (c); Appendix D). This
+- `certificates/lambda3_four/`: Theorem 6.8, λ₃(4) = sin(π/8) (the case d = 3 of Main Theorem (c); Appendix D). This
   is an exact branch and bound over a box in R⁹, with an independently written second checker. The main run takes
   about 40 minutes on four cores.
 
@@ -28,9 +28,9 @@ steps of hand proofs; no proof uses them:
   normalisation σ₂ = lim p₂(n)/n², under which the bound reads σ₂ ≥ 7/18. The paper now uses
   σ₂ = lim p₂(n)/C(n,2), under which the same bound reads σ₂ ≥ 7/9.
 - `certificates/lambda2_three_sixarc/`: an exact vertex enumeration that confirms the last step of the hand proof of
-  Proposition 6.3, λ₂(3) = 1/2 (pieces I–IV of Appendix B).
+  Proposition 6.4, λ₂(3) = 1/2 (pieces I–IV of Appendix B).
 - `certificates/lambda2_three/` and `certificates/lambda2_three_independent/`: two independent exact branch-and-bound
-  checks of Proposition 6.3 away from its equality cases.
+  checks of Proposition 6.4 away from its equality cases.
 
 Floating-point experiments (evidence only) are in `experiments/`. The simplex search quoted in Section 1.1 and
 Appendix E is in `experiments/simplex_d3/`.
