@@ -109,10 +109,10 @@ also appear in the appendix, which remains the reference for the proof.
 Paper: Section "Three points in the plane" (`sec:three`). The proof is by hand; nothing below is used in it.
 
 Since 2026-12-07 the proof is the six-arc proof: the midpoint of one of the arcs cut from the circle by the chord
-endpoints works. The claim reduces to four pieces I–IV of the simplex 𝒯 of arc lengths t (Appendix `app:sixarc`). A first version showed that each
+endpoints works (since 2026-12-27 this is shown for triangles with vertices in the open disc, and a limit gives the rest). The claim reduces to four pieces I–IV of the simplex of arc lengths t (Appendix `app:sixarc`). A first version showed that each
 piece lies in the right set by listing the pieces' vertices by computer and checking three sine products at each
 vertex (log-concavity). The same day this step was replaced by a hand argument: a one-variable lemma on sine products
-and linear inequalities (Lemma `c4:lem:sine` "Sine products", Lemma `lem:sixarc` "Six arcs" and Appendix
+and linear inequalities (Lemma `c4:lem:sine` on sine products, Lemma `lem:sixarc` "Six arcs" and Appendix
 `app:sixarc`, pieces I–IV). The vertex check now only confirms
 that step:
 
