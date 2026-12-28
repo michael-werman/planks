@@ -25,12 +25,9 @@ Take $n$ points in the unit ball $\ball^d$ and thicken every hyperplane spanned 
 $\eps$. How small can $\eps$ be if the slabs are to cover the ball? There are at most $K=\binom nd$ slabs, so Bang's plank
 theorem gives $\eps\ge1/K$, the value for $K$ parallel, equally spaced slabs. We show that spanned hyperplanes do not
 reach this bound even asymptotically: the infimum $\lambda_d(n)$ of the possible $\eps$ satisfies $K\lambda_d(n)>1.028$ for
-all $n>d\ge2$. In the other direction, $K\lambda_d(n)$ stays bounded as $n\to\infty$ for each fixed $d$, and in the plane its upper limit is
-at most $9\pi/14<2.02$. The points that give these upper bounds lie on moment curves, with parameters taken from additive
-bases of cyclic groups. For simplices we show that $\lambda_d(d+1)\le\sin(\pi/(2(d+1)))$, with equality for $d=2$ and, by a
+all $n>d\ge2$. In the other direction, $\limsup_nK\lambda_d(n)$ is finite for each $d$, and in the plane it is at most $9\pi/14<2.02$. The points that give these upper bounds lie on projective copies of the moment curve, with parameters taken from additive bases of cyclic groups. For simplices we show that $\lambda_d(d+1)\le\sin(\pi/(2(d+1)))$, with equality for $d=2$ and, by a
 computer-assisted proof in exact arithmetic, for $d=3$. We conjecture that equality holds in every dimension, and that
-$\liminf_nK\lambda_d(n)\ge\frac\pi2$. For sets whose spanned hyperplanes all pass close to the centre, both lower bounds hold in the
-limit, by a theorem of Glazyrin, Karasev and Polyanskii.
+$\liminf_nK\lambda_d(n)\ge\frac\pi2$. A theorem of Glazyrin, Karasev and Polyanskii gives both conjectured lower bounds, in the limit, for sets whose spanned hyperplanes approach the centre.
 \end{abstract}
 
 \noindent\textbf{Keywords.} Plank problem; covering by slabs; spanned hyperplanes; zone conjecture; restricted additive bases;
@@ -58,7 +55,7 @@ The spanned hyperplanes cannot all be parallel, unless there is only one. Moreov
 of freedom, but they can span about $n^d/d!$ hyperplanes. Can such a rigid family cover the ball almost as well as the same
 number of free slabs? Scott~\cite{Scott} asked how many directions $n$ points must span (see also~\cite{Ungar}); here we ask
 how evenly the spanned hyperplanes can be spread. Our answer is that, for fixed $d$, they do as well as free slabs up to a
-constant factor, but never equally well.
+constant factor, but never equally well when $n>d$.
 
 The \emph{covering radius} of finitely many hyperplanes is the largest distance from a point of $\ball^d$ to the nearest
 of them, that is, the least $\eps$ for which the closed slabs of half-width $\eps$ around them cover $\ball^d$. For a
@@ -83,10 +80,9 @@ Let $d\ge2$ and $K=\binom nd$.
 \end{enumerate}
 \end{theorem}
 
-For fixed $d$, then, $\lambda_d(n)$ has the same order $n^{-d}$ as Bang's bound, but with a larger constant. We do not know the
-right constant. The bound in~(a) improves only slightly for large $n$ and $d$: our method gives
-$\liminf_nK\lambda_d(n)\ge\kappa_d$ with a constant $\kappa_d$ that increases with $d$ but stays below $1.043$
-(Corollary~\ref{cor:bang-large-n}). The bound in~(b) grows exponentially with $d$. For $n>d$ the only case where we know that the infimum $\lambda_d(n)$ is attained is $\lambda_2(3)=\frac12$, by the inscribed
+So for fixed $d$ the order of $\lambda_d(n)$ is $n^{-d}$, as in Bang's bound, but with a larger constant, which we do not know. For large $n$
+our method improves the constant in~(a) slightly, but never beyond $1.043$ (Corollary~\ref{cor:bang-large-n}). The bound in~(b)
+grows exponentially with $d$. For $n>d$ the only case where we know that the infimum $\lambda_d(n)$ is attained is $\lambda_2(3)=\frac12$, by the inscribed
 equilateral triangle (Proposition~\ref{prop:three}).
 
 \subsection{Two conjectures}
@@ -103,8 +99,7 @@ Polyanskii~\cite[Theorem~1]{JP} proved, that zones covering the sphere have tota
 zones see also~\cite{OM,Zhao}). By this \emph{zone theorem}, $k$ slabs centred on hyperplanes through the centre cover the ball only
 if $2k\arcsin\eps\ge\pi$, that is, $\eps\ge\sin(\pi/(2k))$.
 
-The sets behind our general upper bounds have all their spanned hyperplanes close to the centre, so they cannot do
-better than a regular pencil in the limit. We conjecture that no simplex does better, and that large sets do no better asymptotically.
+The sets behind our general upper bounds have all their spanned hyperplanes close to the centre, so in the limit they cannot beat a regular pencil. We conjecture that no simplex can beat it either, and that no sequence of ever larger sets can beat it in the limit.
 
 \begin{conjecture}\label{conj:asymp}
 For every $d\ge2$, $\liminf_{n\to\infty}\binom nd\lambda_d(n)\ge\frac\pi2$.
@@ -128,9 +123,9 @@ set $P\subset\ball^d$ with $n>d\ge2$ satisfies
   \Bigl(\frac{\rho(P)}{\sin(\pi/(2K))}\Bigr)^2+\Bigl(\frac{\delta(P)}{\cos(\pi/(2K))}\Bigr)^2\ \ge\ 1 .
 \end{equation}
 This follows from an extension of the zone theorem by Glazyrin, Karasev and Polyanskii~\cite[Corollary~1.15]{GKP}; see
-Section~\ref{sec:barrier}. So if a set beats the regular pencil by a fixed factor, one of its spanned hyperplanes is far from the
-centre. Such hyperplanes cannot be ruled out in general: some triangles in the disc have
-$\rho$ arbitrarily close to $\lambda_2(3)=\frac12$ and a side line at distance $\frac12$ from the centre (Remark~\ref{rem:boundary}).
+Proposition~\ref{prop:barrier}, and Corollary~\ref{cor:barrier} for the limit as $\delta(P)\to0$. So if a set beats the regular pencil by a fixed factor, one of its spanned hyperplanes is far from the
+centre. Such hyperplanes cannot be ruled out in general: the inscribed equilateral triangle, which is optimal for three points in the disc, has
+all its side lines at distance $\frac12$ from the centre.
 
 \subsection{How the constructions work}\label{sec:intro-upper}
 
@@ -152,7 +147,7 @@ labelled $b+b'$ mod $6$, and all six residues occur. Right: as the circle shrink
 to a regular pencil. The marked point is at distance $\sin(\pi/12)$ from the two nearest lines.}\label{fig:sums}
 \end{figure}
 
-In dimension $d$ the circle is replaced by a moment curve, squeezed towards a $(d-2)$-dimensional subspace $E$. In the limit
+In dimension $d$ the circle is replaced by a projective copy of the moment curve, squeezed towards a $(d-2)$-dimensional subspace $E$. In the limit
 every hyperplane spanned by $d$ of the points contains $E$, and its direction around $E$ is determined by the sum of the $d$ corresponding angles
 $\theta_k$ (Section~\ref{sec:upper}). Figure~\ref{fig:d3} shows the case of a tetrahedron.
 
@@ -164,12 +159,19 @@ these planes as the points approach $E$, seen along $E$. They form a regular pen
 $\sin(\pi/8)$ from the two nearest planes.}\label{fig:d3}
 \end{figure}
 
-What we need, then, are sets of residues whose sums cover a cyclic group. Write $\Z_N=\Z/N\Z$. A set
-$A\subset\Z_N$ is a \emph{restricted additive basis} of order $d$~\cite{Bajnok} if every residue is a sum of $d$ distinct
-elements of $A$. For $n>d$ let $p_d(n)$ be the largest $N$ for which $\Z_N$ has such a basis with $n$ elements. It gives
-$\lambda_d(n)\le\sin(\pi/(2p_d(n)))$ (Theorem~\ref{thm:construction}). There are only $K$ sums, so $p_d(n)\le K$, and
-in the example above $p_2(4)=6=\binom42$. We show that the ratio $p_d(n)/\binom nd$ has a positive limit $\sigma_d$ as $n\to\infty$, and that
-every single basis gives a lower bound for $\sigma_d$ (Proposition~\ref{prop:B-blowup}). The bounds for $d=2$ and $d=3$ in
+What we need, then, are sets of residues whose sums cover a cyclic group $\Z_N=\Z/N\Z$.
+
+\begin{definition}\label{def:basis}
+A set $A\subset\Z_N$ is a \emph{restricted additive basis} of order $d$~\cite{Bajnok} if every residue is a sum of $d$ distinct
+elements of $A$. For $n>d$, $p_d(n)$ is the largest $N$ for which $\Z_N$ has such a basis with $n$ elements.
+\end{definition}
+
+Such a basis gives $\lambda_d(n)\le\sin(\pi/(2p_d(n)))$ (Theorem~\ref{thm:construction}). There are only $K$ sums, so $p_d(n)\le K$, and
+in the example above $p_2(4)=6=\binom42$. We show that the limit
+\[
+  \sigma_d=\lim_{n\to\infty}\frac{p_d(n)}{\binom nd}
+\]
+exists and is positive, and that every single basis gives a lower bound for it (Proposition~\ref{prop:B-blowup}). The bounds for $d=2$ and $d=3$ in
 Theorem~\ref{thm:main}(b) come from bases with $12$ and $6$ elements.
 
 \subsection{Ideas of the lower bounds}\label{sec:intro-lower}
@@ -182,10 +184,9 @@ points, and then they cannot cover the parts of the ball far above and far below
 make this quantitative by bounding one sum of squares in two ways.
 
 For a triangle with vertices inside the disc, the side lines cut the unit circle into six arcs, and the midpoint of one
-of these arcs is at distance at least $\frac12$ from all three lines (Section~\ref{sec:three}). For the tetrahedron we have no such
-direct argument. Near a regular pencil there is an argument with spherical caps, which works in every dimension
-(Section~\ref{sec:window}). The proof for tetrahedra is a computer search in exact arithmetic that uses this argument near the
-pencil (Section~\ref{sec:tetra}).
+of these arcs is at distance at least $\frac12$ from all three lines (Section~\ref{sec:three}). For tetrahedra we have no such argument, and the proof is a computer search in exact arithmetic
+(Section~\ref{sec:tetra}). Near the regular pencil it uses an argument with spherical caps that works in every dimension
+(Section~\ref{sec:window}).
 
 \subsection{Related work}\label{sec:related}
 
@@ -205,8 +206,7 @@ Graham and Sloane's $n_\gamma(n)$~\cite{GS} and Haanp\"a\"a's $n'_{ss}(n)$~\cite
 listed in OEIS A004131~\cite{OEIS}. The corresponding packing problem is studied in~\cite{HHO}.
 
 \paragraph{What is new.} As far as we know, the lower bounds in this paper are new (Theorem~\ref{thm:main}(a) and~(c),
-Corollary~\ref{cor:bang-large-n} and Proposition~\ref{prop:window}). For $d\ge3$ the construction on moment curves and the proof that $\sigma_d$ exists are also new. We have not found~\eqref{eq:barrier-intro} in the literature, but it is a short consequence
-of~\cite[Corollary~1.15]{GKP}.
+Corollary~\ref{cor:bang-large-n} and Proposition~\ref{prop:window}). For $d\ge3$ the construction on moment curves and the proof that $\sigma_d$ exists are also new. 
 % TODO verify ref: whether the existence of lim p_2(n)/binom(n,2) (the case d=2) is already in the literature.
 
 \section{Geometric constructions}\label{sec:upper}
@@ -247,11 +247,11 @@ with small $\eta,s>0$. For $d=2$ this is $s/(\mathrm i-x)$, and $x=-\cot\theta$ 
 centre of that circle it lies at angle $\frac\pi2-2\theta$. So for $d=2$ the next lemma is, up to a reflection and a small translation, the
 statement about chords in Section~\ref{sec:intro-upper} (for conics see~\cite[Proposition~2.2]{Pilatte}).
 
-For general $d$ the curve is useful for the following reason. If $f$ is an affine function on $\R^d$, then $(1+x^2)f(y(x))$ is a
-polynomial in $x$ of degree at most $d$, and every such polynomial arises in this way. In this sense $y$ is a projective copy of the moment curve $(x,x^2,\dots,x^d)$. The
-hyperplane through $d$ points of the curve therefore corresponds to the monic polynomial $p$ whose roots are their parameters
-$x_k$. We shall see that as $s\to0$ this hyperplane tends to one that contains $E_0$, and that the direction of the limit is minus the argument of $p(\mathrm i)=\prod(\mathrm i-x_k)$. If $x_k=-\cot\theta_k$, then
-$\mathrm i-x_k$ has argument $\theta_k$, so $p(\mathrm i)$ has argument $\sum\theta_k$.
+For general $d$, if $f$ is an affine function on $\R^d$, then $(1+x^2)f(y(x))$ is a polynomial in $x$ of degree at most $d$, and every
+such polynomial arises in this way; so $y$ is a projective copy of the moment curve $(x,x^2,\dots,x^d)$. The hyperplane through $d$
+points of the curve corresponds to the monic polynomial $p$ whose roots are their parameters $x_k$. As $s\to0$ it tends to a
+hyperplane that contains $E_0$, whose direction is minus the argument of $p(\mathrm i)=\prod(\mathrm i-x_k)$. For
+$x_k=-\cot\theta_k$ this argument is $\sum\theta_k$.
 
 \begin{lemma}[Moment-curve clusters]\label{lem:B-moment}
 Let $d\ge2$, $n\ge d$, and let $\theta_1,\dots,\theta_n\in(0,\pi)$ be distinct; put $x_k=-\cot\theta_k$. Fix $\eta>0$
@@ -340,7 +340,7 @@ $G=\pi/(d+1)$ gives the limits.
 
 By Theorem~\ref{thm:construction}, the upper bounds in Theorem~\ref{thm:main}(b) reduce to lower bounds on $p_d(n)$ for large $n$.
 We obtain them from single examples: one good basis can be blown up to arbitrarily large bases of the same quality.
-Throughout this section $d$ is fixed. A \emph{seed} of type $(n_0,N_0)$ is a restricted additive basis of order $d$ of $\Z_{N_0}$ with $n_0$ elements. A seed has $n_0>d$: with $n_0\le d$ there is at most one sum, so $N_0=1$, but $\Z_1$ does not contain $d$ distinct elements. By
+Throughout this section $d$ is fixed. A \emph{seed} of type $(n_0,N_0)$, where $n_0>d$, is a restricted additive basis of order $d$ of $\Z_{N_0}$ with $n_0$ elements. By
 definition $p_d(n_0)\ge N_0$.
 
 \begin{proposition}\label{prop:B-blowup}
@@ -394,9 +394,8 @@ For $d=2$ and $d=3$, Lemma~\ref{lem:B-seed} gives the bounds $9\pi/14$ and $9\pi
 
 \section{Lower bounds}\label{sec:lower}
 
-We prove Theorem~\ref{thm:main}(a) and its asymptotic version, Corollary~\ref{cor:bang-large-n}. If $K\rho(P)$ is close to $1$, Bang's argument gives a vertical direction for which most of the spanned hyperplanes are nearly
-horizontal (Section~\ref{sec:bang}). Since each of them contains $d$ of the points, most of them must then lie near the mean height
-of the points. But to cover the ball, their slabs must reach all heights (Section~\ref{sec:alld}).
+We prove Theorem~\ref{thm:main}(a) and its asymptotic version, Corollary~\ref{cor:bang-large-n}, as outlined in
+Section~\ref{sec:intro-lower}.
 
 \subsection{Choosing the vertical direction}\label{sec:bang}
 
@@ -444,14 +443,6 @@ $\sum_F\cos^2\psi_F\ge\frac1K\bigl(\sum_F\cos\psi_F\bigr)^2\ge\frac1{K\eps^2}$, 
 
 \subsection{Two second moments and the proof of \texorpdfstring{Theorem~\ref{thm:main}(a)}{the lower bound}}\label{sec:alld}
 
-\begin{figure}[t]
-\centering
-\includegraphics[width=0.42\textwidth]{figures/fig9_twoballs.pdf}
-\caption{The ball $Q$ and the $\eps$-slab (shaded) of a line $H$ with $L_H<a$, in the proof of
-Lemma~\ref{lem:two-caps} for $d=2$, with $v$ pointing up. The dotted line is at height $\bar t-L_H-\eps$.}
-\label{fig:twoballs}
-\end{figure}
-
 Let $\bar t=\frac1n\sum_{p\in P}t_p$ be the mean height of the points. For $H\in\mathcal H_P$ put
 \[
 s_H=\sin\psi_H,\qquad\tau_H=m_H\ip{u_H}v,\qquad\Delta_H=\bar t-\tau_H .
@@ -494,9 +485,8 @@ Also $|t(y)-t(y')|=|\ip uv|\,|\ip yu-m_H|\le\dist(y,H)\le\eps$.
 dependent $F$, $|t_p|\le|p|\le1=s_F$ and $\tau_F=0$.
 \end{proof}
 
-By Lemma~\ref{lem:localisation}(ii), the points of $F$ lie within $s_F$ of the height $\tau_F$. So if $s_F$ is small, $\tau_F$ is close to the
-mean height of the points of $F$. For a single $F$ that mean may be far from $\bar t$. On average it is not: every pair of points lies in the same number of $d$-subsets, so if the heights vary little
-within most $d$-subsets, they vary little over all of $P$.
+By Lemma~\ref{lem:localisation}(ii), the points of $F$ lie within $s_F$ of the height $\tau_F$. So if $s_F$ is small, the points of $F$ have nearly equal heights. Every pair of points lies in the same number of $d$-subsets, so if
+this holds for most $F$, the heights vary little over all of $P$, and most $\tau_F$ are close to $\bar t$.
 
 \begin{lemma}[Incidences]\label{lem:incidences}
 For every unit vector $v$, $\sum_F\Delta_F^2\le(1+\vartheta_{n,d})\sum_Fs_F^2$.
@@ -523,6 +513,15 @@ It remains to use the covering. Put $L_H=s_H+\Delta_H$ and $U_H=s_H-\Delta_H$. B
 $\ball^d$ only between the heights $\bar t-L_H-\eps$ and $\bar t+U_H+\eps$. So hyperplanes with small $L_H$ do not reach the bottom of the ball. A
 smaller ball $Q$ that touches the sphere at $-v$ (Figure~\ref{fig:twoballs}) must then be covered by the slabs of the hyperplanes
 with large $L_H$, and Bang's theorem in $Q$ shows that there are many of these. In the same way many hyperplanes have large $U_H$.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.42\textwidth]{figures/fig9_twoballs.pdf}
+\caption{The proof of Lemma~\ref{lem:two-caps} for $d=2$, with $v$ pointing up. The dashed line is at the mean height $\bar t$ of the
+points. Inside the disc, the slab of $H$ (shaded) stays above the dotted line, at height $\bar t-L_H-\eps$. If $L_H<a$, it misses the
+ball $Q$.}
+\label{fig:twoballs}
+\end{figure}
 
 \begin{lemma}[Two balls]\label{lem:two-caps}
 For every unit vector $v$: if $\eps<1$, then
@@ -615,8 +614,7 @@ when the spanned hyperplanes approach the centre.
 The zone theorem concerns slabs centred on hyperplanes through the centre. Glazyrin, Karasev and Polyanskii extended it to
 arbitrary slabs. A \emph{spherical segment} is the part of the sphere between two parallel hyperplanes, that is, a set
 $\{x\in\Sph^{d-1}:\phi_-\le\angle(x,u)\le\phi_+\}$ with $|u|=1$, $0\le\phi_-\le\phi_+\le\pi$ and $0<\phi_-+\phi_+<2\pi$. Its
-\emph{width} is $\phi_+-\phi_-$. (In~\cite[Definition~1.14]{GKP} the same set is described as a closed geodesic neighbourhood of
-$\{x\in\Sph^{d-1}:\angle(x,u)=\frac12(\phi_-+\phi_+)\}$.) Spherical segments covering $\Sph^{d-1}$ have total width at least
+\emph{width} is $\phi_+-\phi_-$.  Spherical segments covering $\Sph^{d-1}$ have total width at least
 $\pi$~\cite[Corollary~1.15]{GKP}. For $d=2$ this is clear, since a spherical segment of width $\phi$ then consists of two arcs of
 length $\phi$.
 
@@ -671,10 +669,7 @@ This proves~(a), and also~(b),
 because $K_i\sin(\pi/(2K_i))\to\frac\pi2$.
 \end{proof}
 
-On the other hand, if $n>d$ and $\rho(P)\le(1-c)\sin(\pi/(2K))$ with $0<c<1$, then by~\eqref{eq:barrier-intro} some spanned hyperplane of
-$P$ is at distance at least $\sqrt{c(2-c)}\cos(\pi/(2K))$ from the centre.
-
-\section{Simplices}\label{sec:simplices}
+\section{Simplices and four points in the plane}\label{sec:simplices}
 
 We now turn to $n=d+1$, where $K=d+1$ and Corollary~\ref{cor:simplex} gives $\lambda_d(d+1)\le\sin(\pi/(2(d+1)))$. Only simplices matter
 here: if $P$ lies in a hyperplane, then $\rho(P)\ge1$, because there is at most one spanned hyperplane, and one of its two unit normal vectors is at
@@ -686,25 +681,16 @@ from the others, so $\rho\ge2/d>\pi/(2(d+1))>\sin(\pi/(2(d+1)))$.
 
 \subsection{Three points in the plane}\label{sec:three}
 
-\begin{figure}[t]
-\centering
-\includegraphics[width=0.5\textwidth]{figures/fig8_sixarc.pdf}
-\caption{The side lines of a triangle (shaded) cut the circle in chords $[Q_k,Q_{k+3}]$; the arc from $Q_k$ to
-$Q_{k+1}$ has angle $2\pi t_k$. The midpoint $M_1$ of the arc from $Q_1$ to $Q_2$ is at distance at least $\frac12$
-from all three lines (dotted perpendiculars).}
-\label{fig:sixarc}
-\end{figure}
-
 We first treat triangles with vertices in the open unit disc (Figure~\ref{fig:sixarc}); triangles in the closed disc follow by a
 limit. 
 
-Write $\varsigma(u)=\sin(\pi u)$. Let
+Let
 $X,Y,Z$ be points of the unit circle with $Y\ne Z$, let $YZ$ be the line through $Y$ and $Z$, and let an arc from $X$
 to $Y$ have angle $2\pi c$ and an arc from $X$ to $Z$ angle $2\pi c'$. Then
 \begin{equation}\label{eq:chord-dist}
-  \dist(X,YZ)=\tfrac12|XY|\,|XZ|=2\varsigma(c)\varsigma(c').
+  \dist(X,YZ)=\tfrac12|XY|\,|XZ|=2\sin\pi c\,\sin\pi c'.
 \end{equation}
-Indeed $|XY|=2\varsigma(c)$ and $|XZ|=2\varsigma(c')$. If $X\notin\{Y,Z\}$, the triangle $XYZ$ has circumradius $1$,
+Indeed $|XY|=2\sin\pi c$ and $|XZ|=2\sin\pi c'$. If $X\notin\{Y,Z\}$, the triangle $XYZ$ has circumradius $1$,
 so $|XY|=2\sin\angle XZY$ by the law of sines, and $\dist(X,YZ)=|XZ|\sin\angle XZY$; if $X\in\{Y,Z\}$, both sides
 are $0$. So we need lower bounds for products of two sines. Lemma~\ref{c4:lem:sine} reduces these to linear inequalities, and
 Lemma~\ref{lem:sixarc} shows that some arc satisfies them.
@@ -714,7 +700,7 @@ If $c\le\frac w2$, $w\le1$ and
 \begin{equation}\label{eq:sixarc-star}
   12c\ge1,\qquad 2c+2w\ge1,\qquad 6c+w\ge1,\qquad 3w\le12c+1,
 \end{equation}
-then $\varsigma(c)\varsigma(w-c)\ge\frac14$.
+then $\sin\pi c\,\sin\pi(w-c)\ge\frac14$.
 \end{lemma}
 
 \begin{proof}
@@ -724,16 +710,25 @@ order, the convex hexagon defined by these conditions; its vertices, where conse
   (\tfrac16,\tfrac13),\quad(\tfrac1{10},\tfrac25),\quad(\tfrac1{12},\tfrac12),\quad(\tfrac1{12},\tfrac23),
   \quad(\tfrac16,1),\quad(\tfrac12,1),
 \]
-and $0<c\le w-c<1$ at the vertices, hence on the hexagon. At the last vertex $\varsigma(c)\varsigma(w-c)=1$. At the others, since
-$\varsigma(u)=\varsigma(1-u)$, the pairs $\{c,w-c\}$ reduce to $\{\frac16,\frac16\}$, $\{\frac1{10},\frac3{10}\}$ and
+and $0<c\le w-c<1$ at the vertices, hence on the hexagon. At the last vertex $\sin\pi c\,\sin\pi(w-c)=1$. At the others, since
+$\sin\pi u=\sin\pi(1-u)$, the pairs $\{c,w-c\}$ reduce to $\{\frac16,\frac16\}$, $\{\frac1{10},\frac3{10}\}$ and
 $\{\frac1{12},\frac5{12}\}$. Here $\sin\frac\pi6=\frac12$, $\sin\frac\pi{10}\sin\frac{3\pi}{10}=\frac{\sqrt5-1}4\cdot\frac{\sqrt5+1}4$ and
-$\sin\frac\pi{12}\sin\frac{5\pi}{12}=\frac12\sin\frac\pi6$, so $\varsigma(c)\varsigma(w-c)=\frac14$ at these vertices.
-The function $\log\varsigma$ is concave on $(0,1)$, so $\log\varsigma(c)+\log\varsigma(w-c)$ is concave on the
+$\sin\frac\pi{12}\sin\frac{5\pi}{12}=\frac12\sin\frac\pi6$, so $\sin\pi c\,\sin\pi(w-c)=\frac14$ at these vertices.
+The function $u\mapsto\log\sin\pi u$ is concave on $(0,1)$, so $\log\sin\pi c+\log\sin\pi(w-c)$ is concave on the
 hexagon and attains its minimum at a vertex; so it is at least $\log\frac14$.
 \end{proof}
 
 Putting $c=\frac\alpha2$ in~\eqref{eq:sixarc-star} gives the conditions~\eqref{eq:sixarc-G} of the next lemma, in
 which $2\pi\alpha$ will be the angle of the arc.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.5\textwidth]{figures/fig8_sixarc.pdf}
+\caption{The side lines of a triangle (shaded) cut the circle in chords $[Q_k,Q_{k+3}]$; the arc from $Q_k$ to
+$Q_{k+1}$ has angle $2\pi t_k$. The midpoint $M_1$ of the arc from $Q_1$ to $Q_2$ is at distance at least $\frac12$
+from all three lines (dotted perpendiculars).}
+\label{fig:sixarc}
+\end{figure}
 
 \begin{lemma}[Six arcs]\label{lem:sixarc}
 Let $t_0,\dots,t_5\ge0$ with $t_0+\dots+t_5=1$, indices mod~$6$, and let $w_i=t_i+t_{i+1}+t_{i+2}$. We call the $w_i$
@@ -744,16 +739,7 @@ $\alpha=t_k$ satisfies
 \end{equation}
 \end{lemma}
 
-\begin{proof}
-Write a block containing $t_k$ as $w=\alpha+u$, where $u$ is the sum of its other two entries, and let $v=1-w$ be the
-sum of the three $t_i$ outside it. Then the last two conditions in~\eqref{eq:sixarc-G} say $v\le2\alpha+u$ and
-$v\le3\alpha$, that is, $v\le2\alpha+\min(\alpha,u)$.
-
-Suppose that $\alpha=\max_it_i\ge\frac13$, and choose $k$ with $t_k=\alpha$. Then
-$6\alpha\ge2$, and every block satisfies $3w\le3\le6\alpha+1$. Each of the three blocks containing $t_k$ satisfies
-$w\ge\alpha\ge\frac13$, so $v=1-w\le\frac23\le2\alpha\le2\alpha+\min(\alpha,u)$, so $k$ satisfies~\eqref{eq:sixarc-G}.
-The case $\max_it_i<\frac13$ needs a case analysis, given in Appendix~\ref{app:sixarc}.
-\end{proof}
+The proof is a short case analysis, given in Appendix~\ref{app:sixarc}.
 
 \begin{proposition}\label{prop:three}
 Every set $P$ of three points of $\ball^2$ has $\rho(P)\ge\frac12$, and $\lambda_2(3)=\frac12$, attained by the
@@ -774,15 +760,16 @@ $\frac{t_k}2$, $\frac{t_k}2+t_{k+1}$ and $\frac{t_k}2+t_{k+1}+t_{k+2}$, and like
 and $Q_{k-2}$. So by~\eqref{eq:chord-dist} the distances from $M_k$ to the lines $Q_kQ_{k+3}$, $Q_{k+1}Q_{k-2}$ and
 $Q_{k+2}Q_{k-1}$ are $2F^1_k$, $2F^2_k$ and $2F^3_k$, where
 \[
-  F^1_k=\varsigma\big(\tfrac{t_k}2\big)\,\varsigma\big(\tfrac{t_k}2+t_{k+1}+t_{k+2}\big),\quad
-  F^2_k=\varsigma\big(\tfrac{t_k}2\big)\,\varsigma\big(\tfrac{t_k}2+t_{k-1}+t_{k-2}\big),\quad
-  F^3_k=\varsigma\big(\tfrac{t_k}2+t_{k-1}\big)\,\varsigma\big(\tfrac{t_k}2+t_{k+1}\big).
+  \begin{aligned}
+  F^1_k&=\sin\tfrac{\pi t_k}2\,\sin\pi\big(\tfrac{t_k}2+t_{k+1}+t_{k+2}\big),\\
+  F^2_k&=\sin\tfrac{\pi t_k}2\,\sin\pi\big(\tfrac{t_k}2+t_{k-1}+t_{k-2}\big),\\
+  F^3_k&=\sin\pi\big(\tfrac{t_k}2+t_{k-1}\big)\,\sin\pi\big(\tfrac{t_k}2+t_{k+1}\big).
+  \end{aligned}
 \]
-The two arguments of $F^1_k$, $F^2_k$ and $F^3_k$ have sums $w_k$, $w_{k-2}$ and $w_{k-1}$, the three blocks
-containing $t_k$, and both arguments are at least $\frac{t_k}2$. By Lemma~\ref{lem:sixarc}, some $\alpha=t_k$
+Write the two arguments of each of $F^1_k$, $F^2_k$, $F^3_k$ as $\pi c$ and $\pi(w-c)$ with $c\le\frac w2$. Then $w$ is $w_k$, $w_{k-2}$,
+$w_{k-1}$ respectively, the three blocks containing $t_k$, and $c\ge\frac{t_k}2$. By Lemma~\ref{lem:sixarc}, some $\alpha=t_k$
 satisfies~\eqref{eq:sixarc-G}, which is~\eqref{eq:sixarc-star} at $c=\frac\alpha2$. The
-inequalities~\eqref{eq:sixarc-star} only get weaker as $c$ increases, so Lemma~\ref{c4:lem:sine}, applied with
-$w\le1$ the block and $c\le\frac w2$ the smaller argument, gives $F^1_k,F^2_k,F^3_k\ge\frac14$. So $M_k$ is at
+inequalities~\eqref{eq:sixarc-star} only get weaker as $c$ increases, so they hold for these $c$ and $w$, and Lemma~\ref{c4:lem:sine} gives $F^1_k,F^2_k,F^3_k\ge\frac14$. So $M_k$ is at
 distance at least $\frac12$ from all three side lines, and $\rho(P)\ge\frac12$.
 
 Now let $P$ be any triangle in $\ball^2$, with side lines $\{\ip x{u_i}=m_i\}$, $|u_i|=1$; then $|m_i|\le1$, as
@@ -796,23 +783,20 @@ $|\ip x{a_i}|\le1$; so $|\ip x{a_i}+\frac12|\le\frac12$, and $\rho\le\frac12$.
 \end{proof}
 
 \begin{remark}\label{rem:boundary}
-A triangle can be almost extremal although its side lines are not close to the centre. The triangles
-$\{(1-a,0),(1,0),(1-\frac a2,\frac a{2\sqrt3})\}\subset\ball^2$, $0<a\le1$, have $\rho\to\frac12$ as $a\to0$. Two of their side
-lines are the lines through $(1,0)$ with directions $0$ and $-\frac\pi6$, and the third is at distance $\frac a2$ from
-the line through $(1,0)$ with direction $\frac\pi6$. Distances to these three lines through $(1,0)$ grow linearly
-along each ray from $(1,0)$, so only points of the circle matter. For $x=(\cos\varphi,\sin\varphi)$ the distances are
-$|\sin\varphi|$, $|\sin(\varphi+\frac\pi6)-\frac12|$ and $|\sin(\varphi-\frac\pi6)+\frac12|$, and $\varphi\mapsto-\varphi$
-swaps the last two; so let $0\le\varphi\le\pi$. If $\sin\varphi>\frac12$, then $\frac\pi6<\varphi<\frac{5\pi}6$, so
-$0<\sin(\varphi+\frac\pi6)\le1$ and the second distance is at most $\frac12$. So every point of $\ball^2$ is within
-$\frac12$ of one of the three lines, and $\rho\le\frac12+\frac a2$, while $\rho\ge\lambda_2(3)=\frac12$ by Proposition~\ref{prop:three}.
+An almost extremal triangle need not be close to an inscribed equilateral one: all its vertices can lie near one boundary point.
+The triangles $\{(1-a,0),(1,0),(1-\frac a2,\frac a{2\sqrt3})\}\subset\ball^2$, $0<a\le1$, shrink to the point $(1,0)$ as $a\to0$, and
+$\rho\to\frac12$. Indeed, their side lines tend to the lines through $(1,0)$ with directions $0$ and $\pm\frac\pi6$, and we show that every point of $\ball^2$ is
+within $\frac12$ of one of these. Distances to them grow linearly along each ray from $(1,0)$, so we may take $x=(\cos\varphi,\sin\varphi)$, and
+by symmetry $0\le\varphi\le\pi$. The distances from $x$ to the lines with directions $0$ and $-\frac\pi6$ are $\sin\varphi$ and
+$|\sin(\varphi+\frac\pi6)-\frac12|$. If $\sin\varphi>\frac12$, then $\frac\pi6<\varphi<\frac{5\pi}6$, so $0<\sin(\varphi+\frac\pi6)\le1$ and the second distance is
+at most $\frac12$. By Proposition~\ref{prop:three}, $\rho\ge\frac12$ for every $a$.
 \end{remark}
 
 \subsection{Near the regular pencil}\label{sec:window}
 
-The simplices $P_s$ of Corollary~\ref{cor:simplex} have facet hyperplanes close to a regular pencil when $s$ is small. We now show
-that no simplex whose facet hyperplanes are close to a regular pencil beats the bound $\sin(\pi/(2(d+1)))$. The argument does not use that the hyperplanes are spanned by points, and it works for any
-number of them. So in this subsection and in Appendix~\ref{app:window}, $d\ge2$ and $K\ge3$ are any integers, not necessarily with
-$K=\binom nd$, and $s_K=\sin(\pi/(2K))$.
+We show that no simplex whose facet hyperplanes are close to a regular pencil beats the bound $\sin(\pi/(2(d+1)))$. The argument does
+not use that the hyperplanes are spanned by points. So in this subsection and in Appendix~\ref{app:window}, $d\ge2$ and $K\ge3$ are any
+integers, and $s_K=\sin(\pi/(2K))$.
 
 For orthonormal $e_1,e_2\in\R^d$ put
 $q_k=\cos(k\pi/K)\,e_1+\sin(k\pi/K)\,e_2$ for $k\in\Z$, so that $q_{k+K}=-q_k$. The hyperplanes
@@ -847,8 +831,8 @@ $\lambda_3(4)=\sin(\pi/8)$.
 
 The proof, in Appendix~\ref{app:tetra}, is by computer. After a normalisation, tetrahedra are described by the points of a
 $9$-dimensional box, which is cut into about $13.5$ million smaller boxes. Some of these contain no normalised tetrahedra and are discarded. For most of the others a single point of the ball is at distance at least $s_4=\sin(\pi/8)$ from all four planes, for every tetrahedron in the box. This cannot be expected near the regular
-pencil, where the covering radius is exactly $s_4$. There we use Lemma~\ref{lem:caps}, the criterion behind Proposition~\ref{prop:window}. Its hypothesis holds at the pencil
-with room to spare, and hence in all small enough boxes around it. All inequalities are checked in exact arithmetic.
+pencil, where the covering radius is exactly $s_4$. There we use Lemma~\ref{lem:caps}, the criterion behind Proposition~\ref{prop:window}. At the pencil its inequalities are strict, so it
+applies to all small enough boxes around it. All inequalities are checked in exact arithmetic.
 
 Theorem~\ref{thm:main}(c) now follows from Corollary~\ref{cor:simplex}, Proposition~\ref{prop:three} and Theorem~\ref{thm:tetra}.
 
@@ -869,22 +853,20 @@ $a$ from both has $x_2>2a$ and $x_1>x_2+\sqrt2\,a$, hence $|x|^2>(4+(2+\sqrt2)^2
 equality at $(0,1)$, whose distances to the six lines are $a,a,1-a,1+a,1/\sqrt2,1/\sqrt2$.
 \end{proof}
 
-We do not know the value of $\lambda_2(4)$; Theorem~\ref{thm:main}(a) gives only $\lambda_2(4)>0.171$. A four-point set that is as good
-as the square cannot be close to a regular pencil, by Proposition~\ref{prop:window} with $K=6$. Nor can all its lines pass close to the centre: by~\eqref{eq:barrier-intro},
-$\rho(P)\le a$ implies $\delta(P)>0.208$. For the square, $\delta(P)=a>0.252$.
+We do not know the value of $\lambda_2(4)$; Theorem~\ref{thm:main}(a) gives only $\lambda_2(4)>0.171$. By~\eqref{eq:barrier-intro}, a
+four-point set as good as the square has a spanned line at distance more than $0.208$ from the centre.
 
 \section{Open problems}\label{sec:open}
 
 \begin{enumerate}
 \item\label{op:dim} Prove Conjecture~\ref{conj:asymp}. For $d=2$ we know only
 $1.028<\liminf_n\binom n2\lambda_2(n)\le\limsup_n\binom n2\lambda_2(n)\le9\pi/14$.
-\item\label{op:simplex} Prove Conjecture~\ref{conj:simplex} for $d\ge4$. For $d=4$ the method of Appendix~\ref{app:tetra} would have to search a box of dimension
-$14$ instead of $9$.
-\item Prove $\lambda_3(4)=\sin(\pi/8)$ by hand. The planar proof uses the cyclic order of the chord endpoints on the
-circle, which has no analogue for $d\ge3$.
+\item\label{op:simplex} Prove Conjecture~\ref{conj:simplex} for $d\ge4$, and find a proof without a computer for $d=3$. For $d=4$ the method of
+Appendix~\ref{app:tetra} would have to search a box of dimension $14$ instead of $9$. The planar proof uses the cyclic order of the
+chord endpoints on the circle, which has no analogue for $d\ge3$.
 \item For $d\ge3$, is there $c>0$ such that every simplex
 $P\subset\ball^d$ with $\rho(P)\le(1+c)\sin(\pi/(2(d+1)))$ satisfies the hypotheses of Proposition~\ref{prop:window}?
-This would prove Conjecture~\ref{conj:simplex} for that $d$. For $d=2$ no such $c$ exists (Remark~\ref{rem:boundary}).
+This would prove Conjecture~\ref{conj:simplex} for that $d$. For $d=2$ no such $c$ exists, because of the inscribed equilateral triangle; Remark~\ref{rem:boundary} gives further examples.
 \item\label{op:square} Is $\lambda_2(4)=1/\sqrt{10+4\sqrt2}$, attained by the centred square of
 Proposition~\ref{prop:square}?
 \item\label{op:sigma} Determine $\sigma_d$. We know that $d!\,(d+1)^{1-d}\le\sigma_d\le1$, $\sigma_2\ge\frac79$ and $\sigma_3\ge\frac59$. Is $\sigma_d$
@@ -906,7 +888,7 @@ representation $r=l_{j_1}+\dots+l_{j_d}$ in the seed,
   X_{j_1}+\dots+X_{j_d}=\Z_M .
 \]
 
-This is the main point of the proof. There are only about $\nu^d$ sums on the left, so there is almost no room for repetitions, and the same progressions must work for all the
+There are only about $\nu^d$ sums on the left, so there is almost no room for repetitions, and the same progressions must work for all the
 representations. The sums are the images of the points of a box $\{0,\dots,T-1\}^d$ under the homomorphism
 $z\mapsto\sum_sz_sg_{j_s}$ from $\Z^d$ to $\Z_M$. We choose the $g_j$ so that the kernel of each of these homomorphisms contains a
 lattice $\Theta\Z^d$, where $\Theta$ is $\nu$ times the identity plus a bounded matrix. The cells of this lattice are nearly cubes of side $\nu$, so a slightly larger box meets every coset of it. By the following lemma,
@@ -979,19 +961,25 @@ Letting $n\to\infty$ gives $\liminf p_d(n)/n^d\ge N_0/n_0^d$.
 
 \section{Six arcs: proof of Lemma~\ref{lem:sixarc}}\label{app:sixarc}
 
-It remains to treat the case where $t_i<\frac13$ for all $i$. We keep the notation of the proof in Section~\ref{sec:three}: for
-$\alpha=t_k$ and a block $w$ containing $t_k$ we write $w=\alpha+u$ and $v=1-w$. We must find $k$ such that
-\begin{enumerate}[label=(B\arabic*),nosep]
+Write a block containing $t_k$ as $w=\alpha+u$, where $\alpha=t_k$ and $u$ is the sum of its other two entries, and let $v=1-w$ be the
+sum of the three $t_i$ outside it. The last two conditions in~\eqref{eq:sixarc-G} say that $v\le2\alpha+u$ and $v\le3\alpha$. So we must
+find $k$ such that
+\begin{enumerate}[label=(S\arabic*),nosep]
   \item $6\alpha\ge1$,
   \item $3w\le6\alpha+1$ for the three blocks containing $t_k$,
   \item $v\le2\alpha+\min(\alpha,u)$ for the three blocks containing $t_k$.
 \end{enumerate}
-If (B1) holds, then (B3) is automatic for blocks with $w\ge\frac12$, since then $v\le\frac12\le3\alpha$ and
+
+\emph{A large entry.} Suppose that $\max_it_i\ge\frac13$, and choose $k$ with $t_k=\alpha=\max_it_i$. Then $6\alpha\ge2$, and every block
+satisfies $3w\le3\le6\alpha+1$. The blocks containing $t_k$ satisfy $w\ge\alpha\ge\frac13$, so $v\le\frac23\le2\alpha$. So (S1)--(S3) hold.
+
+From now on let $t_i<\frac13$ for all $i$.
+If (S1) holds, then (S3) is automatic for blocks with $w\ge\frac12$, since then $v\le\frac12\le3\alpha$ and
 $v\le\frac12\le w\le2\alpha+u$.
 
 \emph{Choice of $k$.} Let $w_0=t_0+t_1+t_2$ be the heaviest block. Since $w_0+w_3=1$, it has $w_0\ge\frac12$. We look for $t_k$ among its three
 entries, and the first candidate is the largest of them. This works if the largest entry is the middle one. If it is an end
-entry, say $t_0$, then (B3) can fail for the block $w_4=t_4+t_5+t_0$, which shares only $t_0$ with $w_0$. In that
+entry, say $t_0$, then (S3) can fail for the block $w_4=t_4+t_5+t_0$, which shares only $t_0$ with $w_0$. In that
 case the larger of the other two entries works.
 
 \emph{Normalisation.} The statement is invariant under shifting the indices and under the reversal
@@ -1013,9 +1001,9 @@ IV: & $p\ge r\ge q$ and $h\le0$, & $\alpha=r$ \ ($k=2$).
 \end{tabular}
 \end{center}
 
-\emph{Conditions} (B1) \emph{and} (B2). Since $w_0$ is the heaviest block, it suffices for (B2) that $3w_0\le6\alpha+1$.
+\emph{Conditions} (S1) \emph{and} (S2). Since $w_0$ is the heaviest block, it suffices for (S2) that $3w_0\le6\alpha+1$.
 
-In cases I and II, $\alpha$ is the largest of $p,q,r$. So $3\alpha\ge w_0\ge\frac12$, which is (B1), and
+In cases I and II, $\alpha$ is the largest of $p,q,r$. So $3\alpha\ge w_0\ge\frac12$, which is (S1), and
 $3w_0\le9\alpha<6\alpha+1$, as $\alpha<\frac13$.
 
 In cases III and IV, $\alpha=\max(q,r)$. Since the entries sum to $1$, $h\le0$ is equivalent to
@@ -1025,7 +1013,7 @@ In cases III and IV, $\alpha=\max(q,r)$. Since the entries sum to $1$, $h\le0$ i
 As $x\le p$, this gives $q+r\ge p+y+z\ge x+y+z$. Hence $1-p=(q+r)+(x+y+z)\le2(q+r)\le4\alpha$, and $p<\frac13$ gives
 $6\alpha>1$. Also $3w_0\le3p+6\alpha<6\alpha+1$.
 
-\emph{Condition} (B3). By the remark after (B3), only blocks other than $w_0$ need to be checked. In cases III and IV the block
+\emph{Condition} (S3). Since (S1) holds, (S3) is automatic for blocks $w\ge\frac12$, so only blocks other than $w_0$ need to be checked. In cases III and IV the block
 $w_1=q+r+x$ needs no check either: subtracting $p$ from both sides of~\eqref{eq:sixarc-h} gives $w_1-p\ge p+y+z=1-w_1$, so $2w_1\ge1+p$ and
 $w_1\ge\frac12$. The remaining blocks are as follows.
 \begin{itemize}
@@ -1052,7 +1040,15 @@ $H=\{y:\ip yu=m\}$, $|u|=1$, the points of the sphere at distance at least $s_K$
 these are defined). So we must choose one cap for each hyperplane such that the chosen caps have a common point. For the regular pencil there
 is a natural choice. The centres of its $2K$ caps lie on a circle, and any $K$ consecutive ones belong to different
 hyperplanes; we call such a run of $K$ caps a \emph{window}. All caps of a window contain the point halfway between its extreme
-centres.
+centres (Figure~\ref{fig:window}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.40\textwidth]{figures/fig10_window.pdf}
+\caption{The regular pencil for $K=4$, in the plane of $e_1,e_2$. The dots are the centres $q_0,\dots,q_7$ of the eight caps, and the
+filled ones form a window. The two extreme caps of the window are shaded; the outer arcs show the two middle ones. The marked point lies in
+all four caps.}\label{fig:window}
+\end{figure}
 
 For hyperplanes near the pencil we number the $2K$ caps cyclically in the same way and define windows by this numbering. The proof has two
 steps. First, in some window the two extreme caps meet (Lemma~\ref{lem:opposite-caps}). Second, every common point of these two caps lies in
@@ -1198,9 +1194,7 @@ The last step holds since $(g_i-1)/(g_i+1)\ge(g-1)/(g+1)=\cos(\pi/K)/(1+\cos(\pi
 $(g_i-1)s_K/(g_i+1)\ge \bar m+\alpha$. So Lemma~\ref{lem:caps} gives $x\in\Sph^{d-1}$ with
 $\dist(x,H_k)\ge s_K$ for all $k$. The last claim is the case where the $H_k$ are the spanned hyperplanes of $P$.
 
-At the pencil itself ($\bar m=\alpha=0$) these
-$\gamma,\gamma'$ give~\eqref{eq:caps-G} with margin $(g_i-1)s_K$; for $K=4$ we have $g_1=g_2=1+\sqrt2$, so the margin is
-$\sqrt2\,s_4$. This is the room to spare mentioned in Section~\ref{sec:tetra}.
+At the pencil itself ($\bar m=\alpha=0$) these $\gamma,\gamma'$ give~\eqref{eq:caps-G} with strict inequality, since $g_i>1$.
 \end{proof}
 
 \section{The tetrahedron: proof of Theorem~\ref{thm:tetra}}\label{app:tetra}
@@ -1322,15 +1316,15 @@ or INF box, since these exclude the whole closed box. So $p$ lies in a WIT or WI
 \section{Computations}\label{sec:comp}
 
 \begin{sloppypar}
-Only Theorem~\ref{thm:tetra} (Appendix~\ref{app:tetra}) depends on a computer; all other proofs, including their
+Only Theorem~\ref{thm:tetra} (Appendix~\ref{app:tetra}), and with it the case $d=3$ of Theorem~\ref{thm:main}(c), depends on a computer; all other proofs, including their
 numerical steps, are by hand. All repository links in this appendix
-point to commit \texttt{91f312e} of
-\href{https://github.com/michael-werman/planks/tree/91f312e52a883bfdfd42a40fcf1b49bea3bf049b}{\nolinkurl{github.com/michael-werman/planks}}.
-Programs and logs are in its folder \nolinkurl{certificates/}, and every script, path, parameter and runtime is listed in its file
-\href{https://github.com/michael-werman/planks/blob/91f312e52a883bfdfd42a40fcf1b49bea3bf049b/paper1/COMPUTATIONS.md}{\nolinkurl{paper1/COMPUTATIONS.md}}.
+point to commit \texttt{dd02f23} of
+\href{https://github.com/michael-werman/planks/tree/dd02f23e31fbc0a2ebd828cdb2df363b483317ae}{\nolinkurl{github.com/michael-werman/planks}}.
+The exact and interval-arithmetic programs and their logs are in its folder \nolinkurl{certificates/}, the floating-point experiments in \nolinkurl{experiments/}. Scripts, parameters and runtimes are listed in its file
+\href{https://github.com/michael-werman/planks/blob/dd02f23e31fbc0a2ebd828cdb2df363b483317ae/paper1/COMPUTATIONS.md}{\nolinkurl{paper1/COMPUTATIONS.md}}.
 
 The other computations are not used in any proof. They are exact or interval-arithmetic checks of results proved by hand, such as
-Theorem~\ref{thm:main}(a), Corollary~\ref{cor:bang-large-n}, Lemma~\ref{lem:B-seed} and Proposition~\ref{prop:three}, and
+Theorem~\ref{thm:main}(a), Corollary~\ref{cor:bang-large-n}, the first seed of Lemma~\ref{lem:B-seed} and Proposition~\ref{prop:three}, and
 floating-point experiments, such as the search for simplices below, which serve only as evidence.
 \end{sloppypar}
 
