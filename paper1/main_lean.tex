@@ -898,11 +898,19 @@ $\pi/p_d(n)$, and so give an upper bound on $\lambda_d(n)$ below $\sin(\pi/(2p_d
 \appendix
 \section{Blow-up of seeds: proof of Proposition~\ref{prop:B-blowup}(b)}\label{app:blowup}
 
-We blow up a seed $\{l_1,\dots,l_{n_0}\}\subset\Z_{N_0}$ into a subset of $\Z_{N_0}\times\Z_M\cong\Z_{N_0M}$ by
-replacing each $l_j$ with $\{l_j\}\times X_j$, where $M\approx\nu^d$ and $X_j\subset\Z_M$ is an arithmetic
-progression of length about $\nu$. The progressions are chosen so that those of the $d$ seed indices representing a
-residue add up to all of $\Z_M$ (Lemma~\ref{lem:box-cosets}); so about $n_0\nu$ elements cover a group of order about
-$N_0\nu^d$.
+We start from a seed $\{l_1,\dots,l_{n_0}\}\subset\Z_{N_0}$ and replace each element $l_j$ by a set
+$\{l_j\}\times X_j\subset\Z_{N_0}\times\Z_M$. Here $M$ is about $\nu^d$ for a large integer $\nu$ and is coprime to $N_0$, and $X_j=\{0,g_j,\dots,(T-1)g_j\}$ is an arithmetic progression in $\Z_M$, where $T$ is slightly larger than $\nu$. The new set has about $n_0\nu$ elements and lies in a cyclic group of order about
+$N_0\nu^d$, so the ratio $N_0/n_0^d$ is preserved in the limit. It is again a basis if, for each residue $r$ of $\Z_{N_0}$ and one
+representation $r=l_{j_1}+\dots+l_{j_d}$ in the seed,
+\[
+  X_{j_1}+\dots+X_{j_d}=\Z_M .
+\]
+
+This is the main point of the proof. There are only about $\nu^d$ sums on the left, so there is almost no room for repetitions, and the same progressions must work for all the
+representations. The sums are the images of the points of a box $\{0,\dots,T-1\}^d$ under the homomorphism
+$z\mapsto\sum_sz_sg_{j_s}$ from $\Z^d$ to $\Z_M$. We choose the $g_j$ so that the kernel of each of these homomorphisms contains a
+lattice $\Theta\Z^d$, where $\Theta$ is $\nu$ times the identity plus a bounded matrix. The cells of this lattice are nearly cubes of side $\nu$, so a slightly larger box meets every coset of it. By the following lemma,
+the image of such a box is all of $\Z_M$.
 
 \begin{lemma}\label{lem:box-cosets}
 Let $M\ge1$, let $\chi:\Z^d\to\Z_M$ be a surjective homomorphism, and let $\Theta$ be an integral $d\times d$ matrix with
@@ -911,7 +919,8 @@ integer with $T\ge1+\max_kT_k$, and let $\square_T=\{0,\dots,T-1\}^d$. Then $\ch
 \end{lemma}
 
 \begin{proof}
-Let $T^-_k$ be the sum of the negative entries of row $k$ of $\Theta$. Since $\det\Theta\ne0$, a coset $z_0+\Theta\Z^d$
+The cell $\Theta[0,1)^d$ contains a point of every coset of $\Theta\Z^d$, and we enclose it in a box. Let $T^-_k$ be the sum of the
+negative entries of row $k$ of $\Theta$. Since $\det\Theta\ne0$, a coset $z_0+\Theta\Z^d$
 with $z_0\in\Z^d$ contains $z=z_0-\Theta\lfloor\Theta^{-1}z_0\rfloor=\Theta v$ with
 $v=\Theta^{-1}z_0-\lfloor\Theta^{-1}z_0\rfloor\in[0,1)^d$. Each $z_k=\sum_s\Theta_{ks}v_s$ is an integer, since
 $z\in z_0+\Theta\Z^d\subseteq\Z^d$, and lies in $[T^-_k,T^-_k+T_k]$. Let $b=(T^-_1,\dots,T^-_d)$. Since $T-1\ge T_k$ for
@@ -920,44 +929,48 @@ hence $\chi(\square_T)=\Z_M$ by translation.
 \end{proof}
 
 \begin{proof}[Proof of Proposition~\ref{prop:B-blowup}(b)]
-Let $\{l_1,\dots,l_{n_0}\}\subset\Z_{N_0}$ be a seed of type $(n_0,N_0)$, with distinct $l_j$. For each
+\emph{Step 1: fixed data.} Let $\{l_1,\dots,l_{n_0}\}\subset\Z_{N_0}$ be a seed of type $(n_0,N_0)$, with distinct $l_j$. For each
 $r\in\Z_{N_0}$ fix a $d$-subset $J_r\subset\{1,\dots,n_0\}$ with $\sum_{j\in J_r}l_j=r$, and let
-$\mathcal J=\{J_r\}$. Put $u_j=(1,j,\dots,j^{d-1})$ ($1\le j\le n_0$), and for $J=\{j_1<\dots<j_d\}$ let $V_J$ be the
-$d\times d$ matrix with columns $u_{j_1},\dots,u_{j_d}$, that is, $(V_J)_{ks}=j_s^{k-1}$. Let $D_J=\abs{\det V_J}$, a
-positive integer (a Vandermonde determinant in distinct integers), and $W_0=\lcm(N_0,(d-1)!,D_J:J\in\mathcal J)$. The
-seed, the sets $J_r$, $W_0$ and $C_0$ below are fixed; only $\nu$ varies.
+$\mathcal J=\{J_r\}$. The differences $g_j$ will come from the vectors $u_j=(1,j,\dots,j^{d-1})$, $1\le j\le n_0$, because any $d$ of these are
+linearly independent. For $J=\{j_1<\dots<j_d\}$ let $V_J$ be the
+$d\times d$ matrix with columns $u_{j_1},\dots,u_{j_d}$, that is, $(V_J)_{ks}=j_s^{k-1}$. This is a Vandermonde matrix, so
+$D_J=\abs{\det V_J}$ is a positive integer. Let $W_0=\lcm(N_0,(d-1)!,D_J:J\in\mathcal J)$. All of this depends only on the seed and not on $\nu$.
 
-For $\nu\ge1$ with $\nu\equiv1\pmod{W_0}$ put $M_k=\nu+(k-1)W_0$ ($1\le k\le d$) and $M=M_1\cdots M_d$.
+\emph{Step 2: the modulus.} We need $M$ to be a product of $d$ pairwise coprime factors, all close to $\nu$. For $\nu\ge1$ with $\nu\equiv1\pmod{W_0}$ put $M_k=\nu+(k-1)W_0$ ($1\le k\le d$) and $M=M_1\cdots M_d$.
 Each $M_k$ is $\equiv1\pmod{W_0}$, so it is coprime to $W_0$ and hence to $N_0$ and to every $D_J$. A prime dividing
 $M_k$ and $M_{k'}$, $k<k'$, would divide $(k'-k)W_0$ but not $W_0$, so it would divide $k'-k\le d-1$ and hence $(d-1)!$, which
 divides $W_0$. So the $M_k$ are pairwise coprime, and $\gcd(M,N_0)=1$.
 
-By the Chinese remainder theorem, $\Z_M\cong\prod_k\Z_{M_k}$. Let $g_j\in\Z_M$
+\emph{Step 3: the differences.} By the Chinese remainder theorem, $\Z_M\cong\prod_k\Z_{M_k}$. Let $g_j\in\Z_M$
 satisfy $g_j\equiv(u_j)_k\pmod{M_k}$ for every $k$, and for $J\in\mathcal J$ let $\chi_J:\Z^d\to\Z_M$,
 $\chi_J(z)=\sum_sz_sg_{j_s}$, whose $k$th component is $(V_Jz)_k\bmod M_k$. Since $\gcd(\det V_J,M)=1$, $V_J$ is
 invertible mod $M$. So for an integer $w$ some $z\in\Z^d$ has $V_Jz\equiv(w,\dots,w)\pmod M$; then
 $\chi_J(z)\equiv w\pmod{M_k}$ for every $k$, so $\chi_J(z)=w$, and $\chi_J$ is onto.
 
-With $\Upsilon=\operatorname{diag}(0,\dots,d-1)$ and
+\emph{Step 4: the lattice in the kernel.} With $\Upsilon=\operatorname{diag}(0,\dots,d-1)$ and
 $\mathcal D=\operatorname{diag}(M_1,\dots,M_d)$ we have
 $\mathcal D=\nu I+W_0\Upsilon$, so $\Theta_J=V_J^{-1}\mathcal DV_J=\nu I+W_0V_J^{-1}\Upsilon V_J$
 is integral, since $V_J^{-1}=\adj(V_J)/\det V_J$ and $D_J\mid W_0$. Coordinate $k$ of
 $V_J\Theta_Jz=\mathcal DV_Jz$ is $\equiv0\pmod{M_k}$, so $\Theta_J\Z^d\subseteq\ker\chi_J$.
 
-Let $T_{J,k}$ be the $\ell^1$-norm of row $k$ of $\Theta_J$, $T=1+\max_{J,k}T_{J,k}$
+\emph{Step 5: the progressions.} Let $T_{J,k}$ be the $\ell^1$-norm of row $k$ of $\Theta_J$, $T=1+\max_{J,k}T_{J,k}$
 and $\square_T=\{0,\dots,T-1\}^d$. For $J\in\mathcal J$, $\chi_J$ is onto, $\Theta_J\Z^d\subseteq\ker\chi_J$ and $\det\Theta_J=M\ne0$, so
 Lemma~\ref{lem:box-cosets} gives $\chi_J(\square_T)=\Z_M$. That is, with $X_j=\{i\,g_j:0\le i<T\}\subset\Z_M$,
 $X_{j_1}+\dots+X_{j_d}=\Z_M$ for every $J\in\mathcal J$. Also $T\le\nu+C_0$ with
 $C_0=1+W_0\max_{J,k}\sum_s\abs{(V_J^{-1}\Upsilon V_J)_{ks}}$ independent of $\nu$.
 
-Since $\gcd(N_0,M)=1$, $\Z_{N_0}\times\Z_M\cong\Z_{N_0M}$. Let $S=\{(l_j,x):1\le j\le n_0,\ x\in X_j\}$, so
+\emph{Step 6: the new basis.} Since $\gcd(N_0,M)=1$, $\Z_{N_0}\times\Z_M\cong\Z_{N_0M}$. Let $S=\{(l_j,x):1\le j\le n_0,\ x\in X_j\}$, so
 $\abs S\le n_0T$. Given $(r,w)$, write $w=x_1+\dots+x_d$ with $x_s\in X_{j_s}$, where $J_r=\{j_1<\dots<j_d\}$; then
 $(r,w)=\sum_s(l_{j_s},x_s)$, and the summands are distinct because their first coordinates are. Adding elements of
-$\Z_{N_0M}$ to $S$ keeps every element a sum of $d$ distinct elements. So $p_d(n)\ge N_0M$ whenever
-$n>d$ and $n_0(\nu+C_0)\le n\le N_0M$. Now let $n\ge n_0(C_0+W_0)$; then $n\ge2n_0>d$ and
-$n\ge n_0(1+C_0)$, as $C_0,W_0\ge1$. So the largest $\nu\equiv1\pmod{W_0}$ with $n_0(\nu+C_0)\le n$ satisfies
-$\nu\ge1$ and $\nu\ge n/n_0-C_0-W_0\ge0$, and $p_d(n)\ge N_0\nu^d$: if $n\le N_0M$ this was just shown, and otherwise
-$p_d(n)\ge n>N_0M$ by Proposition~\ref{prop:B-blowup}(a). Hence
+$\Z_{N_0M}$ to $S$ keeps every element a sum of $d$ distinct elements. So
+\begin{equation}\label{eq:blowup-range}
+  p_d(n)\ge N_0M\qquad\text{whenever }n>d\text{ and }n_0(\nu+C_0)\le n\le N_0M .
+\end{equation}
+
+\emph{Step 7: all large $n$.} Let $n\ge n_0(C_0+W_0)$. As $C_0,W_0\ge1$, we have $n\ge2n_0>d$ and
+$n\ge n_0(1+C_0)$. So there is a largest $\nu\ge1$ with $\nu\equiv1\pmod{W_0}$ and $n_0(\nu+C_0)\le n$, and it satisfies
+$\nu\ge n/n_0-C_0-W_0\ge0$. For this $\nu$ we have $p_d(n)\ge N_0M\ge N_0\nu^d$: if $n\le N_0M$, this is~\eqref{eq:blowup-range}, and
+otherwise $p_d(n)\ge n>N_0M$ by Proposition~\ref{prop:B-blowup}(a). Hence
 \[
   \frac{p_d(n)}{n^d}\ \ge\ N_0\Bigl(\frac1{n_0}-\frac{C_0+W_0}n\Bigr)^d\qquad(n\ge n_0(C_0+W_0)).
 \]
@@ -966,46 +979,64 @@ Letting $n\to\infty$ gives $\liminf p_d(n)/n^d\ge N_0/n_0^d$.
 
 \section{Six arcs: proof of Lemma~\ref{lem:sixarc}}\label{app:sixarc}
 
-Let $t_i<\frac13$ for all $i$; we keep the notation of the proof in Section~\ref{sec:three} ($\alpha=t_k$,
-$w=\alpha+u$, $v=1-w$). Given $6\alpha\ge1$, the last two conditions
-in~\eqref{eq:sixarc-G}, $v\le2\alpha+\min(\alpha,u)$, hold if $w\ge\frac12$, since then
-$v\le\frac12\le3\alpha$ and $v\le\frac12\le w=\alpha+u\le2\alpha+u$.
+It remains to treat the case where $t_i<\frac13$ for all $i$. We keep the notation of the proof in Section~\ref{sec:three}: for
+$\alpha=t_k$ and a block $w$ containing $t_k$ we write $w=\alpha+u$ and $v=1-w$. We must find $k$ such that
+\begin{enumerate}[label=(B\arabic*),nosep]
+  \item $6\alpha\ge1$,
+  \item $3w\le6\alpha+1$ for the three blocks containing $t_k$,
+  \item $v\le2\alpha+\min(\alpha,u)$ for the three blocks containing $t_k$.
+\end{enumerate}
+If (B1) holds, then (B3) is automatic for blocks with $w\ge\frac12$, since then $v\le\frac12\le3\alpha$ and
+$v\le\frac12\le w\le2\alpha+u$.
+
+\emph{Choice of $k$.} Let $w_0=t_0+t_1+t_2$ be the heaviest block. Since $w_0+w_3=1$, it has $w_0\ge\frac12$. We look for $t_k$ among its three
+entries, and the first candidate is the largest of them. This works if the largest entry is the middle one. If it is an end
+entry, say $t_0$, then (B3) can fail for the block $w_4=t_4+t_5+t_0$, which shares only $t_0$ with $w_0$. In that
+case the larger of the other two entries works.
 
 \emph{Normalisation.} The statement is invariant under shifting the indices and under the reversal
 $t_i\mapsto t_{2-i}$, which maps $w_i$ to $w_{-i}$ and the blocks containing $t_k$ to those containing $t_{2-k}$. So
 we may assume $w_0\ge w_i$ for all $i$, and then also $t_0\ge t_2$, since the reversal exchanges $t_0$ and $t_2$ and
-fixes $w_0$. Write $(t_0,\dots,t_5)=(p,q,r,x,y,z)$ and $h=3p+2(y+z)-1$; for $\alpha=p$
-and the block $w_4=p+(y+z)$, the condition $v\le2\alpha+u$ reads $h\ge0$. The normalised $t$ form four
-pieces
+fixes $w_0$. Write $(t_0,\dots,t_5)=(p,q,r,x,y,z)$. Then all entries are nonnegative and less than $\frac13$, their sum is $1$, $p\ge r$,
+and the inequalities $w_0\ge w_i$ read
 \[
-  \text{I: }q\ge p;\qquad\text{II: }p\ge q,\ h\ge0;\qquad\text{III: }p\ge q\ge r,\ h\le0;\qquad
-  \text{IV: }p\ge r\ge q,\ h\le0,
+  p\ge x,\qquad p+q\ge x+y,\qquad p+q+r\ge\tfrac12\ge x+y+z,\qquad q+r\ge y+z,\qquad r\ge z .
 \]
-each also subject to the standing conditions $t\ge0$, $\sum_it_i=1$, $w_0\ge w_1,\dots,w_5$, $p\ge r$ and
-$t_i<\frac13$. Here $w_0\ge w_i$ reads $p\ge x$, $p+q\ge x+y$, $p+q+r\ge\frac12\ge x+y+z$, $q+r\ge y+z$ and $r\ge z$.
-We show that~\eqref{eq:sixarc-G} holds with $k=1$ on I and III, $k=0$ on II and $k=2$ on IV. This $k$ lies in the
-heaviest block $w_0$, so that $w_0\ge\frac12$ is a block containing $t_k$.
+Let $h=3p+2(y+z)-1$. For $\alpha=p$ and the block $w_4=p+(y+z)$, the condition $v\le2\alpha+u$ reads $h\ge0$. We distinguish four
+cases and take $\alpha=t_k$ as follows:
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+I: & $q\ge p$, & $\alpha=q$ \ ($k=1$);\\
+II: & $p\ge q$ and $h\ge0$, & $\alpha=p$ \ ($k=0$);\\
+III: & $p\ge q\ge r$ and $h\le0$, & $\alpha=q$ \ ($k=1$);\\
+IV: & $p\ge r\ge q$ and $h\le0$, & $\alpha=r$ \ ($k=2$).
+\end{tabular}
+\end{center}
 
-\emph{Pieces I and II.} Let $\alpha=\max(p,q,r)$, that is, $\alpha=q$ in I and $\alpha=p$ in II. Then
-$3\alpha\ge w_0\ge\frac12$, so $6\alpha\ge1$, and every block satisfies $3w\le3w_0\le9\alpha<6\alpha+1$.
+\emph{Conditions} (B1) \emph{and} (B2). Since $w_0$ is the heaviest block, it suffices for (B2) that $3w_0\le6\alpha+1$.
 
-\emph{Pieces III and IV.} Let $\alpha=\max(q,r)$, that is, $\alpha=q$ in III and $\alpha=r$ in IV. Here $h\le0$, which
-reads $q+r+x\ge2p+y+z$, since $\sum_it_i=1$. As $w_1=q+r+x$, subtracting $p$ gives $w_1-p\ge p+y+z=1-w_1$, so
-$w_1\ge\frac12$. Subtracting $x$ instead and using $x\le p$ gives $q+r\ge2p-x+y+z\ge p+y+z\ge x+y+z$. Hence
-$1-p=(q+r)+(x+y+z)\le2(q+r)\le4\alpha$, and $p<\frac13$ gives $6\alpha>1$. Every block
-satisfies $3w\le3w_0\le3p+6\alpha<6\alpha+1$.
+In cases I and II, $\alpha$ is the largest of $p,q,r$. So $3\alpha\ge w_0\ge\frac12$, which is (B1), and
+$3w_0\le9\alpha<6\alpha+1$, as $\alpha<\frac13$.
 
-By the first paragraph of this appendix, it remains to check $v\le2\alpha+\min(\alpha,u)$ for the blocks containing $t_k$ other than
-$w_0$ and, in III and IV, $w_1$:
+In cases III and IV, $\alpha=\max(q,r)$. Since the entries sum to $1$, $h\le0$ is equivalent to
+\begin{equation}\label{eq:sixarc-h}
+  q+r+x\ \ge\ 2p+y+z .
+\end{equation}
+As $x\le p$, this gives $q+r\ge p+y+z\ge x+y+z$. Hence $1-p=(q+r)+(x+y+z)\le2(q+r)\le4\alpha$, and $p<\frac13$ gives
+$6\alpha>1$. Also $3w_0\le3p+6\alpha<6\alpha+1$.
+
+\emph{Condition} (B3). By the remark after (B3), only blocks other than $w_0$ need to be checked. In cases III and IV the block
+$w_1=q+r+x$ needs no check either: subtracting $p$ from both sides of~\eqref{eq:sixarc-h} gives $w_1-p\ge p+y+z=1-w_1$, so $2w_1\ge1+p$ and
+$w_1\ge\frac12$. The remaining blocks are as follows.
 \begin{itemize}
-\item I ($k=1$, $\alpha=q\ge p\ge r$): for $w_1=q+(r+x)$, $v=p+y+z\le q+(q+r)$ and $r\le\min(q,r+x)$; for
-$w_5=q+(z+p)$, $v=r+x+y\le p+(p+q)\le2q+p$ and $p\le\min(q,z+p)$.
-\item II ($k=0$, $\alpha=p$): for $w_4=p+(y+z)$, $v=q+r+x\le3p$, and $v\le2p+y+z$ is $h\ge0$; for $w_5=p+(z+q)$,
-$v=r+x+y\le p+(p+q)$ and $q\le\min(p,z+q)$.
-\item III ($k=1$, $\alpha=q\ge r$): the remaining block is $w_5=q+(z+p)$, where $z+p\ge q$. Since
+\item Case I ($\alpha=q\ge p\ge r$). For $w_1=q+(r+x)$ we have $v=p+y+z\le q+(q+r)$, and $r\le\min(q,r+x)$. For
+$w_5=q+(z+p)$ we have $v=r+x+y\le p+(p+q)\le2q+p$, and $p\le\min(q,z+p)$.
+\item Case II ($\alpha=p$). For $w_4=p+(y+z)$ we have $v=q+r+x\le3p$, and $v\le2p+y+z$ is $h\ge0$. For $w_5=p+(z+q)$ we have
+$v=r+x+y\le p+(p+q)$, and $q\le\min(p,z+q)$.
+\item Case III ($\alpha=q\ge r$). The block left is $w_5=q+(z+p)$. Here $z+p\ge q$, so we need $v\le3q$. Since
 $x+y\le x+y+z\le q+r$, we get $v=r+x+y\le r+(q+r)\le3q$.
-\item IV ($k=2$, $\alpha=r\ge q$): the remaining block is $w_2=r+(x+y)$, and $v=p+q+z$. From $q+r\ge p+y+z$ we get
-$v\le2q+r-y\le3r$, since $q\le r$ and $y\ge0$. From $q+r+x\ge2p+y+z$ we get $v\le2q+r+x-p-y\le2r+x+y$, since
+\item Case IV ($\alpha=r\ge q$). The block left is $w_2=r+(x+y)$, with $v=p+q+z$. From $q+r\ge p+y+z$ we get
+$v\le2q+r-y\le3r$, since $q\le r$ and $y\ge0$. From~\eqref{eq:sixarc-h} we get $v\le2q+r+x-p-y\le2r+x+y$, since
 $2q\le p+r$ and $y\ge0$.
 \end{itemize}
 This completes the proof of Lemma~\ref{lem:sixarc}.\qed
