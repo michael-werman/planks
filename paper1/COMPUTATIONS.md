@@ -111,9 +111,9 @@ Paper: Section "Three points in the plane" (`sec:three`). The proof is by hand; 
 Since 2026-12-07 the proof is the six-arc proof: the midpoint of one of the arcs cut from the circle by the chord
 endpoints works (since 2026-12-27 this is shown for triangles with vertices in the open disc, and a limit gives the rest). The claim reduces to four pieces I–IV of the simplex of arc lengths t (Appendix `app:sixarc`). A first version showed that each
 piece lies in the right set by listing the pieces' vertices by computer and checking three sine products at each
-vertex (log-concavity). The same day this step was replaced by a hand argument: a one-variable lemma on sine products
+vertex (log-concavity). The same day this step was replaced by a hand argument: a lemma on sine products
 and linear inequalities (Lemma `c4:lem:sine` on sine products, Lemma `lem:sixarc` "Six arcs" and Appendix
-`app:sixarc`, pieces I–IV). The vertex check now only confirms
+`app:sixarc`, cases I–IV). The vertex check now only confirms
 that step:
 
 - Directory: `certificates/lambda2_three_sixarc/`
@@ -178,7 +178,6 @@ Paper: Section "Additive bases" (`sec:pd`). Exact arithmetic check of the hand p
   the earlier normalisation σ₂ = lim p₂(n)/n². The paper now uses σ₂ = lim p₂(n)/C(n,2),
   under which the same bound reads σ₂ ≥ 7/9. The folder `certificates/sigma2_seven_eighteenths/`
   is named after the earlier normalisation.
-- The paper's Appendix "Computations" names this script.
 - Earlier versions of the paper printed a residue table in the proof of Lemma `lem:B-seed`. The script
   does not check that table, which was checked separately in integer arithmetic
   (`experiments/final_review_2026-12-14/F2_report.md`). The table is no longer in the paper.
@@ -197,7 +196,7 @@ Proposition `prop:alld` and Corollary `cor:bang-large-n`; the record is kept her
 
 ## Simplices: Conjecture `conj:simplex` for d = 3, 4 (floating point; evidence only)
 
-Paper: Appendix "Computations" (`sec:comp`), paragraph "Simplices", and Section 1.1 (paragraph after
+Paper: Appendix "Computations" (`sec:comp`), paragraph "Simplices", and Section 1.2 (paragraph after
 Conjecture `conj:simplex`).
 
 - Directory: `experiments/simplex_d3/`; the search script is `search.py`, with logs

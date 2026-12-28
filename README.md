@@ -28,14 +28,14 @@ steps of hand proofs; no proof uses them:
   normalisation σ₂ = lim p₂(n)/n², under which the bound reads σ₂ ≥ 7/18. The paper now uses
   σ₂ = lim p₂(n)/C(n,2), under which the same bound reads σ₂ ≥ 7/9.
 - `certificates/lambda2_three_sixarc/`: an exact vertex enumeration that confirms the last step of the hand proof of
-  Proposition 6.3, λ₂(3) = 1/2 (pieces I–IV of Appendix B).
+  Proposition 6.3, λ₂(3) = 1/2 (cases I–IV of Appendix B).
 - `certificates/lambda2_three/` and `certificates/lambda2_three_independent/`: two independent exact branch-and-bound
   checks of Proposition 6.3 away from its equality cases.
 
-Floating-point experiments (evidence only) are in `experiments/`. The simplex search quoted in Section 1.1 and
+Floating-point experiments (evidence only) are in `experiments/`. The simplex search quoted in Section 1.2 and
 Appendix E is in `experiments/simplex_d3/`.
 
-Every log in `certificates/` was written by `certificates/run_logged.py`. A log records:
+Every current log of the checks listed above was written by `certificates/run_logged.py`. A log records:
 
 - the command and parameters;
 - the date and the Python version;
