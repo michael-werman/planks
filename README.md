@@ -15,16 +15,16 @@ command, the parameters, the runtime and the log. That file is the reference. Th
 
 One result of Paper I depends on a computer. It is checked in exact arithmetic (Python integers and fractions):
 
-- `certificates/lambda3_four/`: Theorem 6.7, λ₃(4) = sin(π/8) (the case d = 3 of Main Theorem (c); Appendix D). This
+- `certificates/lambda3_four/`: Theorem 6.7, λ₃(4) = sin(π/8) (the case d = 3 of Theorem 1.1(c); Appendix D). This
   is an exact branch and bound over a box in R⁹, with an independently written second checker. The main run takes
   about 40 minutes on four cores.
 
 All other proofs in Paper I are by hand, including their numerical steps. The following exact checks only confirm
 steps of hand proofs; no proof uses them:
 
-- `certificates/second_moment/check_kappa2.py`: the numerical steps of the proof of Main Theorem (a), the bounds on
-  κ_d in Corollary 4.6, and κ₂/6 > 0.171 after Proposition 6.8.
-- `certificates/blowup_bases/check_seed56.py`: the seed A₅₆ of Lemma 3.2. Its output still uses the earlier
+- `certificates/second_moment/check_kappa2.py`: the numerical steps of the proof of Theorem 1.1(a), the bounds on
+  κ_d in Corollary 4.6, and the bound λ₂(4) > 0.171 after Proposition 6.8.
+- `certificates/blowup_bases/check_seed56.py`: the seed of type (12, 56) in Lemma 3.2. Its output still uses the earlier
   normalisation σ₂ = lim p₂(n)/n², under which the bound reads σ₂ ≥ 7/18. The paper now uses
   σ₂ = lim p₂(n)/C(n,2), under which the same bound reads σ₂ ≥ 7/9.
 - `certificates/lambda2_three_sixarc/`: an exact vertex enumeration that confirms the last step of the hand proof of

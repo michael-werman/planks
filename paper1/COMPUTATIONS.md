@@ -27,7 +27,7 @@ In `main_lean.tex` only Theorem `thm:tetra` depends on a computer (in `main_shor
 | Theorem `thm:tetra`: λ₃(4) = sin(π/8) (Appendix `app:tetra`) | exact branch and bound, with an independent second implementation | `certificates/lambda3_four/` |
 | Proposition `prop:three`: λ₂(3) = 1/2 (Section `sec:three`) | proof by hand; exact vertex enumeration of its last step, not used in the proof | `certificates/lambda2_three_sixarc/` |
 | Proposition `prop:three` (statement) | two independent exact branch-and-bound checks, not used in the proof | `certificates/lambda2_three/`, `certificates/lambda2_three_independent/` |
-| Main Theorem (a) (formerly Proposition `prop:alld`), Corollary `cor:bang-large-n` | exact arithmetic check of a hand proof | `certificates/second_moment/` |
+| Theorem 1.1(a) (formerly Proposition `prop:alld`), Corollary `cor:bang-large-n` | exact arithmetic check of a hand proof | `certificates/second_moment/` |
 | Lemmas `lem:two-caps`, `lem:incidences`, `lem:tilt` and inequality `eq:second-moment` (formerly Lemma `lem:second-moment`) | proof by hand; exact and floating-point tests of its steps, not used in the proof | `experiments/bang_second_moment/` |
 | Lemma `lem:B-seed` | exact arithmetic check of a hand proof | `certificates/blowup_bases/` |
 | Optimised constants for the earlier pole-ball method (not quoted in the paper) | floating point | `experiments/uniform_threshold/` |
@@ -64,7 +64,7 @@ its Section 8, "Computations"); `main_lean.tex` does not contain this bound.
 ## Theorem `thm:tetra`: λ₃(4) = sin(π/8)
 
 Paper: Section "The exact value for d=3" (`sec:tetra`) and Appendix "The tetrahedron: proof of
-Theorem `thm:tetra`" (`app:tetra`). This is the case d = 3 of Main Theorem (c). The run figures below
+Theorem `thm:tetra`" (`app:tetra`). This is the case d = 3 of Theorem 1.1(c). The run figures below
 also appear in the appendix, which remains the reference for the proof.
 
 - Directory: `certificates/lambda3_four/`
@@ -137,17 +137,17 @@ statement are independent and not used in the proof:
   `python3 verify_independent.py --max-depth 120 --audit 50`; runtime 3.3 s (0.9 s without
   the floating-point audit); logs `run_main.log`, `run_main_noaudit.log`.
 
-## Main Theorem (a) and Corollary `cor:bang-large-n`
+## Theorem 1.1(a) and Corollary `cor:bang-large-n`
 
-Paper: Section "Two second moments and the proof of Main Theorem (a)" (`sec:alld`); in
-`main_short.tex` Main Theorem (a) was Proposition `prop:alld`. Since 2026-12-07 these follow from inequality `eq:second-moment` (formerly Lemma `lem:second-moment`)
+Paper: Section "Two second moments and the proof of Theorem 1.1(a)" (`sec:alld`); in
+`main_short.tex` this theorem was Proposition `prop:alld`. Since 2026-12-07 these follow from inequality `eq:second-moment` (formerly Lemma `lem:second-moment`)
 (K eps - 1/(K eps) > (1 - eps^2 - 2 eps^3)/(6(2+theta)), theta = (n-d)/(n(d-1))), proved by hand. Since round 14
-(2026-12-23) Main Theorem (a) is C(n,d) lambda_d(n) >= kappa_2 = (1+sqrt(1297))/36 > 1.028 for all n > d >= 2
+(2026-12-23) Theorem 1.1(a) is C(n,d) lambda_d(n) >= kappa_2 = (1+sqrt(1297))/36 > 1.028 for all n > d >= 2
 (previously 46/45): if K eps <= kappa_2, then 1 - theta >= 3(eps^2 + 2 eps^3) (separately for d >= 3 and d = 2), so
 the right side of `eq:second-moment` is at least 1/18. The corollary gives liminf C(n,d) lambda_d(n) >= kappa_d.
 
 - `certificates/second_moment/check_kappa2.py`: exact check (Python Fractions/ints) of the numerical steps of the
-  current proof of Main Theorem (a) (36.01^2 < 1297 < 36.02^2, 1.028 < kappa_2 < 1.03, the bounds used for d >= 3 and
+  current proof of Theorem 1.1(a) (36.01^2 < 1297 < 36.02^2, 1.028 < kappa_2 < 1.03, the bounds used for d >= 3 and
   for d = 2, the latter also checked directly on finite windows of n), of kappa_2/6 > 0.171 (after Proposition `prop:square`) and
   of the bounds 24^2 < 577 < 24.03^2 on kappa_d in the corollary. Run with `certificates/run_logged.py`: command
   `python3 -I -B ../run_logged.py --log check_kappa2.log.txt --params "none (exact arithmetic; finite windows as
@@ -179,9 +179,11 @@ Paper: Section "Additive bases" (`sec:pd`). Exact arithmetic check of the hand p
   under which the same bound reads σ₂ ≥ 7/9. The folder `certificates/sigma2_seven_eighteenths/`
   is named after the earlier normalisation.
 - The paper's Appendix "Computations" names this script.
-- The script does not check the residue table printed in the proof of Lemma `lem:B-seed`; that
-  table was checked separately in integer arithmetic during the final review
-  (`experiments/final_review_2026-12-14/F2_report.md`).
+- Earlier versions of the paper printed a residue table in the proof of Lemma `lem:B-seed`. The script
+  does not check that table, which was checked separately in integer arithmetic
+  (`experiments/final_review_2026-12-14/F2_report.md`). The table is no longer in the paper.
+- The second seed of the lemma, {0,1,2,4,7,13} in Z₂₀ for d = 3, needs no script: the proof lists its
+  20 triple sums.
 
 ## Constants of the earlier pole-ball method (floating point)
 
